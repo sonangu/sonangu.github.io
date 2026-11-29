@@ -40,6 +40,13 @@ h1{font-size:clamp(24px,4vw,35px); line-height:1.42; margin:0 0 10px; word-break
 .byline .me{font-weight:600; color:var(--ink); border-bottom:1.5px solid #D9D0BE}
 .byline em{font-style:normal; color:var(--muted)}
 
+/* 상세 페이지 상단 — 실물 표지가 있는 저서는 표지 + 서지를 2단으로 */
+.head{display:block}
+.head.has-cover{display:grid; grid-template-columns:198px minmax(0,1fr); gap:30px; align-items:start}
+.head .headmain{min-width:0}
+figure.cover{margin:0}
+figure.cover img{display:block; width:100%; height:auto; border-radius:4px 8px 8px 4px; background:#fff; box-shadow:0 1px 3px rgba(45,38,28,.12), 0 12px 30px rgba(45,38,28,.18)}
+
 .acts{display:flex; flex-wrap:wrap; gap:9px; margin:22px 0 8px; align-items:center}
 a.pdflink, button.citebtn, a.ghostbtn{
   display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:#fff;
@@ -99,6 +106,8 @@ footer a:hover{color:var(--sage)}
   .topnav{gap:10px; font-size:12px; width:100%; margin-left:0}
   dl.facts div{grid-template-columns:1fr; gap:2px}
   .author{flex-direction:row}
+  .head.has-cover{grid-template-columns:1fr; gap:20px}
+  .head.has-cover figure.cover{max-width:160px}
 }
 @media print{
   .topbar,.acts,.backrow,footer,.toast{display:none !important}

@@ -1060,6 +1060,7 @@
    "vol": "대구대학교 다문화사회정책연구소 총서 06",
    "pages": "360쪽",
    "isbn": "9788962910209",
+   "cover": "assets/books/book-2023-transnational-students.jpg",
    "abs": "제8장 「유학생 관련 명칭의 현황과 명칭 사용의 문제」(이화숙·이용승), 제9장 「유학생의 학업 수행과 관련한 정의적 요인 연구의 동향 분석」(이윤주·이화숙·이용승) 집필.",
    "langs": [
     "ko"
@@ -1082,6 +1083,7 @@
    "v": "도서출판 참",
    "ve": "Cham",
    "pages": "310쪽",
+   "cover": "assets/books/book-2019-life-peace.jpg",
    "langs": [
     "ko"
    ]
@@ -1104,6 +1106,7 @@
    "ve": "Yeollin-gil",
    "vol": "대안문화총서 27",
    "pages": "344쪽",
+   "cover": "assets/books/book-2018-civic-ethics.jpg",
    "langs": [
     "ko"
    ]
@@ -1132,6 +1135,7 @@
    "ve": "Taeyoung Publishing",
    "pages": "351쪽",
    "isbn": "9788963022116",
+   "cover": "assets/books/book-2017-understanding-multicultural.jpg",
    "langs": [
     "ko"
    ]
@@ -1161,6 +1165,7 @@
    "vol": "디아스포라 휴머니티즈 총서 2",
    "pages": "459쪽",
    "isbn": "9791187430032",
+   "cover": "assets/books/book-2016-critique.jpg",
    "abs": "제2장 「다문화 시대의 시민권 아포리아: 누가 시민이며, 시민권 향유의 주체는 누구인가?」 집필.",
    "langs": [
     "ko"
@@ -1182,6 +1187,62 @@
    "v": "대구대학교출판부",
    "ve": "Daegu University Press",
    "pages": "201쪽",
+   "cover": "assets/books/book-2016-writing.jpg",
+   "langs": [
+    "ko"
+   ]
+  },
+  {
+   "id": "book-2013-marriage-migrants",
+   "year": 2013,
+   "month": 12,
+   "kind": "book",
+   "grade": "저서(공저)",
+   "t": "결혼이주여성의 생활세계",
+   "te": "The Lifeworld of Marriage Migrant Women",
+   "tz": "婚姻移民女性的生活世界",
+   "a": [
+    "김명현",
+    "이용승",
+    "이화숙",
+    "임보름",
+    "손영기"
+   ],
+   "v": "경인문화사",
+   "ve": "Kyungin Publishing",
+   "vol": "대구가톨릭대학교 다문화연구소 다문화연구총서 2",
+   "pages": "273쪽",
+   "isbn": "9788949909400",
+   "cover": "assets/books/book-2013-marriage-migrants.jpg",
+   "abs": "대구·경북 지역에 거주하는 결혼이주여성을 대상으로 한 설문조사를 바탕으로, 이들의 일상을 글로컬(global+local) 생활세계의 관점에서 종합적으로 탐색한 연구. 국적·연령·거주기간·소득·학력·체류자격 등 일반현황에서 출발해 결혼 과정과 부부 관계, 한국어 숙달도와 다문화가족의 호칭어 사용, 한국문화 수용 태도와 본국문화 전달 태도, 사회적 지지와 차별 경험, 사회복지 욕구, 발달권(자녀교육·취업·정서적 안정), 사회·정치적 참여와 참여 효능감을 차례로 살피고 한국 사회의 질적 향상을 위한 정책적 함의를 제시한다.",
+   "absEn": "A survey-based study of the lifeworld of marriage migrant women living in Daegu and North Gyeongsang Province, examined through the lens of the glocal lifeworld: national and demographic profile, the marriage process and couple relations, Korean proficiency and family address terms, attitudes toward Korean culture and toward transmitting their home culture, social support and experiences of discrimination, welfare needs, developmental rights (children's education, employment, emotional well-being), and social and political participation, closing with policy implications for Korean society.",
+   "absZh": "以居住在大邱、庆北地区的婚姻移民女性为对象的问卷调查为基础，从全球—在地（glocal）生活世界的视角综合考察其日常生活的研究。全书依次考察国籍、年龄、居住期间、收入、学历、居留资格等一般状况，结婚过程与夫妻关系，韩国语熟练度与多元文化家庭的称谓用语，对韩国文化的接受态度与对本國文化的传递态度，社会支持与歧视经验，社会福利需求，发展权（子女教育、就业、情绪安定），以及社会·政治参与与参与效能感，最后提出提升韩国社会质量的政策含义。",
+   "langs": [
+    "ko"
+   ]
+  },
+  {
+   "id": "book-2007-nk-politics",
+   "year": 2007,
+   "month": 2,
+   "kind": "book",
+   "grade": "저서(공저)",
+   "t": "새로운 북한 정치의 이해",
+   "te": "A New Understanding of North Korean Politics",
+   "tz": "新编朝鲜政治的理解",
+   "a": [
+    "조경근",
+    "이용승",
+    "이윤식"
+   ],
+   "v": "경성대학교출판부",
+   "ve": "Kyungsung University Press",
+   "pages": "517쪽",
+   "isbn": "9788973141753",
+   "cover": "assets/books/book-2007-nk-politics.jpg",
+   "abs": "북한 정치를 새롭게 이해하기 위한 공저 개설서. 조선로동당의 규약과 당의 지위·역할, 국가기관과 보안·군사 조직, 대외관계와 대미 협상, 경제 특구와 시장 관련 조치 등 북한 정치의 제도와 작동 방식을 폭넓게 다룬다.",
+   "absEn": "A co-authored introduction to North Korean politics. It examines the rules and role of the Workers' Party of Korea, state organs and security and military bodies, foreign relations and negotiations with the United States, and special economic zones and market-related measures.",
+   "absZh": "为重新理解朝鲜政治而撰写的合著概论书，涉及朝鲜劳动党的规约与党的地位、作用，国家机关与安保、军事机构，对外关系与朝美协商，以及经济特区与市场相关措施等朝鲜政治的制度与运作方式。",
    "langs": [
     "ko"
    ]

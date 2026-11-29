@@ -222,6 +222,8 @@ def ld_json(p, url):
     alt = [x for x in (p.get("te"), p.get("tz")) if x]
     if alt:
         node["alternateName"] = alt
+    if p.get("cover"):
+        node["image"] = abs_url(p["cover"])
     if p.get("abs"):
         node["abstract"] = p["abs"]
     elif p.get("absEn"):
@@ -325,6 +327,13 @@ h1{font-size:clamp(24px,4vw,35px); line-height:1.42; margin:0 0 10px; word-break
 .byline .me{font-weight:600; color:var(--ink); border-bottom:1.5px solid #D9D0BE}
 .byline em{font-style:normal; color:var(--muted)}
 
+/* 상세 페이지 상단 — 실물 표지가 있는 저서는 표지 + 서지를 2단으로 */
+.head{display:block}
+.head.has-cover{display:grid; grid-template-columns:198px minmax(0,1fr); gap:30px; align-items:start}
+.head .headmain{min-width:0}
+figure.cover{margin:0}
+figure.cover img{display:block; width:100%; height:auto; border-radius:4px 8px 8px 4px; background:#fff; box-shadow:0 1px 3px rgba(45,38,28,.12), 0 12px 30px rgba(45,38,28,.18)}
+
 .acts{display:flex; flex-wrap:wrap; gap:9px; margin:22px 0 8px; align-items:center}
 a.pdflink, button.citebtn, a.ghostbtn{
   display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:#fff;
@@ -384,6 +393,8 @@ footer a:hover{color:var(--sage)}
   .topnav{gap:10px; font-size:12px; width:100%; margin-left:0}
   dl.facts div{grid-template-columns:1fr; gap:2px}
   .author{flex-direction:row}
+  .head.has-cover{grid-template-columns:1fr; gap:20px}
+  .head.has-cover figure.cover{max-width:160px}
 }
 @media print{
   .topbar,.acts,.backrow,footer,.toast{display:none !important}
@@ -407,12 +418,12 @@ DETAIL_TPL = """<!DOCTYPE html>
 <meta property="og:url" content="%%URL%%">
 <meta property="og:title" content="%%TITLE%%">
 <meta property="og:description" content="%%DESC%%">
-<meta property="og:image" content="https://yslee.pe.kr/assets/profile-hero.jpg">
+<meta property="og:image" content="%%OGIMAGE%%">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="%%TITLE%%">
 <meta name="twitter:description" content="%%DESC%%">
-<meta name="twitter:image" content="https://yslee.pe.kr/assets/profile-hero.jpg">
+<meta name="twitter:image" content="%%OGIMAGE%%">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236E8574'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='34' fill='%23FAF8F5' text-anchor='middle'%3E이%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -439,14 +450,19 @@ DETAIL_TPL = """<!DOCTYPE html>
 
 <main>
   <article class="wrap">
-    <div class="pills">
-      <span class="pill kind">%%KIND%%</span>
-      <span class="pill">%%YEAR%%</span>
-      %%GRADEPILL%%
+    <div class="head%%HEADCLASS%%">
+      %%COVER%%
+      <div class="headmain">
+        <div class="pills">
+          <span class="pill kind">%%KIND%%</span>
+          <span class="pill">%%YEAR%%</span>
+          %%GRADEPILL%%
+        </div>
+        <h1>%%H1%%</h1>
+        %%SUBTITLES%%
+        <p class="byline">%%BYLINE%%</p>
+      </div>
     </div>
-    <h1>%%H1%%</h1>
-    %%SUBTITLES%%
-    <p class="byline">%%BYLINE%%</p>
 
     <div class="acts">
       %%ACTIONS%%
@@ -562,11 +578,16 @@ def detail_page(p, items):
     title = "%s — 이용승 교수 | 대구대학교" % p["t"]
     desc = desc_of(p)
 
+    cover_html = ""
+    if p.get("cover"):
+        cover_html = ('<figure class="cover"><img src="../%s" alt="『%s』 표지" width="396" height="600" '
+                      'decoding="async"></figure>' % (esc(p["cover"]), esc(p["t"])))
+
     subtitles = ""
     if p.get("te"):
-        subtitles += '<p class="t-sub" lang="en">%s</p>\n    ' % esc(p["te"])
+        subtitles += '<p class="t-sub" lang="en">%s</p>\n        ' % esc(p["te"])
     if p.get("tz"):
-        subtitles += '<p class="t-sub zh" lang="zh-Hans">%s</p>\n    ' % esc(p["tz"])
+        subtitles += '<p class="t-sub zh" lang="zh-Hans">%s</p>\n        ' % esc(p["tz"])
 
     grade_pill = ""
     if p.get("grade"):
@@ -689,6 +710,9 @@ def detail_page(p, items):
             .replace("%%KIND%%", esc(kind))
             .replace("%%YEAR%%", esc(p["year"]))
             .replace("%%GRADEPILL%%", grade_pill)
+            .replace("%%HEADCLASS%%", " has-cover" if p.get("cover") else "")
+            .replace("%%COVER%%", cover_html)
+            .replace("%%OGIMAGE%%", esc(abs_url(p["cover"] if p.get("cover") else "assets/profile-hero.jpg")))
             .replace("%%H1%%", esc(p["t"]))
             .replace("%%SUBTITLES%%", subtitles)
             .replace("%%BYLINE%%", byline)

@@ -257,6 +257,10 @@ section.curation-band{padding:0 0 10px}
 .book:nth-child(2n) .spine{background:linear-gradient(140deg,#A9613F 0%,#8B4E33 55%,#C08462 100%)}
 .book:nth-child(3n) .spine{background:linear-gradient(140deg,#8C8271 0%,#6E6555 55%,#A79C88 100%)}
 .book .spine span{position:absolute; left:12px; top:14px; right:12px; bottom:14px; border:1px solid rgba(255,255,255,.35); border-radius:4px; display:flex; align-items:center; justify-content:center; text-align:center; color:#F7F3EA; font-family:"Noto Serif KR",serif; font-size:12.5px; line-height:1.6; padding:8px; word-break:keep-all}
+/* 실물 표지 이미지 — .spine과 같은 자리에 놓이는 세로형 책 표지 */
+.book .book-cover{display:block; width:100%; height:auto; border-radius:3px 6px 6px 3px; background:#fff; box-shadow:0 1px 2px rgba(45,38,28,.10), 0 7px 18px rgba(45,38,28,.16); transition:transform .22s ease, box-shadow .22s ease}
+.book:hover .book-cover{transform:translateY(-2px); box-shadow:0 2px 4px rgba(45,38,28,.12), 0 12px 26px rgba(45,38,28,.20)}
+@media (prefers-reduced-motion:reduce){.book .book-cover,.book:hover .book-cover{transition:none; transform:none}}
 .book h3{font-size:17px; margin:0 0 4px}
 .book .sub{font-size:12.5px; color:var(--muted); font-style:italic; margin:0 0 10px}
 .book .meta{font-size:13px; color:var(--ink-2); margin:0}
@@ -327,7 +331,7 @@ footer a:hover{color:var(--sage)}
   .pub{grid-template-columns:1fr; gap:8px}
   .pub .yr{font-size:15px}
   .langs{margin-left:0; width:100%}
-  .book{grid-template-columns:84px 1fr; gap:16px}
+  .book{grid-template-columns:88px 1fr; gap:16px}
   .book .spine{height:112px}
   section{padding:46px 0}
   .quicklinks{padding:10px 0 4px}
@@ -1149,8 +1153,11 @@ footer a:hover{color:var(--sage)}
     box.innerHTML = books.map(function(p){
       var title = titleOf(p);
       var spine = esc(title.length > 22 ? title.slice(0,20) + '…' : title);
+      var art = p.cover
+        ? '<img class="book-cover" src="' + esc(p.cover) + '" alt="' + esc(title) + ' 표지" loading="lazy" decoding="async" width="240" height="340">'
+        : '<div class="spine" aria-hidden="true"><span>' + spine + '</span></div>';
       return '<li class="book">'
-        + '<div class="spine" aria-hidden="true"><span>' + spine + '</span></div>'
+        + art
         + '<div>'
         +   '<h3>' + esc(title) + '</h3>'
         +   (p.te && p.te !== p.t ? '<p class="sub">' + esc(p.te) + '</p>' : '')
