@@ -2761,16 +2761,17 @@ var SAJU = (function(){
     var gods = [], elCount = [0,0,0,0,0], groupCount = { 비겁:0, 식상:0, 재성:0, 관성:0, 인성:0 };
     for (i=0;i<chars.length;i++){
       var ch = chars[i];
-      var god = null;
+      var el = (ch.role === 'stem') ? STEM_EL[ch.idx] : BRANCH_EL[ch.idx];
+      elCount[el] += 1;
       if (ch.pos !== '일간'){
-        if (ch.role === 'stem'){ god = tenGod(dStem, ch.idx); elCount[STEM_EL[ch.idx]] += 1; }
-        else { god = tenGod(dStem, BRANCH_MAIN[ch.idx]); elCount[BRANCH_EL[ch.idx]] += 1; }
+        var god = (ch.role === 'stem') ? tenGod(dStem, ch.idx) : tenGod(dStem, BRANCH_MAIN[ch.idx]);
         ch.god = god; ch.group = GOD_GROUP[god];
         groupCount[ch.group] += 1;
         gods.push({ pos:ch.pos, god:god, group:ch.group });
       } else { ch.god = '일간'; ch.group = null; }
-      if (ch.role === 'stem'){ ch.hz = STEM[ch.idx]; ch.ko = STEM_KO[ch.idx]; ch.el = EL_NAME[STEM_EL[ch.idx]]; }
-      else { ch.hz = BRANCH[ch.idx]; ch.ko = BRANCH_KO[ch.idx]; ch.el = EL_NAME[BRANCH_EL[ch.idx]]; }
+      ch.el = EL_NAME[el];
+      if (ch.role === 'stem'){ ch.hz = STEM[ch.idx]; ch.ko = STEM_KO[ch.idx]; }
+      else { ch.hz = BRANCH[ch.idx]; ch.ko = BRANCH_KO[ch.idx]; }
     }
 
     /* 절입 경계 경고 — 태어난 시진(또는 그날) 안에 절입이 있으면 월주·년주가 갈릴 수 있다 */
