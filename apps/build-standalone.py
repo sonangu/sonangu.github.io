@@ -45,6 +45,10 @@ sub1('''<meta name="robots" content="index,follow">''',
 <meta name="twitter:title" content="AI 시대 직업 나침반 — 《빅컨셉》 · 이용승 교수">
 <meta name="twitter:description" content="내 안의 빅컨셉 10개 → AI 시대의 빅컨셉 6문항 → 나만의 빅컨셉. 36개 중범위 직업 영역 가운데 나와 가까운 3곳.">'''.format(site=SITE))
 
+# 4) 홈페이지 판에 붙은 canonical(2026-11-27 추가)을 지운다 — 독립 주소는 위 3)에서 자기 주소로 넣었다.
+sub1('<link rel="canonical" href="https://yslee.pe.kr/apps/big-concept-compass.html">\n', '')
+assert html.count('rel="canonical"') == 1, html.count('rel="canonical"')
+
 assert '../index.html' not in html, 'relative homepage link left behind'
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
