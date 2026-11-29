@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-24",
+ "updated": "2026-11-29",
  "items": [
   {
    "id": "2026-poly-convivialism",
@@ -1212,6 +1212,34 @@
    "pdfEn": "papers/local-integration-brief-en.pdf",
    "pdfEnOriginal": true,
    "pdfZh": "papers/local-integration-brief-zh.pdf"
+  },
+  {
+   "id": "2010-doctoral-dissertation",
+   "year": 2010,
+   "month": 2,
+   "kind": "dissertation",
+   "grade": "박사학위논문",
+   "t": "다문화주의 정책유형 결정요인 분석: 미국과 캐나다를 중심으로",
+   "te": "Determinants of Multicultural Policy Types: A Comparison of the United States and Canada",
+   "tz": "多元主义政策类型决定因素分析：以美国与加拿大为中心",
+   "a": [
+    "이용승"
+   ],
+   "v": "고려대학교 대학원 정치외교학과",
+   "ve": "Graduate School, Korea University",
+   "pages": "v, 220 p.",
+   "doi": "10.23186/korea.000000021789.11009.0000569",
+   "riss": "T11943503",
+   "abs": "지구화의 진전으로 많은 국가들에서 다문화적 현실이 심화되고 있다. 여러 국가에서 다문화정책이 실천되고 있지만 그 유형과 수준은 실로 다양하다. 어떠한 요인이 이러한 유형의 차이를 가져오는가? 이 논문은 대표적인 이민국가이자 다문화정책을 채택하고 있는 미국과 캐나다를 통해 이를 분석하였다. 인종적 분할과 경제적 불평등의 일치 여부(인종적 불평등)와 통합이념의 강도가 각각 또는 동시적으로 다문화 정치과정에 작용하여, 미국은 자유주의적, 캐나다는 협의주의적 다문화정책 모형으로 귀결되었음을 논증한다. 지도교수 조정남.",
+   "langs": [
+    "ko",
+    "en"
+   ],
+   "pdf": "https://www.riss.kr/link?id=T11943503",
+   "pdfEn": "papers/doctoral-dissertation-en.pdf",
+   "pdfEnTrans": true,
+   "pinBottom": true,
+   "noZh": true
   }
  ]
 }

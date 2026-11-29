@@ -1027,6 +1027,8 @@ footer a:hover{color:var(--sage)}
     var has = p.langs || ['ko'];
     /* 영문 원문만 있는 논문·브리프: KO·ZH '예정' 배지를 붙이지 않고 EN 하나만 표시 */
     if(p.pdfEnOriginal && !p.pdf && !p.pdfZh) return '<button type="button" class="lb on" data-lang-badge="en" data-id="'+esc(p.id)+'">EN</button>';
+    if(p.noZh) return '<button type="button" class="lb '+(has.indexOf('ko')>-1?'on':'plan')+'" data-lang-badge="ko" data-id="'+esc(p.id)+'">KO</button>'
+      + '<button type="button" class="lb '+(has.indexOf('en')>-1?'on':'plan')+'" data-lang-badge="en" data-id="'+esc(p.id)+'">EN'+(has.indexOf('en')>-1?'':' 예정')+'</button>';
     var out = '';
     out += '<button type="button" class="lb '+(has.indexOf('ko')>-1?'on':'plan')+'" data-lang-badge="ko" data-id="'+esc(p.id)+'">KO</button>';
     out += '<button type="button" class="lb '+(has.indexOf('en')>-1?'on':'plan')+'" data-lang-badge="en" data-id="'+esc(p.id)+'">EN'+(has.indexOf('en')>-1?'':' 예정')+'</button>';
@@ -1082,6 +1084,9 @@ footer a:hover{color:var(--sage)}
   function renderPubs(){
     var list = document.getElementById('pubList');
     var items = PUBS.filter(matches).sort(function(a,b){
+      /* pinBottom: 연도와 무관하게 목록 맨 아래에 고정 (박사학위논문) */
+      if(a.pinBottom && !b.pinBottom) return 1;
+      if(b.pinBottom && !a.pinBottom) return -1;
       if(b.year !== a.year) return b.year - a.year;
       return (b.month||0) - (a.month||0);
     });

@@ -84,8 +84,8 @@ TOPIC_MAP = [
     ("공존", "공존"),
 ]
 
-KIND_KO = {"article": "논문", "brief": "이슈브리프", "book": "저서"}
-KIND_ZH = {"article": "论文", "brief": "议题简报", "book": "著作"}
+KIND_KO = {"article": "논문", "brief": "이슈브리프", "book": "저서", "dissertation": "박사학위논문"}
+KIND_ZH = {"article": "论文", "brief": "议题简报", "book": "著作", "dissertation": "博士学位论文"}
 
 
 def esc(s):
@@ -180,6 +180,13 @@ def pdf_entries(p):
     return out
 
 
+def abs_url(href):
+    """사이트 로컬 경로면 SITE+"/"+href, 외부 URL이면 그대로."""
+    if re.match(r"^https?://", href or ""):
+        return href
+    return SITE + "/" + href
+
+
 def ld_json(p, url):
     tags = topic_tags(p)
     authors = []
@@ -195,7 +202,7 @@ def ld_json(p, url):
         enc.append({
             "@type": "MediaObject",
             "name": label,
-            "contentUrl": SITE + "/" + href,
+            "contentUrl": abs_url(href),
             "fileFormat": "application/pdf",
             "inLanguage": code,
         })
@@ -585,11 +592,12 @@ def detail_page(p, items):
     # actions: PDF + 원문 링크
     acts = []
     for code, href, label, key in pdf_entries(p):
+        href_out = href if re.match(r"^https?://", href) else "../" + href
         acts.append(
-            '<a class="pdflink" href="../%s" target="_blank" rel="noopener" data-dlkey="%s" '
+            '<a class="pdflink" href="%s" target="_blank" rel="noopener" data-dlkey="%s" '
             'title="%s 열기"><span class="tagpdf">%s</span>%s'
             '<span class="pcount" data-dlcount="%s" title="다운로드 수">–</span></a>'
-            % (esc(href), esc(key), esc(label), code.upper(), esc(label), esc(key))
+            % (esc(href_out), esc(key), esc(label), code.upper(), esc(label), esc(key))
         )
     if not pdf_entries(p):
         acts.append('<span class="soon">PDF 준비 중</span>')
@@ -634,6 +642,11 @@ def detail_page(p, items):
             rows.append(("ISBN", esc(p["isbn"])))
         if p.get("pages"):
             rows.append(("분량", esc(p["pages"])))
+    elif p.get("kind") == "dissertation":
+        rows.append(("학위논문", venue))
+        if p.get("riss"):
+            rows.append(("RISS", '<a href="https://www.riss.kr/link?id=%s" target="_blank" rel="noopener">%s</a>'
+                                   % (esc(p["riss"]), esc(p["riss"]))))
     else:
         rows.append(("학술지", venue + ((" " + esc(p["vol"])) if p.get("vol") else "")))
         if p.get("pages"):
