@@ -796,7 +796,7 @@ footer a:hover{color:var(--sage)}
       'dec.all':'전체','dec.2020':'2020년대','dec.2010':'2010년대','dec.2000':'2000년대',
       'count':'총 <b>{n}</b>건 표시','countAll':'논문 <b>{p}</b>편 · 저서·교재 <b>{b}</b>종',
       'teach.eyebrow':'강의','teach.h2':'강의','teach.sub':'대구대학교 자유전공학부를 비롯해 다문화·이주와 다문화교육, 이민법제, 정의론과 정치사상(《정의란 무엇인가》, 《권력·의무·자유》), 과학기술과 사회, 아시아의 사회와 역사를 주제로 강의합니다.',
-      'books.eyebrow':'저서','books.h2':'저서 · 교재','books.sub':'공저와 교재를 포함한 집필 목록입니다.',
+      'books.eyebrow':'저서','books.h2':'저서 · 교재','books.sub':'공저와 교재를 포함한 집필 목록입니다.','books.coverAlt':' 표지',
       'contact.eyebrow':'연락처','contact.h2':'Contact','contact.sub':'연구 협력, 발표·토론, 특강 요청, 학술·교육 상담은 아래로 연락 주시기 바랍니다.',
       'contact.affil':'소속','contact.affilV':'대구대학교 자유전공학부','contact.addr':'주소','contact.addrV':'경북 경산시 진량읍 대구대로 201, 인문대 3207',
       'contact.mail':'이메일','contact.mail2':'개인 메일','contact.tel':'전화','contact.hours':'오피스 아워','contact.hoursV':'사전 협의',
@@ -843,7 +843,7 @@ footer a:hover{color:var(--sage)}
       'dec.all':'All','dec.2020':'2020s','dec.2010':'2010s','dec.2000':'2000s',
       'count':'Showing <b>{n}</b> items','countAll':'<b>{p}</b> articles · <b>{b}</b> books and textbooks',
       'teach.eyebrow':'Teaching','teach.h2':'Teaching','teach.sub':'Courses, mainly at the Faculty of Liberal Studies, Daegu University, on migration and multicultural society, multicultural education, immigration law, justice and political thought (What Is Justice; Power, Obligation and Freedom), science, technology and society, and the societies and histories of Asia.',
-      'books.eyebrow':'Books','books.h2':'Books & Textbooks','books.sub':'Authored and co-authored volumes and textbooks.',
+      'books.eyebrow':'Books','books.h2':'Books & Textbooks','books.sub':'Authored and co-authored volumes and textbooks.','books.coverAlt':' — cover',
       'contact.eyebrow':'Contact','contact.h2':'Contact','contact.sub':'For research collaboration, talks and seminars, lectures or academic advising, please get in touch.',
       'contact.affil':'Affiliation','contact.affilV':'College of Liberal Arts, Daegu University','contact.addr':'Address','contact.addrV':'201 Daegudae-ro, Jillyang-eup, Gyeongsan, Gyeongbuk, Korea (Humanities Bldg. 3207)',
       'contact.mail':'Email','contact.mail2':'Personal email','contact.tel':'Phone','contact.hours':'Office hours','contact.hoursV':'By appointment',
@@ -890,7 +890,7 @@ footer a:hover{color:var(--sage)}
       'dec.all':'全部','dec.2020':'2020年代','dec.2010':'2010年代','dec.2000':'2000年代',
       'count':'共显示 <b>{n}</b> 项','countAll':'论文 <b>{p}</b> 篇 · 著作·教材 <b>{b}</b> 种',
       'teach.eyebrow':'课程','teach.h2':'课程','teach.sub':'以大邱大学自由专攻学部为主，讲授多文化与移民、多文化教育、移民法制、正义论与政治思想（《何谓正义》《权力·义务·自由》）、科学技术与社会、亚洲的社会与历史等主题。',
-      'books.eyebrow':'著作','books.h2':'著作 · 教材','books.sub':'包括合著与教材的著述目录。',
+      'books.eyebrow':'著作','books.h2':'著作 · 教材','books.sub':'包括合著与教材的著述目录。','books.coverAlt':' 封面',
       'contact.eyebrow':'联系方式','contact.h2':'联系方式','contact.sub':'如需研究合作、发表与讨论、讲座邀请或学术咨询，欢迎联系。',
       'contact.affil':'所属','contact.affilV':'大邱大学 自由专攻学部','contact.addr':'地址','contact.addrV':'庆尚北道庆山市珍良邑大邱大路201 人文馆 3207',
       'contact.mail':'电子邮箱','contact.mail2':'个人邮箱','contact.tel':'电话','contact.hours':'办公时间','contact.hoursV':'需预约',
@@ -1154,7 +1154,7 @@ footer a:hover{color:var(--sage)}
       var title = titleOf(p);
       var spine = esc(title.length > 22 ? title.slice(0,20) + '…' : title);
       var art = p.cover
-        ? '<img class="book-cover" src="' + esc(p.cover) + '" alt="' + esc(title) + ' 표지" loading="lazy" decoding="async" width="240" height="340">'
+        ? '<img class="book-cover" src="' + esc(p.cover) + '" alt="' + esc(title) + esc(t('books.coverAlt')) + '" loading="lazy" decoding="async" width="240" height="340">'
         : '<div class="spine" aria-hidden="true"><span>' + spine + '</span></div>';
       return '<li class="book">'
         + art
