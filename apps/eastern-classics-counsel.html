@@ -2158,6 +2158,16 @@ function todayLabel(d){
     'speech.extra': { tag:'채근담', line:'남의 작은 허물을 꾸짖지 말고, 옛 잘못을 오래 생각하지 말라', from:'《채근담》', note:'작은 허물을 넘기는 일 자체가 관계를 오래 가게 하는 기술이에요. 말을 아끼는 것보다, 남의 잘못을 오래 기억하지 않는 것이 더 큰 몫을 합니다.' },
     'study.sil': { tag:'실학 · 법가', line:'“때가 되면 하겠다”고 미루면 그때는 끝내 오지 않는다', from:'《목민심서》 율기편 · 절용조', note:'첫걸음은 마음이 준비될 때가 아니라, 준비를 포기할 때 시작돼요. 지금의 십오 분이 그 “때”를 당겨 오는 유일한 방법입니다.' },
     'study.grc': { tag:'그리스 고전', line:'스스로에게 되묻지 않고 사는 삶은 내 것이 되지 않는다', from:'《변론》 38a', note:'되묻는 삶은 답을 미루는 삶이 아니라, 답을 내 것으로 만드는 삶이에요. 남의 답을 빌려 오면 기준도 함께 빌려 오게 됩니다.' }
+    'compare.do': { tag:'도가', line:'남을 이기는 것은 힘, 나를 이기는 것이 강함', from:'《도덕경》 제33장', note:'비교의 상대를 남에게 두면 끝이 없어요. 오늘의 나를 어제의 나와 견주는 것, 그게 끝이 있는 승부입니다.' },
+    'career.bib': { tag:'성경', line:'구하고 찾고 두드리면 열린다', from:'《마태복음》 7장 7절', note:'세 동사는 모두 밖으로 나가는 동작이에요. 첫걸음은 생각이 아니라 문을 두드리는 일에서 시작됩니다.' },
+    'failure.ru': { tag:'유가', line:'큰일을 맡기기 전에 먼저 단단하게 단련시킨다', from:'《맹자》 고자 하편 15장', note:'지금의 어려움을 벌이 아니라 단련으로 읽으면, 같은 고생이 다른 의미를 갖습니다. 다만 단련은 혼자 견디는 일이 아니에요.' },
+    'anxiety.ru': { tag:'유가', line:'서두르면 오히려 끝에 이르지 못한다', from:'《논어》 자로편 17장', note:'첫걸음을 작게 자르는 것은 게으름이 아니라 순서를 지키는 일이에요. 서두름이 도착을 늦춥니다.' },
+    'anxiety.grc': { tag:'그리스 고전', line:'사람을 괴롭히는 것은 일이 아니라 그 일에 대한 생각', from:'《엥케이리디온》 제5장', note:'같은 일도 어떤 해석을 붙이느냐에 따라 무게가 달라져요. 지금의 두려움에 붙은 해석을 한 문장으로 적어 보세요.' },
+    'lead.bib': { tag:'성경', line:'크기는 섬김의 양으로 잰다', from:'《마태복음》 20장 26–28절', note:'크기는 올라가는 힘이 아니라 내려가는 섬김의 양으로 재요. 기준을 낮추라는 말이 아니라, 기준의 방향을 바꾸라는 말입니다.' },
+    'relation.bib': { tag:'성경', line:'마음에 걸리는 사람이 있으면 먼저 가서 화해하라', from:'《마태복음》 5장 23–24절', note:'먼저 가는 사람은 지는 사람이 아니라, 그 관계를 자기 손에 다시 쥐는 사람이에요. 상대의 변화를 기다리지 않고 내가 먼저 움직일 수 있는 자리가 있습니다.' },
+    'speech.bib': { tag:'성경', line:'말은 마음에 쌓인 것이 밖으로 나오는 것', from:'《누가복음》 6장 45절', note:'말투를 고치기 전에 마음에 무엇이 쌓여 있는지 보라는 뜻이에요. 말은 그 사람의 안을 그대로 드러냅니다.' },
+    'study.bib': { tag:'성경', line:'듣고 해 보는 사람이 다른 집을 짓는다', from:'《마태복음》 7장 24절', note:'듣기만 하는 사람과 듣고 해 보는 사람은 다른 집을 지어요. 오늘의 십오 분이 그 차이를 만듭니다.' },
+    'lead.extra': { tag:'채근담', line:'눈앞의 마당을 넓게 열어 두라', from:'《채근담》', note:'기준을 넓히는 일은 사람을 이기는 일보다 오래갑니다. 남이 불평할 자리를 미리 비워 두는 것이 리더의 몫이에요.' },
   };
 
   /* 영역별 후속 고민의 맥락 — 두 문장 */
@@ -2174,14 +2184,14 @@ function todayLabel(d){
 
   /* 영역 × 후속 갈래 → 새로 꺼내는 구절 두 개 (1차 처방에 없는 것만) */
   var FPLAN = {
-    relation: { emotion:['relation.grc','compare.bul'], wall:['relation.extra','speech.sil'], action:['relation.sil','study.sil'], endure:['relation.grc','failure.bul'], doubt:['relation.sil','lead.bul'] },
-    anxiety:  { emotion:['anxiety.bul','compare.bul'],   wall:['anxiety.do','speech.sil'],   action:['anxiety.do','study.sil'],   endure:['anxiety.bul','failure.bul'], doubt:['anxiety.do','study.grc'] },
-    career:   { emotion:['career.bul','anxiety.bul'],    wall:['career.sil','speech.sil'],    action:['career.sil','study.sil'],    endure:['career.bul','failure.bul'], doubt:['career.extra','study.grc'] },
-    compare:  { emotion:['compare.bul','anxiety.bul'],   wall:['compare.sil','speech.sil'],   action:['compare.bul','study.sil'],   endure:['compare.bul','failure.bul'], doubt:['compare.extra','study.grc'] },
-    lead:     { emotion:['anxiety.bul','relation.grc'],  wall:['lead.sil','speech.sil'],      action:['lead.sil','study.sil'],      endure:['lead.bul','failure.bul'],   doubt:['lead.bul','study.grc'] },
-    failure:  { emotion:['failure.bul','anxiety.bul'],   wall:['failure.sil','speech.sil'],   action:['failure.sil','study.sil'],   endure:['failure.bul','failure.extra'], doubt:['compare.sil','study.grc'] },
-    speech:   { emotion:['anxiety.bul','compare.bul'],   wall:['speech.sil','speech.extra'],  action:['speech.grc','study.sil'],    endure:['speech.grc','failure.bul'], doubt:['speech.grc','lead.bul'] },
-    study:    { emotion:['anxiety.bul','compare.bul'],   wall:['study.sil','speech.sil'],     action:['study.sil','relation.sil'],  endure:['study.grc','failure.bul'],  doubt:['study.grc','compare.sil'] }
+    relation: { emotion:['relation.grc','compare.do'], wall:['relation.extra','speech.sil'], action:['relation.sil','career.bib'], endure:['failure.ru','failure.bul'], doubt:['lead.bul','study.grc'] },
+    anxiety:  { emotion:['anxiety.bul','compare.do'],   wall:['anxiety.do','speech.sil'],   action:['career.bib','failure.ru'],   endure:['anxiety.bul','failure.ru'],  doubt:['compare.sil','study.grc'] },
+    career:   { emotion:['anxiety.bul','anxiety.grc'],  wall:['career.sil','speech.bib'],   action:['career.extra','study.bib'],  endure:['career.bul','failure.ru'],   doubt:['compare.sil','lead.bul'] },
+    compare:  { emotion:['compare.bul','anxiety.grc'],  wall:['compare.sil','speech.bib'],  action:['career.bib','study.sil'],    endure:['compare.bul','failure.ru'],  doubt:['lead.bul','study.grc'] },
+    lead:     { emotion:['anxiety.bul','relation.grc'], wall:['lead.sil','relation.bib'],       action:['lead.extra','study.bib'],    endure:['lead.bul','failure.ru'],     doubt:['anxiety.grc','compare.sil'] },
+    failure:  { emotion:['failure.bul','anxiety.grc'],  wall:['failure.sil','speech.bib'],  action:['career.bib','anxiety.ru'],   endure:['failure.bul','failure.extra'], doubt:['lead.bul','study.grc'] },
+    speech:   { emotion:['compare.do','anxiety.grc'],   wall:['speech.sil','speech.extra'], action:['speech.grc','study.bib'],    endure:['speech.grc','failure.ru'],   doubt:['study.grc','speech.sil'] },
+    study:    { emotion:['anxiety.grc','compare.bul'],  wall:['study.sil','speech.bib'],    action:['career.bib','anxiety.ru'],   endure:['study.grc','failure.ru'],    doubt:['lead.bul','compare.sil'] }
   };
 
   var FCHIPS = [
