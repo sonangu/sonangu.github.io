@@ -868,11 +868,12 @@ function todayLabel(d){
         ? '아직 문장이 비어 있어 가장 흔한 결인 「불안 · 조급함」으로 먼저 보여 드립니다. 아래에 고민을 적으시면 그 결에 맞춰 다시 읽어 드립니다.'
         : '문장에서 뚜렷한 표지를 찾지 못했습니다. 그래도 멈추지 않고 가장 가까운 결로 처방을 드립니다. 아래 주제에서 더 정확한 결을 고르실 수 있습니다.';
     }
+    var showHits = !!(a.hits && a.hits.length) && (!forced || a.primary === dom.id);
     var cap = document.createElement('span');
     cap.className = 'cap';
-    cap.textContent = (a.hits && a.hits.length && !forced) ? '문장에서 읽은 것' : '고른 주제';
+    cap.textContent = showHits ? '문장에서 읽은 것' : '고른 주제';
     row.appendChild(cap);
-    var tags = (a.hits && a.hits.length && !forced) ? a.hits : [dom.short];
+    var tags = showHits ? a.hits : [dom.short];
     tags.forEach(function(k){
       var s = document.createElement('span');
       s.className = 'kw';
@@ -931,8 +932,11 @@ function todayLabel(d){
   function renderRelate(a, dom){
     var box = $('relate');
     var picks = a.others.filter(function(o){ return o.id !== dom.id; }).slice(0,3);
-    if (!picks.length){
-      picks = DOMAINS.filter(function(d){ return d.id !== dom.id; }).slice(0,3).map(function(d){ return { id:d.id, name:d.name }; });
+    if (picks.length < 3){
+      var have = picks.map(function(o){ return o.id; }).concat([dom.id]);
+      DOMAINS.forEach(function(d){
+        if (picks.length < 3 && have.indexOf(d.id) < 0){ picks.push({ id:d.id, name:d.name }); }
+      });
     }
     box.hidden = false;
     box.innerHTML = '<span class="cap">다른 결도 살펴보기</span>';
