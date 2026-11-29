@@ -2788,17 +2788,25 @@ var SAJU = (function(){
     }
 
     var prevTerm = ti, nextTerm = mod(ti + 1, 12);
+    var prevAt = '';
+    if (ti >= 0){ prevAt = mdLabel(sy, T[ti]); }
+    else {
+      var Tp = TERMS[sy-1];
+      prevAt = Tp ? mdLabel(sy-1, Tp[11]) : '';
+    }
+    var posMap = {};
+    for (i=0;i<chars.length;i++){ posMap[chars[i].pos] = chars[i]; }
     return {
       solar: solar, lunar: lunar,
       year: { stem:yStem, branch:yBranch, hz:STEM[yStem]+BRANCH[yBranch], ko:STEM_KO[yStem]+BRANCH_KO[yBranch] },
       month:{ stem:mStem, branch:mBranch, hz:STEM[mStem]+BRANCH[mBranch], ko:STEM_KO[mStem]+BRANCH_KO[mBranch] },
       day:  { stem:dStem, branch:dBranch, hz:STEM[dStem]+BRANCH[dBranch], ko:STEM_KO[dStem]+BRANCH_KO[dBranch] },
       hour: hb === null ? null : { stem:hStem, branch:hb, hz:STEM[hStem]+BRANCH[hb], ko:STEM_KO[hStem]+BRANCH_KO[hb] },
-      chars: chars, gods: gods,
+      chars: chars, pos: posMap, gods: gods,
       elements: elCount, groups: groupCount,
       nChars: chars.length,
       jojaShift: jojaShift,
-      term: { index:ti, prevName: ti<0 ? TERM_NAMES[11] : TERM_NAMES[ti], prevAt: ti<0 ? '' : mdLabel(sy, T[ti]),
+      term: { index:ti, prevName: ti<0 ? TERM_NAMES[11] : TERM_NAMES[ti], prevAt: prevAt,
               nextName: TERM_NAMES[nextTerm], nextAt: mdLabel(sy, T[nextTerm]) },
       warnings: warns
     };
@@ -2987,7 +2995,7 @@ var SAJU = (function(){
   }
 
   function pillarCells(r){
-    var c = r.chars;
+    var p = r.pos;
     function cell(ch){
       return '<div class="wc" title="' + esc(ch.el + ' 기운') + '">' +
         '<span class="hz">' + esc(ch.hz) + '</span>' +
@@ -2995,11 +3003,11 @@ var SAJU = (function(){
         '<span class="tg' + (ch.god === '일간' ? ' none' : '') + '">' + esc(ch.god) + '</span></div>';
     }
     var cols = [
-      { label:'년주', stem:c[0], branch:c[3] },
-      { label:'월주', stem:c[1], branch:c[4] },
-      { label:'일주', stem:c[2], branch:c[5] }
+      { label:'년주', stem:p['년간'], branch:p['년지'] },
+      { label:'월주', stem:p['월간'], branch:p['월지'] },
+      { label:'일주', stem:p['일간'], branch:p['일지'] }
     ];
-    if (r.hour) cols.push({ label:'시주', stem:c[3], branch:c[6] });
+    if (r.hour) cols.push({ label:'시주', stem:p['시간'], branch:p['시지'] });
     var html = '';
     cols.forEach(function(col){
       html += '<div class="wcol" data-el="' + esc(col.stem.el) + '">' +
@@ -3037,8 +3045,8 @@ var SAJU = (function(){
     $('sajuMeta').innerHTML =
       '<b>' + esc(calTxt === '음력' ? ('음력 ' + opt.year + '년 ' + (opt.leap?'윤':'') + opt.month + '월 ' + opt.day + '일 → ' + r.solar.y + '년 ' + r.solar.m + '월 ' + r.solar.d + '일 (양력)') : (r.solar.y + '년 ' + r.solar.m + '월 ' + r.solar.d + '일')) +
       '</b> · ' + esc(hourTxt) + (lunarTxt && opt.calendar !== 'lunar' ? ' · ' + esc(lunarTxt) : '') + '<br>' +
-      '절기로 보면 ' + esc(r.term.prevName) + ' ' + esc(r.term.prevAt) + '를 지나 ' + esc(r.term.nextName) + ' ' + esc(r.term.nextAt) + ' 전이에요. ' +
-      '그래서 년주는 <b>' + esc(r.year.hz) + '</b>, 월주는 <b>' + esc(r.month.hz) + '</b>이 됩니다.' +
+      '절기로 보면 ' + esc(r.term.prevName) + ' 절입(' + esc(r.term.prevAt) + ')을 지나 ' + esc(r.term.nextName) + ' 절입(' + esc(r.term.nextAt) + ') 전이에요. ' +
+      '그래서 년주는 <b>' + esc(r.year.hz) + '</b>, 월주는 <b>' + esc(r.month.hz) + '</b>입니다.' +
       (r.jojaShift ? '<br>23시 이후를 다음 날로 보는 조자시설을 적용해 일주를 하루 뒤로 잡았습니다.' : '');
 
     var warn = $('sajuWarn');
@@ -3049,7 +3057,7 @@ var SAJU = (function(){
 
     $('won').innerHTML = pillarCells(r);
     var missing = 5 - elc.filter(function(n){ return n>0; }).length;
-    $('wonNote').textContent = (r.hour ? '여덟 글자' : '시간을 몰라 여섯 글자') + '를 세웠습니다. 지지는 본기(대표 기운)로 오행을 셉니다. 오행이 하나도 없는 경우는 드물지만, ' + (missing > 0 ? missing + '가지 기운이 비어 있습니다.' : '모든 기운이 조금씩은 있습니다.');
+    $('wonNote').textContent = (r.hour ? '여덟 글자' : '시간을 몰라 여섯 글자') + '를 세웠습니다. 지지는 본기(대표 기운)로 오행을 셉니다. ' + (missing > 0 ? '다섯 기운 가운데 ' + missing + '가지가 원국에 없습니다.' : '다섯 기운이 모두 조금씩은 있습니다.');
 
     /* 오행 막대 */
     var bars = '';
@@ -3080,7 +3088,7 @@ var SAJU = (function(){
     var dayHz = r.day.hz;
     var dayStem = SAJU.STEM[r.day.stem];
     var overEl = EL_ORDER[maxI], underEl = EL_ORDER[minI];
-    var title = dayStem + ' 일간, ' + overEl + '이 강하고 ' + underEl + '이 약한 사주 — 오늘의 처방';
+    var title = dayStem + ' 일간, ' + overEl + ' 기운이 강하고 ' + underEl + ' 기운이 약한 사주 — 오늘의 처방';
     var p1 = STEM_TEXT[dayStem] +
       (r.hour ? ' 여덟 글자' : ' 시간을 몰라 여섯 글자로 보면') + '에서 ' + overEl + ' 기운이 ' + elc[maxI] + '개로 가장 많고, ' + underEl + ' 기운은 ' + elc[minI] + '개로 가장 적습니다. ' +
       '일간 ' + dayStem + '의 성질과 지금 기운의 치우침을 함께 놓고 보면, 이 고민의 답도 조금 다르게 보입니다.';
@@ -3100,7 +3108,7 @@ var SAJU = (function(){
       '<p class="cmeta">' + esc(todayLabel()) + ' · ' + esc(r.solar.y + '.' + r.solar.m + '.' + r.solar.d) + ' · ' + esc(hourTxt) + '</p>' +
       '<div class="cmy"><span class="cl">내 고민 한 줄</span><p>' + esc(summary) + '</p></div>' +
       '<div class="sxk">' +
-        '<span>일간 <b>' + esc(r.day.hz) + ' ' + esc(SAJU.STEM_KO[r.day.stem]) + '</b></span>' +
+        '<span>일간 <b>' + esc(dayStem) + ' ' + esc(SAJU.STEM_KO[r.day.stem]) + '</b></span>' +
         '<span>강한 기운 <b>' + overEl + ' ' + elc[maxI] + '</b></span>' +
         '<span>약한 기운 <b>' + underEl + ' ' + elc[minI] + '</b></span>' +
         '<span>두드러진 십성 <b>' + topGroup + ' ' + r.groups[topGroup] + '</b></span>' +
