@@ -458,6 +458,47 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
   .comcard .msec h4{font-size:9.6pt}
   .comcard .cfrom{font-size:8pt; padding:5pt 7pt}
   .comcard .sxk{display:none !important}
+  .work .wlead,.work .wfield,.work .wq,.work .turn,.work .cacts{display:none !important}
+  .work{page-break-before:auto}
+  #wkRecord{display:block !important}
+}
+
+/* ---------- 바이런 케이티 · 네 가지 질문 ---------- */
+.comcard.work{margin-top:22px}
+.comcard.work::before{background:linear-gradient(90deg,var(--plum) 0%,var(--gold) 52%,var(--sage) 100%)}
+.work .wlead{font-size:13.5px; color:var(--ink-2); line-height:1.9; margin:0 0 18px}
+.work .wlead b{color:var(--ink); font-weight:600}
+.work .wfield{margin:0 0 6px}
+.work .wlabel{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin:0 0 7px}
+.work .wlabel b{font-size:13.5px; color:var(--ink)}
+.work .wlabel span{font-size:11.5px; color:var(--muted)}
+.work textarea{width:100%; min-height:56px; resize:vertical; padding:11px 13px; font-family:inherit; font-size:14px; line-height:1.7; color:var(--ink); background:#FDFCFA; border:1px solid var(--line); border-radius:11px}
+.work textarea:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 3px rgba(95,119,103,.09)}
+.work textarea::placeholder{color:#ACA69C}
+.work .wkchips{display:flex; flex-wrap:wrap; gap:6px; margin:9px 0 0}
+.work .wkchip{border:1px solid var(--line); background:#FBFAF7; color:var(--ink-2); border-radius:999px; padding:5px 10px; font-size:11.5px; cursor:pointer; line-height:1.5; transition:all .15s ease}
+.work .wkchip:hover{border-color:var(--sage-2); color:var(--sage); background:var(--sage-soft)}
+.work .wq{margin:20px 0 0; padding:0 0 0 14px; border-left:2px solid var(--line)}
+.work .wq:nth-of-type(even){border-left-color:#E4D9C4}
+.work .wq h4{font-family:"Noto Serif KR",serif; font-size:14.5px; line-height:1.5; margin:0 0 4px; color:var(--ink)}
+.work .wq .qn{display:inline-block; min-width:16px; color:var(--gold); font-size:11.5px; letter-spacing:.06em; margin-right:6px}
+.work .wq .qg{font-size:11.5px; color:var(--muted); line-height:1.65; margin:0 0 8px}
+.work .turn{margin:24px 0 0; padding:15px 17px; background:var(--gold-soft); border:1px solid #E8DCC2; border-radius:12px}
+.work .turn b{display:block; font-size:13px; color:#6B5A3B; margin:0 0 4px}
+.work .turn .tg2{font-size:11.8px; color:#6B5F45; line-height:1.7; margin:0 0 9px}
+.work .turn textarea{background:#FFFDF8; border-color:#E6D9BE}
+.work .wrempty{display:none}
+#wkRecord{display:none}
+#wkRecord h4{font-family:"Noto Serif KR",serif; font-size:13pt; margin:0 0 6pt}
+#wkRecord .wrec-b{font-size:10.5pt; margin:0 0 8pt; padding:6pt 8pt; background:#FBFAF7; border:1px solid #E8E1D6; border-radius:6pt}
+#wkRecord .wrec-b span{display:block; font-size:7pt; letter-spacing:.12em; color:#8C8577; margin-bottom:2pt}
+#wkRecord .wrec-q{margin:0 0 7pt; break-inside:avoid}
+#wkRecord .wrec-q b{display:block; font-size:9pt; margin:0 0 2pt; color:#2E3A32}
+#wkRecord .wrec-q p{font-size:9pt; line-height:1.6; margin:0; color:#333}
+#wkRecord .wrec-f{margin:8pt 0 0; font-size:6.6pt; color:#9A948A}
+@media(max-width:640px){
+  .work .wq{padding-left:11px}
+  .work .wlabel span{display:block}
 }
 
 /* 고정 바 아래로 스크롤할 때 제목이 가리지 않도록 */
@@ -544,6 +585,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
     <article class="comcard" id="com"></article>
     <div class="follow no-print" id="follow"></div>
     <article class="comcard second" id="com2" hidden aria-live="polite"></article>
+    <article class="comcard work" id="work" hidden aria-live="polite"></article>
   </section>
 
   </div>
@@ -2032,6 +2074,7 @@ function todayLabel(d){
     $('comPrintBtn').addEventListener('click', function(){ window.print(); });
     $('comwrap').hidden = false;
     renderFollow();
+    renderWork();
   }
 
   function combinedText(){
@@ -2355,6 +2398,148 @@ function todayLabel(d){
     } else { fail(); }
   }
   function copySecond(){ copyText(secondText(), '두 번째 처방을 복사했습니다. 붙여넣어 보세요.'); }
+
+  /* ============================================================
+     스스로 묻는 네 가지 질문 — 바이런 케이티의 The Work
+     고전의 처방과 별개로, 괴로운 생각을 사실과 분리해 보는 코너.
+     ============================================================ */
+  var WQ = [
+    { q:'그게 사실인가요?', g:'이 생각이 진짜 사실일까요? 사실과 내 해석을 나눠 봅니다.' },
+    { q:'그게 사실이라고 100% 확신할 수 있나요?', g:'증거 없이 내 해석이 섞이지는 않았나요? 확신을 100%라고 말할 수 있는지 스스로에게 물어봅니다.' },
+    { q:'그 생각을 믿을 때, 나는 어떤 기분과 행동을 보이나요?', g:'그 생각 때문에 스스로를 얼마나 괴롭히고 있나요? 그때의 기분과 실제 행동을 적어 봅니다.' },
+    { q:'만약 그 생각이 없다면, 지금 나는 어떤 사람일까요?', g:'그 생각을 잠시 내려놓으면 무엇이 보이나요? 같은 상황에서 달라질 나의 모습을 그려 봅니다.' }
+  ];
+  var WEX = ['저 사람이 나를 인정해 주지 않는다', '이번에 실패하면 끝이다', '나는 아직 준비가 안 됐다'];
+
+  function renderWork(){
+    var box = $('work');
+    if (!box) return;
+    var belief = state.summary || summarize(worry.value, '');
+    var qhtml = '';
+    for (var i=0;i<WQ.length;i++){
+      qhtml +=
+        '<div class="wq">' +
+          '<h4><span class="qn">' + (i+1) + '</span>' + escapeHtml(WQ[i].q) + '</h4>' +
+          '<p class="qg">' + escapeHtml(WQ[i].g) + '</p>' +
+          '<label class="sr-only" for="wkA' + (i+1) + '" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">' + escapeHtml(WQ[i].q) + '</label>' +
+          '<textarea id="wkA' + (i+1) + '" maxlength="400" placeholder="짧게 적으셔도 됩니다. 머릿속으로만 짚고 넘어가셔도 괜찮아요."></textarea>' +
+        '</div>';
+    }
+    box.innerHTML =
+      '<div class="cseal" aria-hidden="true"><span>問</span><span>心</span></div>' +
+      '<p class="chead">스스로 묻는 네 가지 질문 · The Work</p>' +
+      '<h3>바이런 케이티의 네 질문으로, 괴로운 생각을 한번 펼쳐 봅니다</h3>' +
+      '<p class="cmeta">' + escapeHtml(todayLabel()) + ' · ' + escapeHtml(state.domain ? state.domain.name : '') + '</p>' +
+      '<p class="wlead">고전이 다른 각도에서 길을 비춰 준다면, 이 네 질문은 지금 나를 조이는 <b>생각 하나</b>를 사실과 분리하는 데 씁니다. 답을 잘 쓰지 않아도 괜찮아요. 물음에 잠깐 머무는 것만으로도 생각과 나 사이에 조금 거리가 생깁니다.</p>' +
+      '<div class="wfield">' +
+        '<div class="wlabel"><b>지금 나를 괴롭히는 생각 한 가지</b><span>고민에서 가장 아픈 문장을 골라 적어 보세요. 직접 고쳐 쓰셔도 됩니다.</span></div>' +
+        '<label class="sr-only" for="wkBelief" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">괴롭히는 생각</label>' +
+        '<textarea id="wkBelief" maxlength="200" placeholder="예) 저 사람이 나를 인정해 주지 않는다">' + escapeHtml(belief) + '</textarea>' +
+        '<div class="wkchips" id="wkChips"></div>' +
+      '</div>' +
+      qhtml +
+      '<div class="turn">' +
+        '<b>뒤집어 보기 (Turnaround) · 선택</b>' +
+        '<p class="tg2">같은 생각을 반대 문장으로 바꿔 써 봅니다. 예) “저 사람이 나를 인정해 주지 않는다” → “내가 나를 인정해 주지 않고 있다” · “저 사람은 나를 인정해 주고 있다”</p>' +
+        '<label class="sr-only" for="wkTurn" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">뒤집어 보기</label>' +
+        '<textarea id="wkTurn" maxlength="200" placeholder="반대 문장으로 바꿔 써 보기"></textarea>' +
+      '</div>' +
+      '<div class="cacts">' +
+        '<button class="btn primary" type="button" id="wkCopyBtn">내 성찰 기록 복사</button>' +
+        '<button class="btn line" type="button" id="wkPrintBtn">인쇄 / PDF 저장</button>' +
+        '<button class="btn ghost" type="button" id="wkClearBtn">답만 비우기</button>' +
+      '</div>' +
+      '<div id="wkRecord" aria-hidden="true"></div>' +
+      '<p class="credit"><span>네 가지 질문 · 바이런 케이티의 The Work · 이용승 교수</span><span>yslee.pe.kr</span></p>';
+
+    var chips = $('wkChips');
+    WEX.forEach(function(t){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'wkchip';
+      b.textContent = '예) ' + t;
+      b.addEventListener('click', function(){
+        var f = $('wkBelief'); if (!f) return;
+        f.value = t; f.focus(); refreshRecord();
+      });
+      chips.appendChild(b);
+    });
+
+    ['wkBelief','wkA1','wkA2','wkA3','wkA4','wkTurn'].forEach(function(id){
+      var el = $(id);
+      if (el) el.addEventListener('input', refreshRecord);
+    });
+    $('wkCopyBtn').addEventListener('click', copyWork);
+    $('wkPrintBtn').addEventListener('click', function(){ refreshRecord(); window.print(); });
+    $('wkClearBtn').addEventListener('click', function(){
+      ['wkA1','wkA2','wkA3','wkA4','wkTurn'].forEach(function(id){ var el=$(id); if (el) el.value = ''; });
+      refreshRecord();
+      toast('네 가지 질문의 답만 비웠습니다.');
+    });
+    refreshRecord();
+    box.hidden = false;
+  }
+
+  function workData(){
+    var get = function(id){ var el = $(id); return el ? String(el.value || '').trim() : ''; };
+    return {
+      belief: get('wkBelief'),
+      answers: [get('wkA1'), get('wkA2'), get('wkA3'), get('wkA4')],
+      turn: get('wkTurn')
+    };
+  }
+
+  function refreshRecord(){
+    var r = $('wkRecord');
+    if (!r) return;
+    var d = workData();
+    if (!d.belief){
+      r.innerHTML = '<p class="wrempty">아직 적으신 생각이 없습니다. 위에 한 문장만 적어도 기록으로 남길 수 있어요.</p>';
+      return;
+    }
+    var rows = '';
+    for (var i=0;i<WQ.length;i++){
+      rows += '<div class="wrec-q"><b>' + (i+1) + '. ' + escapeHtml(WQ[i].q) + '</b><p>' + (d.answers[i] ? escapeHtml(d.answers[i]) : '—') + '</p></div>';
+    }
+    r.innerHTML =
+      '<h4>내 성찰 기록 · ' + escapeHtml(todayLabel()) + '</h4>' +
+      '<p class="wrec-b"><span>괴롭히는 생각</span>' + escapeHtml(d.belief) + '</p>' +
+      rows +
+      (d.turn ? '<div class="wrec-q"><b>뒤집어 보기</b><p>' + escapeHtml(d.turn) + '</p></div>' : '') +
+      '<p class="wrec-f">네 가지 질문 · 바이런 케이티의 The Work · yslee.pe.kr</p>';
+  }
+
+  function workText(){
+    var d = workData();
+    var lines = ['내 성찰 기록 · 바이런 케이티의 네 가지 질문 · ' + todayLabel(), ''];
+    lines.push('[괴롭히는 생각] ' + (d.belief || '(아직 없음)'), '');
+    for (var i=0;i<WQ.length;i++){
+      lines.push((i+1) + '. ' + WQ[i].q);
+      lines.push('   → ' + (d.answers[i] || '(아직 없음)'), '');
+    }
+    if (d.turn) lines.push('[뒤집어 보기] ' + d.turn, '');
+    lines.push('— 바이런 케이티의 The Work · 이용승 교수 · yslee.pe.kr');
+    return lines.join('\n');
+  }
+
+  function copyWork(){
+    var d = workData();
+    if (!d.belief){ toast('먼저 지금 나를 괴롭히는 생각을 한 줄 적어 주세요.'); return; }
+    var text = workText();
+    var done = function(){ toast('성찰 기록을 복사했습니다. 붙여넣어 보세요.'); };
+    var fail = function(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position='fixed'; ta.style.top='-1000px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy'); document.body.removeChild(ta);
+        if (ok) done(); else toast('복사가 막혔습니다. 기록을 길게 눌러 선택해 주세요.');
+      }catch(e){ toast('복사가 막혔습니다. 기록을 길게 눌러 선택해 주세요.'); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fail); }
+    else fail();
+  }
 
   /* ---------- 시작 ---------- */
   syncCount();
