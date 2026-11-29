@@ -60,18 +60,11 @@ button{font-family:inherit}
 @media(max-width:520px){ .topbar .ttl{display:none} }
 
 /* ---------- hero ---------- */
-.hero{padding:42px 0 10px}
+.hero{padding:42px 0 4px}
 .eyebrow{font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); font-weight:500; margin:0 0 16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
 .eyebrow::before{content:""; width:24px; height:1px; background:var(--sage-2); display:inline-block; flex:none}
-.hero h1{font-size:clamp(28px,5.2vw,44px); line-height:1.26; margin:0 0 14px}
+.hero h1{font-size:clamp(28px,5.2vw,44px); line-height:1.26; margin:0}
 .hero h1 em{font-style:normal; color:var(--sage); border-bottom:2px solid var(--gold); padding-bottom:2px}
-.hero .lead{font-size:15.5px; color:var(--ink-2); max-width:37em; margin:0 0 14px}
-.hero .lead b{color:var(--ink); font-weight:600}
-.metarow{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 4px}
-.metarow span{font-size:11.5px; letter-spacing:.04em; color:var(--ink-2); background:#fff; border:1px solid var(--line); border-radius:999px; padding:5px 11px}
-.metarow span b{color:var(--sage); font-weight:600}
-.hero .quote{margin:18px 0 0; padding:12px 0 0 16px; border-left:2px solid var(--gold); font-size:13px; color:var(--muted); line-height:1.8; max-width:40em}
-.hero .quote b{color:var(--ink-2); font-weight:500}
 
 /* ---------- input panel ---------- */
 .panel{margin:26px auto 0}
@@ -250,11 +243,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
   .comcard .cduo{grid-template-columns:1fr}
 }
 
-/* ---------- about / footer ---------- */
-.about{margin:56px 0 0; padding:26px 0 0; border-top:1px solid var(--line)}
-.about h2{font-size:15px; margin:0 0 10px}
-.about p{font-size:13px; line-height:1.85; color:var(--ink-2); margin:0 0 10px; max-width:52em}
-.about .books{font-size:12.5px; color:var(--muted); line-height:1.9}
+/* ---------- footer ---------- */
 .foot{padding:26px 0 54px; font-size:11.5px; color:var(--muted); display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center}
 .foot a{color:var(--ink-2); border-bottom:1px solid var(--line)}
 .foot a:hover{color:var(--sage); border-color:var(--sage-2)}
@@ -326,14 +315,6 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
   <section class="hero wrap no-print">
     <p class="eyebrow">동서양 고전 고민 상담 · Classics Counsel</p>
     <h1>마음의 고민을,<br><em>동서양 2,500년의 지혜</em>에 묻습니다</h1>
-    <p class="lead">고민을 한 줄 적어 주세요. <b>유가</b>는 관계와 수양의 눈으로, <b>도가</b>는 비움과 거리의 눈으로, <b>실학과 법가</b>는 제도와 사실의 눈으로, <b>불교</b>는 마음과 집착의 눈으로, <b>성경</b>은 사랑과 용서의 눈으로, <b>그리스 고전</b>은 성찰과 이성의 눈으로, 여섯 갈래가 쉬운 우리말로 답합니다. 여섯 장을 다 읽고 나면 맨 아래에서 <b>동서양의 지혜를 한데 모은 「오늘의 종합 처방」</b>이 저절로 나옵니다.</p>
-    <div class="metarow">
-      <span><b>8</b> 고민 영역 · <b>32</b> 구체적 상황</span>
-      <span><b>6</b> 전통 비교 · <b>48</b> 처방</span>
-      <span><b>8</b> 영역별 종합 처방</span>
-      <span>원전 <b>21</b>종에서 검증한 구절</span>
-    </div>
-    <p class="quote">고전은 답을 정해 주지 않습니다. 다만 같은 사건을 다르게 보게 하는 <b>시선</b>을 건넵니다 — 그 시선이 바뀌면 다음 수가 보입니다.</p>
   </section>
 
   <section class="panel wrap no-print">
@@ -397,14 +378,6 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 
   <section class="comwrap wrap" id="comwrap" hidden aria-live="polite">
     <article class="comcard" id="com"></article>
-  </section>
-
-  <section class="about wrap no-print">
-    <h2>이 앱에 대하여</h2>
-    <p>고전 인용은 실제 원전에 실린 구절만 골라 옮겼습니다. 동양은 《논어》 《맹자》 《중용》 《대학》 《도덕경》 《장자》 《한비자》의 판본과 《목민심서》 한국고전종합DB 계열 전사본, 《채근담》 전집으로 확인했습니다. 불교는 《법구경》의 팔리 원문과 《반야심경》 《금강경》의 한역을, 성경은 《마태복음》 《누가복음》 《요한복음》의 예수님 말씀을 개역개정 본문으로 옮기고 헬라어 원문을 함께 적었습니다. 그리스 고전은 《변론》 《국가》 《니코마코스 윤리학》 《수사학》 《엥케이리디온》 《명상록》의 원문과 표준역을 확인했습니다. 편·장·절 번호와 현대어 풀이를 붙였으며, 판본과 번역에 따라 글자와 장수가 조금씩 다를 수 있습니다.</p>
-    <p class="books">수록 원전 — 《논어》 · 《맹자》 · 《중용》 · 《대학》 · 《도덕경(노자)》 · 《장자》 · 《한비자》 · 《목민심서》(다산 정약용) · 《채근담》 · 《법구경》 · 《반야심경》 · 《금강경》 · 《마태복음》 · 《누가복음》 · 《요한복음》 · 《변론》 · 《국가》 · 《니코마코스 윤리학》 · 《수사학》 · 《엥케이리디온》 · 《명상록》</p>
-    <p>카드마다 가장 먼저 보이는 것은 한문·헬라어를 모르셔도 바로 읽히는 우리말 문장과 다정한 해설입니다. 원문과 편명은 카드 맨 아래 ‘원전 출처’에 작게 두어, 궁금할 때만 눈을 주시면 됩니다. 여섯 장을 다 보면 동서양의 구절을 한데 엮은 「오늘의 종합 처방」이 맨 아래에 이어집니다.</p>
-    <p class="books">서버도 인공지능도 쓰지 않습니다. 모든 판별과 처방은 이 페이지 안에 담긴 사전과 점수 계산으로 이루어지며, 적으신 문장은 어디에도 전송되지 않습니다.</p>
   </section>
 
   <footer class="foot wrap no-print">
