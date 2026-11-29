@@ -1530,7 +1530,7 @@ body.lb-open{overflow:hidden}
     if(mailState.err){ u.err.textContent = t(mailState.err); u.err.hidden = false; }
     else { u.err.hidden = true; u.err.textContent = ''; }
     u.choices.forEach(function(c){ c.classList.toggle('is-on', c.getAttribute('data-target') === mailState.target); });
-    [].forEach.call(u.form.querySelectorAll('input[name="mmlTo"]'), function(r){ r.checked = (r.value === mailState.target); });
+    [].forEach.call(u.root.querySelectorAll('input[name="mmlTo"]'), function(r){ r.checked = (r.value === mailState.target); });
     if(u.mailto) u.mailto.setAttribute('href', 'mailto:' + mailAddr());
   }
 
