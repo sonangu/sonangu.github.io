@@ -574,7 +574,8 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
             <label for="sajuHour">태어난 시각</label>
             <select id="sajuHour">
               <option value="">시간 모름 (6글자로 봅니다)</option>
-              <option value="0">자시 子時 · 23:00~00:59</option>
+              <option value="12">자시 子時 · 00:00~00:59 (자정 이후)</option>
+              <option value="0">자시 子時 · 23:00~23:59 (자정 이전)</option>
               <option value="1">축시 丑時 · 01:00~02:59</option>
               <option value="2">인시 寅時 · 03:00~04:59</option>
               <option value="3">묘시 卯時 · 05:00~06:59</option>
@@ -587,7 +588,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
               <option value="10">술시 戌時 · 19:00~20:59</option>
               <option value="11">해시 亥時 · 21:00~22:59</option>
             </select>
-            <span class="note">자시는 밤 11시부터 다음 날 0시 59분까지입니다.</span>
+            <span class="note">자시는 밤 11시부터 다음 날 0시 59분까지입니다. 자정을 넘겨 태어나셨으면 ‘자정 이후’를 골라 주세요.</span>
           </div>
           <div class="fld">
             <label>일주 기준</label>
@@ -597,7 +598,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
         </div>
 
         <div class="optline">
-          <span class="note" style="font-size:11px">음력·윤달은 한국천문연구원 음양력 기준으로 양력으로 바꾸어 계산합니다. 절입 시각은 천문 계산으로 구한 값입니다.</span>
+          <span class="note" style="font-size:11px">음력·윤달은 한국천문연구원 음양력 기준으로 양력으로 바꾸어 계산합니다. 절입 시각은 천문 계산으로 구한 값입니다. 시주는 표준시(동경 135도) 기준 시진으로 세우며, 태어난 곳의 진태양시까지 보정하는 만세력과는 시진 경계 부근에서 한 칸 달라질 수 있어요.</span>
         </div>
 
         <div class="sajuworry">
@@ -2716,7 +2717,7 @@ var SAJU = (function(){
     if (!T) return { error:'계산할 수 있는 해는 1918년부터 2032년까지입니다.' };
 
     var hb = (o.hourBranch === 0 || o.hourBranch) ? Number(o.hourBranch) : null;
-    var hour = (hb === null) ? 0 : HOURS[hb];
+    var hour = (hb === null) ? 0 : ((o.hourStart === 0 || o.hourStart) ? Number(o.hourStart) : HOURS[hb]);
     var mins = (J - jdn(sy,1,1))*1440 + hour*60;
 
     /* 년주 — 입춘 절입 시각 기준 */
@@ -2977,8 +2978,10 @@ var SAJU = (function(){
     var d = Number($('sajuDay').value);
     var hsel = $('sajuHour').value;
     var hb = hsel === '' ? null : Number(hsel);
+    var hs = null;
+    if (hb === 12){ hs = 0; hb = 0; }
     return { calendar: cal, year:y, month:m, day:d, leap: !!(cal==='lunar' && $('leapChk') && $('leapChk').checked),
-             hourBranch: hb, joja: !!($('jojaChk') && $('jojaChk').checked) };
+             hourBranch: hb, hourStart: hs, joja: !!($('jojaChk') && $('jojaChk').checked) };
   }
 
   function elName(i){ return EL_ORDER[i]; }
@@ -3041,8 +3044,10 @@ var SAJU = (function(){
     var calTxt = opt.calendar === 'lunar' ? '음력' : '양력';
     var lunar = r.lunar;
     var lunarTxt = lunar ? ('음력 ' + lunar.y + '년 ' + (lunar.leap ? '윤' : '') + lunar.m + '월 ' + lunar.d + '일') : '';
-    var hourTxt = r.hour ? (SAJU.BRANCH_KO[r.hour.branch] + '시') : '시간 모름';
-    $('sajuTag').textContent = calTxt + ' ' + r.solar.y + '.' + r.solar.m + '.' + r.solar.d + ' · ' + hourTxt;
+    var hourTxt = r.hour ? (SAJU.BRANCH_KO[r.hour.branch] + '시' + (r.hour.branch === 0 ? (opt.hourStart === 0 ? '(자정 이후)' : '(자정 이전)') : '')) : '시간 모름';
+    $('sajuTag').textContent = (opt.calendar === 'lunar')
+      ? ('음력 ' + opt.year + '.' + (opt.leap?'윤':'') + opt.month + '.' + opt.day + ' → 양력 ' + r.solar.y + '.' + r.solar.m + '.' + r.solar.d + ' · ' + hourTxt)
+      : ('양력 ' + r.solar.y + '.' + r.solar.m + '.' + r.solar.d + ' · ' + hourTxt);
     $('sajuMeta').innerHTML =
       '<b>' + esc(calTxt === '음력' ? ('음력 ' + opt.year + '년 ' + (opt.leap?'윤':'') + opt.month + '월 ' + opt.day + '일 → ' + r.solar.y + '년 ' + r.solar.m + '월 ' + r.solar.d + '일 (양력)') : (r.solar.y + '년 ' + r.solar.m + '월 ' + r.solar.d + '일')) +
       '</b> · ' + esc(hourTxt) + (lunarTxt && opt.calendar !== 'lunar' ? ' · ' + esc(lunarTxt) : '') + '<br>' +
@@ -3061,18 +3066,21 @@ var SAJU = (function(){
     $('wonNote').textContent = (r.hour ? '여덟 글자' : '시간을 몰라 여섯 글자') + '를 세웠습니다. 지지는 본기(대표 기운)로 오행을 셉니다. ' + (missing > 0 ? '다섯 기운 가운데 ' + missing + '가지가 원국에 없습니다.' : '다섯 기운이 모두 조금씩은 있습니다.');
 
     /* 오행 막대 */
-    var bars = '';
+    var bars = '', min = elc[minI];
     for (i=0;i<5;i++){
       var n = elc[i], pct = total ? Math.round(n/total*100) : 0;
       var mark = '';
       if (i === maxI && n > 0) mark = '<em>가장 강함</em>';
-      else if (i === minI) mark = (n === 0 ? '<em>비어 있음</em>' : '<em>가장 약함</em>');
+      else if (n === min) mark = (n === 0 ? '<em>비어 있음</em>' : '<em>가장 약함</em>');
       bars += '<div class="obar" data-el="' + EL_ORDER[i] + '"><span class="onm">' + EL_ORDER[i] + '</span>' +
         '<div class="otrack"><i style="width:' + (total ? n/total*100 : 0) + '%"></i></div>' +
         '<span class="onum"><b>' + n + '</b>개 ' + pct + '%' + mark + '</span></div>';
     }
     $('ohBars').innerHTML = bars;
-    $('ohCap').textContent = (r.hour ? '여덟 글자' : '여섯 글자(시간 모름)') + '의 천간과 지지 본기를 오행으로 세었습니다. 가장 강한 기운은 ' + EL_ORDER[maxI] + ' ' + elc[maxI] + '개, 가장 약한 기운은 ' + EL_ORDER[minI] + ' ' + elc[minI] + '개입니다.';
+    var zeros = [];
+    for (i=0;i<5;i++) if (elc[i] === 0) zeros.push(EL_ORDER[i]);
+    $('ohCap').textContent = (r.hour ? '여덟 글자' : '여섯 글자(시간 모름)') + '의 천간과 지지 본기를 오행으로 세었습니다. 가장 강한 기운은 ' + EL_ORDER[maxI] + ' ' + elc[maxI] + '개, ' +
+      (zeros.length > 1 ? '비어 있는 기운은 ' + zeros.join('·') + '입니다.' : '가장 약한 기운은 ' + EL_ORDER[minI] + ' ' + elc[minI] + '개입니다.');
 
     /* 십성 */
     var chips = '';
@@ -3089,12 +3097,14 @@ var SAJU = (function(){
     var dayHz = r.day.hz;
     var dayStem = SAJU.STEM[r.day.stem];
     var overEl = EL_ORDER[maxI], underEl = EL_ORDER[minI];
-    var title = dayStem + ' 일간, ' + overEl + ' 기운이 강하고 ' + underEl + ' 기운이 약한 사주 — 오늘의 처방';
+    var underWord = elc[minI] === 0 ? '없는' : '약한';
+    var title = dayStem + ' 일간, ' + overEl + ' 기운이 강하고 ' + underEl + ' 기운이 ' + underWord + ' 사주 — 오늘의 처방';
     var p1 = STEM_TEXT[dayStem] +
-      (r.hour ? ' 여덟 글자' : ' 시간을 몰라 여섯 글자로 보면') + '에서 ' + overEl + ' 기운이 ' + elc[maxI] + '개로 가장 많고, ' + underEl + ' 기운은 ' + elc[minI] + '개로 가장 적습니다. ' +
+      (r.hour ? ' 여덟 글자에서 ' : ' 시간을 몰라 여섯 글자로 보면, ') + overEl + ' 기운이 ' + elc[maxI] + '개로 가장 많고, ' + underEl + ' 기운은 ' + elc[minI] + '개로 가장 적습니다. ' +
       '일간 ' + dayStem + '의 성질과 지금 기운의 치우침을 함께 놓고 보면, 이 고민의 답도 조금 다르게 보입니다.';
     var p2 = EL_OVER[overEl] + ' ' + DOMLINE[domId];
-    var p3 = EL_UNDER[underEl] + (elc[minI] === 0 ? ' 지금 이 기운은 원국에 거의 없으니, 일부러 만들어 주는 편이 좋아요.' : '');
+    var p3 = EL_UNDER[underEl] + (elc[minI] === 0 ? ' 지금 이 기운은 원국에 거의 없으니, 일부러 만들어 주는 편이 좋아요.' : '') +
+      (zeros.length > 1 ? ' 이 사주에서는 ' + zeros.join('·') + ' 기운이 함께 비어 있어요. 하나만 채우기보다 두 기운이 함께 있는 일을 고르세요. 이를테면 물가를 천천히 걷기, 조용한 자리에서 서류를 끝까지 마무리하기 같은 일이에요.' : '');
     var p4 = TG_GROUP[topGroup] + ' 지금은 이 무리가 ' + r.groups[topGroup] + '개로 가장 많습니다. ' + DOM_ACT[domId] +
       ' 사주는 정해진 운명이 아니라 타고난 기운의 지도예요. 오늘 한 가지만 바꿔도 흐름은 조금씩 달라집니다.';
     var summary = (worry && worry.trim()) ? summarizeText(worry) : '아직 적지 않으신 고민 — 기운의 균형만으로 읽은 처방입니다.';
@@ -3111,7 +3121,7 @@ var SAJU = (function(){
       '<div class="sxk">' +
         '<span>일간 <b>' + esc(dayStem) + ' ' + esc(SAJU.STEM_KO[r.day.stem]) + '</b></span>' +
         '<span>강한 기운 <b>' + overEl + ' ' + elc[maxI] + '</b></span>' +
-        '<span>약한 기운 <b>' + underEl + ' ' + elc[minI] + '</b></span>' +
+        '<span>' + (elc[minI] === 0 ? '빈 기운' : '약한 기운') + ' <b>' + underEl + ' ' + elc[minI] + '</b></span>' +
         '<span>두드러진 십성 <b>' + topGroup + ' ' + r.groups[topGroup] + '</b></span>' +
         '<span>사주 <b>' + esc(r.year.hz) + ' ' + esc(r.month.hz) + ' ' + esc(r.day.hz) + (r.hour ? ' ' + esc(r.hour.hz) : '') + '</b></span>' +
       '</div>' +
