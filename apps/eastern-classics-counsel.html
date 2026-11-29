@@ -507,9 +507,9 @@ function todayLabel(d){
 
   var $ = function(id){ return document.getElementById(id); };
   var SCHOOL = {
-    ru:  { tag:'유가',  full:'유가 · 수양과 관계의 길', who:'공자' },
-    do:  { tag:'도가',  full:'도가 · 비움과 거리의 길', who:'노자 · 장자' },
-    sil: { tag:'실학 · 법가', full:'실학 · 법가 · 사실과 제도의 길', who:'다산 · 한비자' }
+    ru:  { tag:'유가',  full:'유가 · 수양의 길', who:'공자' },
+    do:  { tag:'도가',  full:'도가 · 비움의 길', who:'노자 · 장자' },
+    sil: { tag:'실학 · 법가', full:'실학 · 법가 · 제도의 길', who:'다산 · 한비자' }
   };
 
   /* ---------- 처방 데이터 ----------
@@ -901,7 +901,7 @@ function todayLabel(d){
       el.setAttribute('data-s', rx.s);
       el.setAttribute('data-rx', dom.id + ':' + i);
       el.innerHTML =
-        '<p class="sch"><span class="dot"></span>' + escapeHtml(sc.full) + '<span class="who">' + escapeHtml(sc.who) + '</span></p>' +
+        '<p class="sch"><span class="dot"></span>' + escapeHtml(sc.full) + '</p>' +
         '<p class="say">' + highlightSay(rx.say) + '</p>' +
         '<div class="hanja">' + escapeHtml(rx.hz) + '</div>' +
         '<p class="src">' + escapeHtml(rx.from) + '</p>' +
