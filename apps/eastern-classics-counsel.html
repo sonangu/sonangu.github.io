@@ -444,6 +444,9 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
   .comcard .sxk{display:none !important}
 }
 
+/* 고정 바 아래로 스크롤할 때 제목이 가리지 않도록 */
+.sxhead,.wonbox,.ohbox,.sxg,.comwrap,#results{scroll-margin-top:108px}
+
 </style>
 </head>
 <body>
@@ -1865,7 +1868,7 @@ function todayLabel(d){
     renderRelate(a, dom);
     $('results').hidden = false;
     renderCombined();
-    var y = $('results').getBoundingClientRect().top + window.pageYOffset - 74;
+    var y = $('results').getBoundingClientRect().top + window.pageYOffset - 108;
     window.scrollTo({ top: y, behavior: 'smooth' });
   }
 
@@ -2245,7 +2248,7 @@ function todayLabel(d){
     }
     buildSecond(text);
     renderSecond();
-    var y = $('com2').getBoundingClientRect().top + window.pageYOffset - 74;
+    var y = $('com2').getBoundingClientRect().top + window.pageYOffset - 108;
     window.scrollTo({ top: y, behavior:'smooth' });
   }
 
@@ -3002,7 +3005,7 @@ var SAJU = (function(){
     if (!r || r.error){ toast(r && r.error ? r.error : '계산할 수 없는 날짜입니다.'); return; }
     last = { r:r, opt:opt, text:($('sajuWorry') ? $('sajuWorry').value : '') };
     render(r, opt, last.text);
-    var y = $('sajuOut').getBoundingClientRect().top + window.pageYOffset - 74;
+    var y = $('sajuOut').getBoundingClientRect().top + window.pageYOffset - 108;
     window.scrollTo({ top:y, behavior:'smooth' });
   }
 
@@ -3462,7 +3465,7 @@ var SAJU = (function(){
     var dom = domainOf(text);
     last = { type:cur, text:text, dom:dom };
     render(t, dom, text);
-    var y = $('mbtiCardWrap').getBoundingClientRect().top + window.pageYOffset - 74;
+    var y = $('mbtiCardWrap').getBoundingClientRect().top + window.pageYOffset - 108;
     window.scrollTo({ top:y, behavior:'smooth' });
   }
 
