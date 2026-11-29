@@ -44,6 +44,8 @@ body{
   word-break:keep-all;
 }
 h1,h2,h3,h4,.serif{font-family:"Noto Serif KR",Georgia,"Times New Roman",serif; font-weight:600; letter-spacing:-.02em}
+/* 결과의 핵심 문장 — 주변 본문보다 확실히 진하고 또렷하게 */
+strong{font-weight:700; color:#161816; letter-spacing:-.012em}
 a{color:inherit; text-decoration:none}
 button{font-family:inherit}
 .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
@@ -1021,6 +1023,92 @@ function todayLabel(d){
   return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일';
 }
 //</ENGINE>
+</script>
+
+<script>
+/* ============================================================
+   핵심 문장 강조 — 결과 화면의 결론·조언 문장 하나를 굵게
+   ------------------------------------------------------------
+   · 데이터는 그대로 두고, 화면에 그릴 때만 <strong>을 씌운다.
+     그래서 복사(데이터·textContent 사용)와 인쇄 어디에도 태그가 새지 않는다.
+   · 문단마다 한 문장만 고른다. (글쓴이가 표시해 둔 “중요한 건 …” 문장이
+     있으면 그것을, 없으면 마지막 결론 문장을 고른다.)
+   ============================================================ */
+(function(){
+  'use strict';
+
+  function esc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  /* 글쓴이가 스스로 “중요한 것”이라고 표시한 문장의 시작말 */
+  var CUE = ['중요한 건','중요한 것은','핵심은','핵심입니다','지금 필요한','필요한 건','필요한 것은','회복은 '];
+
+  function bounds(t){
+    var out = [], start = 0, i, ch, depth = 0;
+    for (i = 0; i < t.length; i++){
+      ch = t.charAt(i);
+      if (ch === '“' || ch === '‘'){ depth++; continue; }
+      if (ch === '”' || ch === '’'){ if (depth > 0) depth--; continue; }
+      if (depth === 0 && (ch === '.' || ch === '?' || ch === '!' || ch === '。')){
+        var e = i + 1;
+        while (e < t.length && /[”’"')\]]/.test(t.charAt(e))) e++;
+        if (e >= t.length || /\s/.test(t.charAt(e))){
+          out.push([start, e]);
+          start = e; i = e - 1;
+        }
+      }
+    }
+    if (start < t.length) out.push([start, t.length]);
+    if (!out.length) out.push([0, t.length]);
+    return out;
+  }
+
+  function trimTo(t, a, b){
+    while (a < b && /\s/.test(t.charAt(a))) a++;
+    while (b > a && /\s/.test(t.charAt(b-1))) b--;
+    return [a, b];
+  }
+
+  /* 74자가 넘는 문장은 결론이 시작되는 자리나 마지막 절로 좁힌다 */
+  function narrow(t, a, b){
+    if (b - a <= 74) return [a, b];
+    var seg = t.slice(a, b), best = -1, c, k;
+    for (c = 0; c < CUE.length; c++){
+      k = seg.indexOf(CUE[c]);
+      if (k > 0 && seg.length - k >= 14 && seg.length - k <= 68 && k > best) best = k;
+    }
+    if (best > 0) return [a + best, b];
+    k = seg.lastIndexOf(', ');
+    if (k > 0 && seg.length - k - 2 >= 16 && seg.length - k - 2 <= 68) return [a + k + 2, b];
+    return [a, b];
+  }
+
+  function pick(t){
+    var parts = bounds(t), i, c, g;
+    for (i = 0; i < parts.length; i++){
+      g = trimTo(t, parts[i][0], parts[i][1]);
+      var s = t.slice(g[0], g[1]);
+      for (c = 0; c < CUE.length; c++){
+        if (s.indexOf(CUE[c]) >= 0 && s.length >= 18 && s.length <= 70) return g;
+      }
+    }
+    for (i = parts.length - 1; i >= 0; i--){
+      g = trimTo(t, parts[i][0], parts[i][1]);
+      if (g[1] - g[0] >= 14) return narrow(t, g[0], g[1]);
+    }
+    g = trimTo(t, parts[parts.length-1][0], parts[parts.length-1][1]);
+    return narrow(t, g[0], g[1]);
+  }
+
+  window.EMPH = function(text){
+    var t = String(text == null ? '' : text);
+    if (!t) return '';
+    var r = pick(t);
+    if (!r || r[1] <= r[0]) return esc(t);
+    return esc(t.slice(0, r[0])) + '<strong>' + esc(t.slice(r[0], r[1])) + '</strong>' + esc(t.slice(r[1]));
+  };
+})();
 </script>
 
 <script>
@@ -2289,7 +2377,7 @@ function todayLabel(d){
           '<span class="who">' + escapeHtml(sc.who) + '</span></p>' +
         '<p class="say">' + highlightSay(rx.say) + '</p>' +
         '<p class="ko">' + escapeHtml(rx.ko) + '</p>' +
-        '<p class="cs">' + escapeHtml(rx.cs) + '</p>' +
+        '<p class="cs">' + EMPH(rx.cs) + '</p>' +
         '<div class="duo">' +
           '<div><b>스스로에게 던질 질문</b>' + escapeHtml(rx.rq) + '</div>' +
           '<div><b>오늘의 작은 실천</b>' + escapeHtml(rx.pr) + '</div>' +
@@ -2329,7 +2417,7 @@ function todayLabel(d){
           '<p class="lbook">《' + escapeHtml(it.book) + '》<span>' + escapeHtml(it.author) + '</span></p>' +
           '<p class="lq">' + escapeHtml(it.quote) + '</p>' +
           '<p class="lsrc">' + escapeHtml(it.src) + ' · 실제 본문에서 옮긴 짧은 인용</p>' +
-          '<p class="ln">' + escapeHtml(it.note) + '</p>' +
+          '<p class="ln">' + EMPH(it.note) + '</p>' +
         '</div>';
       }).join('');
     box.hidden = false;
@@ -2378,7 +2466,7 @@ function todayLabel(d){
       '<div class="cmy"><span class="cl">내 고민 한 줄</span><p>' + escapeHtml(summary) + '</p></div>' +
       '<div class="cmix"><p class="cl">한데 모은 지혜 <span>' + c.verses.length + '갈래의 목소리</span></p>' +
         '<ul class="mix">' + items + '</ul></div>' +
-      '<div class="clead">' + c.lead.map(function(p){ return '<p>' + escapeHtml(p) + '</p>'; }).join('') + '</div>' +
+      '<div class="clead">' + c.lead.map(function(p){ return '<p>' + EMPH(p) + '</p>'; }).join('') + '</div>' +
       '<div class="cduo">' +
         '<div><b>오늘의 성찰 질문</b><p>' + escapeHtml(c.rq) + '</p></div>' +
         '<div><b>작은 실천 하나</b><p>' + escapeHtml(c.pr) + '</p></div>' +
@@ -2682,10 +2770,10 @@ function todayLabel(d){
       '<h3>' + escapeHtml(s.title) + '</h3>' +
       '<p class="cmeta">' + escapeHtml(todayLabel()) + ' · ' + escapeHtml(s.domain) + ' · ' + escapeHtml(s.catName) + '</p>' +
       '<div class="cmy"><span class="cl">이어서 물으신 것</span><p>' + escapeHtml(s.question) + '</p></div>' +
-      '<p class="cfrom">' + s.bridge + '</p>' +
+      '<p class="cfrom">' + EMPH(s.bridge) + '</p>' +
       '<div class="cmix"><p class="cl">새로 꺼내 든 지혜 <span>' + s.verses.length + '갈래의 목소리 · 첫 조언에 없던 구절</span></p>' +
         '<ul class="mix">' + items + '</ul></div>' +
-      '<div class="clead">' + s.paras.map(function(p){ return '<p>' + escapeHtml(p) + '</p>'; }).join('') + '</div>' +
+      '<div class="clead">' + s.paras.map(function(p){ return '<p>' + EMPH(p) + '</p>'; }).join('') + '</div>' +
       '<div class="cduo">' +
         '<div><b>한 걸음 더 들어간 질문</b><p>' + escapeHtml(s.rq) + '</p></div>' +
         '<div><b>내일 해 볼 실천</b><p>' + escapeHtml(s.pr) + '</p></div>' +
@@ -2736,12 +2824,18 @@ function todayLabel(d){
      고전의 조언과 별개로, 괴로운 생각을 사실과 분리해 보는 코너.
      ============================================================ */
   var WQ = [
-    { q:'그게 사실인가요?', g:'이 생각이 진짜 사실일까요? 사실과 내 해석을 나눠 봅니다.' },
-    { q:'그게 사실이라고 100% 확신할 수 있나요?', g:'증거 없이 내 해석이 섞이지는 않았나요? 확신을 100%라고 말할 수 있는지 스스로에게 물어봅니다.' },
-    { q:'그 생각을 믿을 때, 나는 어떤 기분과 행동을 보이나요?', g:'그 생각 때문에 스스로를 얼마나 괴롭히고 있나요? 그때의 기분과 실제 행동을 적어 봅니다.' },
-    { q:'만약 그 생각이 없다면, 지금 나는 어떤 사람일까요?', g:'그 생각을 잠시 내려놓으면 무엇이 보이나요? 같은 상황에서 달라질 나의 모습을 그려 봅니다.' }
+    { q:'그게 사실인가요?', b:'그게 사실인가요?', g:'이 생각이 진짜 사실일까요? 사실과 내 해석을 나눠 봅니다.' },
+    { q:'그게 사실이라고 100% 확신할 수 있나요?', b:'100% 확신할 수 있나요?', g:'증거 없이 내 해석이 섞이지는 않았나요? 확신을 100%라고 말할 수 있는지 스스로에게 물어봅니다.' },
+    { q:'그 생각을 믿을 때, 나는 어떤 기분과 행동을 보이나요?', b:'어떤 기분과 행동을 보이나요?', g:'그 생각 때문에 스스로를 얼마나 괴롭히고 있나요? 그때의 기분과 실제 행동을 적어 봅니다.' },
+    { q:'만약 그 생각이 없다면, 지금 나는 어떤 사람일까요?', b:'만약 그 생각이 없다면', g:'그 생각을 잠시 내려놓으면 무엇이 보이나요? 같은 상황에서 달라질 나의 모습을 그려 봅니다.' }
   ];
   var WEX = ['저 사람이 나를 인정해 주지 않는다', '이번에 실패하면 끝이다', '나는 아직 준비가 안 됐다'];
+
+  function wTitle(w){
+    var q = escapeHtml(w.q), b = w.b ? escapeHtml(w.b) : '';
+    if (b && q.indexOf(b) >= 0) q = q.replace(b, '<strong>' + b + '</strong>');
+    return q;
+  }
 
   function renderWork(){
     var box = $('work');
@@ -2751,7 +2845,7 @@ function todayLabel(d){
     for (var i=0;i<WQ.length;i++){
       qhtml +=
         '<div class="wq">' +
-          '<h4><span class="qn">' + (i+1) + '</span>' + escapeHtml(WQ[i].q) + '</h4>' +
+          '<h4><span class="qn">' + (i+1) + '</span>' + wTitle(WQ[i]) + '</h4>' +
           '<p class="qg">' + escapeHtml(WQ[i].g) + '</p>' +
           '<label class="sr-only" for="wkA' + (i+1) + '" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">' + escapeHtml(WQ[i].q) + '</label>' +
           '<textarea id="wkA' + (i+1) + '" maxlength="400" placeholder="짧게 적으셔도 됩니다. 머릿속으로만 짚고 넘어가셔도 괜찮아요."></textarea>' +
@@ -2772,7 +2866,7 @@ function todayLabel(d){
       qhtml +
       '<div class="turn">' +
         '<b>뒤집어 보기 (Turnaround) · 선택</b>' +
-        '<p class="tg2">같은 생각을 반대 문장으로 바꿔 써 봅니다. 예) “저 사람이 나를 인정해 주지 않는다” → “내가 나를 인정해 주지 않고 있다” · “저 사람은 나를 인정해 주고 있다”</p>' +
+        '<p class="tg2">같은 생각을 반대 문장으로 바꿔 써 봅니다. 예) “저 사람이 나를 인정해 주지 않는다” → <strong>“내가 나를 인정해 주지 않고 있다”</strong> · <strong>“저 사람은 나를 인정해 주고 있다”</strong></p>' +
         '<label class="sr-only" for="wkTurn" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">뒤집어 보기</label>' +
         '<textarea id="wkTurn" maxlength="200" placeholder="반대 문장으로 바꿔 써 보기"></textarea>' +
       '</div>' +
@@ -2880,6 +2974,7 @@ function todayLabel(d){
     DOMAINS: DOMAINS, RX: RX, EXTRA: EXTRA, COMBINED: COMBINED, SCHOOL: SCHOOL, SITUATIONS: SITUATIONS,
     analyze: analyze, domainById: domainById,
     summarize: summarize, stems: stems, tokens: tokens, stripSpace: stripSpace, todayLabel: todayLabel,
+    combinedText: combinedText, secondText: secondText, emph: EMPH,
     state: state
   };
   //</TESTHOOK>
@@ -4000,8 +4095,11 @@ var FACET = (function(){
       '<p class="tdbig">' + e(tr.ko) + '(' + e(tr.hz) + ')일 · <b>' + e(tr.elKo) + '의 날</b></p>' +
       '<p class="tdsub">오늘 날짜의 일진을 만세력 60갑자로 계산해 내 사주와 만난 자리를 읽었습니다. 날짜가 바뀌면 이 풀이도 함께 바뀝니다.</p>' +
       '<div class="tdchips">' + tr.chips.map(function(c){ return '<span class="tdchip">' + e(c.k) + ' <b>' + e(c.v) + '</b></span>'; }).join('') + '</div>' +
-      tr.paras.map(function(p){ return '<p>' + e(p) + '</p>'; }).join('') +
-      '<p class="tdact"><b>오늘의 한 줄</b>' + e(tr.act) + '</p>';
+      tr.paras.map(function(p, i){
+        var mark = (i === 0) || (tr.domLine && p === tr.domLine);
+        return '<p>' + (mark ? EMPH(p) : e(p)) + '</p>';
+      }).join('') +
+      '<p class="tdact"><b>오늘의 한 줄</b>' + EMPH(tr.act) + '</p>';
   }
 
   return {
@@ -4359,7 +4457,7 @@ var FACET = (function(){
       .replace(/\{D\}/g, dayLabel)
       .replace(/\{O\}/g, overEl)
       .replace(/\{U\}/g, underEl);
-    var p4 = link + ' 강한 ' + overEl + ' 기운은 이 고민 앞에서 이렇게 작동합니다. ' + EL_DOM[overEl];
+    var p4 = EMPH(link) + ' 강한 ' + overEl + ' 기운은 이 고민 앞에서 이렇게 작동합니다. ' + esc(EL_DOM[overEl]);
     var p5 = '그래서 오늘의 실천은 세 가지로 좁혔습니다. ' + DOM_ACT[domId] + ' ' + EL_ACT[overEl] + ' ' + GROUP_ACT[topGroup] +
       ' 셋 다 하지 않으셔도 돼요. 하나만 골라도 기운의 흐름은 달라집니다.';
     var p6 = '사주는 정해진 운명이 아니라 타고난 기운의 지도예요. 같은 사주라도 오늘 어디에 그 기운을 쓰느냐에 따라 하루의 모양이 달라집니다. 그래서 오늘의 조언은 “운명을 맞히는 예언”이 아니라, “이 성향이 오늘 어디서 지치고 어디서 살아나는지”에 대한 지도예요.';
@@ -4384,9 +4482,9 @@ var FACET = (function(){
       '</div>' +
       '<div class="clead">' +
         '<span class="cl">성격 · 기질 풀이 <span>' + (facet ? esc(facet.name) + '에서 드러나는 나 · 일간과 오행, 십성으로 읽은 나' : '일간과 오행, 십성으로 읽은 나') + '</span></span>' +
-        '<p>' + esc(p1) + '</p><p>' + esc(p2) + '</p><p>' + esc(p3) + '</p>' +
+        '<p>' + EMPH(p1) + '</p><p>' + esc(p2) + '</p><p>' + EMPH(p3) + '</p>' +
         '<span class="cl" style="margin-top:18px">이 고민에 맞춘 사주 풀이 <span>' + esc(domName) + '</span></span>' +
-        '<p>' + esc(p4) + '</p><p>' + esc(p5) + '</p><p>' + esc(p6) + '</p>' +
+        '<p>' + p4 + '</p><p>' + EMPH(p5) + '</p><p>' + esc(p6) + '</p>' +
       '</div>' +
       '<div class="cduo">' +
         '<div><b>오늘의 성찰 질문</b><p>' + esc(rq) + '</p></div>' +
@@ -4865,7 +4963,7 @@ var FACET = (function(){
     var order = SEC_ORDER[fid] || SEC_ORDER.inner, html = '';
     for (var i=0;i<order.length;i++){
       var part = SEC_TEXT[order[i]];
-      html += '<div class="msec"><h4>' + part.h + '</h4><p>' + esc(part.get(t)) + '</p></div>';
+      html += '<div class="msec"><h4>' + part.h + '</h4><p>' + EMPH(part.get(t)) + '</p></div>';
     }
     html += '<div class="msec"><h4>기능 배치 · ' + esc(t.stack) + '</h4><p>' + esc(t.func) + '</p></div>';
     return html;
@@ -4901,13 +4999,13 @@ var FACET = (function(){
       '<div class="mstack">' + stackHtml + '</div>' +
       '<div class="cmy"><span class="cl">내 고민 한 줄</span><p>' + esc(summary) + '</p></div>' +
       '<span class="cl">성격 풀이 <span>' + esc(facet ? facet.name + '에서 드러나는 ' + cur + ' · 기질과 기능 배치' : '유형의 결, 기질, 습관을 차분히 읽어 보세요') + '</span></span>' +
-      '<div class="msec"><p>' + esc(lead) + '</p></div>' +
+      '<div class="msec"><p>' + EMPH(lead) + '</p></div>' +
       personalitySections(t, facetId) +
       '<span class="cl" style="margin-top:18px">이 고민에 맞춘 성향 조언 <span>' + esc(dom.name) + '</span></span>' +
-      '<div class="msec"><h4>이 성향이 오늘의 고민을 만나는 자리</h4><p>지금 적으신 고민 “' + esc(summary) + '”. ' + esc(link) + '</p></div>' +
+      '<div class="msec"><h4>이 성향이 오늘의 고민을 만나는 자리</h4><p>지금 적으신 고민 “' + esc(summary) + '”. ' + EMPH(link) + '</p></div>' +
       '<div class="msec b1"><h4><span class="n">①</span>이 유형이 빠지기 쉬운 맹점</h4><p>' + esc(blind) + '</p></div>' +
-      '<div class="msec b2"><h4><span class="n">②</span>강점을 살리는 돌파구</h4><p>' + esc(turn) + '</p></div>' +
-      '<div class="msec b3 act"><h4><span class="n">③</span>지금 당장 해 볼 실천 1가지</h4><p>' + esc(act) + ' ' + esc(flavor) + '</p></div>' +
+      '<div class="msec b2"><h4><span class="n">②</span>강점을 살리는 돌파구</h4><p>' + EMPH(turn) + '</p></div>' +
+      '<div class="msec b3 act"><h4><span class="n">③</span>지금 당장 해 볼 실천 1가지</h4><p>' + EMPH(act) + ' ' + esc(flavor) + '</p></div>' +
       '<div class="cacts">' +
         '<button class="btn primary" type="button" id="mbtiCopyBtn">성향 조언 복사</button>' +
         '<button class="btn line" type="button" id="mbtiPrintBtn">인쇄 / PDF 저장</button>' +
