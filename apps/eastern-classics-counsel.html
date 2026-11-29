@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>마음의 고민, 세 갈래 지혜 — 동서양 고전 · 사주 · MBTI | 이용승 교수</title>
-<meta name="description" content="고민을 한 줄 적으면 세 갈래가 답합니다. 동서양 고전 여섯 전통의 원전 구절과 종합 처방, 만세력으로 세운 사주·오행·십성 처방, MBTI 성향별 맹점과 돌파구·실천. 서버도 인공지능도 쓰지 않고 브라우저 안에서만 계산하며, 복사하거나 인쇄해 가져가실 수 있습니다.">
+<title>나를 읽는 세 개의 창 — 동서양 고전 · 사주 · MBTI | 이용승 교수</title>
+<meta name="description" content="나를 읽는 세 개의 창 — 고민을 한 줄 적으면 세 갈래가 답합니다. 동서양 고전 여섯 전통의 원전 구절과 종합 조언, 만세력으로 세운 사주·오행·십성 풀이, MBTI 성향별 맹점과 돌파구·실천. 서버도 인공지능도 쓰지 않고 브라우저 안에서만 계산하며, 복사하거나 인쇄해 가져가실 수 있습니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://yslee.pe.kr/apps/eastern-classics-counsel.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yslee.pe.kr/apps/eastern-classics-counsel.html">
-<meta property="og:title" content="마음의 고민, 세 갈래 지혜 — 고전 · 사주 · MBTI | 이용승 교수">
-<meta property="og:description" content="고민 하나에 세 갈래 지혜 — 동서양 고전 여섯 전통과 종합 처방, 만세력 사주·오행·십성 처방, MBTI 성향별 처방.">
+<meta property="og:title" content="나를 읽는 세 개의 창 — 고전 · 사주 · MBTI | 이용승 교수">
+<meta property="og:description" content="나를 읽는 세 개의 창 — 동서양 고전 여섯 전통과 종합 지혜, 만세력 사주·오행·십성 풀이, MBTI 성향별 조언.">
 <meta property="og:site_name" content="이용승 교수 연구실">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235F7767'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle' fill='%23FAF8F5' font-family='serif'%3E古%3C/text%3E%3C/svg%3E">
@@ -63,6 +63,7 @@ button{font-family:inherit}
 .eyebrow::before{content:""; width:24px; height:1px; background:var(--sage-2); display:inline-block; flex:none}
 .hero h1{font-size:clamp(28px,5.2vw,44px); line-height:1.26; margin:0}
 .hero h1 em{font-style:normal; color:var(--sage); border-bottom:2px solid var(--gold); padding-bottom:2px}
+.hero .lede{margin:15px 0 0; font-size:clamp(15px,2.1vw,17px); line-height:1.72; color:var(--ink-2); max-width:46em}
 
 /* ---------- input panel ---------- */
 .panel{margin:26px auto 0}
@@ -183,7 +184,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .sitbar .tag{margin-left:auto; font-size:11px; color:var(--muted); letter-spacing:.02em}
 .sitbar ~ .rhead{margin-top:16px}
 
-/* ---------- 오늘의 종합 처방 ---------- */
+/* ---------- 오늘의 종합 조언 ---------- */
 .comwrap{padding-top:40px; padding-bottom:6px}
 .comcard{max-width:780px; margin:0 auto; background:var(--surface); border:1px solid #E2D9C9; border-radius:18px; box-shadow:var(--shadow-lg); padding:32px 38px 28px; position:relative; overflow:hidden; animation:rise .45s ease both}
 .comcard::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; border-radius:18px 18px 0 0; background:linear-gradient(90deg,var(--sage) 0%,var(--gold) 34%,var(--plum) 66%,var(--slate) 100%)}
@@ -311,7 +312,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .follow .fcnt{font-size:11px; color:var(--muted); margin:6px 0 0; font-variant-numeric:tabular-nums}
 @media(max-width:560px){ .follow{padding:17px 15px 15px} .follow .frow{flex-direction:column; align-items:stretch} .follow .fbtns{justify-content:flex-end} }
 
-/* ---------- 2차 종합 처방 카드 ---------- */
+/* ---------- 2차 종합 조언 카드 ---------- */
 .comcard.second{margin-top:22px}
 .comcard.second::before{background:linear-gradient(90deg,var(--gold) 0%,var(--terra) 42%,var(--plum) 100%)}
 .comcard .cfrom{margin:0 0 16px; font-size:12.5px; color:#6B5F45; background:var(--gold-soft); border:1px solid #E8DCC2; border-radius:10px; padding:10px 13px; line-height:1.7}
@@ -535,8 +536,9 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
   <div class="pane on" id="pane1" role="tabpanel" aria-labelledby="tabbtn1">
 
   <section class="hero wrap no-print">
-    <p class="eyebrow">동서양 고전 고민 상담</p>
-    <h1>마음의 고민을, <em>동서양의 지혜</em>에 묻습니다</h1>
+    <p class="eyebrow">동서양 고전 · 사주 · MBTI 세 갈래 상담</p>
+    <h1>나를 읽는 <em>세 개의 창</em></h1>
+    <p class="lede">마음의 고민을, MBTI · 사주 · 동서양 고전으로 읽어 봅니다.</p>
   </section>
 
   <section class="panel wrap no-print">
@@ -602,7 +604,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
   <div class="pane" id="pane2" role="tabpanel" aria-labelledby="tabbtn2" hidden>
 
     <section class="hero wrap no-print">
-      <p class="eyebrow">사주 · 오행 · 십성 처방</p>
+      <p class="eyebrow">사주 · 오행 · 십성 풀이</p>
       <h1>타고난 <em>기운의 지도</em> 위에, 오늘의 고민을 놓습니다</h1>
     </section>
 
@@ -672,7 +674,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
         <div class="sajuworry">
           <div class="lbl2">
             <b>오늘의 고민</b>
-            <span>비워 두셔도 사주 풀이는 나옵니다. 적으시면 그 고민에 맞춰 처방을 엮습니다.</span>
+            <span>비워 두셔도 사주 풀이는 나옵니다. 적으시면 그 고민에 맞춰 조언을 엮습니다.</span>
           </div>
           <label class="sr-only" for="sajuWorry" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">사주 탭 고민</label>
           <textarea id="sajuWorry" maxlength="600" placeholder="예) 마음은 정했는데 자꾸 흔들리고, 지금 가는 길이 맞는지 두렵습니다."></textarea>
@@ -721,7 +723,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
   <div class="pane" id="pane3" role="tabpanel" aria-labelledby="tabbtn3" hidden>
 
     <section class="hero wrap no-print">
-      <p class="eyebrow">MBTI 성향별 처방</p>
+      <p class="eyebrow">MBTI 성향별 조언</p>
       <h1>내 성향이 <em>걸려 넘는 자리</em>를 알고, 한 걸음 다르게</h1>
     </section>
 
@@ -751,7 +753,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
             <span class="cntline" id="mbtiCnt">0 / 600</span>
             <div style="display:flex; gap:8px">
               <button class="btn ghost" type="button" id="mbtiClear">지우기</button>
-              <button class="btn primary" type="button" id="mbtiGo">성향별 처방 보기 →</button>
+              <button class="btn primary" type="button" id="mbtiGo">성향별 조언 보기 →</button>
             </div>
           </div>
         </div>
@@ -764,7 +766,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
   </div>
 
   <footer class="foot wrap no-print">
-    <span>고전 상담 · 사주 · MBTI 성향 처방 · 이용승 교수 연구실</span>
+    <span>나를 읽는 세 개의 창 · 고전 상담 · 사주 · MBTI · 이용승 교수 연구실</span>
     <span><a href="https://yslee.pe.kr/">yslee.pe.kr</a> · 대구대학교 자유전공학부</span>
   </footer>
 </main>
@@ -1005,7 +1007,7 @@ function todayLabel(d){
     grc: { tag:'그리스 고전', full:'그리스 고전 · 성찰의 길', who:'소크라테스 · 아리스토텔레스' }
   };
 
-  /* ---------- 처방 데이터 ----------
+  /* ---------- 조언 데이터 ----------
      rx: s 학파 / say 도입 / hz 한자 원문 / from 출처 / ko 현대어 풀이
          cs 상담 해설 / rq 성찰 질문 / pr 오늘의 실천
   --------------------------------------------------------- */
@@ -1092,7 +1094,7 @@ function todayLabel(d){
         hz:'凡暴怒爲病者，宜於平日誓心立法，以三字銘書于肝肺，曰怒則囚。',
         from:'《목민심서》 율기(律己)편 · 칙궁(飭躬)조',
         ko:'화가 나도 그 자리에서 판단하지 말고, 한동안 붙들어 두라는 뜻이에요.',
-        cs:'다산은 화를 참는 일을 의지가 아니라 장치로 만들었어요. 성이 나면 그 판단을 바로 내리지 말고 한밤 묵혀 보라는 거죠. 조급함에도 같은 처방이 잘 맞아요. 지금 결론을 내려야 할 것 같아도, 그 결론은 대개 초조가 만들어 놓은 것이고 하루만 지나면 다른 얼굴을 해요. 오늘의 답을 내일로 미루는 건 회피가 아니라 절차예요.',
+        cs:'다산은 화를 참는 일을 의지가 아니라 장치로 만들었어요. 성이 나면 그 판단을 바로 내리지 말고 한밤 묵혀 보라는 거죠. 조급함에도 같은 조언이 잘 맞아요. 지금 결론을 내려야 할 것 같아도, 그 결론은 대개 초조가 만들어 놓은 것이고 하루만 지나면 다른 얼굴을 해요. 오늘의 답을 내일로 미루는 건 회피가 아니라 절차예요.',
         rq:'지금 당장 답해야 한다고 느끼는 그 일은, 정말 오늘 답해야 하는 일일까?',
         pr:'화가 나거나 조급해질 때, 답장·전화·결정 앞에서 12시간 유보를 스스로에게 허락하기.'
       },
@@ -1524,7 +1526,7 @@ function todayLabel(d){
         or:'Non exiguum temporis habemus, sed multum perdidimus. (우리에게 시간이 적은 것이 아니라, 우리가 많이 허비했다)',
         from:'세네카 《인생의 짧음에 대하여(De Brevitate Vitae)》 제1장 3절',
         ko:'인생이 짧은 게 아니라 우리가 그것을 흘려보내고 있다는 뜻이에요.',
-        cs:'무료하다는 느낌은 시간이 남아도는 사람에게만 오지 않아요. 오히려 시간은 흘러가는데 손에 잡히는 게 없다는 느낌에서 와요. 세네카는 그 느낌의 원인을 인생의 길이가 아니라 쓰임에 두었어요. 그에게 무료함은 “남는 시간”이 아니라 “새어 나가는 시간”이었어요. 그러니 오늘의 처방은 시간을 채우는 일이 아니라, 새는 자리를 아는 일이에요. 하루 중 어디서 시간이 흘러가는지 세 군데만 적어 보세요. 세어 보면 대개 뜻밖의 자리에서 새고 있어요. 그 자리 하나를 막는 것만으로 하루의 무게가 달라져요.',
+        cs:'무료하다는 느낌은 시간이 남아도는 사람에게만 오지 않아요. 오히려 시간은 흘러가는데 손에 잡히는 게 없다는 느낌에서 와요. 세네카는 그 느낌의 원인을 인생의 길이가 아니라 쓰임에 두었어요. 그에게 무료함은 “남는 시간”이 아니라 “새어 나가는 시간”이었어요. 그러니 오늘의 조언은 시간을 채우는 일이 아니라, 새는 자리를 아는 일이에요. 하루 중 어디서 시간이 흘러가는지 세 군데만 적어 보세요. 세어 보면 대개 뜻밖의 자리에서 새고 있어요. 그 자리 하나를 막는 것만으로 하루의 무게가 달라져요.',
         rq:'요즘 내 시간이 가장 많이 새는 자리는 어디인가?',
         pr:'어제 하루를 세 토막으로 적어 보기. 그중 “기억에 남는 것” 하나와 “새어 나간 것” 하나에 표시하기.'
       }
@@ -1543,7 +1545,7 @@ function todayLabel(d){
     boredom:  { book:'《채근담》', hz:'熱鬧中著一冷眼，便省許多苦心思；冷落處存一熱心，便得許多真趣味。', ko:'번잡한 속에서도 차가운 눈을 하나 두면 애쓰는 마음이 줄고, 쓸쓸한 자리에서도 따뜻한 마음 하나를 두면 참된 재미가 생긴다고 해요.' }
   };
 
-  /* 9개 고민 영역별 종합 처방 — 여러 전통의 구절과 사상을 한데 엮는다 */
+  /* 9개 고민 영역별 종합 조언 — 여러 전통의 구절과 사상을 한데 엮는다 */
   var COMBINED = {
   "relation": {
     "title": "관계의 고민에, 동서양의 지혜를 한데 모아",
@@ -1604,7 +1606,7 @@ function todayLabel(d){
     ],
     "lead": [
       "오늘 고민을 동서양의 지혜에 나란히 놓고 보면, 네 스승님이 가리키는 곳이 거의 같아요. 지금의 조급함은 앞일이 두려워서 생기고, 그 두려움은 오늘 하루의 크기로 돌아올 때 조금씩 가라앉는다는 것.",
-      "공자님은 서두르면 오히려 끝에 이르지 못한다고 하셨어요. 속도가 아니라 순서의 문제라는 거예요. 다산은 화가 나면 그 판단을 잠시 가두어 두라고 했어요. 조급함에도 같은 처방이 맞아요. 지금 내려야 할 것 같은 결론은 대개 초조가 만들어 놓은 것이고, 하루만 지나면 다른 얼굴을 하거든요. 예수님은 오늘의 괴로움은 오늘 것으로 충분하다고 다독이셨어요. 내일의 몫까지 미리 짊어지지 말라는 말씀이에요.",
+      "공자님은 서두르면 오히려 끝에 이르지 못한다고 하셨어요. 속도가 아니라 순서의 문제라는 거예요. 다산은 화가 나면 그 판단을 잠시 가두어 두라고 했어요. 조급함에도 같은 조언이 맞아요. 지금 내려야 할 것 같은 결론은 대개 초조가 만들어 놓은 것이고, 하루만 지나면 다른 얼굴을 하거든요. 예수님은 오늘의 괴로움은 오늘 것으로 충분하다고 다독이셨어요. 내일의 몫까지 미리 짊어지지 말라는 말씀이에요.",
       "에픽테토스는 한 걸음 더 들어가요. 사람을 괴롭히는 것은 일이 아니라 그 일에 붙인 생각이라고요. 같은 일도 내가 어떤 문장으로 붙이느냐에 따라 무게가 달라진다는 뜻이에요. 동양의 세 목소리가 행동의 순서와 절제를 말한다면, 서양의 두 목소리는 마음의 경계와 관점을 말해요. 순서를 정하는 것과 생각을 살피는 것은 따로가 아니라, 조급함을 다루는 두 손이에요.",
       "오늘은 이렇게 해 보세요. 지금 목록을 꺼내 오늘 안에 끝낼 수 있는 크기로 다시 잘라 보고, 아직 결론이 서지 않는 일은 ‘내일 열기’라고 적어 한쪽에 두세요. 걱정이 올라오면 그것이 일인지 생각인지 한 줄로 구분해 적어 보시고요. 하루치만 짊어져도 일은 생각보다 잘 굴러가요. 조급함이 사라지기를 기다리지 말고, 오늘의 크기로 돌아오는 연습을 하면 돼요."
     ],
@@ -2073,7 +2075,7 @@ function todayLabel(d){
     if (weak){
       $('fallbackNote').textContent = a.empty
         ? '아직 문장이 비어 있어 가장 흔한 결인 「불안 · 조급함」으로 먼저 보여 드립니다. 아래에 고민을 적으시면 그 결에 맞춰 다시 읽어 드립니다.'
-        : '문장에서 뚜렷한 표지를 찾지 못했습니다. 그래도 멈추지 않고 가장 가까운 결로 처방을 드립니다. 아래 주제에서 더 정확한 결을 고르실 수 있습니다.';
+        : '문장에서 뚜렷한 표지를 찾지 못했습니다. 그래도 멈추지 않고 가장 가까운 결로 조언을 드립니다. 아래 주제에서 더 정확한 결을 고르실 수 있습니다.';
     }
     var showHits = !!(a.hits && a.hits.length) && (!forced || a.primary === dom.id);
     var cap = document.createElement('span');
@@ -2134,7 +2136,7 @@ function todayLabel(d){
     if (!ex){ box.hidden = true; return; }
     box.hidden = false;
     box.innerHTML =
-      '<p class="eh"><span>한 줄 더</span><span>' + escapeHtml(ex.book) + ' · 여섯 처방에 덧붙이는 한 줄</span></p>' +
+      '<p class="eh"><span>한 줄 더</span><span>' + escapeHtml(ex.book) + ' · 여섯 갈래에 덧붙이는 한 줄</span></p>' +
       '<p class="ez">' + escapeHtml(ex.hz) + '</p>' +
       '<p class="ek">' + escapeHtml(ex.ko) + '</p>';
   }
@@ -2160,7 +2162,7 @@ function todayLabel(d){
     });
   }
 
-  /* ---------- 오늘의 종합 처방 ---------- */
+  /* ---------- 오늘의 종합 조언 ---------- */
   function renderCombined(){
     var dom = state.domain;
     if (!dom) return;
@@ -2176,7 +2178,7 @@ function todayLabel(d){
     var el = $('com');
     el.innerHTML =
       '<div class="cseal" aria-hidden="true"><span>綜</span><span>合</span></div>' +
-      '<p class="chead">오늘의 종합 처방 · One Prescription</p>' +
+      '<p class="chead">오늘의 종합 조언 · One Counsel</p>' +
       '<h3>' + escapeHtml(c.title) + '</h3>' +
       '<p class="cmeta">' + escapeHtml(todayLabel()) + ' · ' + escapeHtml(dom.name) + '</p>' +
       '<div class="cmy"><span class="cl">내 고민 한 줄</span><p>' + escapeHtml(summary) + '</p></div>' +
@@ -2188,7 +2190,7 @@ function todayLabel(d){
         '<div><b>작은 실천 하나</b><p>' + escapeHtml(c.pr) + '</p></div>' +
       '</div>' +
       '<div class="cacts">' +
-        '<button class="btn primary" type="button" id="comCopyBtn">종합 처방 복사</button>' +
+        '<button class="btn primary" type="button" id="comCopyBtn">종합 조언 복사</button>' +
         '<button class="btn line" type="button" id="comPrintBtn">인쇄 / PDF 저장</button>' +
       '</div>' +
       '<p class="credit"><span>동서양 고전 고민 상담 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
@@ -2202,7 +2204,7 @@ function todayLabel(d){
   function combinedText(){
     var dom = state.domain, c = COMBINED[dom.id];
     var summary = state.summary || summarize(worry.value, dom.sample);
-    var lines = ['오늘의 종합 처방 · ' + todayLabel(), '', '[내 고민] ' + summary];
+    var lines = ['오늘의 종합 조언 · ' + todayLabel(), '', '[내 고민] ' + summary];
     if (state.situation && state.situation.label){
       lines.push('[선택한 상황] ' + dom.name + ' › ' + state.situation.label);
     }
@@ -2210,7 +2212,7 @@ function todayLabel(d){
     c.verses.forEach(function(v){
       lines.push('· ' + SCHOOL[v.s].tag + ' — ' + v.line + ' (' + v.from + ')');
     });
-    lines.push('', '[통합 처방]');
+    lines.push('', '[통합 조언]');
     c.lead.forEach(function(p){ lines.push(p); });
     lines.push('', '[오늘의 성찰 질문]', c.rq, '', '[작은 실천 하나]', c.pr, '');
     if (state.second && state.second.paras){
@@ -2223,7 +2225,7 @@ function todayLabel(d){
 
   function copyCombined(){
     var text = combinedText();
-    var done = function(){ toast(state.second ? '1·2차 처방을 함께 복사했습니다.' : '종합 처방을 복사했습니다. 붙여넣어 보세요.'); };
+    var done = function(){ toast(state.second ? '1·2차 조언을 함께 복사했습니다.' : '종합 조언을 복사했습니다. 붙여넣어 보세요.'); };
     var fail = function(){
       try{
         var ta = document.createElement('textarea');
@@ -2234,8 +2236,8 @@ function todayLabel(d){
         ta.select();
         var ok = document.execCommand('copy');
         document.body.removeChild(ta);
-        if (ok) done(); else toast('복사가 막혔습니다. 처방을 길게 눌러 선택해 주세요.');
-      }catch(e){ toast('복사가 막혔습니다. 처방을 길게 눌러 선택해 주세요.'); }
+        if (ok) done(); else toast('복사가 막혔습니다. 조언을 길게 눌러 선택해 주세요.');
+      }catch(e){ toast('복사가 막혔습니다. 조언을 길게 눌러 선택해 주세요.'); }
     };
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done, fail);
@@ -2243,8 +2245,8 @@ function todayLabel(d){
   }
 
   /* ============================================================
-     이어서 더 묻기 — 2차 심화 종합 처방
-     1차 종합 처방에서 쓰지 않은 구절만 골라, 후속 고민에 맞춰 엮는다.
+     이어서 더 묻기 — 2차 심화 종합 조언
+     1차 종합 조언에서 쓰지 않은 구절만 골라, 후속 고민에 맞춰 엮는다.
      ============================================================ */
   var FCAT = {
     emotion: {
@@ -2252,7 +2254,7 @@ function todayLabel(d){
       open:'머리로는 다 이해가 되는데 마음이 가라앉지 않는 때가 있어요. 그건 이해가 모자라서가 아니라, 마음이 이해보다 느리게 움직이기 때문이에요. 감정은 논리로 설득되는 자리가 아니라, 안전하다고 느낄 때 비로소 풀립니다. 그러니 지금의 불편함은 아직 다 풀리지 않았다는 신호이지, 되돌아간 것이 아니에요.',
       indom:'그러니 지금 필요한 것은 이 고민을 더 잘 설명하는 문장이 아니라, 불편한 마음이 앉을 자리 하나예요.',
       close:'오늘은 마음을 바꾸려 애쓰지 마세요. 대신 그 마음에게 “그럴 만했다”고 한 번 말해 주고, 몸을 먼저 편하게 해 주세요. 따뜻한 물 한 잔, 십 분의 산책, 창문을 여는 일처럼 몸이 안전하다고 느끼는 작은 신호가 마음의 속도를 조금 늦춰 줍니다. 마음은 설득보다 안전에 먼저 반응하니까요.',
-      bridge:'첫 처방에서는 그 고민을 여섯 갈래로 비추었지요. 여기서는 한 걸음 더 들어가, 이해와 마음 사이의 거리를 다룹니다.',
+      bridge:'첫 조언에서는 그 고민을 여섯 갈래로 비추었지요. 여기서는 한 걸음 더 들어가, 이해와 마음 사이의 거리를 다룹니다.',
       rq:'지금의 불편함은 아직 이해하지 못한 것일까요, 이해했지만 받아들이기 어려운 것일까요?',
       pr:'오늘 잠들기 전, 지금 마음에 손을 얹고 “그럴 만했어”라고 한 번 말해 주기.'
     },
@@ -2261,7 +2263,7 @@ function todayLabel(d){
       open:'상대가 변하지 않으면 어떡하냐는 물음은, 사실 내 노력의 값을 어디에 두어야 하는지 묻는 물음이에요. 다른 사람의 마음은 내가 결정할 수 없는 자리에 있어요. 그 사실이 서운하지만, 동시에 내 몫을 선명하게 해 줍니다. 내가 할 수 있는 일과 기다려야 하는 일을 갈라 놓으면, 답답함이 조금 옅어져요.',
       indom:'그러니 이 고민에서는 상대의 변화를 조건으로 걸지 않고도 지킬 수 있는 내 몫을 찾는 일이 먼저예요.',
       close:'오늘은 상대를 바꾸려는 문장을 하나 지우고, 내가 지킬 경계를 한 줄로 적어 보세요. “나는 이 일을 여기까지 하겠다”, “나는 이 말은 하지 않겠다” 같은 문장이면 충분해요. 그 경계가 있으면 상대가 그대로여도 내가 무너지지 않습니다. 기다림도 준비된 사람에게는 견딜 만한 일이 돼요.',
-      bridge:'첫 처방에서는 그 고민을 여섯 갈래로 비추었지요. 여기서는 한 걸음 더 들어가, 내가 바꿀 수 있는 것과 없는 것의 경계를 다룹니다.',
+      bridge:'첫 조언에서는 그 고민을 여섯 갈래로 비추었지요. 여기서는 한 걸음 더 들어가, 내가 바꿀 수 있는 것과 없는 것의 경계를 다룹니다.',
       rq:'내가 바꿀 수 있는 것과 기다려야 하는 것을 한 줄씩 나눠 적는다면, 무엇이 남나요?',
       pr:'상대에게 바라는 것과 내가 지킬 경계를 각각 한 줄로 적어 보기.'
     },
@@ -2270,7 +2272,7 @@ function todayLabel(d){
       open:'무엇부터 해야 할지 모르겠다는 말은, 대개 할 일이 없어서가 아니라 너무 많아서 나와요. 머릿속에서 모든 순서를 한꺼번에 맞추려 하면 첫 칸이 보이지 않아요. 시작의 두려움은 계획이 부족해서가 아니라, 계획이 너무 커서 생깁니다. 첫 동작은 결심이 아니라 크기를 줄이는 일에서 나와요.',
       indom:'그러니 이 고민의 첫걸음은 결론이 아니라, 결론에 닿는 가장 작은 동작 하나를 고르는 일이에요.',
       close:'오늘 십오 분 안에 끝낼 수 있는 크기로 일을 잘라 보세요. 연락 한 통, 검색 한 번, 종이에 제목 한 줄 적기처럼 손이 실제로 움직이는 일이면 됩니다. 시작은 결심이 아니라 동작에서 옵니다. 한 번 움직인 사람은 다음 동작을 훨씬 쉽게 고릅니다.',
-      bridge:'첫 처방에서는 그 고민을 여섯 갈래로 비추었지요. 여기서는 한 걸음 더 들어가, 결심과 첫 동작 사이의 틈을 다룹니다.',
+      bridge:'첫 조언에서는 그 고민을 여섯 갈래로 비추었지요. 여기서는 한 걸음 더 들어가, 결심과 첫 동작 사이의 틈을 다룹니다.',
       rq:'지금 미루고 있는 일에서, 십오 분 안에 끝낼 수 있는 가장 작은 조각은 무엇일까요?',
       pr:'가장 작은 첫 동작 하나를 골라, 오늘 안에 십오 분만 해 보기.'
     },
@@ -2279,7 +2281,7 @@ function todayLabel(d){
       open:'계속 버틸 힘이 나지 않는다는 말은 나약하다는 뜻이 아니에요. 같은 자리를 오래 지키는 일에는 보이지 않는 소모가 있어요. 인내는 이를 악무는 힘이 아니라, 쉬는 법을 아는 기술에 가까워요. 버티는 시간이 길어질수록, 회복하는 시간이 함께 있어야 해요.',
       indom:'그러니 이 고민을 오래 가져가려면, 버티는 힘보다 회복하는 리듬을 먼저 만들어야 해요.',
       close:'오늘은 버티는 시간을 늘리기 전에, 회복하는 시간을 먼저 정해 보세요. 하루 세 번 십 분, 아무것도 하지 않는 시간을 달력에 적어 두는 것만으로도 오래 갈 힘이 달라집니다. 인내는 한 번의 큰 결심이 아니라, 쉼과 다시 시작을 반복하는 리듬이에요.',
-      bridge:'첫 처방에서는 그 고민을 여섯 갈래로 비추었지요. 여기서는 한 걸음 더 들어가, 버티는 힘과 회복하는 리듬을 함께 다룹니다.',
+      bridge:'첫 조언에서는 그 고민을 여섯 갈래로 비추었지요. 여기서는 한 걸음 더 들어가, 버티는 힘과 회복하는 리듬을 함께 다룹니다.',
       rq:'나는 지금 더 버텨야 하는 걸까요, 더 회복해야 하는 걸까요?',
       pr:'오늘 하루 세 번, 십 분씩 아무것도 하지 않는 시간을 정해 두기.'
     },
@@ -2288,7 +2290,7 @@ function todayLabel(d){
       open:'내가 잘못 생각하고 있는 건 아닐까 하는 의심은, 생각이 얕아서가 아니라 기준이 흔들려서 와요. 남의 기준과 내 기준이 뒤섞이면 어느 쪽도 믿기 어려워집니다. 의심은 답을 다시 고르라는 신호가 아니라, 기준을 다시 세우라는 신호인 때가 많아요.',
       indom:'그러니 이 고민에서는 답을 다시 고르기 전에, 내가 무엇을 기준으로 삼고 있는지부터 꺼내 놓아야 해요.',
       close:'오늘은 판단을 미루고, 판단의 근거를 종이에 적어 보세요. 무엇을 보고 그렇게 생각했는지, 무엇이 두려워서 흔들리는지 나눠 적으면 답이 아니라 기준이 보입니다. 기준이 서면 같은 고민이 와도 덜 흔들립니다.',
-      bridge:'첫 처방에서는 그 고민을 여섯 갈래로 비추었지요. 여기서는 한 걸음 더 들어가, 판단과 그 기준 사이를 다룹니다.',
+      bridge:'첫 조언에서는 그 고민을 여섯 갈래로 비추었지요. 여기서는 한 걸음 더 들어가, 판단과 그 기준 사이를 다룹니다.',
       rq:'지금 흔들리는 것은 내 판단일까요, 내 판단의 근거일까요?',
       pr:'판단의 근거 세 가지를 적고, 그중 하나만 오늘 다시 확인해 보기.'
     }
@@ -2317,7 +2319,7 @@ function todayLabel(d){
     return best;
   }
 
-  /* 1차 종합 처방에 쓰이지 않은 구절들 — 이 앱에 이미 수록·검증한 원전만 */
+  /* 1차 종합 조언에 쓰이지 않은 구절들 — 이 앱에 이미 수록·검증한 원전만 */
   var FV = {
     'relation.grc': { tag:'그리스 고전', line:'진짜 친구는 또 하나의 나와 같다', from:'《니코마코스 윤리학》 제9권 4장', note:'친구를 또 하나의 나로 보면, 그 사람의 변화를 기다리는 일도 내 일의 일부가 됩니다. 다만 그 사람이 나와 같기를 요구하는 순간, 이 문장은 오히려 독이 돼요.' },
     'relation.sil': { tag:'실학 · 법가', line:'교묘한 속임수는 서툰 정성만 못하다', from:'《한비자》 설림 상편', note:'서툰 진심은 한 번에 통하지 않아도 쌓입니다. 계산된 말은 한 번 들키면 오래 남지만, 서툰 말은 서툰 채로 남아 상대의 기억에 다른 온도로 자리 잡아요.' },
@@ -2369,7 +2371,7 @@ function todayLabel(d){
     boredom: '무료함의 고민에서는 “이걸 해서 뭐 하지”라는 물음이 먼저 와요. 그래서 마음이 안 따라오면 그 일을 통째로 접거나, 반대로 의미를 찾는 데만 매달리게 됩니다.'
   };
 
-  /* 영역 × 후속 갈래 → 새로 꺼내는 구절 두 개 (1차 처방에 없는 것만) */
+  /* 영역 × 후속 갈래 → 새로 꺼내는 구절 두 개 (1차 조언에 없는 것만) */
   var FPLAN = {
     relation: { emotion:['relation.grc','compare.do'], wall:['relation.extra','speech.sil'], action:['relation.sil','career.bib'], endure:['failure.ru','failure.bul'], doubt:['lead.bul','study.grc'] },
     anxiety:  { emotion:['anxiety.bul','compare.do'],   wall:['anxiety.do','speech.sil'],   action:['career.bib','failure.ru'],   endure:['anxiety.bul','failure.ru'],  doubt:['compare.sil','study.grc'] },
@@ -2398,8 +2400,8 @@ function todayLabel(d){
     if (c2){ c2.hidden = true; c2.innerHTML = ''; }
     if (!box || !dom) return;
     box.innerHTML =
-      '<div class="fh"><h4>이어서 더 묻기</h4><span class="sub">여섯 장을 다시 띄우지 않고, 이어지는 두 번째 처방을 아래에 붙여 드립니다.</span></div>' +
-      '<p class="flead">첫 처방을 읽고도 남는 물음이 있으시면, 가까운 것을 누르시거나 직접 적어 주세요.</p>' +
+      '<div class="fh"><h4>이어서 더 묻기</h4><span class="sub">여섯 장을 다시 띄우지 않고, 이어지는 두 번째 조언을 아래에 붙여 드립니다.</span></div>' +
+      '<p class="flead">첫 조언을 읽고도 남는 물음이 있으시면, 가까운 것을 누르시거나 직접 적어 주세요.</p>' +
       '<div class="fchips" id="followChips"></div>' +
       '<div class="frow">' +
         '<label class="sr-only" for="followText" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">이어서 더 묻기</label>' +
@@ -2474,12 +2476,12 @@ function todayLabel(d){
     }).join('');
     el.innerHTML =
       '<div class="cseal" aria-hidden="true"><span>續</span><span>深</span></div>' +
-      '<p class="chead">이어지는 두 번째 종합 처방 · Deeper Counsel</p>' +
+      '<p class="chead">이어지는 두 번째 종합 조언 · Deeper Counsel</p>' +
       '<h3>' + escapeHtml(s.title) + '</h3>' +
       '<p class="cmeta">' + escapeHtml(todayLabel()) + ' · ' + escapeHtml(s.domain) + ' · ' + escapeHtml(s.catName) + '</p>' +
       '<div class="cmy"><span class="cl">이어서 물으신 것</span><p>' + escapeHtml(s.question) + '</p></div>' +
       '<p class="cfrom">' + s.bridge + '</p>' +
-      '<div class="cmix"><p class="cl">새로 꺼내 든 지혜 <span>' + s.verses.length + '갈래의 목소리 · 첫 처방에 없던 구절</span></p>' +
+      '<div class="cmix"><p class="cl">새로 꺼내 든 지혜 <span>' + s.verses.length + '갈래의 목소리 · 첫 조언에 없던 구절</span></p>' +
         '<ul class="mix">' + items + '</ul></div>' +
       '<div class="clead">' + s.paras.map(function(p){ return '<p>' + escapeHtml(p) + '</p>'; }).join('') + '</div>' +
       '<div class="cduo">' +
@@ -2487,7 +2489,7 @@ function todayLabel(d){
         '<div><b>내일 해 볼 실천</b><p>' + escapeHtml(s.pr) + '</p></div>' +
       '</div>' +
       '<div class="cacts">' +
-        '<button class="btn primary" type="button" id="secondCopyBtn">두 번째 처방만 복사</button>' +
+        '<button class="btn primary" type="button" id="secondCopyBtn">두 번째 조언만 복사</button>' +
         '<button class="btn line" type="button" id="comPrintBtn2">인쇄 / PDF 저장</button>' +
       '</div>' +
       '<p class="credit"><span>동서양 고전 고민 상담 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
@@ -2499,9 +2501,9 @@ function todayLabel(d){
   function secondText(){
     var s = state.second;
     if (!s) return '';
-    var lines = ['이어지는 두 번째 종합 처방 · ' + todayLabel(), '', '[이어서 물으신 것] ' + s.question, '', '[새로 꺼내 든 지혜]'];
+    var lines = ['이어지는 두 번째 종합 조언 · ' + todayLabel(), '', '[이어서 물으신 것] ' + s.question, '', '[새로 꺼내 든 지혜]'];
     s.verses.forEach(function(x){ lines.push('· ' + x.v.tag + ' — ' + x.v.line + ' (' + x.v.from + ')'); });
-    lines.push('', '[심화 처방]');
+    lines.push('', '[심화 조언]');
     s.paras.forEach(function(p){ lines.push(p); });
     lines.push('', '[한 걸음 더 들어간 질문]', s.rq, '', '[내일 해 볼 실천]', s.pr, '');
     lines.push('— 동서양 고전 고민 상담 · 이용승 교수 · yslee.pe.kr');
@@ -2518,18 +2520,18 @@ function todayLabel(d){
         document.body.appendChild(ta); ta.select();
         var ok = document.execCommand('copy');
         document.body.removeChild(ta);
-        if (ok) done(); else toast('복사가 막혔습니다. 처방을 길게 눌러 선택해 주세요.');
-      }catch(e){ toast('복사가 막혔습니다. 처방을 길게 눌러 선택해 주세요.'); }
+        if (ok) done(); else toast('복사가 막혔습니다. 조언을 길게 눌러 선택해 주세요.');
+      }catch(e){ toast('복사가 막혔습니다. 조언을 길게 눌러 선택해 주세요.'); }
     };
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done, fail);
     } else { fail(); }
   }
-  function copySecond(){ copyText(secondText(), '두 번째 처방을 복사했습니다. 붙여넣어 보세요.'); }
+  function copySecond(){ copyText(secondText(), '두 번째 조언을 복사했습니다. 붙여넣어 보세요.'); }
 
   /* ============================================================
      스스로 묻는 네 가지 질문 — 바이런 케이티의 The Work
-     고전의 처방과 별개로, 괴로운 생각을 사실과 분리해 보는 코너.
+     고전의 조언과 별개로, 괴로운 생각을 사실과 분리해 보는 코너.
      ============================================================ */
   var WQ = [
     { q:'그게 사실인가요?', g:'이 생각이 진짜 사실일까요? 사실과 내 해석을 나눠 봅니다.' },
@@ -3171,7 +3173,7 @@ var SAJU = (function(){
 <script>
 //<SAJU_UI>
 /* ============================================================
-   사주 · 오행 · 십성 처방 — 화면과 처방 문안
+   사주 · 오행 · 십성 풀이 — 화면과 조언 문안
    ============================================================ */
 (function(){
   'use strict';
@@ -3236,7 +3238,7 @@ var SAJU = (function(){
     '비겁':'비겁이 두드러지는 편이라, 남이 정해 준 틀에 내 뜻을 맞추는 일에서 먼저 지칩니다. 이 고민에서 ‘내가 정한 것’이 하나라도 있어야 마음이 움직여요.',
     '식상':'식상이 두드러지는 편이라, 느낀 것을 밖으로 내보내지 못하면 속에서 썩습니다. 이 고민도 말이나 글로 한 번 꺼내 두면 절반은 가벼워져요.',
     '재성':'재성이 두드러지는 편이라, 눈에 보이는 결과가 없으면 한 일을 세지 않습니다. 이 고민에서는 보이지 않는 수고도 세어 주세요.',
-    '관성':'관성 두드러지는 편이라, 쉬는 일에도 기준이 붙습니다. 이 고민에서는 “잘 해야 한다”를 잠시 내려놓는 것이 오히려 처방이 돼요.',
+    '관성':'관성 두드러지는 편이라, 쉬는 일에도 기준이 붙습니다. 이 고민에서는 “잘 해야 한다”를 잠시 내려놓는 것이 오히려 지금의 나에게 맞는 답이 돼요.',
     '인성':'인성 두드러지는 편이라, 아는 것과 하는 것 사이의 간극이 큽니다. 이 고민에서는 생각을 한 겹 더 얹기보다, 손을 먼저 움직이는 편이 좋아요.'
   };
 
@@ -3271,14 +3273,14 @@ var SAJU = (function(){
 
   var DOMLINE = {
     relation:'관계에서는 상대의 반응을 기다리는 시간이 길어질수록 내 기운이 새어 나가요. 지금 필요한 것은 더 애쓰는 일이 아니라, 내 기운을 지키는 경계입니다.',
-    anxiety:'불안은 기운이 한 곳에 몰릴 때 커져요. 오늘의 처방은 그 몰린 기운을 몸 밖으로 조금 흘려보내는 일에서 시작합니다.',
+    anxiety:'불안은 기운이 한 곳에 몰릴 때 커져요. 오늘의 조언은 그 몰린 기운을 몸 밖으로 조금 흘려보내는 일에서 시작합니다.',
     career:'진로에서는 어떤 기운이 나를 밀어 주는지 아는 것이 결정보다 먼저예요. 미는 힘을 알면, 고르는 기준도 흔들리지 않습니다.',
     compare:'비교는 내 그릇을 남의 그릇과 맞대어 볼 때 생겨요. 사주는 그 그릇이 원래 다르다는 것을 보여 줍니다.',
     lead:'사람을 이끄는 자리에서는 강한 기운이 그대로 드러나요. 그 기운을 누르기보다, 쓰는 자리를 정해 주는 것이 리더의 일입니다.',
     failure:'실패 앞에서는 기운이 약한 쪽이 먼저 무너져요. 약한 곳을 알아 두면, 다음번에 그 자리를 미리 받쳐 둘 수 있습니다.',
     speech:'말은 기운이 밖으로 나가는 통로예요. 어떤 기운이 말에 먼저 실리는지 알면, 말의 온도를 스스로 조절할 수 있습니다.',
     study:'배움은 기운을 쌓는 일이에요. 부족한 기운을 채우는 공부는 오래 남고, 지나친 기운을 다스리는 공부는 오래 갑니다.',
-    boredom:'무료함은 기운이 겉도는 자리에서 커져요. 오늘의 처방은 새 의미를 찾는 일이 아니라, 흩어진 기운을 한 동작에 모으는 일에서 시작합니다.'
+    boredom:'무료함은 기운이 겉도는 자리에서 커져요. 오늘의 조언은 새 의미를 찾는 일이 아니라, 흩어진 기운을 한 동작에 모으는 일에서 시작합니다.'
   };
 
   var DOM_ACT = {
@@ -3482,12 +3484,12 @@ var SAJU = (function(){
     $('tgChips').innerHTML = chips +
       '<span class="tgchip" style="background:#F2F6F1;border-color:#DCE6DD;color:#5F7767">가장 많은 무리 · ' + topGroup + '</span>';
 
-    /* 처방 카드 — 성격 요약을 넉넉히, 그 위에 고민 맞춤 처방 */
+    /* 조언 카드 — 성격 요약을 넉넉히, 그 위에 고민 맞춤 조언 */
     var dayHz = r.day.hz;
     var dayStem = SAJU.STEM[r.day.stem];
     var overEl = EL_ORDER[maxI], underEl = EL_ORDER[minI];
     var underWord = elc[minI] === 0 ? '없는' : '약한';
-    var title = dayStem + ' 일간, ' + overEl + ' 기운이 강하고 ' + underEl + ' 기운이 ' + underWord + ' 사주 — 오늘의 처방';
+    var title = dayStem + ' 일간, ' + overEl + ' 기운이 강하고 ' + underEl + ' 기운이 ' + underWord + ' 사주 — 오늘의 조언';
     var p1 = STEM_TEXT[dayStem];
     var p2 = (r.hour ? '여덟 글자에서 ' : '시간을 몰라 여섯 글자로 보면, ') + overEl + ' 기운이 ' + elc[maxI] + '개로 가장 많고, ' + underEl + ' 기운은 ' + elc[minI] + '개로 가장 적습니다. ' +
       EL_OVER[overEl] + ' ' + EL_UNDER[underEl] +
@@ -3501,15 +3503,15 @@ var SAJU = (function(){
     var p4 = link + ' 강한 ' + overEl + ' 기운은 이 고민 앞에서 이렇게 작동합니다. ' + EL_DOM[overEl];
     var p5 = '그래서 오늘의 실천은 세 가지로 좁혔습니다. ' + DOM_ACT[domId] + ' ' + EL_ACT[overEl] + ' ' + GROUP_ACT[topGroup] +
       ' 셋 다 하지 않으셔도 돼요. 하나만 골라도 기운의 흐름은 달라집니다.';
-    var p6 = '사주는 정해진 운명이 아니라 타고난 기운의 지도예요. 같은 사주라도 오늘 어디에 그 기운을 쓰느냐에 따라 하루의 모양이 달라집니다. 그래서 오늘의 처방은 “운명을 맞히는 예언”이 아니라, “이 성향이 오늘 어디서 지치고 어디서 살아나는지”에 대한 지도예요.';
-    var summary = (worry && worry.trim()) ? summarizeText(worry) : '아직 적지 않으신 고민 — 기운의 균형만으로 읽은 처방입니다.';
+    var p6 = '사주는 정해진 운명이 아니라 타고난 기운의 지도예요. 같은 사주라도 오늘 어디에 그 기운을 쓰느냐에 따라 하루의 모양이 달라집니다. 그래서 오늘의 조언은 “운명을 맞히는 예언”이 아니라, “이 성향이 오늘 어디서 지치고 어디서 살아나는지”에 대한 지도예요.';
+    var summary = (worry && worry.trim()) ? summarizeText(worry) : '아직 적지 않으신 고민 — 기운의 균형만으로 읽은 풀이입니다.';
     var rq = '내가 가장 많이 쓴 기운(' + overEl + ')은 지금 이 고민에서 나를 돕고 있나요, 아니면 지치게 하나요?';
     var pr = DOM_ACT[domId];
 
     var card = $('sajuCard');
     card.innerHTML =
       '<div class="cseal" aria-hidden="true"><span>命</span><span>理</span></div>' +
-      '<p class="chead">사주 처방 · Saju Prescription</p>' +
+      '<p class="chead">사주 풀이 · Saju Reading</p>' +
       '<h3>' + esc(title) + '</h3>' +
       '<p class="cmeta">' + esc(todayLabel()) + ' · ' + esc(r.solar.y + '.' + r.solar.m + '.' + r.solar.d) + ' · ' + esc(hourTxt) + '</p>' +
       '<div class="cmy"><span class="cl">내 고민 한 줄</span><p>' + esc(summary) + '</p></div>' +
@@ -3523,7 +3525,7 @@ var SAJU = (function(){
       '<div class="clead">' +
         '<span class="cl">성격 · 기질 풀이 <span>일간과 오행, 십성으로 읽은 나</span></span>' +
         '<p>' + esc(p1) + '</p><p>' + esc(p2) + '</p><p>' + esc(p3) + '</p>' +
-        '<span class="cl" style="margin-top:18px">이 고민에 맞춘 사주 처방 <span>' + esc(domName) + '</span></span>' +
+        '<span class="cl" style="margin-top:18px">이 고민에 맞춘 사주 풀이 <span>' + esc(domName) + '</span></span>' +
         '<p>' + esc(p4) + '</p><p>' + esc(p5) + '</p><p>' + esc(p6) + '</p>' +
       '</div>' +
       '<div class="cduo">' +
@@ -3531,10 +3533,10 @@ var SAJU = (function(){
         '<div><b>작은 실천 하나</b><p>' + esc(pr) + '</p></div>' +
       '</div>' +
       '<div class="cacts">' +
-        '<button class="btn primary" type="button" id="sajuCopyBtn">사주 처방 복사</button>' +
+        '<button class="btn primary" type="button" id="sajuCopyBtn">사주 풀이 복사</button>' +
         '<button class="btn line" type="button" id="sajuPrintBtn">인쇄 / PDF 저장</button>' +
       '</div>' +
-      '<p class="credit"><span>사주 · 오행 · 십성 처방 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
+      '<p class="credit"><span>사주 · 오행 · 십성 풀이 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
     $('sajuCopyBtn').addEventListener('click', copySaju);
     $('sajuPrintBtn').addEventListener('click', function(){ window.print(); });
 
@@ -3552,7 +3554,7 @@ var SAJU = (function(){
     if (!last) return '';
     var r = last.r, opt = last.opt;
     var elc = r.elements;
-    var lines = ['사주 처방 · ' + todayLabel(), '',
+    var lines = ['사주 풀이 · ' + todayLabel(), '',
       '[생년월일] ' + (opt.calendar==='lunar' ? '음력 ' + opt.year + '.' + (opt.leap?'윤':'') + opt.month + '.' + opt.day : '양력 ' + opt.year + '.' + opt.month + '.' + opt.day) +
       ' → 양력 ' + r.solar.y + '.' + r.solar.m + '.' + r.solar.d + ' · ' + (r.hour ? SAJU.BRANCH_KO[r.hour.branch] + '시' : '시간 모름'),
       '[사주 원국] 년 ' + r.year.hz + ' · 월 ' + r.month.hz + ' · 일 ' + r.day.hz + (r.hour ? ' · 시 ' + r.hour.hz : ''),
@@ -3562,13 +3564,13 @@ var SAJU = (function(){
     for (var i=0;i<lead.length;i++) lines.push(lead[i].textContent, '');
     var duo = $('sajuCard').querySelectorAll('.cduo div');
     for (var j=0;j<duo.length;j++) lines.push('[' + duo[j].querySelector('b').textContent + '] ' + duo[j].querySelector('p').textContent);
-    lines.push('', '— 사주 · 오행 · 십성 처방 · 이용승 교수 · yslee.pe.kr');
+    lines.push('', '— 사주 · 오행 · 십성 풀이 · 이용승 교수 · yslee.pe.kr');
     return lines.join('\n');
   }
 
   function copySaju(){
     var text = sajuText();
-    var done = function(){ toast('사주 처방을 복사했습니다. 붙여넣어 보세요.'); };
+    var done = function(){ toast('사주 풀이를 복사했습니다. 붙여넣어 보세요.'); };
     var fail = function(){
       try{
         var ta = document.createElement('textarea');
@@ -3576,8 +3578,8 @@ var SAJU = (function(){
         ta.style.position='fixed'; ta.style.top='-1000px';
         document.body.appendChild(ta); ta.select();
         var ok = document.execCommand('copy'); document.body.removeChild(ta);
-        if (ok) done(); else toast('복사가 막혔습니다. 처방을 길게 눌러 선택해 주세요.');
-      }catch(e){ toast('복사가 막혔습니다. 처방을 길게 눌러 선택해 주세요.'); }
+        if (ok) done(); else toast('복사가 막혔습니다. 조언을 길게 눌러 선택해 주세요.');
+      }catch(e){ toast('복사가 막혔습니다. 조언을 길게 눌러 선택해 주세요.'); }
     };
     if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fail); }
     else fail();
@@ -3594,7 +3596,7 @@ var SAJU = (function(){
 <script>
 //<MBTI_UI>
 /* ============================================================
-   MBTI 성향별 처방 — 16유형 × 4기질 × 고민 영역
+   MBTI 성향별 조언 — 16유형 × 4기질 × 고민 영역
    ============================================================ */
 (function(){
   'use strict';
@@ -3899,7 +3901,7 @@ var SAJU = (function(){
       });
     });
     var g = $('mbtiGo');
-    if (g) g.textContent = t + ' 성향별 처방 보기 →';
+    if (g) g.textContent = t + ' 성향별 조언 보기 →';
   }
 
   function init(){
@@ -3976,7 +3978,7 @@ var SAJU = (function(){
   }
 
   function summarizeText(text){
-    if (!text || !text.trim()) return '아직 적지 않으신 고민 — 성향만으로 읽은 처방입니다.';
+    if (!text || !text.trim()) return '아직 적지 않으신 고민 — 성향만으로 읽은 풀이입니다.';
     var s = String(text).replace(/\s+/g,' ').trim();
     var first = s.split(/[.。!?！?\n]/)[0].trim() || s;
     return first.length > 54 ? first.slice(0,52).replace(/[\s,·]+$/,'') + '…' : first;
@@ -4002,7 +4004,7 @@ var SAJU = (function(){
     var el = $('mbtiCard');
     el.innerHTML =
       '<div class="cseal" aria-hidden="true"><span>性</span><span>向</span></div>' +
-      '<p class="chead">MBTI 성향 풀이와 맞춤 처방 · Temperament Prescription</p>' +
+      '<p class="chead">MBTI 성향 풀이와 맞춤 조언 · Temperament Counsel</p>' +
       '<h3>' + esc(cur) + ' ' + esc(t.nick) + ' — 이 성향이 오늘의 고민을 만나는 자리</h3>' +
       '<p class="cmeta">' + esc(todayLabel()) + ' · ' + esc(dom.name) + '</p>' +
       '<div class="mtype"><p class="mt">' + esc(cur) + '</p><span class="mn">' + esc(t.nick) + ' · ' + esc(t.t) + ' 기질</span></div>' +
@@ -4014,16 +4016,16 @@ var SAJU = (function(){
       '<div class="msec"><h4>일 처리 방식</h4><p>' + esc(t.work) + '</p></div>' +
       '<div class="msec"><h4>기능 배치 · ' + esc(t.stack) + '</h4><p>' + esc(t.func) + '</p></div>' +
       '<div class="msec"><h4>힘이 빠질 때 · 스트레스 패턴</h4><p>' + esc(t.stress) + ' ' + esc(t.grip) + '</p></div>' +
-      '<span class="cl" style="margin-top:18px">이 고민에 맞춘 성향 처방 <span>' + esc(dom.name) + '</span></span>' +
+      '<span class="cl" style="margin-top:18px">이 고민에 맞춘 성향 조언 <span>' + esc(dom.name) + '</span></span>' +
       '<div class="msec"><h4>이 성향이 오늘의 고민을 만나는 자리</h4><p>지금 적으신 고민 “' + esc(summary) + '”. ' + esc(link) + '</p></div>' +
       '<div class="msec b1"><h4><span class="n">①</span>이 유형이 빠지기 쉬운 맹점</h4><p>' + esc(blind) + '</p></div>' +
       '<div class="msec b2"><h4><span class="n">②</span>강점을 살리는 돌파구</h4><p>' + esc(turn) + '</p></div>' +
       '<div class="msec b3 act"><h4><span class="n">③</span>지금 당장 해 볼 실천 1가지</h4><p>' + esc(act) + ' ' + esc(flavor) + '</p></div>' +
       '<div class="cacts">' +
-        '<button class="btn primary" type="button" id="mbtiCopyBtn">성향 처방 복사</button>' +
+        '<button class="btn primary" type="button" id="mbtiCopyBtn">성향 조언 복사</button>' +
         '<button class="btn line" type="button" id="mbtiPrintBtn">인쇄 / PDF 저장</button>' +
       '</div>' +
-      '<p class="credit"><span>MBTI 성향별 처방 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
+      '<p class="credit"><span>MBTI 성향별 조언 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
     $('mbtiCopyBtn').addEventListener('click', copyMbti);
     $('mbtiPrintBtn').addEventListener('click', function(){ window.print(); });
     $('mbtiCardWrap').hidden = false;
@@ -4037,7 +4039,7 @@ var SAJU = (function(){
     var link = (DOM_MBTI_LINK[dom.id] || DOM_MBTI_LINK.anxiety)
       .replace(/\{B\}/g, t.blind)
       .replace(/\{S\}/g, t.strength);
-    var lines = ['MBTI 성향 풀이 · 맞춤 처방 · ' + todayLabel(), '',
+    var lines = ['MBTI 성향 풀이 · 맞춤 조언 · ' + todayLabel(), '',
       '[유형] ' + last.type + ' ' + t.nick + ' (' + t.t + ' 기질)',
       '[기능 배치] ' + t.stack,
       '[고민] ' + summarizeText(last.text),
@@ -4051,13 +4053,13 @@ var SAJU = (function(){
       '[① 빠지기 쉬운 맹점] ' + (DOM_BLIND[dom.id] || t.blind), '',
       '[② 강점을 살리는 돌파구] ' + (DOM_TURN[dom.id] || t.strength), '',
       '[③ 지금 당장 해 볼 실천 1가지] ' + act + ' ' + (TYPE_FLAVOR[last.type] || ''), '',
-      '— MBTI 성향별 처방 · 이용승 교수 · yslee.pe.kr'];
+      '— MBTI 성향별 조언 · 이용승 교수 · yslee.pe.kr'];
     return lines.join('\n');
   }
 
   function copyMbti(){
     var text = mbtiText();
-    var done = function(){ toast('성향 처방을 복사했습니다. 붙여넣어 보세요.'); };
+    var done = function(){ toast('성향 조언을 복사했습니다. 붙여넣어 보세요.'); };
     var fail = function(){
       try{
         var ta = document.createElement('textarea');
@@ -4065,8 +4067,8 @@ var SAJU = (function(){
         ta.style.position='fixed'; ta.style.top='-1000px';
         document.body.appendChild(ta); ta.select();
         var ok = document.execCommand('copy'); document.body.removeChild(ta);
-        if (ok) done(); else toast('복사가 막혔습니다. 처방을 길게 눌러 선택해 주세요.');
-      }catch(e){ toast('복사가 막혔습니다. 처방을 길게 눌러 선택해 주세요.'); }
+        if (ok) done(); else toast('복사가 막혔습니다. 조언을 길게 눌러 선택해 주세요.');
+      }catch(e){ toast('복사가 막혔습니다. 조언을 길게 눌러 선택해 주세요.'); }
     };
     if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fail); }
     else fail();
