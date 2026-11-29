@@ -873,7 +873,7 @@ function todayLabel(d){
     cap.className = 'cap';
     cap.textContent = showHits ? '문장에서 읽은 것' : '고른 주제';
     row.appendChild(cap);
-    var tags = showHits ? a.hits.filter(function(k){ return !/하$|되$|져$|쳐$|웠$|퉜$|런$|한$|할$|해$|나$|같$/.test(k); }).slice(0,4) : [dom.short];
+    var tags = showHits ? a.hits.filter(function(k){ return !/하$|되$|져$|쳐$|웠$|퉜$|런$|한$|할$/.test(k); }).slice(0,4) : [dom.short];
     if (showHits && !tags.length) tags = [dom.short];
     tags.forEach(function(k){
       var s = document.createElement('span');
