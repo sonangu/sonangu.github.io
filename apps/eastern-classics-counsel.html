@@ -156,6 +156,19 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .extra .eh span:last-child{letter-spacing:.02em; font-weight:400; color:#8A7B5F}
 .extra .ez{font-family:"Noto Serif KR",serif; font-size:16px; line-height:1.95; letter-spacing:.04em; margin:0 0 6px; color:#3A3527}
 .extra .ek{margin:0; font-size:13px; color:#6B5F45; line-height:1.75}
+/* ---------- 교수님 서재에서 꺼낸 한 마디 · 철학/인문학 ---------- */
+.lib{margin:16px 0 0; background:#FBF9F3; border:1px solid #E6DFD0; border-radius:14px; padding:18px 20px 8px}
+.lib .lh{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:10.5px; letter-spacing:.14em; color:var(--sage); font-weight:600; margin:0 0 12px}
+.lib .lh span:last-child{letter-spacing:.02em; font-weight:400; color:var(--muted)}
+.lib .lcard{padding:0 0 14px; margin:0 0 14px; border-bottom:1px dashed #E4DBCB}
+.lib .lcard:last-child{border-bottom:0; padding-bottom:2px; margin-bottom:0}
+.lib .lbook{font-family:"Noto Serif KR",serif; font-size:14.5px; font-weight:600; color:var(--ink); margin:0; word-break:keep-all}
+.lib .lbook span{font-family:"Noto Sans KR",sans-serif; font-size:11.5px; font-weight:400; color:var(--muted); margin-left:7px; letter-spacing:0}
+.lib .lq{font-family:"Noto Serif KR",serif; font-size:15.5px; line-height:1.95; letter-spacing:.02em; color:#3A3527; margin:9px 0 5px; padding-left:13px; border-left:2px solid #E0D3B8; word-break:keep-all}
+.lib .lsrc{font-size:10.5px; color:#A79E8B; margin:0 0 9px; padding-left:14px}
+.lib .ln{font-size:13.4px; line-height:1.9; color:var(--ink-2); margin:0}
+@media(max-width:560px){ .lib{padding:16px 15px 6px} .lib .lq{font-size:14.8px} .lib .ln{font-size:13px} }
+@media print{ .lib{break-inside:avoid; background:#fff} }
 .relate{margin:22px 0 0; display:flex; flex-wrap:wrap; gap:8px; align-items:center}
 .relate .cap{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-right:2px}
 
@@ -606,6 +619,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
     <p class="notice no-print" id="fallbackNote" hidden></p>
     <div class="cols" id="cols"></div>
     <div class="extra" id="extra" hidden></div>
+    <div class="lib" id="lib" hidden aria-label="교수님 서재에서 꺼낸 한 마디"></div>
     <div class="relate no-print" id="relate" hidden></div>
   </section>
 
@@ -1564,6 +1578,148 @@ function todayLabel(d){
     boredom:  { book:'《채근담》', hz:'熱鬧中著一冷眼，便省許多苦心思；冷落處存一熱心，便得許多真趣味。', ko:'번잡한 속에서도 차가운 눈을 하나 두면 애쓰는 마음이 줄고, 쓸쓸한 자리에서도 따뜻한 마음 하나를 두면 참된 재미가 생긴다고 해요.' }
   };
 
+  /* =====================================================================
+     LIBRARY_WISDOM — 교수님 서재(Drive `철학/인문학`)에서 꺼낸 한 마디
+     ---------------------------------------------------------------------
+     · 9개 고민 영역마다 1~2권. 모든 인용은 실제 책 파일(PDF·EPUB) 본문에서
+       확인해 옮긴 짧은 문장이며, 확인한 문장만 새로 보탤 것.
+     · 새 책을 더하실 때는 해당 영역 배열 끝에 아래 형식으로 한 줄 덩어리를 추가:
+         { book:'책 제목', author:'저자',
+           quote:'본문에서 그대로 옮긴 1~2문장',
+           src:'《책 제목》 저자 · 수록 위치',
+           note:'이 고민에 맞춘 다정한 해설 한 문단(해요체)' }
+     · 화면에는 제목·저자 → 인용 → 출처 → 해설 순으로 나오고, 종합 조언 복사문에도
+       [서재에서 꺼낸 한 마디] 항목으로 함께 실린다.
+     ===================================================================== */
+  var LIBRARY = {
+    relation: [
+      {
+        book:'나목', author:'박완서',
+        quote:'그러나 나는 큰아버지가 별로 나를 염려하고 있지 않음을 잘 안다. 다만 그는 그렇게 해야 한다고 생각했을 뿐이다.',
+        src:'박완서 《나목》',
+        note:'관계에서 상처가 되는 말은 대개 악의에서 오지 않아요. 그 사람이 ‘어른으로서 해야 할 말’이라고 믿는 역할에서 오지요. 그러니 그 말을 하나하나 다 받아 안을 필요는 없어요. 다만 그 말이 어디서 왔는지 알면, 미움 대신 조금은 서글픈 이해가 생겨요. 이해가 꼭 용서일 필요는 없어요. 마음의 거리를 정하는 데는 그것만으로 충분해요.'
+      },
+      {
+        book:'좁은 문', author:'앙드레 지드',
+        quote:'그것도 차츰 스러져갈 거야. 네가 여전히 사랑한다고 우기는 그 알리사는 이미 네 추억 속에만 존재할 뿐이야.',
+        src:'앙드레 지드 《좁은 문》',
+        note:'우리는 상대와 싸우는 것이 아니라, 내가 기억하는 그 사람과 싸울 때가 많아요. 그 사람은 이미 변했는데, 내 안의 옛 모습이 대답을 대신하고 있지요. 서운함이 올라올 때 ‘지금의 그 사람이 한 일인가, 내가 기억하는 그 사람이 한 일인가’를 한 번만 물어보세요. 그 한 번이 대개 싸움의 절반을 줄여 줘요.'
+      }
+    ],
+    anxiety: [
+      {
+        book:'철학의 위안', author:'보에티우스',
+        quote:'인간에게 주어진 행복이라는 것은 완벽할 수도 없고 영원할 수도 없어서 언제나 근심과 염려가 붙어 다니기 때문이다.',
+        src:'보에티우스 《철학의 위안》 제2권 제4장 「참된 행복」',
+        note:'불안은 내 삶이 망가지고 있다는 신호가 아니라, 살아 있는 사람에게 늘 따라붙는 그림자예요. 완벽하게 안심되는 날은 오지 않아요. 대신 ‘지금 이 근심은 어디에 붙어 있는가’를 물어보세요. 붙어 있는 자리를 알면, 걱정 전체가 아니라 그 한 곳만 다루면 돼요.'
+      },
+      {
+        book:'명상록', author:'마르쿠스 아우렐리우스',
+        quote:'모든 과거를 그대로 인정하고, 미래를 섭리에 맡기는 가운데, 오직 현재만을 경건과 정의로써 대한다면, 그 즉시 너의 것이 될 수 있다.',
+        src:'마르쿠스 아우렐리우스 《명상록》 제12권 1장',
+        note:'조급함은 대개 아직 오지 않은 것까지 오늘 안에 끝내려 할 때 와요. 아우렐리우스는 오늘 할 몫을 오늘의 태도로만 하라고 말해요. 지나간 일은 있는 그대로 두고, 올 일은 맡길 곳에 맡기고, 지금 손에 있는 것 하나에만 정직해 보세요. 그렇게 하루를 닫으면, 내일의 조급함은 조금 줄어 있어요.'
+      }
+    ],
+    career: [
+      {
+        book:'싯다르타', author:'헤르만 헤세',
+        quote:'스스로 삶을 살고, 스스로 업보를 짊어지고, 스스로 쓰디쓴 잔을 마시고, 스스로 자기의 길을 찾으려는 것을, 어떤 아버지가, 어떤 스승이 막을 수 있을까요?',
+        src:'헤르만 헤세 《싯다르타》',
+        note:'진로를 정할 때 우리는 ‘누가 나를 말려서 못 갔다’고 이야기하기 쉬워요. 그런데 그 길은 원래 누구도 대신 걸어 줄 수 없는 길이에요. 그래서 남의 허락을 받는 일보다, 내가 그 잔을 마실 각오가 있는지 아는 일이 먼저예요. 아직 확신이 없어도 괜찮아요. 확신은 걷기 전에 생기지 않고, 걷는 동안 생기니까요.'
+      },
+      {
+        book:'행복의 정복', author:'버트런드 러셀',
+        quote:'일을 즐거운 것으로 만들어 주는 데는 두 가지 요소가 있다. 하나는 기술이고 하나는 건설이다.',
+        src:'버트런드 러셀 《행복의 정복》 제5장 「일」',
+        note:'직업을 고르는 기준을 ‘무엇이 될 것인가’에서 ‘무엇을 익히고 무엇을 세울 것인가’로 바꿔 보세요. 기술은 조금씩 늘어나는 재미를 주고, 건설은 남는 것을 만드는 재미를 줘요. 이 두 가지가 있는 일은 지루해도 버틸 만하고, 하나도 없는 일은 화려해도 오래 못 가요.'
+      }
+    ],
+    compare: [
+      {
+        book:'유한계급론', author:'소스타인 베블런',
+        quote:'일반적으로 어떤 계층은 바로 그 위의 계층을 질투하여 경쟁하지만, 자기 아래 계층이나 자기보다 훨씬 앞선 계층과는 거의 비교하지도 않는다.',
+        src:'소스타인 베블런 《유한계급론》',
+        note:'비교는 늘 바로 한 칸 위에서 일어나요. 그래서 비교의 대상은 내가 정한 것이 아니라, 눈에 보이는 가장 가까운 사람이 정해 버려요. 비교가 시작될 때 ‘나는 지금 누구를 재고 있는가’를 물어보세요. 그 사람이 정말 내가 되고 싶은 사람인지, 아니면 그냥 옆에 있는 사람인지.'
+      },
+      {
+        book:'평균의 종말', author:'토드 로즈',
+        quote:'존재하지도 않는 ‘노르마’에 당신 자신을 비교할 필요도 없다.',
+        src:'토드 로즈 《평균의 종말》',
+        note:'노르마는 통계가 만들어 낸 ‘평균적인 사람’이에요. 실제로 그런 사람은 어디에도 없어요. 그러니 평균보다 못하다는 느낌은 내가 부족하다는 증거가 아니라, 자로 삼을 수 없는 자로 나를 재고 있었다는 증거예요. 오늘은 그 자를 잠시 내려놓고, 내가 잘하는 것 하나와 잘 못하는 것 하나를 나란히 적어 보세요.'
+      }
+    ],
+    lead: [
+      {
+        book:'어떻게 민주주의는 무너지는가', author:'레비츠키·지블랫',
+        quote:'기존 정치 지도자가 정치적 책임을 저버릴 때 그 사회는 전제주의로 들어서는 첫걸음을 내딛게 된다.',
+        src:'스티븐 레비츠키·대니얼 지블랫 《어떻게 민주주의는 무너지는가》',
+        note:'리더의 책임은 큰 결정에서만 드러나지 않아요. 지켜야 할 작은 규칙을 ‘이번만’이라며 넘길 때 무너지기 시작하지요. 그래서 리더의 자리는 남을 이끄는 자리가 아니라, 내가 세운 원칙을 나부터 지키는 자리예요. 오늘 편하다는 이유로 넘기고 싶은 규칙 하나가 있다면, 그것이 당신의 리더십을 시험하는 자리예요.'
+      },
+      {
+        book:'햄릿', author:'윌리엄 셰익스피어',
+        quote:'어지러운 세상이야. 오, 이 무슨 저주받은 운명이란 말인가. 하필이면 세상을 바로잡기 위해 태어나다니.',
+        src:'윌리엄 셰익스피어 《햄릿》 1막 5장',
+        note:'책임감이 큰 사람은 세상이 어긋난 것을 보면 자기가 고쳐야 한다고 느껴요. 그 마음은 귀하지만, 혼자 다 짊어지면 움직이지 못해요. 햄릿이 망설인 것도 나약해서가 아니라, 혼자 모든 것을 바로잡으려 했기 때문이에요. 오늘은 ‘내가 고칠 수 있는 것’ 하나만 골라 보세요. 그 하나가 나머지를 움직이는 시작이 돼요.'
+      }
+    ],
+    failure: [
+      {
+        book:'고백록', author:'레프 톨스토이',
+        quote:'내가 글을 쓴 목적은 명성과 돈을 얻기 위한 것이었기 때문에, 나의 글들에서 선한 것들은 감추고 악한 것들을 드러내지 않으면 안 되었고, 나는 실제로 그렇게 했습니다.',
+        src:'레프 톨스토이 《고백록》 제2장',
+        note:'자책이 깊어지는 순간은 대개 내가 나 자신에게 정직해진 순간이에요. 톨스토이는 자기 허영을 숨기지 않고 적어 내려갔고, 그 정직이 그를 다시 세웠어요. 그러니 지금의 후회는 당신이 나빠서가 아니라, 좋아지려는 사람이라서 생긴 감정이에요. 오늘은 나를 벌하는 대신, 그 사실을 한 줄로 적어 두는 것만 해 보세요.'
+      },
+      {
+        book:'인간 실격', author:'다자이 오사무',
+        quote:'인간, 실격. 이제, 난, 완전히, 인간이, 아니게 됐습니다.',
+        src:'다자이 오사무 《인간 실격》',
+        note:'이 문장에는 스스로에게 내린 가장 가혹한 판결이 담겨 있어요. 그런데 자기 판결만큼 믿을 수 없는 것도 없어요. 우리는 실패한 날에만 법관이 되어 자신에게 가장 무거운 벌을 내리니까요. 이 문장을 읽으며 마음이 아팠다면, 당신은 아직 자신을 미워하기만 하는 사람은 아니에요. 그 판결을 오늘 한 번만 보류해 보세요.'
+      }
+    ],
+    speech: [
+      {
+        book:'수사학', author:'아리스토텔레스',
+        quote:'문체의 미덕은 명료성에 있음을 분명히 하자. 연설은 어떤 것을 분명하게 드러내보이는 것인데, 명료하지 않다면 그런 기능을 제대로 할 수 없기 때문이다.',
+        src:'아리스토텔레스 《수사학》 제3권 제2장 「명료성」',
+        note:'말이 어려워지는 이유는 대개 생각이 깊어서가 아니라, 상대를 설득하려는 마음이 앞서서예요. 아리스토텔레스는 좋은 말의 첫째 조건을 멋짐이 아니라 밝음에 두었어요. 오늘 전하려는 말이 있다면, 한 문장으로 줄여 보세요. 그 문장이 상대의 머리에 그려진다면, 이미 절반은 통한 거예요.'
+      },
+      {
+        book:'설득의 심리학', author:'로버트 치알디니',
+        quote:'우리는 자신과 닮은 사람을 좋아하고, 그런 사람의 부탁에는 자신도 모르게 승낙한다.',
+        src:'로버트 치알디니 《설득의 심리학》',
+        note:'사람은 옳은 말보다 나와 닮은 사람의 말을 먼저 받아들여요. 그래서 말이 잘 통하는 사람은 대개 공통점을 먼저 찾아 준 사람이에요. 설득하려 애쓰기 전에, 상대와 내가 같이 걱정하는 것 하나를 찾아 말해 보세요. 같은 편이라는 감각이 생기면, 어려운 부탁도 훨씬 가벼워져요.'
+      }
+    ],
+    study: [
+      {
+        book:'무지한 스승', author:'자크 랑시에르',
+        quote:'생각은 진리로 말해지는 것이 아니라, 진실함으로 표현된다.',
+        src:'자크 랑시에르 《무지한 스승》 제3장',
+        note:'공부가 멈추는 순간은 대개 정답을 모르겠을 때가 아니라, 내 말로는 못 하겠다 싶을 때예요. 랑시에르는 완벽한 이해보다 진실한 표현이 먼저라고 말해요. 오늘 배운 것을 한 문장이라도 내 말로 적어 보세요. 어설퍼도 괜찮아요. 그 어설픈 문장이 다음 이해의 발판이 돼요.'
+      },
+      {
+        book:'쇼펜하우어 수상록', author:'아르투어 쇼펜하우어',
+        quote:'양서라면 누구에게나 통하는 작품이다. 이런 작품만이 진정 우리를 자라게 하고 우리를 계발한다.',
+        src:'아르투어 쇼펜하우어 《쇼펜하우어 수상록》 「독서에 관하여」',
+        note:'요즘은 읽을 것이 넘쳐서, 오히려 무엇을 읽을지가 문제예요. 쇼펜하우어는 새것을 많이 읽는 대신 오래 살아남은 것을 몇 번이고 읽으라고 해요. 꾸준함은 양이 아니라 되풀이에서 와요. 손에 잡히는 고전 한 권을 정해, 하루 두 쪽씩만 다시 읽어 보세요.'
+      }
+    ],
+    boredom: [
+      {
+        book:'게으를 권리', author:'폴 라파르그',
+        quote:'고대의 철학자들은 자유인을 타락시키는 노동을 혐오하라고 가르쳤다. 시인들은 신의 선물인 게으름을 노래했다.',
+        src:'폴 라파르그 《게으를 권리》 제1장',
+        note:'무료함이 견디기 어려운 이유는 쉬고 있어서가 아니라, 쉬면서도 쉬지 못해서예요. 라파르그는 아무것도 하지 않는 시간이야말로 사람을 사람답게 만든다고 말해요. 오늘은 생산적인 일을 하나도 하지 않은 시간을 30분만 만들어 보세요. 그 시간에 죄책감이 올라온다면, 그것이 당신을 몰아온 주인이라는 증거예요.'
+      },
+      {
+        book:'구토', author:'장 폴 사르트르',
+        quote:'혼자 있는 사람은 웃고 싶을 때가 별로 없다.',
+        src:'장 폴 사르트르 《구토》',
+        note:'권태는 할 일이 없어서 오기도 하지만, 웃을 일이 없어서 더 자주 와요. 사르트르의 주인공은 사람들 사이에 있어도 혼자였고, 그래서 세상이 낯설게만 느껴졌어요. 의미는 큰 결심에서 오지 않아요. 오늘 누군가와 함께 웃을 일 하나를 정해 보세요. 그 작은 온도가 낯설던 세상을 다시 내 쪽으로 당겨 와요.'
+      }
+    ]
+  };
+
   /* 9개 고민 영역별 종합 조언 — 여러 전통의 구절과 사상을 한데 엮는다 */
   var COMBINED = {
   "relation": {
@@ -2066,6 +2222,7 @@ function todayLabel(d){
     renderHead(a, dom, !!forcedId);
     renderCols(dom);
     renderExtra(dom);
+    renderLibrary(dom);
     renderRelate(a, dom);
     $('results').hidden = false;
     renderCombined();
@@ -2160,6 +2317,24 @@ function todayLabel(d){
       '<p class="ek">' + escapeHtml(ex.ko) + '</p>';
   }
 
+  /* ---------- 교수님 서재(철학/인문학)에서 꺼낸 한 마디 ---------- */
+  function renderLibrary(dom){
+    var box = $('lib');
+    var items = LIBRARY[dom.id];
+    if (!items || !items.length){ box.hidden = true; box.innerHTML = ''; return; }
+    box.innerHTML =
+      '<p class="lh"><span>교수님 서재에서 꺼낸 한 마디</span><span>철학/인문학 서재 · ' + escapeHtml(dom.name) + '</span></p>' +
+      items.map(function(it){
+        return '<div class="lcard">' +
+          '<p class="lbook">《' + escapeHtml(it.book) + '》<span>' + escapeHtml(it.author) + '</span></p>' +
+          '<p class="lq">' + escapeHtml(it.quote) + '</p>' +
+          '<p class="lsrc">' + escapeHtml(it.src) + ' · 실제 본문에서 옮긴 짧은 인용</p>' +
+          '<p class="ln">' + escapeHtml(it.note) + '</p>' +
+        '</div>';
+      }).join('');
+    box.hidden = false;
+  }
+
   function renderRelate(a, dom){
     var box = $('relate');
     var picks = a.others.filter(function(o){ return o.id !== dom.id; }).slice(0,3);
@@ -2233,6 +2408,14 @@ function todayLabel(d){
     });
     lines.push('', '[통합 조언]');
     c.lead.forEach(function(p){ lines.push(p); });
+    var shelf = LIBRARY[dom.id];
+    if (shelf && shelf.length){
+      lines.push('', '[서재에서 꺼낸 한 마디 · 철학/인문학]');
+      shelf.forEach(function(it){
+        lines.push('· 《' + it.book + '》 ' + it.author + ' — “' + it.quote + '”');
+        lines.push('  (' + it.src + ')');
+      });
+    }
     lines.push('', '[오늘의 성찰 질문]', c.rq, '', '[작은 실천 하나]', c.pr, '');
     if (state.second && state.second.paras){
       lines.push('', '————————————————————', '');
