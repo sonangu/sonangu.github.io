@@ -434,7 +434,23 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
   .tabs,.follow{display:none !important}
   .pane{display:none !important}
   .pane.on{display:block !important}
-  .sxhead,.sxmeta,.wonbox,.ohbox,.sxg,.sxflow,.sxnote,.acts{display:none !important}
+  .sxg,.sxflow,.acts{display:none !important}
+  .wonbox,.ohbox{box-shadow:none; border:1px solid #DDD; padding:8pt 9pt; margin:0 0 8pt}
+  .won .wcol{padding:5pt 4pt 6pt}
+  .won .wcol .hz{font-size:20pt}
+  .won .wcol .ko{font-size:7pt}
+  .won .wcol .tg{font-size:7pt}
+  .won .wcol .wl{font-size:6.6pt; margin-bottom:4pt}
+  .wdon{font-size:7.5pt; margin-top:5pt}
+  .ohbox h3,.sxg h3{font-size:9.5pt}
+  .ohbox .cap{font-size:7.5pt; margin-bottom:6pt}
+  .obar{margin-bottom:3pt}
+  .obar .onm{font-size:8.5pt}
+  .obar .onum{font-size:7pt}
+  .sxhead h2{font-size:12pt}
+  .sxhead .tag,.sxmeta{font-size:8pt}
+  .sxnote{font-size:8pt; padding:5pt 7pt}
+  .sxhead{margin:0 0 6pt}
   .comcard .acts{display:none !important}
   .comcard.second{margin-top:10pt; page-break-before:auto}
   .comcard .msec{margin-bottom:8pt; padding-left:8pt}
@@ -2159,7 +2175,7 @@ function todayLabel(d){
     'speech.extra': { tag:'채근담', line:'남의 작은 허물을 꾸짖지 말고, 옛 잘못을 오래 생각하지 말라', from:'《채근담》', note:'작은 허물을 넘기는 일 자체가 관계를 오래 가게 하는 기술이에요. 말을 아끼는 것보다, 남의 잘못을 오래 기억하지 않는 것이 더 큰 몫을 합니다.' },
     'study.sil': { tag:'실학 · 법가', line:'“때가 되면 하겠다”고 미루면 그때는 끝내 오지 않는다', from:'《목민심서》 율기편 · 절용조', note:'첫걸음은 마음이 준비될 때가 아니라, 준비를 포기할 때 시작돼요. 지금의 십오 분이 그 “때”를 당겨 오는 유일한 방법입니다.' },
     'study.grc': { tag:'그리스 고전', line:'스스로에게 되묻지 않고 사는 삶은 내 것이 되지 않는다', from:'《변론》 38a', note:'되묻는 삶은 답을 미루는 삶이 아니라, 답을 내 것으로 만드는 삶이에요. 남의 답을 빌려 오면 기준도 함께 빌려 오게 됩니다.' },
-    'compare.do': { tag:'도가', line:'남을 이기는 것은 힘, 나를 이기는 것이 강함', from:'《도덕경》 제33장', note:'비교의 상대를 남에게 두면 끝이 없어요. 오늘의 나를 어제의 나와 견주는 것, 그게 끝이 있는 승부입니다.' },
+    'compare.do': { tag:'도가', line:'남을 이기는 것은 힘, 나를 이기는 것이 강함', from:'《도덕경》 제33장', note:'남을 이기는 힘보다 나를 이기는 강함이 오래갑니다. 지금 마음을 다루는 일도 상대를 이기는 일이 아니라, 내 안의 흔들림을 다스리는 일이에요.' },
     'career.bib': { tag:'성경', line:'구하고 찾고 두드리면 열린다', from:'《마태복음》 7장 7절', note:'세 동사는 모두 밖으로 나가는 동작이에요. 첫걸음은 생각이 아니라 문을 두드리는 일에서 시작됩니다.' },
     'failure.ru': { tag:'유가', line:'큰일을 맡기기 전에 먼저 단단하게 단련시킨다', from:'《맹자》 고자 하편 15장', note:'지금의 어려움을 벌이 아니라 단련으로 읽으면, 같은 고생이 다른 의미를 갖습니다. 다만 단련은 혼자 견디는 일이 아니에요.' },
     'anxiety.ru': { tag:'유가', line:'서두르면 오히려 끝에 이르지 못한다', from:'《논어》 자로편 17장', note:'첫걸음을 작게 자르는 것은 게으름이 아니라 순서를 지키는 일이에요. 서두름이 도착을 늦춥니다.' },
