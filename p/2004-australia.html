@@ -193,6 +193,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+
+
 <script>
 (function(){
   var API = 'https://script.google.com/macros/s/AKfycbwlbVkWp7bvusaxoPKDwKhcPy60jMCJdYJckjJzIIs96UgjEZZMu4ZRg68uqQgHNY5O/exec';
@@ -249,6 +251,32 @@
       }
     });
   });
+
+  /* 표지 크게 보기 */
+  (function(){
+    var btn = document.querySelector('[data-lb-src]');
+    var box = document.getElementById('lb');
+    if(!btn || !box) return;
+    var img = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
+    var fig = box.querySelector('.lb-fig'), last = null;
+    btn.addEventListener('click', function(){
+      last = document.activeElement;
+      img.src = btn.getAttribute('data-lb-src');
+      img.alt = btn.getAttribute('data-lb-alt') || '';
+      cap.textContent = btn.getAttribute('data-lb-cap') || '';
+      box.hidden = false;
+      document.body.classList.add('lb-open');
+      try{ fig.focus({ preventScroll:true }); }catch(e){ try{ fig.focus(); }catch(e2){} }
+    });
+    function closeLB(){
+      if(box.hidden) return;
+      box.hidden = true;
+      document.body.classList.remove('lb-open');
+      if(last && last.focus){ try{ last.focus({ preventScroll:true }); }catch(e){ try{ last.focus(); }catch(e2){} } }
+    }
+    box.querySelectorAll('[data-lb-close]').forEach(function(b){ b.addEventListener('click', closeLB); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' || e.key === 'Esc'){ closeLB(); } });
+  })();
 })();
 </script>
 </body>

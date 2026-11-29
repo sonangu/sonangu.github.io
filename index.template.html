@@ -260,6 +260,10 @@ section.curation-band{padding:0 0 10px}
 /* 실물 표지 이미지 — .spine과 같은 자리에 놓이는 세로형 책 표지 */
 .book .book-cover{display:block; width:100%; height:auto; border-radius:3px 6px 6px 3px; background:#fff; box-shadow:0 1px 2px rgba(45,38,28,.10), 0 7px 18px rgba(45,38,28,.16); transition:transform .22s ease, box-shadow .22s ease}
 .book:hover .book-cover{transform:translateY(-2px); box-shadow:0 2px 4px rgba(45,38,28,.12), 0 12px 26px rgba(45,38,28,.20)}
+/* 표지 클릭 → 크게 보기 */
+.cover-btn{display:block; width:100%; padding:0; border:0; background:none; border-radius:4px 7px 7px 4px; cursor:zoom-in; font:inherit; line-height:0}
+.cover-btn:focus-visible{outline:2px solid var(--sage); outline-offset:3px; border-radius:4px 7px 7px 4px}
+.cover-btn .book-cover{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.book .book-cover,.book:hover .book-cover{transition:none; transform:none}}
 .book h3{font-size:17px; margin:0 0 4px}
 .book .sub{font-size:12.5px; color:var(--muted); font-style:italic; margin:0 0 10px}
@@ -316,6 +320,75 @@ footer a:hover{color:var(--sage)}
 .toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%,16px); background:#2E332F; color:#F6F2EA; font-size:13.5px; padding:12px 18px; border-radius:999px; box-shadow:0 10px 30px rgba(0,0,0,.18); opacity:0; pointer-events:none; transition:.22s ease; z-index:100; max-width:min(92vw,560px); text-align:center}
 .toast.on{opacity:1; transform:translate(-50%,0)}
 
+/* 이메일 보내기 모달 */
+body.mail-open{overflow:hidden}
+.mml{position:fixed; inset:0; z-index:130; display:flex; align-items:center; justify-content:center; padding:20px; overscroll-behavior:contain}
+.mml[hidden]{display:none}
+.mml-veil{position:absolute; inset:0; background:rgba(30,32,30,.44); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+.mml-card{position:relative; width:min(600px,100%); max-height:calc(100vh - 40px); overflow:auto; overscroll-behavior:contain; background:linear-gradient(180deg,#FFFFFF 0%,#FEFCF9 100%); border:1px solid var(--line); border-radius:22px; box-shadow:0 30px 70px rgba(34,32,28,.3); padding:26px 28px 20px}
+.mml-card:focus{outline:none}
+.mml-x{position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%; border:1px solid transparent; background:transparent; color:var(--muted); font-size:21px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0}
+.mml-x:hover,.mml-x:focus-visible{background:var(--sage-soft); color:var(--sage); outline:none}
+.mml-eyebrow{margin:0 0 4px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--sage-2); font-weight:600}
+.mml-title{margin:0 0 6px; font-family:"Noto Serif KR","Noto Serif SC",Georgia,serif; font-size:22px; letter-spacing:-.005em; padding-right:34px}
+.mml-sub{margin:0 0 15px; font-size:13px; color:var(--muted); line-height:1.7}
+.mml-to{margin:0 0 13px; padding:12px 14px 13px; background:var(--sage-soft); border:1px solid #DDE6DD; border-radius:14px}
+.mml-to-lb{display:block; font-size:11px; letter-spacing:.08em; color:#5C6E62; margin-bottom:8px}
+.mml-choices{display:flex; flex-wrap:wrap; gap:8px}
+.mml-choice{position:relative; display:inline-flex; align-items:baseline; gap:6px; padding:7px 13px; border-radius:999px; background:#fff; border:1px solid #D8E1D9; font-size:12.5px; color:var(--ink-2); cursor:pointer; transition:background .15s ease,border-color .15s ease,color .15s ease}
+.mml-choice input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none}
+.mml-choice em{font-style:normal; font-size:10.5px; color:var(--muted)}
+.mml-choice.is-on{border-color:var(--sage); background:var(--sage); color:#fff}
+.mml-choice.is-on em{color:rgba(255,255,255,.8)}
+.mml-choice:focus-within{box-shadow:0 0 0 3px rgba(124,148,132,.2)}
+.mml-form{display:grid; gap:12px}
+.mml-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.mml-field{display:grid; gap:5px}
+.mml-field>span{font-size:12px; color:var(--ink-2)}
+.mml-field input,.mml-field textarea{width:100%; font:inherit; font-size:14px; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; line-height:1.6}
+.mml-field textarea{resize:vertical; min-height:130px}
+.mml-field input:focus,.mml-field textarea:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 3px rgba(124,148,132,.16)}
+.mml-field input::placeholder,.mml-field textarea::placeholder{color:#ADA79E}
+.mml-honey{position:absolute !important; left:-9999px !important; width:1px !important; height:1px !important; opacity:0 !important; pointer-events:none !important}
+.mml-err{margin:0; font-size:12.5px; line-height:1.6; color:#9C3F1D; background:var(--terra-soft); border:1px solid #EBD7CA; border-radius:10px; padding:8px 12px}
+.mml-actions{display:flex; align-items:center; gap:10px; margin-top:2px}
+.mml-actions .btn{padding:10px 22px; font-size:13.5px}
+.mml-actions .btn[disabled]{opacity:.62; cursor:progress}
+.mml-sent{display:grid; justify-items:center; gap:6px; padding:26px 4px 8px; text-align:center}
+.mml-sent .tick{width:46px; height:46px; margin:0 0 4px; border-radius:50%; background:var(--sage-soft); color:var(--sage); display:flex; align-items:center; justify-content:center; font-size:22px}
+.mml-sent p{margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.7}
+.mml-sent .btn{margin-top:12px}
+.mml-foot{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:14px 0 0; padding-top:12px; border-top:1px solid var(--line-soft); font-size:12px; color:var(--muted)}
+.mml-foot a,.mml-foot button{font:inherit; font-size:12px; color:var(--sage); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px}
+.mml-foot .sep{color:#D7D0C4}
+.mml-fine{margin:8px 0 0; font-size:11.5px; color:#9C978E; line-height:1.65}
+
+/* 표지 크게 보기(라이트박스) */
+body.lb-open{overflow:hidden}
+.lbb{position:fixed; inset:0; z-index:140; display:flex; align-items:center; justify-content:center; padding:56px 20px 24px}
+.lbb[hidden]{display:none}
+.lbb-veil{position:absolute; inset:0; background:rgba(22,24,22,.86); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); cursor:zoom-out}
+.lbb-fig{position:relative; margin:0; display:flex; flex-direction:column; align-items:center; gap:16px; max-width:min(92vw,760px); max-height:100%}
+.lbb-fig:focus{outline:none}
+.lbb-img{display:block; max-width:100%; max-height:calc(100vh - 180px); width:auto; height:auto; border-radius:4px 10px 10px 4px; background:#fff; box-shadow:0 26px 70px rgba(0,0,0,.5)}
+.lbb-cap{margin:0; text-align:center; color:#fff; max-width:min(90vw,620px)}
+.lbb-cap h2{font-size:17px; line-height:1.5; margin:0 0 5px; color:#fff; font-weight:600; word-break:keep-all}
+.lbb-cap p{margin:0; font-size:12.5px; line-height:1.65; color:rgba(246,242,234,.76); word-break:keep-all}
+.lbb-x{position:fixed; top:14px; right:14px; width:42px; height:42px; border-radius:50%; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); color:#fff; font-size:22px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0}
+.lbb-x:hover,.lbb-x:focus-visible{background:rgba(255,255,255,.24); outline:none}
+@media (max-width:560px){
+  .lbb{padding:58px 12px 16px}
+  .lbb-img{max-height:calc(100vh - 190px)}
+  .lbb-cap h2{font-size:15px}
+}
+@media (max-width:560px){
+  .mml{padding:10px}
+  .mml-card{padding:22px 18px 16px; border-radius:18px; max-height:calc(100vh - 20px)}
+  .mml-row{grid-template-columns:1fr}
+  .mml-title{font-size:20px}
+  .mml-actions .btn{flex:1; justify-content:center}
+}
+
 @media (max-width:900px){
   .hero{padding:44px 0 8px}
   .hero .grid,.contact-wrap{grid-template-columns:1fr; gap:34px}
@@ -353,7 +426,7 @@ footer a:hover{color:var(--sage)}
   .ql-viewport.is-flowing .ql-track{animation:none !important; width:auto}
 }
 @media print{
-  .topbar,.langnote,.toolbar,.toast,.actions{display:none !important}
+  .topbar,.langnote,.toolbar,.toast,.actions,.mml{display:none !important}
   body{background:#fff}
   .pub{break-inside:avoid}
 }
@@ -748,6 +821,67 @@ footer a:hover{color:var(--sage)}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- 이메일 보내기 모달 (mailto 링크를 가로채 연다) -->
+<div class="mml" id="mailModal" hidden>
+  <div class="mml-veil" data-mail-close></div>
+  <div class="mml-card" role="dialog" aria-modal="true" aria-labelledby="mmlTitle" tabindex="-1">
+    <button type="button" class="mml-x" data-mail-close aria-label="닫기" data-i18n-aria="mail.close">×</button>
+    <p class="mml-eyebrow" data-i18n="mail.eyebrow">이메일 보내기</p>
+    <h2 class="mml-title" id="mmlTitle" data-i18n="mail.title">메일 보내기</h2>
+    <p class="mml-sub" data-i18n="mail.sub">이 창에서 바로 작성해 보내실 수 있습니다. 회신 받으실 이메일을 남겨 주세요.</p>
+
+    <div class="mml-to">
+      <span class="mml-to-lb" data-i18n="mail.to">받는 사람</span>
+      <div class="mml-choices" id="mmlTo" role="radiogroup" aria-label="받는 사람" data-i18n-aria="mail.to">
+        <label class="mml-choice" data-target="office"><input type="radio" name="mmlTo" value="office" checked><b>leeyongseung@daegu.ac.kr</b><em data-i18n="mail.toOffice">대학</em></label>
+        <label class="mml-choice" data-target="personal"><input type="radio" name="mmlTo" value="personal"><b>yiyongseung@gmail.com</b><em data-i18n="mail.toPersonal">개인</em></label>
+      </div>
+    </div>
+
+    <form class="mml-form" id="mailForm" novalidate>
+      <div class="mml-row">
+        <label class="mml-field"><span data-i18n="mail.name">보내는 분 성함</span><input type="text" name="name" autocomplete="name" maxlength="80" placeholder="홍길동" data-i18n-placeholder="mail.namePh"></label>
+        <label class="mml-field"><span data-i18n="mail.email">회신받을 이메일</span><input type="email" name="email" autocomplete="email" maxlength="120" placeholder="you@example.com" data-i18n-placeholder="mail.emailPh"></label>
+      </div>
+      <label class="mml-field"><span data-i18n="mail.subject">제목</span><input type="text" name="_subject" maxlength="140" placeholder="예: 강연 문의" data-i18n-placeholder="mail.subjectPh"></label>
+      <label class="mml-field"><span data-i18n="mail.message">내용</span><textarea name="message" rows="6" maxlength="4000" placeholder="문의하실 내용을 적어 주세요." data-i18n-placeholder="mail.messagePh"></textarea></label>
+      <input class="mml-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="mml-err" id="mailErr" role="alert" hidden></p>
+      <div class="mml-actions">
+        <button type="submit" class="btn btn-primary" id="mailSend" data-i18n="mail.send">보내기</button>
+        <button type="button" class="btn btn-ghost" data-mail-close data-i18n="mail.cancel">취소</button>
+      </div>
+    </form>
+
+    <div class="mml-sent" id="mailSent" hidden>
+      <div class="tick" aria-hidden="true">✓</div>
+      <p><b data-i18n="mail.okTitle">메일을 보냈습니다.</b></p>
+      <p data-i18n="mail.okBody">확인 후 회신드리겠습니다. 감사합니다.</p>
+      <button type="button" class="btn btn-ghost" data-mail-close data-i18n="mail.okClose">닫기</button>
+    </div>
+
+    <p class="mml-foot">
+      <a id="mailMailto" href="mailto:leeyongseung@daegu.ac.kr" data-i18n="mail.useApp">기본 메일 앱으로 열기</a>
+      <span class="sep">·</span>
+      <button type="button" id="mailCopy" data-i18n="mail.copy">주소 복사</button>
+    </p>
+    <p class="mml-fine" data-i18n="mail.fine">보내신 내용은 교수님의 메일함으로만 전달되며, 홈페이지에는 저장되지 않습니다.</p>
+  </div>
+</div>
+
+<!-- 책 표지 크게 보기 -->
+<div class="lbb" id="lightbox" hidden>
+  <div class="lbb-veil" data-lb-close></div>
+  <figure class="lbb-fig" role="dialog" aria-modal="true" aria-labelledby="lbTitle" tabindex="-1">
+    <button type="button" class="lbb-x" data-lb-close aria-label="닫기" data-i18n-aria="lb.close">×</button>
+    <img class="lbb-img" id="lbImg" alt="" decoding="async">
+    <figcaption class="lbb-cap">
+      <h2 id="lbTitle"></h2>
+      <p id="lbMeta"></p>
+    </figcaption>
+  </figure>
+</div>
+
 <script id="pub-data" type="application/json">__DATA__</script>
 <script>
 (function(){
@@ -796,10 +930,21 @@ footer a:hover{color:var(--sage)}
       'dec.all':'전체','dec.2020':'2020년대','dec.2010':'2010년대','dec.2000':'2000년대',
       'count':'총 <b>{n}</b>건 표시','countAll':'논문 <b>{p}</b>편 · 저서·교재 <b>{b}</b>종',
       'teach.eyebrow':'강의','teach.h2':'강의','teach.sub':'대구대학교 자유전공학부를 비롯해 다문화·이주와 다문화교육, 이민법제, 정의론과 정치사상(《정의란 무엇인가》, 《권력·의무·자유》), 과학기술과 사회, 아시아의 사회와 역사를 주제로 강의합니다.',
-      'books.eyebrow':'저서','books.h2':'저서 · 교재','books.sub':'공저와 교재를 포함한 집필 목록입니다.','books.coverAlt':' 표지',
+      'books.eyebrow':'저서','books.h2':'저서 · 교재','books.sub':'공저와 교재를 포함한 집필 목록입니다.','books.coverAlt':' 표지','books.zoom':'표지 크게 보기','lb.close':'팝업 닫기',
       'contact.eyebrow':'연락처','contact.h2':'Contact','contact.sub':'연구 협력, 발표·토론, 특강 요청, 학술·교육 상담은 아래로 연락 주시기 바랍니다.',
       'contact.affil':'소속','contact.affilV':'대구대학교 자유전공학부','contact.addr':'주소','contact.addrV':'경북 경산시 진량읍 대구대로 201, 인문대 3207',
       'contact.mail':'이메일','contact.mail2':'개인 메일','contact.tel':'전화','contact.hours':'오피스 아워','contact.hoursV':'사전 협의',
+      'mail.eyebrow':'이메일 보내기','mail.title':'메일 보내기','mail.sub':'이 창에서 바로 작성해 보내실 수 있습니다. 회신받으실 이메일을 남겨 주세요.',
+      'mail.to':'받는 사람','mail.toOffice':'대학','mail.toPersonal':'개인',
+      'mail.name':'보내는 분 성함','mail.namePh':'성함','mail.email':'회신받으실 이메일','mail.emailPh':'you@example.com',
+      'mail.subject':'제목','mail.subjectPh':'예: 강연 문의','mail.subjectDefault':'홈페이지 문의',
+      'mail.message':'내용','mail.messagePh':'문의하실 내용을 적어 주세요.',
+      'mail.send':'보내기','mail.sending':'보내는 중…','mail.cancel':'취소','mail.close':'닫기',
+      'mail.okTitle':'메일을 보냈습니다.','mail.okBody':'확인 후 회신드리겠습니다. 감사합니다.','mail.okClose':'닫기',
+      'mail.errName':'보내는 분 성함을 적어 주세요.','mail.errEmail':'회신받으실 이메일 주소를 정확히 적어 주세요.','mail.errMessage':'보내실 내용을 적어 주세요.',
+      'mail.errSend':'지금은 바로 보내지 못했습니다. 아래 「기본 메일 앱으로 열기」로 보내 주시면 전달됩니다.',
+      'mail.useApp':'기본 메일 앱으로 열기','mail.copy':'주소 복사','mail.copied':'주소를 복사했습니다.','mail.copyFail':'복사하지 못했습니다. 주소를 직접 선택해 주세요.',
+      'mail.fine':'보내신 내용은 교수님의 메일함으로만 전달되며, 홈페이지에는 저장되지 않습니다.',
       'ql.title':'바로가기','ql.sub':'자주 찾는 기관과 자료실로 바로 이동합니다.','ql.label':'바로가기 링크',
       'foot.copy':'© 2026 이용승 · 대구대학교 자유전공학부','foot.src':'서지 정보: KCI · DBpia, 교수님 제공 목록','foot.top':'맨 위로',
       'abs':'초록','absEn':'Abstract','absEnNote':'Abstract (EN)','absKoNote':'초록','link.kci':'KCI 원문','link.doi':'DOI','link.dbpia':'DBpia','link.pub':'출판사 정보','pdf.soon':'PDF 준비 중','pdf.ko':'원문 PDF','pdf.koTrans':'한국어판 PDF','pdf.en':'영문판 PDF','pdf.enOrig':'영문 원문 PDF','pdf.zh':'중문판 PDF','slide.btn':'','slide.tip':'발표자료 PDF 열기',
@@ -843,10 +988,21 @@ footer a:hover{color:var(--sage)}
       'dec.all':'All','dec.2020':'2020s','dec.2010':'2010s','dec.2000':'2000s',
       'count':'Showing <b>{n}</b> items','countAll':'<b>{p}</b> articles · <b>{b}</b> books and textbooks',
       'teach.eyebrow':'Teaching','teach.h2':'Teaching','teach.sub':'Courses, mainly at the Faculty of Liberal Studies, Daegu University, on migration and multicultural society, multicultural education, immigration law, justice and political thought (What Is Justice; Power, Obligation and Freedom), science, technology and society, and the societies and histories of Asia.',
-      'books.eyebrow':'Books','books.h2':'Books & Textbooks','books.sub':'Authored and co-authored volumes and textbooks.','books.coverAlt':' — cover',
+      'books.eyebrow':'Books','books.h2':'Books & Textbooks','books.sub':'Authored and co-authored volumes and textbooks.','books.coverAlt':' — cover','books.zoom':'— enlarge cover','lb.close':'Close',
       'contact.eyebrow':'Contact','contact.h2':'Contact','contact.sub':'For research collaboration, talks and seminars, lectures or academic advising, please get in touch.',
       'contact.affil':'Affiliation','contact.affilV':'College of Liberal Arts, Daegu University','contact.addr':'Address','contact.addrV':'201 Daegudae-ro, Jillyang-eup, Gyeongsan, Gyeongbuk, Korea (Humanities Bldg. 3207)',
       'contact.mail':'Email','contact.mail2':'Personal email','contact.tel':'Phone','contact.hours':'Office hours','contact.hoursV':'By appointment',
+      'mail.eyebrow':'Send an email','mail.title':'Write to me','mail.sub':'You can write and send your message right here, without leaving the page. Please leave an address for the reply.',
+      'mail.to':'To','mail.toOffice':'University','mail.toPersonal':'Personal',
+      'mail.name':'Your name','mail.namePh':'Your name','mail.email':'Your email for the reply','mail.emailPh':'you@example.com',
+      'mail.subject':'Subject','mail.subjectPh':'e.g. Invitation to a lecture','mail.subjectDefault':'Website enquiry',
+      'mail.message':'Message','mail.messagePh':'Write your message here.',
+      'mail.send':'Send','mail.sending':'Sending…','mail.cancel':'Cancel','mail.close':'Close',
+      'mail.okTitle':'Your message has been sent.','mail.okBody':'I will read it and reply. Thank you.','mail.okClose':'Close',
+      'mail.errName':'Please enter your name.','mail.errEmail':'Please enter a valid email address for the reply.','mail.errMessage':'Please write your message.',
+      'mail.errSend':'It could not be sent just now. Please use “Open in your mail app” below and it will go through.',
+      'mail.useApp':'Open in your mail app','mail.copy':'Copy address','mail.copied':'Address copied.','mail.copyFail':'Could not copy it. Please select the address and copy it yourself.',
+      'mail.fine':'Your message goes only to the professor’s mailbox and is not stored on this website.',
       'ql.title':'Quick Links','ql.sub':'Direct links to the institutions and archives I keep coming back to.','ql.label':'Quick links',
       'foot.copy':'© 2026 Yongseung Lee · Daegu University','foot.src':'Bibliographic data: KCI · DBpia, and the author’s own list','foot.top':'Back to top',
       'abs':'Abstract','absEn':'Abstract','absEnNote':'Abstract','absKoNote':'Abstract (Korean original)','link.kci':'KCI record','link.doi':'DOI','link.dbpia':'DBpia','link.pub':'Publisher','pdf.soon':'PDF forthcoming','pdf.ko':'Original PDF','pdf.koTrans':'Korean edition','pdf.en':'English edition','pdf.enOrig':'Original English PDF','pdf.zh':'Chinese edition','slide.btn':'Slides','slide.tip':'Open slides PDF',
@@ -890,10 +1046,21 @@ footer a:hover{color:var(--sage)}
       'dec.all':'全部','dec.2020':'2020年代','dec.2010':'2010年代','dec.2000':'2000年代',
       'count':'共显示 <b>{n}</b> 项','countAll':'论文 <b>{p}</b> 篇 · 著作·教材 <b>{b}</b> 种',
       'teach.eyebrow':'课程','teach.h2':'课程','teach.sub':'以大邱大学自由专攻学部为主，讲授多文化与移民、多文化教育、移民法制、正义论与政治思想（《何谓正义》《权力·义务·自由》）、科学技术与社会、亚洲的社会与历史等主题。',
-      'books.eyebrow':'著作','books.h2':'著作 · 教材','books.sub':'包括合著与教材的著述目录。','books.coverAlt':' 封面',
+      'books.eyebrow':'著作','books.h2':'著作 · 教材','books.sub':'包括合著与教材的著述目录。','books.coverAlt':' 封面','books.zoom':'放大封面','lb.close':'关闭封面大图',
       'contact.eyebrow':'联系方式','contact.h2':'联系方式','contact.sub':'如需研究合作、发表与讨论、讲座邀请或学术咨询，欢迎联系。',
       'contact.affil':'所属','contact.affilV':'大邱大学 自由专攻学部','contact.addr':'地址','contact.addrV':'庆尚北道庆山市珍良邑大邱大路201 人文馆 3207',
       'contact.mail':'电子邮箱','contact.mail2':'个人邮箱','contact.tel':'电话','contact.hours':'办公时间','contact.hoursV':'需预约',
+      'mail.eyebrow':'发送邮件','mail.title':'写邮件','mail.sub':'可以在本窗口直接撰写并发送，无需离开页面。请留下接收回信的邮箱。',
+      'mail.to':'收件人','mail.toOffice':'大学','mail.toPersonal':'个人',
+      'mail.name':'您的姓名','mail.namePh':'姓名','mail.email':'接收回信的邮箱','mail.emailPh':'you@example.com',
+      'mail.subject':'标题','mail.subjectPh':'例：讲座邀请','mail.subjectDefault':'网站咨询',
+      'mail.message':'内容','mail.messagePh':'请写下您想咨询的内容。',
+      'mail.send':'发送','mail.sending':'发送中…','mail.cancel':'取消','mail.close':'关闭',
+      'mail.okTitle':'邮件已发送。','mail.okBody':'我会查看后回信。谢谢。','mail.okClose':'关闭',
+      'mail.errName':'请填写您的姓名。','mail.errEmail':'请填写准确的回信邮箱地址。','mail.errMessage':'请填写邮件内容。',
+      'mail.errSend':'目前未能直接发送。请用下方的「在邮件应用中打开」发送，即可送达。',
+      'mail.useApp':'在邮件应用中打开','mail.copy':'复制地址','mail.copied':'已复制地址。','mail.copyFail':'复制失败，请手动选择地址复制。',
+      'mail.fine':'您发送的内容只会传送到教授的邮箱，不会保存在网站上。',
       'ql.title':'常用链接','ql.sub':'常去的机构与资料库，点击即可前往。','ql.label':'常用链接',
       'foot.copy':'© 2026 李容承 · 大邱大学 自由专攻学部','foot.src':'书目信息：KCI · DBpia 及作者提供目录','foot.top':'回到顶部',
       'abs':'摘要','absEn':'Abstract','absEnNote':'Abstract (EN)','absKoNote':'摘要（韩语原文）','link.kci':'KCI 原文','link.doi':'DOI','link.dbpia':'DBpia','link.pub':'出版社信息','pdf.soon':'PDF 准备中','pdf.ko':'韩语原文 PDF','pdf.koTrans':'韩文译本','pdf.en':'英文译本','pdf.enOrig':'英语原文 PDF','pdf.zh':'中文译本','slide.btn':'幻灯片','slide.tip':'打开幻灯片 PDF',
@@ -1154,7 +1321,7 @@ footer a:hover{color:var(--sage)}
       var title = titleOf(p);
       var spine = esc(title.length > 22 ? title.slice(0,20) + '…' : title);
       var art = p.cover
-        ? '<img class="book-cover" src="' + esc(p.cover) + '" alt="' + esc(title) + esc(t('books.coverAlt')) + '" loading="lazy" decoding="async" width="240" height="340">'
+        ? '<button type="button" class="cover-btn" data-lb="' + esc(p.id) + '" aria-label="' + esc(title + ' ' + t('books.zoom')) + '"><img class="book-cover" src="' + esc(p.cover) + '" alt="' + esc(title) + esc(t('books.coverAlt')) + '" loading="lazy" decoding="async" width="240" height="340"></button>'
         : '<div class="spine" aria-hidden="true"><span>' + spine + '</span></div>';
       return '<li class="book">'
         + art
@@ -1321,6 +1488,259 @@ footer a:hover{color:var(--sage)}
     toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 3200);
   }
 
+  /* ---------- 이메일 보내기 모달 ---------- */
+  var MAIL_TARGETS = { office: 'leeyongseung@daegu.ac.kr', personal: 'yiyongseung@gmail.com' };
+  var MAIL_ENDPOINT = 'https://formsubmit.co/ajax/';
+  var mailState = { open:false, target:'office', phase:'idle', err:'', lastFocus:null, abort:null, timer:null, openedAt:0 };
+  var mailUI = {};
+
+  function mailUIInit(){
+    if(mailUI.root) return mailUI;
+    var root = document.getElementById('mailModal');
+    if(!root) return null;
+    mailUI.root = root;
+    mailUI.card = root.querySelector('.mml-card');
+    mailUI.form = document.getElementById('mailForm');
+    mailUI.sent = document.getElementById('mailSent');
+    mailUI.send = document.getElementById('mailSend');
+    mailUI.err = document.getElementById('mailErr');
+    mailUI.mailto = document.getElementById('mailMailto');
+    mailUI.copy = document.getElementById('mailCopy');
+    mailUI.f = {
+      name: mailUI.form.elements['name'],
+      email: mailUI.form.elements['email'],
+      subject: mailUI.form.elements['_subject'],
+      message: mailUI.form.elements['message'],
+      honey: mailUI.form.elements['_honey']
+    };
+    mailUI.choices = [].slice.call(root.querySelectorAll('.mml-choice'));
+    return mailUI;
+  }
+  function mailAddr(){ return MAIL_TARGETS[mailState.target] || MAIL_TARGETS.office; }
+
+  function mailRender(){
+    var u = mailUIInit(); if(!u) return;
+    var sending = mailState.phase === 'sending';
+    var sent = mailState.phase === 'sent';
+    u.form.hidden = sent;
+    u.sent.hidden = !sent;
+    u.send.disabled = sending;
+    u.send.textContent = sending ? t('mail.sending') : t('mail.send');
+    if(mailState.err){ u.err.textContent = t(mailState.err); u.err.hidden = false; }
+    else { u.err.hidden = true; u.err.textContent = ''; }
+    u.choices.forEach(function(c){ c.classList.toggle('is-on', c.getAttribute('data-target') === mailState.target); });
+    [].forEach.call(u.form.querySelectorAll('input[name="mmlTo"]'), function(r){ r.checked = (r.value === mailState.target); });
+    if(u.mailto) u.mailto.setAttribute('href', 'mailto:' + mailAddr());
+  }
+
+  function mailOpen(key){
+    var u = mailUIInit(); if(!u) return;
+    mailState.lastFocus = document.activeElement;
+    if(mailState.phase === 'sent'){
+      u.form.reset();
+    }
+    mailState.target = MAIL_TARGETS[key] ? key : 'office';
+    mailState.phase = 'idle';
+    mailState.err = '';
+    mailState.openedAt = Date.now();
+    u.root.hidden = false;
+    document.body.classList.add('mail-open');
+    mailState.open = true;
+    mailRender();
+    window.setTimeout(function(){
+      try{ u.f.name.focus({ preventScroll:true }); }catch(e){ try{ u.f.name.focus(); }catch(e2){} }
+    }, 30);
+  }
+
+  function mailClose(){
+    var u = mailUIInit(); if(!u || !mailState.open) return;
+    mailState.open = false;
+    u.root.hidden = true;
+    document.body.classList.remove('mail-open');
+    if(mailState.timer){ window.clearTimeout(mailState.timer); mailState.timer = null; }
+    if(mailState.abort){ try{ mailState.abort.abort(); }catch(e){} mailState.abort = null; }
+    if(mailState.phase === 'sending'){ mailState.phase = 'idle'; }
+    var lf = mailState.lastFocus;
+    if(lf && lf.focus){ try{ lf.focus({ preventScroll:true }); }catch(e){ try{ lf.focus(); }catch(e2){} } }
+  }
+
+  function mailValidate(){
+    var u = mailUIInit(); var f = u.f;
+    var name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
+    if(!name){ mailState.err = 'mail.errName'; try{ f.name.focus(); }catch(e){} return null; }
+    if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ mailState.err = 'mail.errEmail'; try{ f.email.focus(); }catch(e){} return null; }
+    if(!msg){ mailState.err = 'mail.errMessage'; try{ f.message.focus(); }catch(e){} return null; }
+    mailState.err = '';
+    return { name:name, email:email, subject:f.subject.value.trim(), message:msg };
+  }
+
+  function mailSyncMailto(){
+    var u = mailUIInit(); if(!u) return;
+    var subj = u.f.subject.value.trim() || t('mail.subjectDefault');
+    var body = u.f.message.value;
+    var sign = [u.f.name.value.trim(), u.f.email.value.trim()].filter(Boolean).join(' · ');
+    if(sign) body = (body ? body + '\n\n' : '') + '— ' + sign;
+    var href = 'mailto:' + mailAddr() + '?subject=' + encodeURIComponent(subj + ' · yslee.pe.kr');
+    if(body) href += '&body=' + encodeURIComponent(body);
+    u.mailto.setAttribute('href', href);
+  }
+
+  function mailDone(ok){
+    if(mailState.timer){ window.clearTimeout(mailState.timer); mailState.timer = null; }
+    mailState.abort = null;
+    mailState.phase = ok ? 'sent' : 'error';
+    mailState.err = ok ? '' : 'mail.errSend';
+    mailRender();
+    if(ok && mailUI.sent){
+      var b = mailUI.sent.querySelector('.btn');
+      if(b){ try{ b.focus({ preventScroll:true }); }catch(e){ try{ b.focus(); }catch(e2){} } }
+    }
+  }
+
+  function mailSubmit(ev){
+    if(ev) ev.preventDefault();
+    var u = mailUIInit(); if(!u || mailState.phase === 'sending') return;
+    var v = mailValidate();
+    mailRender();
+    if(!v) return;
+    if(u.f.honey.value){ mailDone(true); return; }  /* 봇이면 조용히 넘긴다 */
+    mailState.phase = 'sending'; mailState.err = ''; mailRender();
+    var body = new URLSearchParams();
+    body.set('name', v.name);
+    body.set('email', v.email);
+    body.set('_replyto', v.email);
+    body.set('_subject', (v.subject || t('mail.subjectDefault')) + ' · yslee.pe.kr');
+    body.set('message', v.message);
+    body.set('_template', 'table');
+    body.set('_captcha', 'false');
+    body.set('_honey', '');
+    var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+    mailState.abort = ctrl;
+    mailState.timer = window.setTimeout(function(){ try{ if(ctrl) ctrl.abort(); }catch(e){} }, 25000);
+    fetch(MAIL_ENDPOINT + encodeURIComponent(mailAddr()), {
+      method: 'POST',
+      mode: 'cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'Accept': 'application/json' },
+      body: body.toString(),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      return res.text().then(function(txt){
+        var data = {};
+        try{ data = JSON.parse(txt); }catch(e){ data = {}; }
+        return { ok: res.ok, status: res.status, data: data };
+      });
+    }).then(function(r){
+      var success = r.data && (r.data.success === true || r.data.success === 'true');
+      if(!success && window.console){ console.warn('[mail] formsubmit', r.status, r.data); }
+      mailDone(Boolean(r.ok && success));
+    }).catch(function(err){
+      if(window.console){ console.warn('[mail] formsubmit failed', err && err.name ? err.name : err); }
+      mailDone(false);
+    });
+  }
+
+  function mailCopyAddr(){
+    var addr = mailAddr();
+    var ok = function(){ toast(t('mail.copied')); };
+    var bad = function(){ toast(t('mail.copyFail')); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(addr).then(ok, function(){ if(legacyCopy(addr)){ ok(); } else { bad(); } });
+      return;
+    }
+    if(legacyCopy(addr)){ ok(); } else { bad(); }
+  }
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var done = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return done;
+    }catch(e){ return false; }
+  }
+
+  (function mailWire(){
+    var u = mailUIInit(); if(!u) return;
+    u.form.addEventListener('submit', mailSubmit);
+    [].forEach.call(u.root.querySelectorAll('[data-mail-close]'), function(b){
+      b.addEventListener('click', function(ev){ ev.preventDefault(); mailClose(); });
+    });
+    u.choices.forEach(function(c){
+      var r = c.querySelector('input[type="radio"]');
+      if(r){ r.addEventListener('change', function(){ mailState.target = c.getAttribute('data-target'); mailRender(); }); }
+    });
+    u.copy.addEventListener('click', mailCopyAddr);
+    u.mailto.addEventListener('click', function(){ mailSyncMailto(); });
+    document.addEventListener('keydown', function(ev){
+      if(!mailState.open) return;
+      if(ev.key === 'Escape' || ev.key === 'Esc'){ ev.preventDefault(); mailClose(); return; }
+      if(ev.key !== 'Tab') return;
+      var items = u.card.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled])');
+      var list = [].filter.call(items, function(el){ return el.offsetParent !== null; });
+      if(!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if(ev.shiftKey && (document.activeElement === first || document.activeElement === u.card)){ ev.preventDefault(); last.focus(); }
+      else if(!ev.shiftKey && document.activeElement === last){ ev.preventDefault(); first.focus(); }
+    });
+  })();
+
+  /* ---------- 책 표지 크게 보기 ---------- */
+  var lbState = { open:false, lastFocus:null };
+  var lbUI = {};
+  function lbUIInit(){
+    if(lbUI.root) return lbUI;
+    var root = document.getElementById('lightbox');
+    if(!root) return null;
+    lbUI.root = root;
+    lbUI.fig = root.querySelector('.lbb-fig');
+    lbUI.img = document.getElementById('lbImg');
+    lbUI.title = document.getElementById('lbTitle');
+    lbUI.meta = document.getElementById('lbMeta');
+    return lbUI;
+  }
+  function lbOpen(id){
+    var u = lbUIInit(); if(!u) return;
+    var p = null;
+    PUBS.forEach(function(x){ if(x.id === id) p = x; });
+    if(!p || !p.cover) return;
+    var title = titleOf(p);
+    lbState.lastFocus = document.activeElement;
+    u.img.src = p.cover;
+    u.img.alt = title + t('books.coverAlt');
+    u.title.textContent = title;
+    var meta = [];
+    if(p.a && p.a.length) meta.push(p.a.join(', '));
+    if(p.v) meta.push(p.v);
+    if(p.year) meta.push(String(p.year));
+    u.meta.textContent = meta.join(' · ');
+    u.root.hidden = false;
+    document.body.classList.add('lb-open');
+    lbState.open = true;
+    try{ u.fig.focus({ preventScroll:true }); }catch(e){ try{ u.fig.focus(); }catch(e2){} }
+  }
+  function lbClose(){
+    var u = lbUIInit(); if(!u || !lbState.open) return;
+    lbState.open = false;
+    u.root.hidden = true;
+    document.body.classList.remove('lb-open');
+    var lf = lbState.lastFocus;
+    if(lf && lf.focus){ try{ lf.focus({ preventScroll:true }); }catch(e){ try{ lf.focus(); }catch(e2){} } }
+  }
+  (function lbWire(){
+    var u = lbUIInit(); if(!u) return;
+    [].forEach.call(u.root.querySelectorAll('[data-lb-close]'), function(b){
+      b.addEventListener('click', function(ev){ ev.preventDefault(); lbClose(); });
+    });
+    document.addEventListener('keydown', function(ev){
+      if(!lbState.open) return;
+      if(ev.key === 'Escape' || ev.key === 'Esc'){ ev.preventDefault(); lbClose(); }
+    });
+  })();
+
   /* ---------- language ---------- */
   function applyLang(lang){
     state.lang = lang;
@@ -1349,7 +1769,7 @@ footer a:hover{color:var(--sage)}
     document.title = (lang==='ko' ? '이용승 | 대구대학교 자유전공학부 교수 · 정치학 박사'
       : lang==='en' ? 'Yongseung Lee | Professor, Daegu University · Ph.D. in Political Science'
       : '李容承 | 大邱大学 自由专攻学部 · 政治学博士');
-    renderChips(); renderStats(); renderYearSeg(); renderPubs(); renderBooks(); renderTeach(); renderStatCounts(); qlLayout();
+    renderChips(); renderStats(); renderYearSeg(); renderPubs(); renderBooks(); renderTeach(); renderStatCounts(); qlLayout(); mailRender();
     try{ localStorage.setItem('ys-lang', lang); }catch(e){}
   }
 
@@ -1453,10 +1873,21 @@ footer a:hover{color:var(--sage)}
   document.addEventListener('click', function(e){
     var el = e.target;
     if(el && el.closest){
+      var lb = el.closest('[data-lb]');
+      if(lb){ e.preventDefault(); lbOpen(lb.getAttribute('data-lb')); return; }
       var cite = el.closest('[data-cite]');
       if(cite){ e.preventDefault(); copyCitation(cite.getAttribute('data-cite'), cite); return; }
       var dl = el.closest('[data-dlkey]');
       if(dl){ countDownload(dl.getAttribute('data-dlkey')); return; }
+      /* 우리 주소로 된 mailto 링크는 기본 메일 앱 대신 홈페이지 안 문의 창을 연다 */
+      var ml = el.closest('a[href^="mailto:"]');
+      if(ml && !ml.closest('.mml')){
+        var addr = '';
+        try{ addr = decodeURIComponent((ml.getAttribute('href') || '').replace(/^mailto:/i, '').split('?')[0]).trim().toLowerCase(); }catch(err){ addr = ''; }
+        var key = null;
+        Object.keys(MAIL_TARGETS).forEach(function(k){ if(MAIL_TARGETS[k].toLowerCase() === addr) key = k; });
+        if(key){ e.preventDefault(); mailOpen(key); return; }
+      }
     }
   });
 

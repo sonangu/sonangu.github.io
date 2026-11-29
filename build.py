@@ -333,6 +333,25 @@ h1{font-size:clamp(24px,4vw,35px); line-height:1.42; margin:0 0 10px; word-break
 .head .headmain{min-width:0}
 figure.cover{margin:0}
 figure.cover img{display:block; width:100%; height:auto; border-radius:4px 8px 8px 4px; background:#fff; box-shadow:0 1px 3px rgba(45,38,28,.12), 0 12px 30px rgba(45,38,28,.18)}
+figure.cover .cover-zoom{display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; border-radius:4px 8px 8px 4px; font:inherit; line-height:0}
+figure.cover .cover-zoom:focus-visible{outline:2px solid var(--sage); outline-offset:3px}
+figure.cover .cover-zoom img{pointer-events:none}
+
+/* 표지 크게 보기 */
+body.lb-open{overflow:hidden}
+.lb{position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:56px 20px 24px}
+.lb[hidden]{display:none}
+.lb-veil{position:absolute; inset:0; background:rgba(22,24,22,.86); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); cursor:zoom-out}
+.lb-fig{position:relative; margin:0; display:flex; flex-direction:column; align-items:center; gap:16px; max-width:min(92vw,760px); max-height:100%}
+.lb-fig:focus{outline:none}
+.lb-fig img{display:block; max-width:100%; max-height:calc(100vh - 170px); width:auto; height:auto; border-radius:4px 10px 10px 4px; background:#fff; box-shadow:0 26px 70px rgba(0,0,0,.5)}
+.lb-fig figcaption{color:#fff; font-size:12.5px; text-align:center; line-height:1.65; max-width:min(90vw,620px); word-break:keep-all}
+.lb-x{position:fixed; top:14px; right:14px; width:42px; height:42px; border-radius:50%; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); color:#fff; font-size:22px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0}
+.lb-x:hover,.lb-x:focus-visible{background:rgba(255,255,255,.24); outline:none}
+@media (max-width:560px){
+  .lb{padding:58px 12px 16px}
+  .lb-fig img{max-height:calc(100vh - 180px)}
+}
 
 .acts{display:flex; flex-wrap:wrap; gap:9px; margin:22px 0 8px; align-items:center}
 a.pdflink, button.citebtn, a.ghostbtn{
@@ -397,7 +416,7 @@ footer a:hover{color:var(--sage)}
   .head.has-cover figure.cover{max-width:160px}
 }
 @media print{
-  .topbar,.acts,.backrow,footer,.toast{display:none !important}
+  .topbar,.acts,.backrow,footer,.toast,.lb{display:none !important}
   body{background:#fff}
 }
 """
@@ -509,6 +528,8 @@ DETAIL_TPL = """<!DOCTYPE html>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+%%LIGHTBOX%%
+
 <script>
 (function(){
   var API = '%%STATS_API%%';
@@ -565,6 +586,32 @@ DETAIL_TPL = """<!DOCTYPE html>
       }
     });
   });
+
+  /* 표지 크게 보기 */
+  (function(){
+    var btn = document.querySelector('[data-lb-src]');
+    var box = document.getElementById('lb');
+    if(!btn || !box) return;
+    var img = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
+    var fig = box.querySelector('.lb-fig'), last = null;
+    btn.addEventListener('click', function(){
+      last = document.activeElement;
+      img.src = btn.getAttribute('data-lb-src');
+      img.alt = btn.getAttribute('data-lb-alt') || '';
+      cap.textContent = btn.getAttribute('data-lb-cap') || '';
+      box.hidden = false;
+      document.body.classList.add('lb-open');
+      try{ fig.focus({ preventScroll:true }); }catch(e){ try{ fig.focus(); }catch(e2){} }
+    });
+    function closeLB(){
+      if(box.hidden) return;
+      box.hidden = true;
+      document.body.classList.remove('lb-open');
+      if(last && last.focus){ try{ last.focus({ preventScroll:true }); }catch(e){ try{ last.focus(); }catch(e2){} } }
+    }
+    box.querySelectorAll('[data-lb-close]').forEach(function(b){ b.addEventListener('click', closeLB); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' || e.key === 'Esc'){ closeLB(); } });
+  })();
 })();
 </script>
 </body>
@@ -579,9 +626,26 @@ def detail_page(p, items):
     desc = desc_of(p)
 
     cover_html = ""
+    lb_html = ""
     if p.get("cover"):
-        cover_html = ('<figure class="cover"><img src="../%s" alt="『%s』 표지" width="396" height="600" '
-                      'decoding="async"></figure>' % (esc(p["cover"]), esc(p["t"])))
+        cap_bits = ["『%s』" % p["t"]]
+        names = ", ".join(p.get("a") or [])
+        if names:
+            cap_bits.append(names)
+        if p.get("v"):
+            cap_bits.append(p["v"] + ((" " + str(p["year"])) if p.get("year") else ""))
+        cover_html = ('<figure class="cover"><button class="cover-zoom" type="button" '
+                      'data-lb-src="../%s" data-lb-alt="『%s』 표지" data-lb-cap="%s" aria-label="표지 크게 보기">'
+                      '<img src="../%s" alt="『%s』 표지" width="396" height="600" decoding="async"></button></figure>'
+                      % (esc(p["cover"]), esc(p["t"]), esc(" · ".join(cap_bits)), esc(p["cover"]), esc(p["t"])))
+        lb_html = ('<div class="lb" id="lb" hidden>\n'
+                   '  <div class="lb-veil" data-lb-close></div>\n'
+                   '  <figure class="lb-fig" role="dialog" aria-modal="true" aria-label="표지 크게 보기" tabindex="-1">\n'
+                   '    <button type="button" class="lb-x" data-lb-close aria-label="닫기">×</button>\n'
+                   '    <img id="lbImg" alt="">\n'
+                   '    <figcaption id="lbCap"></figcaption>\n'
+                   '  </figure>\n'
+                   '</div>')
 
     subtitles = ""
     if p.get("te"):
@@ -712,6 +776,7 @@ def detail_page(p, items):
             .replace("%%GRADEPILL%%", grade_pill)
             .replace("%%HEADCLASS%%", " has-cover" if p.get("cover") else "")
             .replace("%%COVER%%", cover_html)
+            .replace("%%LIGHTBOX%%", lb_html)
             .replace("%%OGIMAGE%%", esc(abs_url(p["cover"] if p.get("cover") else "assets/profile-hero.jpg")))
             .replace("%%H1%%", esc(p["t"]))
             .replace("%%SUBTITLES%%", subtitles)

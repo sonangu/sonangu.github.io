@@ -142,7 +142,7 @@
 <main>
   <article class="wrap">
     <div class="head has-cover">
-      <figure class="cover"><img src="../assets/books/book-2016-critique.jpg" alt="『한국 다문화주의 비판』 표지" width="396" height="600" decoding="async"></figure>
+      <figure class="cover"><button class="cover-zoom" type="button" data-lb-src="../assets/books/book-2016-critique.jpg" data-lb-alt="『한국 다문화주의 비판』 표지" data-lb-cap="『한국 다문화주의 비판』 · 오문석, 김주영, 박휴용, 김현미, 박종명, 이진형, 김희강, 주재원, 이용승 외 · 앨피 2016" aria-label="표지 크게 보기"><img src="../assets/books/book-2016-critique.jpg" alt="『한국 다문화주의 비판』 표지" width="396" height="600" decoding="async"></button></figure>
       <div class="headmain">
         <div class="pills">
           <span class="pill kind">저서</span>
@@ -205,6 +205,15 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div class="lb" id="lb" hidden>
+  <div class="lb-veil" data-lb-close></div>
+  <figure class="lb-fig" role="dialog" aria-modal="true" aria-label="표지 크게 보기" tabindex="-1">
+    <button type="button" class="lb-x" data-lb-close aria-label="닫기">×</button>
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+
 <script>
 (function(){
   var API = 'https://script.google.com/macros/s/AKfycbwlbVkWp7bvusaxoPKDwKhcPy60jMCJdYJckjJzIIs96UgjEZZMu4ZRg68uqQgHNY5O/exec';
@@ -261,6 +270,32 @@
       }
     });
   });
+
+  /* 표지 크게 보기 */
+  (function(){
+    var btn = document.querySelector('[data-lb-src]');
+    var box = document.getElementById('lb');
+    if(!btn || !box) return;
+    var img = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
+    var fig = box.querySelector('.lb-fig'), last = null;
+    btn.addEventListener('click', function(){
+      last = document.activeElement;
+      img.src = btn.getAttribute('data-lb-src');
+      img.alt = btn.getAttribute('data-lb-alt') || '';
+      cap.textContent = btn.getAttribute('data-lb-cap') || '';
+      box.hidden = false;
+      document.body.classList.add('lb-open');
+      try{ fig.focus({ preventScroll:true }); }catch(e){ try{ fig.focus(); }catch(e2){} }
+    });
+    function closeLB(){
+      if(box.hidden) return;
+      box.hidden = true;
+      document.body.classList.remove('lb-open');
+      if(last && last.focus){ try{ last.focus({ preventScroll:true }); }catch(e){ try{ last.focus(); }catch(e2){} } }
+    }
+    box.querySelectorAll('[data-lb-close]').forEach(function(b){ b.addEventListener('click', closeLB); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' || e.key === 'Esc'){ closeLB(); } });
+  })();
 })();
 </script>
 </body>
