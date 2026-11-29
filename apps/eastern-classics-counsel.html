@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yslee.pe.kr/apps/eastern-classics-counsel.html">
 <meta property="og:title" content="동서양 고전 고민 상담 | 이용승 교수">
-<meta property="og:description" content="마음의 고민을 동서양 2,500년의 지혜에 묻습니다. 유가·도가·실학과 법가·불교·성경·그리스 고전, 여섯 갈래 처방 비교와 영역별 오늘의 종합 처방.">
+<meta property="og:description" content="마음의 고민을 동서양의 지혜에 묻습니다. 유가·도가·실학과 법가·불교·성경·그리스 고전, 여섯 갈래 처방 비교와 영역별 오늘의 종합 처방.">
 <meta property="og:site_name" content="이용승 교수 연구실">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235F7767'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle' fill='%23FAF8F5' font-family='serif'%3E古%3C/text%3E%3C/svg%3E">
@@ -56,8 +56,6 @@ button{font-family:inherit}
 .back{display:inline-flex; align-items:center; gap:7px; font-size:13.5px; color:var(--ink-2); padding:7px 12px 7px 10px; border-radius:999px; transition:background .16s ease,color .16s ease}
 .back:hover{background:var(--sage-soft); color:var(--sage)}
 .back .a{font-size:14px; line-height:1}
-.topbar .ttl{margin-left:auto; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); white-space:nowrap}
-@media(max-width:520px){ .topbar .ttl{display:none} }
 
 /* ---------- hero ---------- */
 .hero{padding-top:42px; padding-bottom:4px}
@@ -152,7 +150,6 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .rx .srcbox .hz{font-family:"Noto Serif KR",serif; font-size:12.3px; line-height:1.7; color:#8B8579; margin:0; letter-spacing:.01em; word-break:keep-all}
 .rx .srcbox .orig{font-size:11px; line-height:1.55; color:#A79E8B; margin:3px 0 0; word-break:break-word}
 .rx .srcbox .from{font-size:10.5px; color:#A79E8B; margin:4px 0 0}
-.guide{font-size:12.5px; color:#66756B; background:#F2F6F1; border:1px dashed #D7E2D5; border-radius:10px; padding:10px 14px; margin:0 0 16px; line-height:1.7}
 .extra{margin:16px 0 0; background:var(--gold-soft); border:1px solid #EBDFC6; border-radius:14px; padding:16px 20px}
 .extra .eh{display:flex; align-items:center; gap:8px; font-size:10.5px; letter-spacing:.14em; color:#8C7133; font-weight:600; margin:0 0 8px; flex-wrap:wrap}
 .extra .eh span:last-child{letter-spacing:.02em; font-weight:400; color:#8A7B5F}
@@ -185,20 +182,6 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .sitbar .sep{color:var(--gold)}
 .sitbar .tag{margin-left:auto; font-size:11px; color:var(--muted); letter-spacing:.02em}
 .sitbar ~ .rhead{margin-top:16px}
-.tradbar{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin:0 0 18px}
-.tradbar .cap{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-right:2px}
-.fbtn{border:1px solid var(--line); background:#fff; color:var(--ink-2); border-radius:999px; padding:6px 12px; font-size:12.5px; cursor:pointer; transition:all .15s ease}
-.fbtn:hover{border-color:var(--sage-2); color:var(--sage)}
-.fbtn.on{background:var(--sage); border-color:var(--sage); color:#fff}
-.legend{margin-left:auto; display:flex; align-items:center; flex-wrap:wrap; font-size:11px; color:var(--muted)}
-.legend .d{width:7px; height:7px; border-radius:50%; display:inline-block; margin:0 5px 0 9px}
-.legend .d:first-child{margin-left:0}
-.legend .d.ru{background:#5F7767}
-.legend .d.do{background:#9A7B37}
-.legend .d.sil{background:#A9613F}
-.legend .d.bul{background:#7D5468}
-.legend .d.bib{background:#4C6673}
-.legend .d.grc{background:#6F6B45}
 
 /* ---------- 오늘의 종합 처방 ---------- */
 .comwrap{padding-top:40px; padding-bottom:6px}
@@ -214,10 +197,8 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .comcard .cmy{background:#FBFAF7; border:1px solid var(--line-soft); border-radius:12px; padding:13px 16px; margin:0 0 20px}
 .comcard .cmy p{font-family:"Noto Serif KR",serif; font-size:15.5px; line-height:1.75; margin:0; color:var(--ink)}
 .comcard .cmix{margin:0 0 20px}
-.comcard .fnote{margin:0 0 9px; font-size:12px; color:#7C6C4E; background:var(--gold-soft); border:1px solid #E8DCC2; border-radius:8px; padding:8px 11px; line-height:1.6}
 .comcard .mix{list-style:none; margin:0; padding:0; display:grid; gap:7px}
 .comcard .mix li{display:grid; grid-template-columns:76px 1fr; gap:3px 10px; align-items:baseline; padding:9px 12px; background:#FBFAF8; border:1px solid var(--line-soft); border-radius:10px; transition:opacity .2s ease}
-.comcard .mix li.dim{opacity:.4}
 .comcard .mix .tg{font-size:11px; font-weight:600; color:var(--sage); background:var(--sage-soft); border-radius:999px; padding:2px 8px; text-align:center; white-space:nowrap; justify-self:start}
 .comcard .mix li[data-s="do"] .tg{color:#8C7133; background:#F7F1E4}
 .comcard .mix li[data-s="sil"] .tg{color:var(--terra); background:var(--terra-soft)}
@@ -253,7 +234,6 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .toast.on{opacity:1; transform:translate(-50%,0)}
 
 @media(max-width:640px){
-  .legend{display:none}
   .sitbar .tag{margin-left:0}
 }
 @media(max-width:560px){
@@ -279,7 +259,6 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
   .comcard::before{display:none}
   .comcard .cseal{border-color:#A9613F; color:#A9613F; top:0; right:0}
   .comcard .cacts{display:none !important}
-  .comcard .fnote{display:none !important}
   .comcard h3{font-size:15pt; margin:0 0 3pt 0; line-height:1.35}
   .comcard .chead{font-size:7pt; margin-bottom:4pt}
   .comcard .cmeta{font-size:8pt; margin-bottom:8pt}
@@ -306,15 +285,14 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 <header class="topbar no-print">
   <div class="in">
     <a class="back" href="https://yslee.pe.kr/"><span class="a" aria-hidden="true">←</span> 이용승 교수 홈페이지</a>
-    <span class="ttl">East &amp; West Classics · Counsel</span>
   </div>
 </header>
 
 <main>
 
   <section class="hero wrap no-print">
-    <p class="eyebrow">동서양 고전 고민 상담 · Classics Counsel</p>
-    <h1>마음의 고민을,<br><em>동서양 2,500년의 지혜</em>에 묻습니다</h1>
+    <p class="eyebrow">동서양 고전 고민 상담</p>
+    <h1>마음의 고민을, <em>동서양의 지혜</em>에 묻습니다</h1>
   </section>
 
   <section class="panel wrap no-print">
@@ -362,15 +340,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
       <span class="tag" id="rTag"></span>
     </div>
     <div class="readrow no-print" id="readrow"></div>
-    <div class="tradbar no-print" id="tradbar" role="group" aria-label="전통 보기">
-      <span class="cap">전통 보기</span>
-      <button class="fbtn on" type="button" data-f="all" aria-pressed="true">전체 6개</button>
-      <button class="fbtn" type="button" data-f="east" aria-pressed="false">동양 지혜 4</button>
-      <button class="fbtn" type="button" data-f="west" aria-pressed="false">서양 지혜 2</button>
-      <span class="legend" aria-hidden="true"><i class="d ru"></i>유가<i class="d do"></i>도가<i class="d sil"></i>실학·법가<i class="d bul"></i>불교<i class="d bib"></i>성경<i class="d grc"></i>그리스</span>
-    </div>
     <p class="notice no-print" id="fallbackNote" hidden></p>
-    <p class="guide no-print">먼저 따뜻한 우리말 문장과 해설로 읽어 보세요. 한자·헬라어 원문과 정확한 편명은 카드 맨 아래 ‘원전 출처’에 작게 담아 두었어요.</p>
     <div class="cols" id="cols"></div>
     <div class="extra" id="extra" hidden></div>
     <div class="relate no-print" id="relate" hidden></div>
@@ -609,12 +579,6 @@ function todayLabel(d){
     bul: { tag:'불교',  full:'불교 · 마음의 길', who:'부처님' },
     bib: { tag:'성경',  full:'성경 · 사랑의 길', who:'예수님' },
     grc: { tag:'그리스 고전', full:'그리스 고전 · 성찰의 길', who:'소크라테스 · 아리스토텔레스' }
-  };
-  /* 전통 묶음 — 결과 상단 필터 */
-  var GROUPS = {
-    all:  ['ru','do','sil','bul','bib','grc'],
-    east: ['ru','do','sil','bul'],
-    west: ['bib','grc']
   };
 
   /* ---------- 처방 데이터 ----------
@@ -1124,8 +1088,10 @@ function todayLabel(d){
       }
     ],
     "lead": [
-      "오늘 고민에 대해 동서양의 지혜를 하나로 모아 보면, 여섯 스승님이 한목소리로 하시는 말씀이 하나 있어요. 사람 사이의 문제는 상대를 이기거나 설득해서 풀리는 게 아니라, 내가 그 사람을 얼마나 제대로 보고 있는지에서 풀린다는 것.",
-      "공자님은 시선을 나에게로 돌리라고 하셨고, 장자님은 오래 가는 사이일수록 담담한 온도가 좋다고 했어요. 부처님은 원한을 되돌려 주는 일이 원한을 키운다고 하셨고, 예수님은 예물을 내려놓고 먼저 가라고 하셨어요. 오늘은 잘 말하는 법보다, 한 사람의 사정을 한 겹 더 들여다보는 쪽을 골라 보면 어떨까요. 그게 결국 나를 편하게 하는 길이거든요."
+      "오늘 고민을 동서양의 지혜에 나란히 놓고 보면, 네 스승님의 말씀이 한 지점에서 만나요. 사람 사이의 문제는 상대를 이기거나 설득해서 풀리는 것이 아니라, 내가 그 사람을 얼마나 제대로 보고 있는지에서 풀린다는 것.",
+      "공자님은 시선을 나에게로 돌리라고 하셨어요. 상대가 나를 아는지는 내 손 밖에 있지만, 내가 상대를 아는지는 오늘 당장 살펴볼 수 있는 일이거든요. 부처님은 원한을 되돌려 주는 일이 원한을 키울 뿐이라고 하셨어요. 같은 말을 더 세게 되풀이하고 싶어질 때, 그 되풀이가 정말 내가 바라는 결말인지 물으라는 거예요. 예수님은 예물을 내려놓고 먼저 가서 화해하라고 하셨어요. 먼저 가는 사람은 지는 사람이 아니라, 그 관계를 다시 자기 손에 쥐는 사람이라는 뜻이에요.",
+      "장자님의 말씀은 이 셋 사이의 온도를 맞춰 줘요. 오래 가는 사귐은 물처럼 담담하다는 것은, 모든 관계를 뜨겁게 달굴 필요도, 모든 오해를 오늘 안에 다 풀 필요도 없다는 뜻이거든요. 유가가 관계의 책임을, 불교가 마음 안에서 놓아 버리는 길을, 성경이 먼저 다가가는 용기를 말한다면, 도가는 그 사이에 알맞은 거리를 두라고 이르는 셈이에요. 서로 다른 말이 아니라, 같은 마음의 네 방향이에요.",
+      "그래서 오늘은 이렇게 해 보시면 좋겠어요. 잘 포장된 문장을 준비하기 전에, 그 사람의 사정 가운데 내가 모르고 있는 것 하나를 떠올려 보고, 해명을 구하지 않는 질문 하나만 건네 보세요. 답이 바로 오지 않아도 괜찮아요. 오늘의 한 걸음은 그 사람을 이기기 위한 것이 아니라, 내 마음의 자리를 정리하기 위한 것이니까요. 관계는 한 번의 화해로 완성되지 않고, 그렇게 조금씩 온도가 맞아 가는 거예요."
     ],
     "rq": "오늘 내가 서운해하는 그 사람에게, 내가 아직 모르고 있는 사정 하나는 무엇일까요?",
     "pr": "오늘 그 사람에게 해명을 구하지 않는 질문 하나만 건네 보기. “그때 그 일, 어떻게 생각하셨어요?” 한마디면 충분해요."
@@ -1155,8 +1121,10 @@ function todayLabel(d){
       }
     ],
     "lead": [
-      "오늘 고민에 대해 동서양의 지혜를 하나로 모아 보면, 여섯 스승님이 거의 같은 곳을 가리켜요. 지금의 조급함은 앞일이 두려워서 생기는 것이고, 그 두려움은 오늘 하루의 크기로 돌아올 때 조금씩 가라앉는다는 것.",
-      "공자님은 서두르면 오히려 끝에 이르지 못한다고 하셨고, 다산은 화가 나면 그 판단을 잠시 가두어 두라고 했어요. 예수님은 오늘의 괴로움은 오늘 것으로 충분하다고 다독이셨고, 에픽테토스는 사람을 괴롭히는 건 일이 아니라 그 일에 붙인 생각이라고 했어요. 오늘은 하루치만 짊어져 보세요. 내일의 몫은 내일의 나에게 맡겨도, 일은 생각보다 잘 굴러가요."
+      "오늘 고민을 동서양의 지혜에 나란히 놓고 보면, 네 스승님이 가리키는 곳이 거의 같아요. 지금의 조급함은 앞일이 두려워서 생기고, 그 두려움은 오늘 하루의 크기로 돌아올 때 조금씩 가라앉는다는 것.",
+      "공자님은 서두르면 오히려 끝에 이르지 못한다고 하셨어요. 속도가 아니라 순서의 문제라는 거예요. 다산은 화가 나면 그 판단을 잠시 가두어 두라고 했어요. 조급함에도 같은 처방이 맞아요. 지금 내려야 할 것 같은 결론은 대개 초조가 만들어 놓은 것이고, 하루만 지나면 다른 얼굴을 하거든요. 예수님은 오늘의 괴로움은 오늘 것으로 충분하다고 다독이셨어요. 내일의 몫까지 미리 짊어지지 말라는 말씀이에요.",
+      "에픽테토스는 한 걸음 더 들어가요. 사람을 괴롭히는 것은 일이 아니라 그 일에 붙인 생각이라고요. 같은 일도 내가 어떤 문장으로 붙이느냐에 따라 무게가 달라진다는 뜻이에요. 동양의 세 목소리가 행동의 순서와 절제를 말한다면, 서양의 두 목소리는 마음의 경계와 관점을 말해요. 순서를 정하는 것과 생각을 살피는 것은 따로가 아니라, 조급함을 다루는 두 손이에요.",
+      "오늘은 이렇게 해 보세요. 지금 목록을 꺼내 오늘 안에 끝낼 수 있는 크기로 다시 잘라 보고, 아직 결론이 서지 않는 일은 ‘내일 열기’라고 적어 한쪽에 두세요. 걱정이 올라오면 그것이 일인지 생각인지 한 줄로 구분해 적어 보시고요. 하루치만 짊어져도 일은 생각보다 잘 굴러가요. 조급함이 사라지기를 기다리지 말고, 오늘의 크기로 돌아오는 연습을 하면 돼요."
     ],
     "rq": "지금 내가 짊어진 것 가운데, 사실은 내일의 몫인 것은 무엇일까요?",
     "pr": "오늘 밤 잠들기 전, 내일 걱정되는 일을 종이에 적어 봉투에 넣고 “내일 열기”라고 써 두기."
@@ -1186,8 +1154,10 @@ function todayLabel(d){
       }
     ],
     "lead": [
-      "오늘 고민에 대해 동서양의 지혜를 하나로 모아 보면, 진로의 답은 ‘어디에 속할까’가 아니라 ‘무엇으로 서 있을까’에서 시작된다는 말이 겹쳐요.",
-      "공자님은 자리보다 그 자리에 설 힘을 먼저 걱정하라고 하셨고, 노자님은 그칠 줄 아는 사람이 오래간다고 했어요. 예수님은 구하고 찾고 두드리라고 하셨고, 아리스토텔레스는 모든 선택이 어떤 좋음을 향한다고 했어요. 오늘 완벽한 계획 하나를 세우기보다, 내가 향하는 좋음을 한 문장으로 적고, 그 문장에 맞는 사람 한 명에게 연락해 보세요. 문은 두드리는 쪽이 열려요."
+      "오늘 고민을 동서양의 지혜에 나란히 놓고 보면, 진로의 답은 ‘어디에 속할까’가 아니라 ‘무엇으로 서 있을까’에서 시작된다는 말이 겹쳐요. 자리를 찾는 일보다, 그 자리에 설 힘을 기르는 일이 먼저라는 거예요.",
+      "공자님은 자리보다 그 자리에 설 힘을 먼저 걱정하라고 하셨어요. 노자님은 그칠 줄을 알면 위태롭지 않다고 했고요. 그침은 포기가 아니라, 지금 가는 길이 내 길인지 돌아보는 기술이에요. 아리스토텔레스는 모든 선택이 어떤 좋음을 향한다고 했어요. 직업의 이름보다 그 일로 내가 지키고 싶은 좋음이 무엇인지가 기준이 된다는 뜻이에요. 예수님은 구하고 찾고 두드리라고 하셨어요. 문은 생각만으로 열리지 않고, 두드리는 쪽이 열어요.",
+      "네 말씀을 겹쳐 보면 순서가 보여요. 좋음이 기준을 세우고(아리스토텔레스), 준비가 그 기준에 사람을 세우고(공자), 그침이 방향을 고치고(노자), 두드림이 문을 연다(예수)는 것. 좋음 없는 준비는 공허하고, 준비 없는 두드림은 소모가 돼요. 지금 내가 어느 지점에 서 있는지 알면, 다음에 무엇을 해야 할지도 훨씬 또렷해져요.",
+      "그래서 오늘은 완벽한 계획 하나를 세우기보다, 내가 향하는 좋음을 한 문장으로 적어 보세요. 그리고 그 문장에 맞는 일을 하고 있는 사람 한 명에게 짧게 연락해 보시고요. 동시에 ‘이 길을 그치고 싶은 이유’도 한 줄 적어 두면, 그침이 두렵지 않아져요. 진로는 한 번 정하는 답이 아니라, 두드리며 조금씩 좁혀 가는 길이니까요."
     ],
     "rq": "내가 지금 원하는 ‘좋음’을 직업 이름 말고 한 문장으로 말하면 무엇일까요?",
     "pr": "오늘, 진로에 대해 물어볼 사람 한 명에게 짧게 연락해 보기. 메시지 한 줄이면 충분해요."
@@ -1217,8 +1187,10 @@ function todayLabel(d){
       }
     ],
     "lead": [
-      "오늘 고민에 대해 동서양의 지혜를 하나로 모아 보면, 비교를 다루는 법이 놀랍도록 비슷해요. 남과 나를 견주는 시선을 거두고, 내가 가진 것과 내가 걸어온 걸음으로 눈을 돌리라는 것.",
-      "《중용》은 남이 한 번에 하면 나는 백 번으로 채우라고 했고, 노자님은 나를 이기는 것이 진짜 강함이며 만족할 줄 아는 사람이 부유하다고 했어요. 예수님은 남의 몫은 네 상관이 아니라고 하셨고, 아리스토텔레스는 시기가 나와 비슷한 사람을 향할 때 생긴다고 짚었어요. 오늘 부러움이 올라오면, 그 마음이 나에게 무엇을 알려 주는지 한 줄만 적어 보세요. 비교는 사라지지 않아도, 방향은 바꿀 수 있어요."
+      "오늘 고민을 동서양의 지혜에 나란히 놓고 보면, 비교를 다루는 법이 놀랍도록 비슷해요. 남과 나를 견주는 시선을 거두고, 내가 가진 것과 내가 걸어온 걸음으로 눈을 돌리라는 것.",
+      "아리스토텔레스는 시기가 나와 비슷한 사람의 행운에 느끼는 괴로움이라고 짚었어요. 그렇다면 그 부러움은 내가 가고 싶은 방향을 알려 주는 표지이기도 해요. 《중용》은 남이 한 번에 하면 나는 백 번으로 채우라고 했어요. 남의 속도가 아니라 내 걸음의 횟수를 세라는 거예요. 노자님은 나를 이기는 것이 진짜 강함이고, 만족할 줄 아는 사람이 부유하다고 했어요. 예수님은 남의 몫은 네 상관이 아니라고 하셨고요.",
+      "네 목소리가 한자리에서 만나요. 비교가 알려 주는 것은 내가 원하는 것(아리스토텔레스), 그 원함을 채우는 것은 내 걸음(중용), 충분함을 아는 것이 부유함(노자), 남의 몫은 남의 것(예수). 부러움을 없애려 애쓰지 않아도 돼요. 그 마음을 어디로 돌릴지만 정하면, 비교는 나를 깎는 일에서 나를 이끄는 일로 바뀌어요.",
+      "오늘은 부러움이 올라올 때 그 사람의 이름과, 그 사람에게서 내가 원하는 것을 한 줄로 적어 보세요. 그러면 그 아래에 내가 이미 가진 것이나 오늘 할 수 있는 작은 걸음 하나가 보여요. 남의 것 대신 내 사람 하나, 내 시간 하나, 내가 할 수 있는 일 하나를 세어 보는 것만으로도 마음의 무게가 달라져요. 비교는 사라지지 않지만, 방향은 바꿀 수 있으니까요."
     ],
     "rq": "내가 부러워하는 그 사람에게서, 사실은 내가 이미 가진 것은 무엇일까요?",
     "pr": "오늘 하루, 남의 것 대신 내가 이미 가진 것 세 가지를 적어 보기. 사람 하나, 시간 하나, 할 수 있는 일 하나."
@@ -1248,8 +1220,10 @@ function todayLabel(d){
       }
     ],
     "lead": [
-      "오늘 고민에 대해 동서양의 지혜를 하나로 모아 보면, 사람을 이끄는 일은 결국 ‘내가 무엇을 지키고 누구를 세울 것인가’의 문제로 모여요.",
-      "증자는 무거운 짐을 지고 먼 길을 가려면 마음의 그릇이 커야 한다고 했고, 노자님은 고집하는 마음을 비우고 사람들의 마음을 내 마음으로 삼으라고 했어요. 예수님은 크고자 하는 사람이 섬기는 사람이 되어야 한다고 하셨고, 플라톤은 참된 통치자가 자기 이익이 아니라 맡은 사람의 이익을 살핀다고 했어요. 오늘의 결정 하나를 내리기 전에, 그 결정으로 편해지는 사람과 불편해지는 사람을 조용히 세어 보세요. 그게 공정함의 첫걸음이에요."
+      "오늘 고민을 동서양의 지혜에 나란히 놓고 보면, 사람을 이끄는 일은 결국 ‘내가 무엇을 지키고 누구를 세울 것인가’의 문제로 모여요. 판단의 기술보다 그 판단이 누구를 향하는지가 먼저라는 거예요.",
+      "증자는 무거운 짐을 지고 먼 길을 가려면 마음의 그릇이 커야 한다고 했어요. 그릇은 참는 힘이 아니라, 오래 견디며 함께 가는 힘이에요. 노자님은 고집하는 마음을 비우고 사람들의 마음을 내 마음으로 삼으라고 했어요. 내 기준으로 다듬기 전에, 먼저 그 사람의 자리에서 보라는 거죠. 예수님은 크고자 하는 사람이 섬기는 사람이 되어야 한다고 하셨고, 플라톤은 참된 통치자가 자기 이익이 아니라 맡은 사람의 이익을 살핀다고 했어요.",
+      "네 말씀은 리더십의 네 기둥 같아요. 유가의 그릇은 견딤을, 도가의 비움은 경청을, 성경의 섬김은 방향을, 그리스의 공정은 절차를 맡아요. 어느 하나만 크면 균형이 무너져요. 그릇만 크면 혼자 짊어지고, 비움만 있으면 결정이 흐려지고, 섬김만 있으면 기준이 사라지고, 공정만 있으면 온기가 없어요. 넷이 함께 있어야 사람이 따라와요.",
+      "그래서 오늘의 결정 하나를 내리기 전에, 그 결정으로 편해지는 사람과 불편해지는 사람을 조용히 세어 보세요. 그리고 가장 말이 적은 사람에게 “어떻게 생각하세요?”라고 한 번 물어보시고요. 답이 마음에 들지 않아도 끝까지 듣는 것이 그릇을 키우는 일이에요. 좋은 결정은 가장 목소리 큰 사람의 것이 아니라, 가장 조용한 자리까지 닿는 결정이니까요."
     ],
     "rq": "이번 결정에서 내가 아직 듣지 않은 사람은 누구일까요?",
     "pr": "오늘 회의나 대화에서 가장 말이 적은 사람에게 “어떻게 생각하세요?”라고 한 번 물어보기."
@@ -1279,8 +1253,10 @@ function todayLabel(d){
       }
     ],
     "lead": [
-      "오늘 고민에 대해 동서양의 지혜를 하나로 모아 보면, 실패를 읽는 두 가지 길이 보여요. 하나는 벌로 읽는 길, 다른 하나는 준비로 읽는 길. 여섯 스승님은 한결같이 두 번째 길을 가리켜요.",
-      "맹자는 큰일을 맡기기 전에 먼저 마음과 몸을 단련시킨다고 했고, 장자님은 실패보다 더 큰 슬픔은 마음이 스스로를 포기하는 것이라고 했어요. 예수님은 아들이 아직 멀리 있는데도 아버지가 먼저 달려가 안아 주셨다고 하셨고, 아우렐리우스는 가로막는 것이 곧 길이 된다고 적었어요. 오늘은 자책 대신 ‘이 일이 나에게 가르쳐 준 한 가지’만 적어 보세요. 그 한 줄이 회복의 시작이에요."
+      "오늘 고민을 동서양의 지혜에 나란히 놓고 보면, 실패를 읽는 두 가지 길이 보여요. 하나는 벌로 읽는 길, 다른 하나는 준비로 읽는 길. 네 스승님은 한결같이 두 번째 길을 가리켜요.",
+      "맹자는 큰일을 맡기기 전에 먼저 마음과 몸을 단련시킨다고 했어요. 뜻이 몸을 지나며 단단해진다는 뜻이에요. 장자님은 실패보다 더 큰 슬픔은 마음이 스스로를 포기하는 것이라고 했어요. 한 번의 결과가 사람 전체를 규정하지는 않는다는 거죠. 아우렐리우스는 가로막는 것이 곧 길이 된다고 적었어요. 막힌 자리에서 방향이 바뀌는 것이지, 거기서 끝나는 게 아니라는 뜻이에요.",
+      "그 위에 예수님의 비유가 한 겹을 더해요. 아들이 아직 멀리 있는데도 아버지가 먼저 달려가 안았다는 것. 자책은 반성과 달라요. 반성은 다음 걸음을 만들고, 자책은 나를 벌하는 데서 멈춰요. 그리스의 관점이 상황을 다시 읽게 하고, 유가의 단련이 시간을 견디게 하고, 도가의 말이 스스로를 포기하지 않게 하고, 성경의 품이 나를 다시 사람으로 대하게 해요.",
+      "오늘은 결과를 ‘내 몫’과 ‘형세의 몫’ 두 칸으로 나눠 적어 보세요. 형세의 몫은 손에서 내려놓고, 내 몫에만 다음 행동 한 줄을 붙이는 거예요. 그리고 이 일이 가르쳐 준 한 가지를 적어 두시고요. 잘될 때일수록 일찍 돌아보고, 뜻대로 안 될 때일수록 쉽게 손을 놓지 않는 것 — 그 한 줄이 회복의 시작이에요."
     ],
     "rq": "이번 일에서 내가 바꿀 수 있었던 것과, 바꿀 수 없었던 것은 각각 무엇일까요?",
     "pr": "결과를 ‘내 몫’과 ‘형세의 몫’ 두 칸으로 나눠 적고, 내 몫에만 다음 행동 한 줄 붙이기."
@@ -1310,8 +1286,10 @@ function todayLabel(d){
       }
     ],
     "lead": [
-      "오늘 고민에 대해 동서양의 지혜를 하나로 모아 보면, 말의 문제는 대개 말이 모자라서가 아니라 말이 앞서서 생긴다는 걸 알게 돼요.",
-      "공자님은 말은 아끼고 행동을 먼저 보이라고 했고, 장자님은 귀로 듣지 말고 마음으로, 마음으로 듣지 말고 기운으로 들으라고 했어요. 부처님은 쓸모없는 말 천 마디보다 마음을 가라앉히는 한 마디가 낫다고 하셨고, 예수님은 마음에 가득한 것을 입으로 말한다고 하셨어요. 오늘은 말을 더 잘하는 법을 연습하기보다, 한 번 더 듣고 한 마디 덜 하는 연습을 해 보세요. 그 한 박자가 대화의 온도를 바꿔요."
+      "오늘 고민을 동서양의 지혜에 나란히 놓고 보면, 말의 문제는 대개 말이 모자라서가 아니라 말이 앞서서 생긴다는 걸 알게 돼요. 그래서 네 스승님은 한결같이 ‘더 하기’가 아니라 ‘덜기’와 ‘듣기’를 말해요.",
+      "공자님은 말은 아끼고 행동을 먼저 보이라고 했어요. 말이 행동을 앞지르면 신뢰가 깎인다는 거죠. 장자님은 귀로 듣지 말고 마음으로, 마음으로 듣지 말고 기운으로 들으라고 했어요. 상대가 말하는 사이에 그 사람의 상태까지 읽으라는 뜻이에요. 부처님은 쓸모없는 말 천 마디보다 마음을 가라앉히는 한 마디가 낫다고 하셨고, 예수님은 마음에 가득한 것을 입으로 말한다고 하셨어요.",
+      "네 말씀을 겹치면 순서가 생겨요. 마음이 먼저이고(예수), 듣기가 그다음이며(장자), 말은 무겁게 고르고(부처), 행동이 그 말을 확증해요(공자). 말을 잘 다듬는 기술보다 이 순서를 지키는 태도가 대화의 온도를 바꿔요. 특히 화가 올라올 때는 이 순서가 뒤집히기 쉬워요. 마음이 앞서고 말이 먼저 나가고, 듣기는 사라지죠.",
+      "오늘은 하고 싶은 말을 세 문장으로 적어 보세요. 그중 가장 마음이 담긴 한 문장만 골라 말하고, 나머지는 지우는 거예요. 남의 이야기를 들을 때는 끊지 않고, 대신 질문 하나를 준비해 두시고요. 오늘 한 번 더 듣고 한 마디 덜 하는 그 박자가, 내일의 대화를 훨씬 편하게 만들어 줄 거예요."
     ],
     "rq": "오늘 내가 하려는 그 말은, 상대의 마음을 가라앉힐까요, 더 세울까요?",
     "pr": "오늘 하고 싶은 말을 세 문장으로 적고, 그중 한 문장만 골라 말하기. 나머지는 지우기."
@@ -1341,8 +1319,10 @@ function todayLabel(d){
       }
     ],
     "lead": [
-      "오늘 고민에 대해 동서양의 지혜를 하나로 모아 보면, 꾸준함은 의지의 문제가 아니라 단위의 문제라는 말이 겹쳐요. 큰 결심 하나보다 작은 한 걸음이 오래간다는 것.",
-      "공자님은 멈추는 것도 나아가는 것도 결국 내가 정한다고 했고, 노자님은 천 리 길도 발밑에서 시작된다고 했어요. 부처님은 물방울이 하나씩 모여 항아리를 채운다고 하셨고, 예수님은 듣고 행하는 사람이 반석 위에 집을 짓는다고 하셨어요. 오늘은 목표를 1분 크기로 줄여 보세요. 다 하지 않아도 괜찮아요. 오늘 점 하나를 찍는 것, 그게 석 달 뒤의 나를 만드는 일이에요."
+      "오늘 고민을 동서양의 지혜에 나란히 놓고 보면, 꾸준함은 의지의 문제가 아니라 단위의 문제라는 말이 겹쳐요. 큰 결심 하나보다 작은 한 걸음이 오래간다는 거예요.",
+      "공자님은 멈추는 것도 나아가는 것도 결국 내가 정한다고 했어요. 멈춤도 내가 고르는 일이니, 오늘 못 한 것을 실패로 세지 말라는 뜻이지요. 노자님은 천 리 길도 발밑에서 시작된다고 했어요. 첫 걸음의 크기를 줄이라는 말씀이에요. 부처님은 물방울이 하나씩 모여 항아리를 채운다고 하셨고, 예수님은 듣고 행하는 사람이 반석 위에 집을 짓는다고 하셨어요.",
+      "네 말씀을 모으면 배움의 리듬이 보여요. 방향은 결심이 정하고(공자), 시작은 발밑의 크기가 정하고(노자), 지속은 세는 법이 정하고(부처), 남는 것은 행함이 정해요(예수). 특히 부처님의 물방울 비유는 세는 기준을 바꾸라고 해요. 오늘 얼마나 했는지가 아니라, 며칠째 이어 왔는지를 세는 거죠. 기준이 바뀌면 같은 하루도 다르게 보여요.",
+      "오늘은 목표를 1분 크기로 줄이고, 한 일을 달력에 점 하나로 찍어 보세요. 양은 적지 않고 점만 찍는 게 요령이에요. 사흘 뒤 그 점들을 보면, 내가 생각보다 멀리 와 있다는 걸 알게 될 거예요. 다 하지 않아도 괜찮아요. 오늘 점 하나를 찍는 것이 석 달 뒤의 나를 만드는 일이니까요."
     ],
     "rq": "나는 오늘의 양을 세고 있나요, 며칠째인지를 세고 있나요?",
     "pr": "오늘 한 일을 달력에 점 하나로 찍어 두기. 양은 적지 않고 점만 찍기."
@@ -1616,29 +1596,8 @@ function todayLabel(d){
           '<p class="from">' + escapeHtml(rx.from) + '</p></div>';
       cols.appendChild(el);
     });
-    applyFilter();
   }
 
-  /* ---------- 전통 필터 ---------- */
-  var filter = 'all';
-  function applyFilter(){
-    Array.prototype.forEach.call($('cols').querySelectorAll('.rx'), function(el){
-      var s = el.getAttribute('data-s');
-      el.hidden = !(filter === 'all' || (GROUPS[filter] || []).indexOf(s) >= 0);
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('#tradbar .fbtn'), function(b){
-      var on = b.getAttribute('data-f') === filter;
-      if (on) b.classList.add('on'); else b.classList.remove('on');
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('#tradbar .fbtn'), function(b){
-    b.addEventListener('click', function(){
-      filter = b.getAttribute('data-f');
-      applyFilter();
-      renderCombined();
-    });
-  });
   function highlightSay(s){
     return escapeHtml(s).replace(/《([^》]+)》/g, '<strong style="font-weight:500;color:#5F6B62">《$1》</strong>');
   }
@@ -1676,37 +1635,14 @@ function todayLabel(d){
   }
 
   /* ---------- 오늘의 종합 처방 ---------- */
-  function orderedVerses(c){
-    var g = GROUPS[filter] || GROUPS.all;
-    var list = c.verses.slice();
-    if (filter !== 'all'){
-      list = list.filter(function(v){ return g.indexOf(v.s) >= 0; })
-                 .concat(list.filter(function(v){ return g.indexOf(v.s) < 0; }));
-    }
-    return list;
-  }
-
-  function filterNote(){
-    if (filter === 'east'){
-      return '지금은 동양의 지혜만 보고 계세요. 종합 처방에는 서양의 구절도 함께 담았는데, 잠시 흐리게 두었어요. 위의 ‘전체 6개’를 누르면 모두 또렷하게 보여요.';
-    }
-    if (filter === 'west'){
-      return '지금은 서양의 지혜만 보고 계세요. 종합 처방에는 동양의 구절도 함께 담았는데, 잠시 흐리게 두었어요. 위의 ‘전체 6개’를 누르면 모두 또렷하게 보여요.';
-    }
-    return '';
-  }
-
   function renderCombined(){
     var dom = state.domain;
     if (!dom) return;
     var c = COMBINED[dom.id];
     if (!c) { $('comwrap').hidden = true; return; }
     var summary = state.summary || summarize(worry.value, dom.sample);
-    var g = GROUPS[filter] || GROUPS.all;
-    var note = filterNote();
-    var items = orderedVerses(c).map(function(v){
-      var dim = (filter !== 'all' && g.indexOf(v.s) < 0);
-      return '<li data-s="' + v.s + '"' + (dim ? ' class="dim"' : '') + '>' +
+    var items = c.verses.map(function(v){
+      return '<li data-s="' + v.s + '">' +
         '<span class="tg">' + escapeHtml(SCHOOL[v.s].tag) + '</span>' +
         '<span class="ln">' + escapeHtml(v.line) + '</span>' +
         '<span class="sr">' + escapeHtml(v.from) + '</span></li>';
@@ -1719,7 +1655,6 @@ function todayLabel(d){
       '<p class="cmeta">' + escapeHtml(todayLabel()) + ' · ' + escapeHtml(dom.name) + '</p>' +
       '<div class="cmy"><span class="cl">내 고민 한 줄</span><p>' + escapeHtml(summary) + '</p></div>' +
       '<div class="cmix"><p class="cl">한데 모은 지혜 <span>' + c.verses.length + '갈래의 목소리</span></p>' +
-        (note ? '<p class="fnote">' + note + '</p>' : '') +
         '<ul class="mix">' + items + '</ul></div>' +
       '<div class="clead">' + c.lead.map(function(p){ return '<p>' + escapeHtml(p) + '</p>'; }).join('') + '</div>' +
       '<div class="cduo">' +
@@ -1744,7 +1679,7 @@ function todayLabel(d){
       lines.push('[선택한 상황] ' + dom.name + ' › ' + state.situation.label);
     }
     lines.push('', '[한데 모은 지혜]');
-    orderedVerses(c).forEach(function(v){
+    c.verses.forEach(function(v){
       lines.push('· ' + SCHOOL[v.s].tag + ' — ' + v.line + ' (' + v.from + ')');
     });
     lines.push('', '[통합 처방]');
@@ -1779,7 +1714,7 @@ function todayLabel(d){
   syncCount();
   //<TESTHOOK>
   window.ECC = {
-    DOMAINS: DOMAINS, RX: RX, EXTRA: EXTRA, COMBINED: COMBINED, SCHOOL: SCHOOL, SITUATIONS: SITUATIONS, GROUPS: GROUPS,
+    DOMAINS: DOMAINS, RX: RX, EXTRA: EXTRA, COMBINED: COMBINED, SCHOOL: SCHOOL, SITUATIONS: SITUATIONS,
     analyze: analyze, domainById: domainById,
     summarize: summarize, stems: stems, tokens: tokens, stripSpace: stripSpace, todayLabel: todayLabel
   };
