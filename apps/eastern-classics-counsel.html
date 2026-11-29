@@ -760,7 +760,7 @@ function todayLabel(d){
     lead:     { book:'《채근담》', hz:'面前的田地要放得寬，使人無不平之歎；身後的惠澤要流得長，使人有不匱之思。', ko:'눈앞의 마당을 넓게 열어 두어 남이 불평할 일이 없게 하고, 남길 은혜는 길게 흘러 다함이 없게 하라.' },
     failure:  { book:'《채근담》', hz:'恩裏由來生害，故快意時，須早回頭；敗後或反成功，故拂心處，莫便放手。', ko:'은혜 속에서 도리어 해가 생기니 뜻대로 될 때일수록 일찍 돌아보고, 패한 뒤에 도리어 성공하니 마음에 거슬리는 때일수록 쉽게 놓지 말라.' },
     speech:   { book:'《채근담》', hz:'不責人小過，不發人陰私，不念人舊惡。', ko:'남의 작은 허물을 꾸짖지 않고, 남의 은밀한 일을 들추지 않으며, 남의 옛 잘못을 생각하지 않는다.' },
-    study:    { book:'《채근담》', hz:'日既暮而猶煙霞絢爛，歲將晚而更橙橘芳馨。故末路晚年，君子更宜精神百倍。', ko:'해가 저물어도 노을은 찬란하고, 철이 늦어도 귤과 유자는 더 향기롭다. 그러므로 인생의 끝자락에서 군자는 더욱 정신을 배로 내야 한다.' }
+    study:    { book:'《대학》', hz:'苟日新，日日新，又日新。', ko:'진실로 하루를 새롭게 하면 날마다 새로워지고, 또 날마다 새로워진다.' }
   };
 
   var EXAMPLE_IDS = ['relation','anxiety','career','compare','failure'];
@@ -926,7 +926,7 @@ function todayLabel(d){
     if (!ex){ box.hidden = true; return; }
     box.hidden = false;
     box.innerHTML =
-      '<p class="eh"><span>한 줄 더</span><span>' + escapeHtml(ex.book) + ' · 학파 비교 밖의 격언</span></p>' +
+      '<p class="eh"><span>한 줄 더</span><span>' + escapeHtml(ex.book) + ' · 세 처방에 덧붙이는 한 줄</span></p>' +
       '<p class="ez">' + escapeHtml(ex.hz) + '</p>' +
       '<p class="ek">' + escapeHtml(ex.ko) + '</p>';
   }
