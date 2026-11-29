@@ -341,6 +341,7 @@ body.mail-open{overflow:hidden}
 .mml-choice.is-on{border-color:var(--sage); background:var(--sage); color:#fff}
 .mml-choice.is-on em{color:rgba(255,255,255,.8)}
 .mml-choice:focus-within{box-shadow:0 0 0 3px rgba(124,148,132,.2)}
+.mml-inbox{margin:9px 0 0; font-size:11.5px; line-height:1.6; color:#5C6E62}
 .mml-form{display:grid; gap:12px}
 .mml-form[hidden],.mml-sent[hidden]{display:none !important}
 .mml-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
@@ -837,6 +838,7 @@ body.lb-open{overflow:hidden}
         <label class="mml-choice" data-target="office"><input type="radio" name="mmlTo" value="office" checked><b>leeyongseung@daegu.ac.kr</b><em data-i18n="mail.toOffice">대학</em></label>
         <label class="mml-choice" data-target="personal"><input type="radio" name="mmlTo" value="personal"><b>yiyongseung@gmail.com</b><em data-i18n="mail.toPersonal">개인</em></label>
       </div>
+      <p class="mml-inbox" data-i18n="mail.inboxNote">보내신 문의는 모두 yiyongseung@gmail.com 한 곳으로 접수됩니다. 고르신 구분은 제목에 표시됩니다.</p>
     </div>
 
     <form class="mml-form" id="mailForm" novalidate>
@@ -862,7 +864,9 @@ body.lb-open{overflow:hidden}
     </div>
 
     <p class="mml-foot">
-      <a id="mailMailto" href="mailto:leeyongseung@daegu.ac.kr" data-i18n="mail.useApp">기본 메일 앱으로 열기</a>
+      <a id="mailMailto" href="mailto:yiyongseung@gmail.com" data-i18n="mail.useApp">기본 메일 앱으로 열기</a>
+      <span class="sep">·</span>
+      <a id="mailGmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yiyongseung%40gmail.com" target="_blank" rel="noopener noreferrer" data-i18n="mail.useGmail">Gmail 웹으로 쓰기</a>
       <span class="sep">·</span>
       <button type="button" id="mailCopy" data-i18n="mail.copy">주소 복사</button>
     </p>
@@ -943,8 +947,10 @@ body.lb-open{overflow:hidden}
       'mail.send':'보내기','mail.sending':'보내는 중…','mail.cancel':'취소','mail.close':'닫기',
       'mail.okTitle':'메일을 보냈습니다.','mail.okBody':'확인 후 회신드리겠습니다. 감사합니다.','mail.okClose':'닫기',
       'mail.errName':'보내는 분 성함을 적어 주세요.','mail.errEmail':'회신받으실 이메일 주소를 정확히 적어 주세요.','mail.errMessage':'보내실 내용을 적어 주세요.',
-      'mail.errSend':'지금은 바로 보내지 못했습니다. 아래 「기본 메일 앱으로 열기」로 보내 주시면 전달됩니다.',
+      'mail.errSend':'지금은 바로 보내지 못했습니다. 아래 「Gmail 웹으로 쓰기」나 「기본 메일 앱으로 열기」로 보내 주시면 전달됩니다.',
       'mail.useApp':'기본 메일 앱으로 열기','mail.copy':'주소 복사','mail.copied':'주소를 복사했습니다.','mail.copyFail':'복사하지 못했습니다. 주소를 직접 선택해 주세요.',
+      'mail.useGmail':'Gmail 웹으로 쓰기','mail.tagOffice':'[대학 메일 문의]',
+      'mail.inboxNote':'보내신 문의는 모두 yiyongseung@gmail.com 한 곳으로 접수됩니다. 고르신 구분은 제목에 표시됩니다.',
       'mail.fine':'보내신 내용은 교수님의 메일함으로만 전달되며, 홈페이지에는 저장되지 않습니다.',
       'ql.title':'바로가기','ql.sub':'자주 찾는 기관과 자료실로 바로 이동합니다.','ql.label':'바로가기 링크',
       'foot.copy':'© 2026 이용승 · 대구대학교 자유전공학부','foot.src':'서지 정보: KCI · DBpia, 교수님 제공 목록','foot.top':'맨 위로',
@@ -1001,8 +1007,10 @@ body.lb-open{overflow:hidden}
       'mail.send':'Send','mail.sending':'Sending…','mail.cancel':'Cancel','mail.close':'Close',
       'mail.okTitle':'Your message has been sent.','mail.okBody':'I will read it and reply. Thank you.','mail.okClose':'Close',
       'mail.errName':'Please enter your name.','mail.errEmail':'Please enter a valid email address for the reply.','mail.errMessage':'Please write your message.',
-      'mail.errSend':'It could not be sent just now. Please use “Open in your mail app” below and it will go through.',
+      'mail.errSend':'It could not be sent just now. Please use “Write in Gmail (web)” or “Open in your mail app” below and it will go through.',
       'mail.useApp':'Open in your mail app','mail.copy':'Copy address','mail.copied':'Address copied.','mail.copyFail':'Could not copy it. Please select the address and copy it yourself.',
+      'mail.useGmail':'Write in Gmail (web)','mail.tagOffice':'[University email]',
+      'mail.inboxNote':'Every message reaches the same inbox, yiyongseung@gmail.com. Your choice is shown in the subject.',
       'mail.fine':'Your message goes only to the professor’s mailbox and is not stored on this website.',
       'ql.title':'Quick Links','ql.sub':'Direct links to the institutions and archives I keep coming back to.','ql.label':'Quick links',
       'foot.copy':'© 2026 Yongseung Lee · Daegu University','foot.src':'Bibliographic data: KCI · DBpia, and the author’s own list','foot.top':'Back to top',
@@ -1059,8 +1067,10 @@ body.lb-open{overflow:hidden}
       'mail.send':'发送','mail.sending':'发送中…','mail.cancel':'取消','mail.close':'关闭',
       'mail.okTitle':'邮件已发送。','mail.okBody':'我会查看后回信。谢谢。','mail.okClose':'关闭',
       'mail.errName':'请填写您的姓名。','mail.errEmail':'请填写准确的回信邮箱地址。','mail.errMessage':'请填写邮件内容。',
-      'mail.errSend':'目前未能直接发送。请用下方的「在邮件应用中打开」发送，即可送达。',
+      'mail.errSend':'目前未能直接发送。请用下方的「用 Gmail 网页写信」或「在邮件应用中打开」发送，即可送达。',
       'mail.useApp':'在邮件应用中打开','mail.copy':'复制地址','mail.copied':'已复制地址。','mail.copyFail':'复制失败，请手动选择地址复制。',
+      'mail.useGmail':'用 Gmail 网页写信','mail.tagOffice':'[大学邮箱]',
+      'mail.inboxNote':'您发送的邮件都会送达 yiyongseung@gmail.com 同一个邮箱，所选类别会标注在标题中。',
       'mail.fine':'您发送的内容只会传送到教授的邮箱，不会保存在网站上。',
       'ql.title':'常用链接','ql.sub':'常去的机构与资料库，点击即可前往。','ql.label':'常用链接',
       'foot.copy':'© 2026 李容承 · 大邱大学 自由专攻学部','foot.src':'书目信息：KCI · DBpia 及作者提供目录','foot.top':'回到顶部',
@@ -1491,6 +1501,8 @@ body.lb-open{overflow:hidden}
 
   /* ---------- 이메일 보내기 모달 ---------- */
   var MAIL_TARGETS = { office: 'leeyongseung@daegu.ac.kr', personal: 'yiyongseung@gmail.com' };
+  /* 문의 수신은 Gmail 한 곳으로 통합 — 대학/개인 어느 쪽을 골라도 FormSubmit·mailto·Gmail 작성 모두 이 주소로 보낸다. */
+  var MAIL_INBOX = 'yiyongseung@gmail.com';
   var MAIL_ENDPOINT = 'https://formsubmit.co/ajax/';
   var mailState = { open:false, target:'office', phase:'idle', err:'', lastFocus:null, abort:null, timer:null, openedAt:0 };
   var mailUI = {};
@@ -1506,6 +1518,7 @@ body.lb-open{overflow:hidden}
     mailUI.send = document.getElementById('mailSend');
     mailUI.err = document.getElementById('mailErr');
     mailUI.mailto = document.getElementById('mailMailto');
+    mailUI.gmail = document.getElementById('mailGmail');
     mailUI.copy = document.getElementById('mailCopy');
     mailUI.f = {
       name: mailUI.form.elements['name'],
@@ -1518,6 +1531,41 @@ body.lb-open{overflow:hidden}
     return mailUI;
   }
   function mailAddr(){ return MAIL_TARGETS[mailState.target] || MAIL_TARGETS.office; }
+  function mailIsOffice(){ return mailState.target === 'office'; }
+  /* 제목에 어느 경로로 온 문의인지 표시를 붙인다(대학 메일 선택 시). */
+  function mailSubjectText(subject){
+    var u = mailUIInit();
+    var s = String(subject != null ? subject : (u ? u.f.subject.value : '')).trim() || t('mail.subjectDefault');
+    return (mailIsOffice() ? t('mail.tagOffice') + ' ' : '') + s + ' · yslee.pe.kr';
+  }
+  function mailBodyText(){
+    var u = mailUIInit(); if(!u) return '';
+    var body = u.f.message.value;
+    var sign = [u.f.name.value.trim(), u.f.email.value.trim()].filter(Boolean).join(' · ');
+    if(sign) body = (body ? body + '\n\n' : '') + '— ' + sign;
+    return body;
+  }
+  /* FormSubmit 메일 본문에 함께 실리는 구분값 */
+  function mailRouteMeta(){
+    return mailIsOffice() ? '대학 메일 (leeyongseung@daegu.ac.kr)' : '개인 메일 (yiyongseung@gmail.com)';
+  }
+  /* 보조 링크(기본 메일 앱 · Gmail 웹 작성)의 주소를 지금 입력값으로 맞춘다. */
+  function mailLinks(){
+    var u = mailUIInit(); if(!u) return;
+    var subj = mailSubjectText();
+    var body = mailBodyText();
+    if(u.mailto){
+      var href = 'mailto:' + MAIL_INBOX + '?subject=' + encodeURIComponent(subj);
+      if(body) href += '&body=' + encodeURIComponent(body);
+      u.mailto.setAttribute('href', href);
+    }
+    if(u.gmail){
+      var g = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(MAIL_INBOX)
+            + '&su=' + encodeURIComponent(subj);
+      if(body) g += '&body=' + encodeURIComponent(body);
+      u.gmail.setAttribute('href', g);
+    }
+  }
 
   function mailRender(){
     var u = mailUIInit(); if(!u) return;
@@ -1531,7 +1579,7 @@ body.lb-open{overflow:hidden}
     else { u.err.hidden = true; u.err.textContent = ''; }
     u.choices.forEach(function(c){ c.classList.toggle('is-on', c.getAttribute('data-target') === mailState.target); });
     [].forEach.call(u.root.querySelectorAll('input[name="mmlTo"]'), function(r){ r.checked = (r.value === mailState.target); });
-    if(u.mailto) u.mailto.setAttribute('href', 'mailto:' + mailAddr());
+    mailLinks();
   }
 
   function mailOpen(key){
@@ -1575,17 +1623,6 @@ body.lb-open{overflow:hidden}
     return { name:name, email:email, subject:f.subject.value.trim(), message:msg };
   }
 
-  function mailSyncMailto(){
-    var u = mailUIInit(); if(!u) return;
-    var subj = u.f.subject.value.trim() || t('mail.subjectDefault');
-    var body = u.f.message.value;
-    var sign = [u.f.name.value.trim(), u.f.email.value.trim()].filter(Boolean).join(' · ');
-    if(sign) body = (body ? body + '\n\n' : '') + '— ' + sign;
-    var href = 'mailto:' + mailAddr() + '?subject=' + encodeURIComponent(subj + ' · yslee.pe.kr');
-    if(body) href += '&body=' + encodeURIComponent(body);
-    u.mailto.setAttribute('href', href);
-  }
-
   function mailDone(ok){
     if(mailState.timer){ window.clearTimeout(mailState.timer); mailState.timer = null; }
     mailState.abort = null;
@@ -1610,15 +1647,16 @@ body.lb-open{overflow:hidden}
     body.set('name', v.name);
     body.set('email', v.email);
     body.set('_replyto', v.email);
-    body.set('_subject', (v.subject || t('mail.subjectDefault')) + ' · yslee.pe.kr');
+    body.set('_subject', mailSubjectText(v.subject));
     body.set('message', v.message);
+    body.set('구분', mailRouteMeta());
     body.set('_template', 'table');
     body.set('_captcha', 'false');
     body.set('_honey', '');
     var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
     mailState.abort = ctrl;
     mailState.timer = window.setTimeout(function(){ try{ if(ctrl) ctrl.abort(); }catch(e){} }, 25000);
-    fetch(MAIL_ENDPOINT + encodeURIComponent(mailAddr()), {
+    fetch(MAIL_ENDPOINT + encodeURIComponent(MAIL_INBOX), {
       method: 'POST',
       mode: 'cors',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'Accept': 'application/json' },
@@ -1675,7 +1713,11 @@ body.lb-open{overflow:hidden}
       if(r){ r.addEventListener('change', function(){ mailState.target = c.getAttribute('data-target'); mailRender(); }); }
     });
     u.copy.addEventListener('click', mailCopyAddr);
-    u.mailto.addEventListener('click', function(){ mailSyncMailto(); });
+    u.mailto.addEventListener('click', mailLinks);
+    if(u.gmail) u.gmail.addEventListener('click', mailLinks);
+    ['subject','message','name','email'].forEach(function(k){
+      if(u.f[k]) u.f[k].addEventListener('input', mailLinks);
+    });
     document.addEventListener('keydown', function(ev){
       if(!mailState.open) return;
       if(ev.key === 'Escape' || ev.key === 'Esc'){ ev.preventDefault(); mailClose(); return; }
