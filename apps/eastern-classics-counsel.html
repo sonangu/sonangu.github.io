@@ -3985,8 +3985,8 @@ var SAJU = (function(){
   function render(t, dom, text){
     var summary = summarizeText(text);
     var act = (ACT[t.t] && ACT[t.t][dom.id]) || ACT.NT.anxiety;
-    var blind = t.blind + ' ' + (DOM_BLIND[dom.id] || '');
-    var turn = t.strength + ' ' + (DOM_TURN[dom.id] || '');
+    var blind = DOM_BLIND[dom.id] || t.blind;
+    var turn = DOM_TURN[dom.id] || t.strength;
     var link = (DOM_MBTI_LINK[dom.id] || DOM_MBTI_LINK.anxiety)
       .replace(/\{B\}/g, t.blind)
       .replace(/\{S\}/g, t.strength);
@@ -4008,14 +4008,14 @@ var SAJU = (function(){
       '<div class="mtype"><p class="mt">' + esc(cur) + '</p><span class="mn">' + esc(t.nick) + ' · ' + esc(t.t) + ' 기질</span></div>' +
       '<div class="mstack">' + stackHtml + '</div>' +
       '<div class="cmy"><span class="cl">내 고민 한 줄</span><p>' + esc(summary) + '</p></div>' +
-      '<span class="cl">성격 풀이 <span>이 유형의 결과 기질을 차분히 읽어 보세요</span></span>' +
+      '<span class="cl">성격 풀이 <span>유형의 결, 기질, 습관을 차분히 읽어 보세요</span></span>' +
       '<div class="msec"><p>' + esc(t.core) + '</p></div>' +
       '<div class="msec"><h4>대인관계에서의 나</h4><p>' + esc(t.relations) + '</p></div>' +
       '<div class="msec"><h4>일 처리 방식</h4><p>' + esc(t.work) + '</p></div>' +
       '<div class="msec"><h4>기능 배치 · ' + esc(t.stack) + '</h4><p>' + esc(t.func) + '</p></div>' +
       '<div class="msec"><h4>힘이 빠질 때 · 스트레스 패턴</h4><p>' + esc(t.stress) + ' ' + esc(t.grip) + '</p></div>' +
       '<span class="cl" style="margin-top:18px">이 고민에 맞춘 성향 처방 <span>' + esc(dom.name) + '</span></span>' +
-      '<div class="msec"><h4>이 성향이 “' + esc(summary) + '”을 만나는 자리</h4><p>' + esc(link) + '</p></div>' +
+      '<div class="msec"><h4>이 성향이 오늘의 고민을 만나는 자리</h4><p>지금 적으신 고민 “' + esc(summary) + '”. ' + esc(link) + '</p></div>' +
       '<div class="msec b1"><h4><span class="n">①</span>이 유형이 빠지기 쉬운 맹점</h4><p>' + esc(blind) + '</p></div>' +
       '<div class="msec b2"><h4><span class="n">②</span>강점을 살리는 돌파구</h4><p>' + esc(turn) + '</p></div>' +
       '<div class="msec b3 act"><h4><span class="n">③</span>지금 당장 해 볼 실천 1가지</h4><p>' + esc(act) + ' ' + esc(flavor) + '</p></div>' +
@@ -4048,8 +4048,8 @@ var SAJU = (function(){
       '[기능 설명] ' + t.func, '',
       '[힘이 빠질 때] ' + t.stress + ' ' + t.grip, '',
       '[이 고민을 만나는 자리] ' + link, '',
-      '[① 빠지기 쉬운 맹점] ' + t.blind + ' ' + (DOM_BLIND[dom.id] || ''), '',
-      '[② 강점을 살리는 돌파구] ' + t.strength + ' ' + (DOM_TURN[dom.id] || ''), '',
+      '[① 빠지기 쉬운 맹점] ' + (DOM_BLIND[dom.id] || t.blind), '',
+      '[② 강점을 살리는 돌파구] ' + (DOM_TURN[dom.id] || t.strength), '',
       '[③ 지금 당장 해 볼 실천 1가지] ' + act + ' ' + (TYPE_FLAVOR[last.type] || ''), '',
       '— MBTI 성향별 처방 · 이용승 교수 · yslee.pe.kr'];
     return lines.join('\n');
