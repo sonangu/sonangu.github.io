@@ -346,7 +346,7 @@ var DOMAINS = [
     short: '리더십',
     sample: '사람을 이끌어야 하는데 공정하게 하는 게 어려워요',
     blurb: '책임의 무게는 일의 양이 아니라 결정의 무게에서 옵니다.',
-    keys: ['리더','리더십','팀장','관리자','책임','책임자','부하','부하직원','후배','가르치','가르침','이끌','이끌어','공정','공평','불공평','편애','편파','규칙','원칙','평가','회의','조직','정치','교수','선생','교사','학생','제자','아이들','학부모','상사','결정권','지휘','통솔','업무분장','인사','면접관','대표','의장','회장','총무'],
+    keys: ['리더','리더십','팀장','관리자','책임','책임자','부하','부하직원','후배','가르치','가르침','이끌','이끌어','공정','공평','불공평','편애','편파','규칙','원칙','평가','조직','정치','교수','선생','교사','학생','제자','아이들','학부모','상사','결정권','지휘','통솔','업무분장','인사','면접관','대표','의장','회장','총무'],
     strong: ['리더','리더십','팀장','공정','공평','편애','불공평','부하','통솔']
   },
   {
@@ -366,7 +366,8 @@ var DOMAINS = [
     short: '말',
     sample: '하고 싶은 말을 제대로 못 해서 늘 아쉬워요',
     blurb: '어긋나는 대화는 말이 모자라서가 아니라 말이 앞서서 생깁니다.',
-    keys: ['말','말실수','말투','말이','대화','소통','경청','듣','들어주','이야기','얘기','표현','설득','부탁','거절','침묵','발언','발표','토론','회의','메시지','문자','카톡','답장','연락','언쟁','말다툼','오해','전달','의사소통','말을','어떻게말','표현이','서툰','말주변'],
+    keys: ['말실수','말투','대화','소통','경청','듣기','들어주','표현','설득','부탁','거절','침묵','발언','발표','토론','회의','메시지','언쟁','말다툼','전달','의사소통','어떻게말','표현이','서툰','말주변','말한마디','입이'],
+    soft: ['말','말을','이야기','얘기','연락','답장','문자','카톡'],
     strong: ['대화','소통','경청','말실수','설득','말다툼','말투','의사소통']
   },
   {
@@ -428,27 +429,27 @@ function analyze(text){
   for (var d=0; d<DOMAINS.length; d++){
     var dom = DOMAINS[d];
     var score = 0, hits = [];
-    var keys = dom.keys || [], strong = dom.strong || [];
+    var keys = dom.keys || [], strong = dom.strong || [], soft = dom.soft || [];
+    var toks = tokens(raw);
+    var hitOf = function(word){
+      var kw = String(word).toLowerCase();
+      if (!kw) return false;
+      if (kw.length >= 2 && flat.indexOf(stripSpace(kw)) >= 0) return true;
+      for (var t=0;t<toks.length;t++){
+        if (stems(toks[t]).indexOf(kw) >= 0) return true;
+      }
+      return false;
+    };
     for (var k=0;k<keys.length;k++){
-      var kw = keys[k].toLowerCase();
-      if (!kw) continue;
-      var hit = false;
-      if (kw.length >= 2){
-        if (flat.indexOf(stripSpace(kw)) >= 0) hit = true;
-      }
-      if (!hit){
-        var toks = tokens(raw);
-        for (var t=0;t<toks.length;t++){
-          var st = stems(toks[t]);
-          if (st.indexOf(kw) >= 0){ hit = true; break; }
-        }
-      }
-      if (hit){
-        var isStrong = strong.indexOf(keys[k]) >= 0;
-        score += isStrong ? 3 : 2;
-        if (kw.length >= 3) score += 1;
-        if (hits.indexOf(keys[k]) < 0) hits.push(keys[k]);
-      }
+      if (!hitOf(keys[k])) continue;
+      score += (strong.indexOf(keys[k]) >= 0) ? 3 : 2;
+      if (keys[k].length >= 3) score += 1;
+      if (hits.indexOf(keys[k]) < 0) hits.push(keys[k]);
+    }
+    for (var q=0;q<soft.length;q++){
+      if (!hitOf(soft[q])) continue;
+      score += 1;
+      if (hits.indexOf(soft[q]) < 0) hits.push(soft[q]);
     }
     results.push({ id: dom.id, name: dom.name, short: dom.short, score: score, hits: hits });
   }
