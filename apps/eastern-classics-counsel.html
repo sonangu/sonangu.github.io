@@ -289,8 +289,6 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .tab[aria-selected="true"]{color:var(--ink); font-weight:600}
 .tab[aria-selected="true"] .no{color:var(--sage)}
 .tab[aria-selected="true"]::after{content:""; position:absolute; left:11px; right:11px; bottom:-1px; height:2px; background:var(--sage); border-radius:2px}
-.tab .hasw{width:5px; height:5px; border-radius:50%; background:var(--gold); opacity:0; transition:opacity .2s ease}
-.tab .hasw.on{opacity:1}
 @media(max-width:560px){
   .tabs .tin{padding:0 12px}
   .tab{padding:12px 9px 11px; font-size:12.5px; gap:5px}
@@ -458,9 +456,9 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 
 <nav class="tabs no-print" id="tabs" role="tablist" aria-label="세 갈래 상담">
   <div class="tin">
-    <button class="tab" type="button" role="tab" id="tabbtn1" data-tab="1" aria-controls="pane1" aria-selected="true"><span class="no">01</span><span class="tx">동서양 고전 상담</span><span class="hasw" data-hasw="1" aria-hidden="true"></span></button>
-    <button class="tab" type="button" role="tab" id="tabbtn2" data-tab="2" aria-controls="pane2" aria-selected="false" tabindex="-1"><span class="no">02</span><span class="tx">사주 · 오행</span><span class="hasw" data-hasw="2" aria-hidden="true"></span></button>
-    <button class="tab" type="button" role="tab" id="tabbtn3" data-tab="3" aria-controls="pane3" aria-selected="false" tabindex="-1"><span class="no">03</span><span class="tx">MBTI 성향</span><span class="hasw" data-hasw="3" aria-hidden="true"></span></button>
+    <button class="tab" type="button" role="tab" id="tabbtn1" data-tab="1" aria-controls="pane1" aria-selected="true"><span class="no">01</span><span class="tx">동서양 고전 상담</span></button>
+    <button class="tab" type="button" role="tab" id="tabbtn2" data-tab="2" aria-controls="pane2" aria-selected="false" tabindex="-1"><span class="no">02</span><span class="tx">사주 · 오행</span></button>
+    <button class="tab" type="button" role="tab" id="tabbtn3" data-tab="3" aria-controls="pane3" aria-selected="false" tabindex="-1"><span class="no">03</span><span class="tx">MBTI 성향</span></button>
   </div>
 </nav>
 
@@ -3561,9 +3559,6 @@ var SAJU = (function(){
 
   function syncHints(){
     var has = !!(canon && canon.trim());
-    Array.prototype.forEach.call(document.querySelectorAll('.tab .hasw'), function(d){
-      d.classList.toggle('on', has);
-    });
     var domName = '';
     try {
       if (window.ECC && ECC.state && ECC.state.domain) domName = ECC.state.domain.name;
