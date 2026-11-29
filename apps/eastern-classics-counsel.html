@@ -2193,7 +2193,7 @@ function todayLabel(d){
         '<button class="btn primary" type="button" id="comCopyBtn">종합 조언 복사</button>' +
         '<button class="btn line" type="button" id="comPrintBtn">인쇄 / PDF 저장</button>' +
       '</div>' +
-      '<p class="credit"><span>동서양 고전 고민 상담 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
+      '<p class="credit"><span>나를 읽는 세 개의 창 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
     $('comCopyBtn').addEventListener('click', copyCombined);
     $('comPrintBtn').addEventListener('click', function(){ window.print(); });
     $('comwrap').hidden = false;
@@ -2219,7 +2219,7 @@ function todayLabel(d){
       lines.push('', '————————————————————', '');
       lines.push(secondText(), '');
     }
-    lines.push('— 동서양 고전 고민 상담 · 이용승 교수 · yslee.pe.kr');
+    lines.push('— 나를 읽는 세 개의 창 · 이용승 교수 · yslee.pe.kr');
     return lines.join('\n');
   }
 
@@ -2492,7 +2492,7 @@ function todayLabel(d){
         '<button class="btn primary" type="button" id="secondCopyBtn">두 번째 조언만 복사</button>' +
         '<button class="btn line" type="button" id="comPrintBtn2">인쇄 / PDF 저장</button>' +
       '</div>' +
-      '<p class="credit"><span>동서양 고전 고민 상담 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
+      '<p class="credit"><span>나를 읽는 세 개의 창 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
     $('secondCopyBtn').addEventListener('click', copySecond);
     $('comPrintBtn2').addEventListener('click', function(){ window.print(); });
     el.hidden = false;
@@ -2506,7 +2506,7 @@ function todayLabel(d){
     lines.push('', '[심화 조언]');
     s.paras.forEach(function(p){ lines.push(p); });
     lines.push('', '[한 걸음 더 들어간 질문]', s.rq, '', '[내일 해 볼 실천]', s.pr, '');
-    lines.push('— 동서양 고전 고민 상담 · 이용승 교수 · yslee.pe.kr');
+    lines.push('— 나를 읽는 세 개의 창 · 이용승 교수 · yslee.pe.kr');
     return lines.join('\n');
   }
 
