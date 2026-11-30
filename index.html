@@ -123,6 +123,20 @@ section{padding:64px 0}
 .sec-head p{color:var(--muted); font-size:15px; margin:0}
 .rule{height:1px; background:linear-gradient(90deg,var(--line),rgba(232,225,214,0)); margin:0 0 34px}
 
+/* 섹션 접기/펼치기 — 논문·저서 (2026-11-30) */
+.sec-head.has-toggle{max-width:none; display:flex; align-items:flex-start; justify-content:space-between; gap:14px 28px; flex-wrap:wrap; margin-bottom:30px}
+.sec-head.has-toggle .sec-head-copy{max-width:44em; min-width:0}
+.sec-toggle{flex:none; display:inline-flex; align-items:center; gap:7px; min-height:36px; padding:7px 13px 7px 15px; margin-top:4px; font:inherit; font-size:12.5px; font-weight:500; line-height:1.3; color:var(--ink-2); background:var(--surface); border:1px solid var(--line); border-radius:999px; box-shadow:var(--shadow); cursor:pointer; transition:background .16s ease,border-color .16s ease,color .16s ease}
+.sec-toggle:hover,.sec-toggle:focus-visible{border-color:var(--sage-2); background:var(--sage-soft); color:var(--sage)}
+.sec-toggle:focus-visible{outline:none; box-shadow:0 0 0 3px rgba(124,148,132,.22)}
+.sec-toggle .ic{width:13px; height:13px; stroke:currentColor; fill:none; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; flex:none; transition:transform .2s ease}
+.sec-toggle[aria-expanded="false"] .ic{transform:rotate(180deg)}
+.sec-body[hidden],.book-list[hidden]{display:none !important}
+@media (max-width:560px){
+  .sec-head.has-toggle{gap:10px}
+  .sec-toggle{min-height:34px; font-size:12px; padding:6px 11px 6px 13px; margin-top:0}
+}
+
 /* about */
 .about-body{max-width:44em}
 .about-body p{font-size:16px; color:var(--ink-2)}
@@ -429,7 +443,9 @@ body.lb-open{overflow:hidden}
   .ql-viewport.is-flowing .ql-track{animation:none !important; width:auto}
 }
 @media print{
-  .topbar,.langnote,.toolbar,.toast,.actions,.mml{display:none !important}
+  .topbar,.langnote,.toolbar,.toast,.actions,.mml,.sec-toggle{display:none !important}
+  .sec-body[hidden]{display:block !important}
+  .book-list[hidden]{display:grid !important}
   body{background:#fff}
   .pub{break-inside:avoid}
 }
@@ -592,12 +608,21 @@ body.lb-open{overflow:hidden}
   <!-- PUBLICATIONS -->
   <section id="pubs">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow" data-i18n="pubs.eyebrow">논문</p>
-        <h2 data-i18n="pubs.h2">Publications</h2>
-        <p data-i18n="pubs.sub">이민정책·다문화 수용성·사회통합·성원권을 다룬 학술지 논문을 연도순으로 정리했습니다. 초록을 펼쳐 보고, PDF 원문과 개별 공유 페이지(초록·서지·인용)로 바로 이동할 수 있습니다.</p>
+      <div class="sec-head has-toggle">
+        <div class="sec-head-copy">
+          <p class="eyebrow" data-i18n="pubs.eyebrow">논문</p>
+          <h2 data-i18n="pubs.h2">Publications</h2>
+          <p data-i18n="pubs.sub">이민정책·다문화 수용성·사회통합·성원권을 다룬 학술지 논문을 연도순으로 정리했습니다. 초록을 펼쳐 보고, PDF 원문과 개별 공유 페이지(초록·서지·인용)로 바로 이동할 수 있습니다.</p>
+        </div>
+        <button type="button" class="sec-toggle" id="pubsToggle" aria-expanded="true" aria-controls="pubsBody">
+          <span class="sr-only" data-i18n="pubs.eyebrow">논문</span>
+          <span data-i18n="toggle.collapse">목록 접기</span>
+          <span data-i18n="toggle.expand" hidden>목록 펼치기</span>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+        </button>
       </div>
 
+      <div class="sec-body" id="pubsBody">
       <div class="toolbar" role="search">
         <label class="search">
           <span class="sr-only" data-i18n="pubs.search">논문 검색</span>
@@ -615,6 +640,7 @@ body.lb-open{overflow:hidden}
       <p class="count" id="count" aria-live="polite"></p>
       <ul class="pub-list" id="pubList"></ul>
       <p class="empty" id="empty" hidden data-i18n="pubs.empty">조건에 맞는 논문이 없습니다.</p>
+      </div>
     </div>
   </section>
 
@@ -633,10 +659,18 @@ body.lb-open{overflow:hidden}
   <!-- BOOKS -->
   <section id="books">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow" data-i18n="books.eyebrow">저서</p>
-        <h2 data-i18n="books.h2">저서 · 교재</h2>
-        <p data-i18n="books.sub">공저와 교재를 포함한 집필 목록입니다.</p>
+      <div class="sec-head has-toggle">
+        <div class="sec-head-copy">
+          <p class="eyebrow" data-i18n="books.eyebrow">저서</p>
+          <h2 data-i18n="books.h2">저서 · 교재</h2>
+          <p data-i18n="books.sub">공저와 교재를 포함한 집필 목록입니다.</p>
+        </div>
+        <button type="button" class="sec-toggle" id="booksToggle" aria-expanded="true" aria-controls="bookList">
+          <span class="sr-only" data-i18n="books.eyebrow">저서</span>
+          <span data-i18n="toggle.collapse">목록 접기</span>
+          <span data-i18n="toggle.expand" hidden>목록 펼치기</span>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+        </button>
       </div>
       <ul class="book-list" id="bookList"></ul>
     </div>
@@ -968,6 +1002,7 @@ body.lb-open{overflow:hidden}
       'car.inst':'(전) 대구대 다문화사회정책연구소 부소장','car.labor':'공인 노무사(10기)',
       'pubs.eyebrow':'논문','pubs.h2':'Publications','pubs.sub':'이민정책·다문화 수용성·사회통합·성원권을 다룬 학술지 논문을 연도순으로 정리했습니다. 초록을 펼쳐 보고, PDF 원문과 개별 공유 페이지(초록·서지·인용)로 바로 이동할 수 있습니다.',
       'pubs.search':'논문 검색','pubs.searchPh':'제목·저자·학술지로 검색','pubs.empty':'조건에 맞는 논문이 없습니다.',
+      'toggle.collapse':'목록 접기','toggle.expand':'목록 펼치기',
       'type.all':'전체','type.kci':'KCI 등재','type.other':'그 외 논문',
       'dec.all':'전체','dec.2020':'2020년대','dec.2010':'2010년대','dec.2000':'2000년대',
       'count':'총 <b>{n}</b>건 표시','countAll':'논문 <b>{p}</b>편 · 저서·교재 <b>{b}</b>종',
@@ -1030,6 +1065,7 @@ body.lb-open{overflow:hidden}
       'car.inst':'(Former) Vice Director, Institute for Multicultural Social Policy, Daegu University','car.labor':'Certified Public Labor Attorney (10th Cohort)',
       'pubs.eyebrow':'Publications','pubs.h2':'Publications','pubs.sub':'Journal articles on immigration policy, multicultural receptivity, social integration and membership, in reverse chronological order. Open an abstract, follow the PDF, or visit each article’s own page for its record and citation.',
       'pubs.search':'Search publications','pubs.searchPh':'Search by title, author or journal','pubs.empty':'No publications match these filters.',
+      'toggle.collapse':'Collapse','toggle.expand':'Expand',
       'type.all':'All','type.kci':'KCI-indexed','type.other':'Other articles',
       'dec.all':'All','dec.2020':'2020s','dec.2010':'2010s','dec.2000':'2000s',
       'count':'Showing <b>{n}</b> items','countAll':'<b>{p}</b> articles · <b>{b}</b> books and textbooks',
@@ -1092,6 +1128,7 @@ body.lb-open{overflow:hidden}
       'car.inst':'（前）大邱大学多文化社会政策研究所 副所长','car.labor':'公认劳务士（第10期）',
       'pubs.eyebrow':'论文','pubs.h2':'论文','pubs.sub':'按年份倒序整理有关移民政策、多元文化接受性、社会整合与成员权的学术论文。可展开摘要，并前往 PDF 原文或本文的独立页面（摘要、书目、引用）查看与分享。',
       'pubs.search':'检索论文','pubs.searchPh':'按标题、作者或期刊检索','pubs.empty':'没有符合条件的论文。',
+      'toggle.collapse':'收起','toggle.expand':'展开',
       'type.all':'全部','type.kci':'KCI 收录','type.other':'其他论文',
       'dec.all':'全部','dec.2020':'2020年代','dec.2010':'2010年代','dec.2000':'2000年代',
       'count':'共显示 <b>{n}</b> 项','countAll':'论文 <b>{p}</b> 篇 · 著作·教材 <b>{b}</b> 种',
@@ -1860,6 +1897,50 @@ body.lb-open{overflow:hidden}
   /* ---------- wire up ---------- */
   document.querySelectorAll('.lang button').forEach(function(b){
     b.addEventListener('click', function(){ applyLang(b.dataset.lang); });
+  });
+
+  /* ---------- 섹션 접기/펼치기 (논문·저서, 2026-11-30) ---------- */
+  var secReduce = false;
+  try{ secReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+  function secToggleRun(btn){
+    var id = btn.getAttribute('aria-controls');
+    var panel = id ? document.getElementById(id) : null;
+    if(!panel) return;
+    var expanded = btn.getAttribute('aria-expanded') !== 'false';
+    var next = !expanded;
+    panel.hidden = !next;
+    btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+    var shown = btn.querySelector('[data-i18n="toggle.collapse"]');
+    var hiddenLb = btn.querySelector('[data-i18n="toggle.expand"]');
+    if(shown) shown.hidden = !next;
+    if(hiddenLb) hiddenLb.hidden = next;
+    if(!next){
+      var sec = btn.closest ? btn.closest('section') : null;
+      if(sec){
+        var top = sec.getBoundingClientRect().top + window.scrollY - 88;
+        if(window.scrollY > top + 8){
+          try{ window.scrollTo({ top: top, behavior: secReduce ? 'auto' : 'smooth' }); }
+          catch(err){ window.scrollTo(0, top); }
+        }
+      }
+    }
+  }
+  [].forEach.call(document.querySelectorAll('.sec-toggle'), function(btn){
+    btn.addEventListener('click', function(){ secToggleRun(btn); });
+  });
+  /* 접힌 목록 안을 가리키는 같은 페이지 링크(상단 바로가기 등)를 누르면 먼저 펼친다 */
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.length < 2) return;
+    var target = document.getElementById(href.slice(1));
+    if(!target) return;
+    [].forEach.call(document.querySelectorAll('.sec-toggle'), function(btn){
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      var sec = panel && panel.closest ? panel.closest('section') : null;
+      if(panel && panel.hidden && sec && sec.contains(target)) secToggleRun(btn);
+    });
   });
   var qEl = document.getElementById('q');
   var qTimer = null;
