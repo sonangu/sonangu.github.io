@@ -106,10 +106,14 @@ main{padding-bottom:60px}
 .hello{display:flex; align-items:flex-end; gap:12px; flex-wrap:wrap; padding:22px 0 2px}
 .hello h1{font-size:20px}
 .hello .st{margin-left:auto; font-size:11.5px; color:var(--muted)}
-.tabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; background:#fff; border:1px solid var(--line);
-  border-radius:15px; padding:5px; margin:14px 0 16px; box-shadow:0 1px 2px rgba(52,44,34,.03)}
-.tab{border:0; background:transparent; border-radius:11px; padding:11px 4px; font-size:13px; color:var(--muted);
+.tabs{display:flex; gap:5px; background:#fff; border:1px solid var(--line); border-radius:15px; padding:5px;
+  margin:14px 0 16px; box-shadow:0 1px 2px rgba(52,44,34,.03); width:max-content; max-width:100%}
+.tab{border:0; background:transparent; border-radius:11px; padding:11px 18px; font-size:13px; color:var(--muted);
   cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px; min-width:0; line-height:1.3}
+@media (max-width:560px){
+  .tabs{width:100%}
+  .tab{flex:1 1 0; padding:11px 4px}
+}
 .tab:hover{background:var(--line-soft)}
 .tab[aria-selected="true"]{background:var(--sage-soft); color:#3C5345; font-weight:600}
 .tab .ic{font-size:14px; line-height:1}
@@ -1371,7 +1375,7 @@ main{padding-bottom:60px}
         try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
         if (err.code === 'session_expired') loginMsg('로그인이 만료되었습니다. 다시 넣어 주세요.');
         else if (err.code === 'unknown_action') { showDeploy(true); loginMsg('Apps Script 새 버전을 먼저 배포해 주세요.'); }
-        else if (err.code === 'network' || err.code === 'timeout') loginMsg(apiErrText(err));
+        /* 토큰이 남아 있는데 연결이 안 되는 경우에는 조용히 로그인 화면만 보인다 */
         setConn('', '로그인하지 않음');
       });
     }
