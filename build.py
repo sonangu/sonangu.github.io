@@ -32,6 +32,7 @@ import html as htmllib
 import json
 import pathlib
 import re
+import urllib.parse
 
 BASE = pathlib.Path(__file__).parent
 SITE = "https://yslee.pe.kr"
@@ -87,9 +88,77 @@ TOPIC_MAP = [
 KIND_KO = {"article": "논문", "brief": "이슈브리프", "book": "저서", "dissertation": "박사학위논문"}
 KIND_ZH = {"article": "论文", "brief": "议题简报", "book": "著作", "dissertation": "博士学位论文"}
 
+# ── 언어별 페이지 (2026-12-01) ────────────────────────────────────────────────
+# index.html(ko)과 함께 en.html·zh.html을 정적 HTML로 만든다. 화면 문구는
+# data/i18n.json(ko/en/zh) 하나를 JS와 빌드가 같이 쓰고, 논문·저서·강의 목록은
+# 빌드가 초기 HTML에 그대로 실어 검색엔진이 언어별 페이지를 따로 색인하게 한다.
+LANGS = ("ko", "en", "zh")
+LANG_TAG = {"ko": "ko", "en": "en", "zh": "zh-Hans"}
+LANG_OG = {"ko": "ko_KR", "en": "en_US", "zh": "zh_CN"}
+LANG_PAGE = {"ko": SITE + "/", "en": SITE + "/en.html", "zh": SITE + "/zh.html"}
+LANG_FILE = {"ko": "index.html", "en": "en.html", "zh": "zh.html"}
+HREFLANG = [("ko", SITE + "/"), ("en", SITE + "/en.html"),
+            ("zh-Hans", SITE + "/zh.html"), ("x-default", SITE + "/")]
+
+I18N = json.loads((BASE / "data" / "i18n.json").read_text(encoding="utf-8"))
+TEACH = json.loads((BASE / "data" / "teaching.json").read_text(encoding="utf-8"))
+QL_I18N = {}   # build 시 data/quicklinks.json에서 채운다(바로가기 기관명)
+
+# 사람·사이트 이름의 언어별 표기 — 메타·JSON-LD alternateName에 함께 싣는다.
+NAMES = [
+    "Yongseung Lee", "Yong-Seung Lee", "Lee Yongseung", "Lee, Yongseung",
+    "이용승", "이용승 교수", "대구대 이용승", "李容承", "李容承教授",
+]
+KNOWS = {
+    "ko": ["다문화주의", "다문화정책", "이민정책", "시민권", "지방이민정책", "정주", "이주민",
+           "외국인노동자", "이주노동자", "결혼이주민", "북한이탈주민", "유학생", "난민", "주민권",
+           "사회통합", "이주민 통합", "다문화 수용성", "성원권", "지역 정주형 이민정책",
+           "관계적 시민권", "민족주의", "행위자 연결망 이론(ANT)", "다문화교육", "한국어교육"],
+    "en": ["migration studies", "immigration policy", "multiculturalism", "multicultural policy",
+           "multicultural receptivity", "migrant integration", "social integration", "citizenship",
+           "denizenship", "membership", "relational citizenship", "local immigration policy",
+           "marriage migrants", "migrant workers", "North Korean defectors", "refugees",
+           "international students", "nationalism", "actor-network theory", "ANT",
+           "ontological turn", "fake news", "Korean politics", "multicultural education"],
+    "zh": ["移民研究", "移民政策", "多元文化主义", "多元文化政策", "多元文化接受性", "移民融合",
+           "社会整合", "公民权", "居民权", "成员权", "关系性公民权", "地方移民政策",
+           "婚姻移民", "移工", "脱北者", "难民", "留学生", "民族主义", "行动者网络理论", "ANT",
+           "假新闻", "韩国政治", "多元文化教育"],
+}
+SITE_NAME = {"ko": "이용승", "en": "Yongseung Lee", "zh": "李容承"}
+
 
 def esc(s):
     return htmllib.escape("" if s is None else str(s), quote=True)
+
+
+def esc_js(s):
+    """메인 페이지 JS의 esc()와 같은 규칙(& < > ")."""
+    return ("" if s is None else str(s)).replace("&", "&amp;").replace("<", "&lt;") \
+        .replace(">", "&gt;").replace('"', "&quot;")
+
+
+def tr(lang, key):
+    """data/i18n.json에서 문구 하나 — 없는 언어는 한국어로 대체."""
+    v = I18N.get(lang, {}).get(key)
+    if v is None:
+        v = (QL_I18N.get(lang) or {}).get(key)
+    return I18N["ko"].get(key, key) if v is None else v
+
+
+def pages_txt(p, lang):
+    """'360쪽' 같은 분량 표기를 영어 pp./중국어 页로."""
+    s = p.get("pages") or ""
+    if lang == "ko" or not s:
+        return s
+    m = re.match(r"^(\d+)\s*쪽$", s)
+    if m:
+        return ("%s pp." % m.group(1)) if lang == "en" else ("%s页" % m.group(1))
+    return s
+
+
+def blank_none(v):
+    return "" if v is None else str(v)
 
 
 def cite_of(p):
@@ -133,11 +202,42 @@ def topic_tags(p):
     return tags[:6]
 
 
+TOPIC_EN = {
+    "다문화 수용성": "multicultural receptivity", "다문화주의": "multiculturalism",
+    "이민정책": "immigration policy", "이주·이민": "migration", "사회통합": "social integration",
+    "시민권": "citizenship", "주민권": "denizenship", "성원권": "membership",
+    "난민": "refugees", "민족주의": "nationalism", "유학생": "international students",
+    "가짜뉴스": "fake news", "인간안보": "human security", "정의란 무엇인가": "justice",
+    "권력·의무·자유": "power and freedom", "빅컨셉": "big concepts",
+    "다문화교육": "multicultural education", "한국어교육": "Korean language education",
+    "미국 이민정책": "US immigration policy", "호주 다문화주의": "Australian multiculturalism",
+    "퀘벡": "Quebec", "정치": "politics", "폭력": "violence", "시민윤리": "civic ethics",
+    "공존": "convivialism", "사드": "THAAD", "다문화": "multicultural",
+}
+TOPIC_ZH = {
+    "다문화 수용성": "多元文化接受性", "다문화주의": "多元文化主义", "이민정책": "移民政策",
+    "이주·이민": "移民", "사회통합": "社会整合", "시민권": "公民权", "주민권": "居民权",
+    "성원권": "成员权", "난민": "难民", "민족주의": "民族主义", "유학생": "留学生",
+    "가짜뉴스": "假新闻", "다문화교육": "多元文化教育", "한국어교육": "韩国语教育",
+    "미국 이민정책": "美国移民政策", "호주 다문화주의": "澳大利亚多元文化主义",
+    "공존": "共存", "정치": "政治", "정의란 무엇인가": "何谓正义", "빅컨셉": "大概念",
+}
+
+
 def keywords_of(p):
-    words = ["이용승", "이용승 교수", "대구대학교 이용승", p["t"]]
+    """개별 페이지 keywords — 국·영·중 제목과 이름 변형까지 함께 싣는다."""
+    tags = topic_tags(p)
+    words = ["이용승", "이용승 교수", "대구대학교 이용승", "대구대학교 자유전공학부",
+             "Yongseung Lee", "Yong-Seung Lee", "Lee Yongseung", "Lee, Yongseung",
+             "李容承", "李容承教授", "Daegu University", "대구대학교",
+             p["t"], p.get("te"), p.get("tz")]
     if p.get("v"):
         words.append(p["v"])
-    words += topic_tags(p)
+    if p.get("ve"):
+        words.append(p["ve"])
+    words += tags
+    words += [TOPIC_EN[t] for t in tags if t in TOPIC_EN]
+    words += [TOPIC_ZH[t] for t in tags if t in TOPIC_ZH]
     seen, out = set(), []
     for w in words:
         if w and w not in seen:
@@ -192,7 +292,9 @@ def ld_json(p, url):
     authors = []
     for a in (p.get("a") or []):
         if "이용승" in a:
-            authors.append({"@type": "Person", "name": "이용승", "alternateName": "Yongseung Lee",
+            authors.append({"@type": "Person", "name": "이용승",
+                            "alternateName": ["Yongseung Lee", "Yong-Seung Lee",
+                                              "Lee Yongseung", "李容承"],
                             "@id": SITE + "/#person"})
         else:
             authors.append({"@type": "Person", "name": a})
@@ -262,10 +364,11 @@ def ld_json(p, url):
         node["sameAs"] = same
     if enc:
         node["encoding"] = enc
+    node["keywords"] = tags + [TOPIC_EN[t] for t in tags if t in TOPIC_EN]
     graph = [node, {
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "이용승 교수 홈페이지", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 1, "name": "이용승 교수 홈페이지 / Yongseung Lee", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": p["t"], "item": url},
         ],
     }]
@@ -858,7 +961,10 @@ def curation_ld(items, url):
 
 
 def sitemap_xml(items):
-    urls = [(SITE + "/", "1.0", "weekly"), (SITE + "/curation.html", "0.7", "weekly")]
+    urls = [(SITE + "/", "1.0", "weekly"),
+            (SITE + "/en.html", "0.9", "weekly"),
+            (SITE + "/zh.html", "0.9", "weekly"),
+            (SITE + "/curation.html", "0.7", "weekly")]
     for path, pri in APPS:
         urls.append(("%s/%s" % (SITE, path), pri, "monthly"))
     for p in items:
@@ -871,20 +977,397 @@ def sitemap_xml(items):
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
 
 
+# ── 언어별 정적 페이지 (index.html · en.html · zh.html) ─────────────────────
+
+def page_ld(lang):
+    """메인 페이지 JSON-LD — Person · ProfilePage · WebSite (언어별 inLanguage)."""
+    url = LANG_PAGE[lang]
+    affil = {
+        "ko": ("대구대학교 자유전공학부", "대구대 자유전공학부"),
+        "en": ("College of Liberal Arts, Daegu University", "Daegu University"),
+        "zh": ("大邱大学 自由专攻学部", "大邱大学"),
+    }[lang]
+    person = {
+        "@type": "Person",
+        "@id": SITE + "/#person",
+        "name": SITE_NAME[lang],
+        "alternateName": NAMES,
+        "jobTitle": tr(lang, "meta.jobTitle"),
+        "description": tr(lang, "meta.description"),
+        "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": affil[0],
+            "alternateName": affil[1],
+            "url": "https://www.daegu.ac.kr/",
+        },
+        "url": url,
+        "mainEntityOfPage": url,
+        "image": SITE + "/assets/profile-hero.jpg",
+        "email": "mailto:leeyongseung@daegu.ac.kr",
+        "telephone": "+82-53-850-4828",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "대구대로 201, 인문대 3207",
+            "addressLocality": "경산시 진량읍",
+            "addressRegion": "경상북도",
+            "addressCountry": "KR",
+        },
+        "knowsAbout": KNOWS[lang],
+        "knowsLanguage": ["ko", "en", "zh"],
+    }
+    profile = {
+        "@type": "ProfilePage",
+        "@id": url + "#profilepage",
+        "url": url,
+        "name": tr(lang, "meta.title"),
+        "description": tr(lang, "meta.ldDesc"),
+        "inLanguage": LANG_TAG[lang],
+        "isPartOf": {"@id": SITE + "/#website"},
+        "about": {"@id": SITE + "/#person"},
+        "mainEntity": {"@id": SITE + "/#person"},
+    }
+    website = {
+        "@type": "WebSite",
+        "@id": SITE + "/#website",
+        "url": SITE + "/",
+        "name": tr(lang, "meta.siteName"),
+        "alternateName": ["이용승 교수 홈페이지", "Yongseung Lee — Publications",
+                          "Yongseung Lee, Daegu University", "李容承 论文"],
+        "inLanguage": list(LANG_TAG.values()),
+        "publisher": {"@id": SITE + "/#person"},
+    }
+    out = {"@context": "https://schema.org", "@graph": [person, profile, website]}
+    return json.dumps(out, ensure_ascii=False, indent=2).replace("</", "<\\/")
+
+
+def pub_title(p, lang):
+    if lang == "en" and p.get("te"):
+        return p["te"]
+    if lang == "zh" and p.get("tz"):
+        return p["tz"]
+    return p["t"]
+
+
+def pub_sub(p, lang):
+    """제목 아래 보조 제목 — JS subOf()와 같은 규칙."""
+    te = p.get("te")
+    if not te or te == p["t"]:
+        return ""
+    if lang == "en":
+        return p["t"]
+    return te
+
+
+def pub_venue(p, lang):
+    return p["v"] if lang == "ko" else (p.get("ve") or p["v"])
+
+
+def pub_authors(p, lang):
+    out = []
+    for a in (p.get("a") or []):
+        name = a.replace("이용승", "李容承") if (lang == "zh" and "이용승" in a) else a
+        if "이용승" in name or (lang == "zh" and "李容承" in name):
+            out.append('<span class="me">%s</span>' % esc_js(name))
+        else:
+            out.append(esc_js(name))
+    return ", ".join(out)
+
+
+GRADE_ZH = {"KCI 등재": "KCI 收录", "KCI 등재후보": "KCI 候补", "일반논문": "一般论文",
+            "국제학술지": "国际学术期刊", "저서(공저)": "合著", "교재(공저)": "合编教材",
+            "이슈브리프": "议题简报"}
+
+
+def pub_grade(p, lang):
+    g = p.get("grade")
+    if lang == "en" and g in GRADE_EN:
+        return GRADE_EN[g]
+    if lang == "zh" and g in GRADE_ZH:
+        return GRADE_ZH[g]
+    return g
+
+
+def pub_badges(p, lang):
+    """KO·EN·ZH 판본 배지 — 없는 판본은 흐린 '예정' 배지."""
+    has = p.get("langs") or ["ko"]
+
+    def one(code, label):
+        on = code in has
+        return ('<button type="button" class="lb %s" data-lang-badge="%s" data-id="%s">%s%s</button>'
+                % ("on" if on else "plan", code, esc_js(p["id"]), label,
+                   "" if on else " " + esc_js(tr(lang, "badge.planned"))))
+
+    if p.get("pdfEnOriginal") and not p.get("pdf") and not p.get("pdfZh"):
+        return one("en", "EN")
+    if p.get("noZh"):
+        return one("ko", "KO") + one("en", "EN")
+    return one("ko", "KO") + one("en", "EN") + one("zh", "ZH")
+
+
+def q(s):
+    """JS encodeURIComponent와 같은 규칙."""
+    return urllib.parse.quote(blank_none(s), safe="!~*'()")
+
+
+def pdf_key(p, code):
+    if code == "ko" and p.get("pdf"):
+        return "paper:%s:ko" % p["id"]
+    if code == "en" and p.get("pdfEn"):
+        return "paper:%s:en" % p["id"]
+    if code == "zh" and p.get("pdfZh"):
+        return "paper:%s:zh" % p["id"]
+    return ""
+
+
+def pub_links(p, lang):
+    """논문 카드 하단 링크 — KCI·DOI·DBpia·판본별 PDF·PPT·상세·인용."""
+    L = []
+    if p.get("kci"):
+        L.append('<a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/'
+                 'ciSereArtiView.kci?sereArticleSearchBean.artiId=%s" target="_blank" rel="noopener">%s '
+                 '<span aria-hidden="true">↗</span></a>' % (q(p["kci"]), esc_js(tr(lang, "link.kci"))))
+    if p.get("doi"):
+        L.append('<a href="https://doi.org/%s" target="_blank" rel="noopener">%s '
+                 '<span aria-hidden="true">↗</span></a>' % (q(p["doi"]), esc_js(tr(lang, "link.doi"))))
+    if p.get("dbpia"):
+        L.append('<a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=%s" target="_blank" '
+                 'rel="noopener">%s <span aria-hidden="true">↗</span></a>'
+                 % (q(p["dbpia"]), esc_js(tr(lang, "link.dbpia"))))
+    if p.get("kind") != "article" and p.get("isbn"):
+        L.append('<span class="soon">ISBN %s</span>' % esc_js(p["isbn"]))
+
+    def pdf_btn(href, key, tag, dlkey):
+        return ('<a class="pdflink" href="%s" target="_blank" rel="noopener" title="%s PDF"%s>'
+                '<span class="tagpdf">%s</span>%s <span aria-hidden="true">↗</span>'
+                '<span class="pcount" data-dlcount="%s" title="%s">–</span></a>'
+                % (esc_js(href), esc_js(tr(lang, key)), (' data-dlkey="%s"' % esc_js(dlkey)) if dlkey else "",
+                   tag, esc_js(tr(lang, key)), esc_js(dlkey), esc_js(tr(lang, "card.dl"))))
+
+    if p.get("pdf"):
+        L.append(pdf_btn(p["pdf"], "pdf.koTrans" if p.get("pdfKoTrans") else "pdf.ko", "KO", pdf_key(p, "ko")))
+    if p.get("pdfEn"):
+        L.append(pdf_btn(p["pdfEn"], "pdf.enOrig" if p.get("pdfEnOriginal") else "pdf.en", "EN", pdf_key(p, "en")))
+    if p.get("pdfZh"):
+        L.append(pdf_btn(p["pdfZh"], "pdf.zh", "ZH", pdf_key(p, "zh")))
+    slide = p.get("slidesPdf") or p.get("slidesUrl") or ""
+    if slide:
+        lbl = tr(lang, "slide.btn")
+        L.append('<a class="pdflink slides" href="%s" target="_blank" rel="noopener" title="%s">'
+                 '<span class="tagpdf">PPT</span>%s <span aria-hidden="true">↗</span></a>'
+                 % (esc_js(slide), esc_js(tr(lang, "slide.tip")), (" " + esc_js(lbl)) if lbl else ""))
+    if p.get("kind") == "article" and not (p.get("pdf") or p.get("pdfEn") or p.get("pdfZh")):
+        L.append('<span class="soon">%s</span>' % esc_js(tr(lang, "pdf.soon")))
+    L.append('<a class="detail" href="p/%s.html" title="%s">'
+             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.4.6l2.5-2.5a5 5 0 0 0-7-7L11.5 5.5"/>'
+             '<path d="M14 11a5 5 0 0 0-7.4-.6L4.1 12.9a5 5 0 0 0 7 7l1.4-1.4"/></svg>'
+             '<span>%s</span></a>' % (esc_js(p["id"]), esc_js(tr(lang, "link.detail.title")),
+                                      esc_js(tr(lang, "link.detail"))))
+    L.append('<button type="button" class="citebtn" data-cite="%s" title="%s">'
+             '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/>'
+             '<path d="M15 5H6a2 2 0 0 0-2 2v9"/></svg>'
+             '<span class="clabel">%s</span></button>'
+             % (esc_js(p["id"]), esc_js(tr(lang, "cite.btn")), esc_js(tr(lang, "cite.btn"))))
+    return "".join(x for x in L if x)
+
+
+def render_pub_list(items, lang):
+    rows = [p for p in items if p.get("kind") != "book"]
+    rows.sort(key=lambda p: (1 if p.get("pinBottom") else 0, -p["year"], -(p.get("month") or 0)))
+    out = []
+    for p in rows:
+        if lang == "en" and p.get("absEn"):
+            abs_text, abs_label = p["absEn"], tr(lang, "absEn")
+        elif p.get("absEn") and not p.get("abs"):
+            abs_text, abs_label = p["absEn"], tr(lang, "absEnNote")
+        else:
+            abs_text = p.get("abs") or p.get("absEn") or ""
+            abs_label = tr(lang, "absKoNote") if lang != "ko" else tr(lang, "abs")
+        meta = ('<p class="meta">%s <em>·</em> %s%s%s</p>'
+                % (pub_authors(p, lang), esc_js(pub_venue(p, lang)),
+                   (' <em>%s</em>' % esc_js(p["vol"])) if p.get("vol") else "",
+                   (", " + esc_js(pages_txt(p, lang))) if p.get("pages") else ""))
+        sub = pub_sub(p, lang)
+        booktag = ""
+        if p.get("kind") == "book":
+            booktag = '<span class="tag plain">%s</span>' % esc_js(
+                "단행본" if lang == "ko" else ("单行本" if lang == "zh" else "Book"))
+        out.append(
+            '<li class="pub" id="p-%s">'
+            '<div class="yr">%s<small>%s</small></div><div>'
+            '<h3>%s</h3>%s%s'
+            '<div class="tags"><span class="tag grade">%s</span>%s'
+            '<span class="langs" aria-label="%s">%s</span></div>'
+            '%s'
+            '<div class="links">%s</div></div></li>'
+            % (esc_js(p["id"]), p["year"],
+               (str(p["month"]).zfill(2) + ("월" if lang == "ko" else "")) if p.get("month") else "",
+               esc_js(pub_title(p, lang)),
+               ('<p class="sub">%s</p>' % esc_js(sub)) if sub else "",
+               meta,
+               esc_js(pub_grade(p, lang) or ""),
+               booktag,
+               esc_js(tr(lang, "lang.pill.title")), pub_badges(p, lang),
+               ('<details class="abs-wrap"><summary>%s</summary><div class="abs"><span class="lbl">%s</span>%s</div></details>'
+                % (esc_js(tr(lang, "absMore")), esc_js(abs_label), esc_js(abs_text))) if abs_text else "",
+               pub_links(p, lang)))
+    return "".join(out)
+
+
+def render_book_list(items, lang):
+    books = [p for p in items if p.get("kind") == "book"]
+    books.sort(key=lambda p: -p["year"])
+    out = []
+    for p in books:
+        title = pub_title(p, lang)
+        if p.get("cover"):
+            art = ('<button type="button" class="cover-btn" data-lb="%s" aria-label="%s">'
+                   '<img class="book-cover" src="%s" alt="%s" loading="lazy" decoding="async" '
+                   'width="240" height="340"></button>'
+                   % (esc_js(p["id"]), esc_js(title + " " + tr(lang, "books.zoom")),
+                      esc_js(p["cover"]), esc_js(title + tr(lang, "books.coverAlt"))))
+        else:
+            spine = title if len(title) <= 22 else title[:20] + "…"
+            art = '<div class="spine" aria-hidden="true"><span>%s</span></div>' % esc_js(spine)
+        out.append(
+            '<li class="book">%s<div><h3>%s</h3>%s'
+            '<p class="meta">%s <em>·</em> %s%s%s</p>%s'
+            '<div class="links"><a class="detail" href="p/%s.html" title="%s">'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.4.6l2.5-2.5a5 5 0 0 0-7-7L11.5 5.5"/>'
+            '<path d="M14 11a5 5 0 0 0-7.4-.6L4.1 12.9a5 5 0 0 0 7 7l1.4-1.4"/></svg><span>%s</span></a>'
+            '<button type="button" class="citebtn" data-cite="%s" title="%s">'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/>'
+            '<path d="M15 5H6a2 2 0 0 0-2 2v9"/></svg><span class="clabel">%s</span></button>'
+            '</div></div></li>'
+            % (art, esc_js(title),
+               ('<p class="sub">%s</p>' % esc_js(p["te"])) if p.get("te") and p["te"] != title else "",
+               pub_authors(p, lang), esc_js(pub_venue(p, lang)),
+               (' <em>·</em> %s' % esc_js(p["vol"])) if p.get("vol") else "",
+               (' <em>·</em> %s' % esc_js(pages_txt(p, lang))) if p.get("pages") else "",
+               ('<p class="note">%s</p>' % esc_js(p["abs"])) if p.get("abs") else "",
+               esc_js(p["id"]), esc_js(tr(lang, "link.detail.title")), esc_js(tr(lang, "link.detail")),
+               esc_js(p["id"]), esc_js(tr(lang, "cite.btn")), esc_js(tr(lang, "cite.btn"))))
+    return "".join(out)
+
+
+def render_teach(lang):
+    out = []
+    for c in TEACH:
+        o = c.get(lang) or c["ko"]
+        out.append('<article class="course"><span class="k">%s</span><h3>%s</h3><p>%s</p></article>'
+                   % (esc_js(o.get("k")), esc_js(o.get("t")), esc_js(o.get("d"))))
+    return "".join(out)
+
+
+HEAD_META = {
+    "description": (r'(<meta name="description" content=")([^"]*)("\s*>)', "meta.description"),
+    "keywords": (r'(<meta name="keywords" content=")([^"]*)("\s*>)', "meta.keywords"),
+    "og_site_name": (r'(<meta property="og:site_name" content=")([^"]*)("\s*>)', "meta.siteName"),
+    "og_url": (r'(<meta property="og:url" content=")([^"]*)("\s*>)', "__URL__"),
+    "og_title": (r'(<meta property="og:title" content=")([^"]*)("\s*>)', "meta.title"),
+    "og_desc": (r'(<meta property="og:description" content=")([^"]*)("\s*>)', "meta.description"),
+    "og_locale": (r'(<meta property="og:locale" content=")([^"]*)("\s*>)', "__OGLOCALE__"),
+    "og_alt": (r'(<meta property="og:image:alt" content=")([^"]*)("\s*>)', "meta.imageAlt"),
+    "tw_title": (r'(<meta name="twitter:title" content=")([^"]*)("\s*>)', "meta.title"),
+    "tw_desc": (r'(<meta name="twitter:description" content=")([^"]*)("\s*>)', "meta.description"),
+    "tw_alt": (r'(<meta name="twitter:image:alt" content=")([^"]*)("\s*>)', "meta.imageAlt"),
+    "canonical": (r'(<link rel="canonical" href=")([^"]*)("\s*>)', "__URL__"),
+}
+
+
+def apply_head(html, lang):
+    url = LANG_PAGE[lang]
+    html = re.sub(r'<title>.*?</title>', lambda m: "<title>%s</title>" % esc(tr(lang, "meta.title")),
+                  html, count=1, flags=re.S)
+    for _, (pat, key) in HEAD_META.items():
+        if key == "__URL__":
+            val = url
+        elif key == "__OGLOCALE__":
+            val = LANG_OG[lang]
+        else:
+            val = tr(lang, key)
+        html = re.sub(pat, lambda m, v=esc(val): m.group(1) + v + m.group(3), html, count=1)
+    return html
+
+
+def ssr(html, lang, items):
+    """템플릿을 그 언어의 정적 HTML로 만든다.
+
+    - data-i18n·data-i18n-html·data-i18n-placeholder/aria/alt를 그 언어 문구로
+    - 논문·저서·강의·히어로 칩·통계 숫자를 초기 HTML에 직접 렌더
+    """
+    html = html.replace('<html lang="ko">', '<html lang="%s">' % LANG_TAG[lang], 1)
+    html = apply_head(html, lang)
+
+    def rep_text(m):
+        return '<%s%s>%s</%s>' % (m.group(1), m.group(2), esc(tr(lang, m.group(3))), m.group(1))
+
+    html = re.sub(r'<([a-zA-Z][\w-]*)([^>]*\sdata-i18n="([^"]+)"[^>]*)>([^<]*)</\1>', rep_text, html)
+
+    html = re.sub(r'(<([a-zA-Z][\w-]*)[^>]*\sdata-i18n-html="([^"]+)"[^>]*>).*?(</\2>)',
+                  lambda m: m.group(1) + tr(lang, m.group(3)) + m.group(4), html, flags=re.S)
+
+    def rep_attr(m):
+        tag, kind, key = m.group(0), m.group(1), m.group(2)
+        attr = {"placeholder": "placeholder", "aria": "aria-label", "alt": "alt"}[kind]
+        return re.sub(r'(?<![\w-])%s="[^"]*"' % attr,
+                      '%s="%s"' % (attr, esc(tr(lang, key))), tag)
+
+    html = re.sub(r'<[a-zA-Z][\w-]*[^>]*\sdata-i18n-(placeholder|aria|alt)="([^"]+)"[^>]*>', rep_attr, html)
+
+    arts = len([p for p in items if p.get("kind") == "article"])
+    books = len([p for p in items if p.get("kind") == "book"])
+    chips = "".join('<li%s>%s</li>' % (' class="t"' if i == 5 else "", esc_js(w))
+                    for i, w in enumerate(tr(lang, "chips").split("|")))
+    count = (tr(lang, "countAll").replace("{p}", str(arts)).replace("{b}", str(books)))
+
+    swaps = [
+        ('<ul class="chips" id="heroChips"></ul>', '<ul class="chips" id="heroChips">%s</ul>' % chips),
+        ('<b id="statPapers">–</b>', '<b id="statPapers">%d</b>' % arts),
+        ('<b id="statBooks">–</b>', '<b id="statBooks">%d</b>' % books),
+        ('<p class="count" id="count" aria-live="polite"></p>',
+         '<p class="count" id="count" aria-live="polite">%s</p>' % count),
+        ('<ul class="pub-list" id="pubList"></ul>',
+         '<ul class="pub-list" id="pubList">%s</ul>' % render_pub_list(items, lang)),
+        ('<div class="teach-grid" id="teachGrid"></div>',
+         '<div class="teach-grid" id="teachGrid">%s</div>' % render_teach(lang)),
+        ('<ul class="book-list" id="bookList"></ul>',
+         '<ul class="book-list" id="bookList">%s</ul>' % render_book_list(items, lang)),
+    ]
+    for old, new in swaps:
+        if old not in html:
+            raise SystemExit("빌드 실패: 템플릿에서 찾을 수 없습니다 — %s" % old[:60])
+        html = html.replace(old, new, 1)
+    return html
+
+
 def main():
     data = json.loads((BASE / "data" / "publications.json").read_text(encoding="utf-8"))
     items = data["items"]
 
-    # 1) 메인 페이지
+    # 1) 메인 3개 언어 페이지 — index.html(ko) · en.html(en) · zh.html(zh-Hans)
     tpl = (BASE / "index.template.html").read_text(encoding="utf-8")
     ql = json.loads((BASE / "data" / "quicklinks.json").read_text(encoding="utf-8"))
     ql_html, ql_i18n = quicklinks(ql)
+    QL_I18N.update(json.loads(ql_i18n))
     js = json.dumps({"items": items}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    out = (tpl
-           .replace("__QUICKLINKS_I18N__", ql_i18n)
-           .replace("__QUICKLINKS__", ql_html)
-           .replace("__DATA__", js))
-    (BASE / "index.html").write_text(out, encoding="utf-8")
+    i18n_js = json.dumps(I18N, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    teach_js = json.dumps(TEACH, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    base = (tpl
+            .replace("__QUICKLINKS_I18N__", ql_i18n)
+            .replace("__QUICKLINKS__", ql_html)
+            .replace("__DATA__", js)
+            .replace("__I18N__", i18n_js)
+            .replace("__TEACH__", teach_js))
+    sizes = {}
+    for lang in LANGS:
+        page = ssr(base, lang, items)
+        page = (page
+                .replace("__PAGE_LANG__", lang)
+                .replace("{{LANGNOTE}}", "" if lang == "ko" else " on")
+                .replace("__PAGE_LD__", page_ld(lang)))
+        (BASE / LANG_FILE[lang]).write_text(page, encoding="utf-8")
+        sizes[lang] = len(page.encode())
+    out = (BASE / "index.html").read_text(encoding="utf-8")
 
     # 2) 개별 페이지
     pdir = BASE / "p"
@@ -911,11 +1394,13 @@ def main():
     books = [p for p in items if p["kind"] == "book"]
     briefs = [p for p in items if p["kind"] == "brief"]
     print("built index.html (%d bytes) — %d articles, %d books, %d briefs, %d quick links"
-          % (len(out.encode()), len(arts), len(books), len(briefs), len(ql.get("items") or [])))
+          % (sizes["ko"], len(arts), len(books), len(briefs), len(ql.get("items") or [])))
+    print("built en.html (%d bytes) · zh.html (%d bytes) — same content, lang=en / zh-Hans"
+          % (sizes["en"], sizes["zh"]))
     print("built p/ — %d individual pages + detail.css" % len(items))
     print("built curation.html (%d bytes) — %d curated items"
           % (len(cur_html.encode()), len(cur_items)))
-    print("built sitemap.xml — %d urls" % (2 + len(APPS) + len(items)))
+    print("built sitemap.xml — %d urls" % (4 + len(APPS) + len(items)))
 
 
 if __name__ == "__main__":
