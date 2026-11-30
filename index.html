@@ -1136,14 +1136,15 @@ body.lb-open{overflow:hidden}
   }
   function langBadges(p){
     var has = p.langs || ['ko'];
-    /* 영문 원문만 있는 논문·브리프: KO·ZH '예정' 배지를 붙이지 않고 EN 하나만 표시 */
+    var no = ' ' + t('badge.planned');   /* 없는 판본: '예정' / 'planned' / '筹备中' */
+    /* 영문 원문만 있는 논문·브리프: KO·ZH 배지를 붙이지 않고 EN 하나만 표시 */
     if(p.pdfEnOriginal && !p.pdf && !p.pdfZh) return '<button type="button" class="lb on" data-lang-badge="en" data-id="'+esc(p.id)+'">EN</button>';
     if(p.noZh) return '<button type="button" class="lb '+(has.indexOf('ko')>-1?'on':'plan')+'" data-lang-badge="ko" data-id="'+esc(p.id)+'">KO</button>'
-      + '<button type="button" class="lb '+(has.indexOf('en')>-1?'on':'plan')+'" data-lang-badge="en" data-id="'+esc(p.id)+'">EN'+(has.indexOf('en')>-1?'':' 예정')+'</button>';
+      + '<button type="button" class="lb '+(has.indexOf('en')>-1?'on':'plan')+'" data-lang-badge="en" data-id="'+esc(p.id)+'">EN'+(has.indexOf('en')>-1?'':no)+'</button>';
     var out = '';
     out += '<button type="button" class="lb '+(has.indexOf('ko')>-1?'on':'plan')+'" data-lang-badge="ko" data-id="'+esc(p.id)+'">KO</button>';
-    out += '<button type="button" class="lb '+(has.indexOf('en')>-1?'on':'plan')+'" data-lang-badge="en" data-id="'+esc(p.id)+'">EN'+(has.indexOf('en')>-1?'':' 예정')+'</button>';
-    out += '<button type="button" class="lb '+(has.indexOf('zh')>-1?'on':'plan')+'" data-lang-badge="zh" data-id="'+esc(p.id)+'">ZH'+(has.indexOf('zh')>-1?'':' 예정')+'</button>';
+    out += '<button type="button" class="lb '+(has.indexOf('en')>-1?'on':'plan')+'" data-lang-badge="en" data-id="'+esc(p.id)+'">EN'+(has.indexOf('en')>-1?'':no)+'</button>';
+    out += '<button type="button" class="lb '+(has.indexOf('zh')>-1?'on':'plan')+'" data-lang-badge="zh" data-id="'+esc(p.id)+'">ZH'+(has.indexOf('zh')>-1?'':no)+'</button>';
     return out;
   }
   /* 판본별 다운로드 집계 키: paper:<논문 id>:<판본> */
@@ -1154,8 +1155,8 @@ body.lb-open{overflow:hidden}
     return '';
   }
   var GRADES = {
-    en:{'KCI 등재':'KCI-indexed','KCI 등재후보':'KCI candidate','일반논문':'Article','국제학술지':'International journal','저서(공저)':'Co-authored book','교재(공저)':'Co-authored textbook','이슈브리프':'Issue brief'},
-    zh:{'KCI 등재':'KCI 收录','KCI 등재후보':'KCI 候补','일반논문':'一般论文','국제학술지':'国际学术期刊','저서(공저)':'合著','교재(공저)':'合编教材','이슈브리프':'议题简报'}
+    en:{'KCI 등재':'KCI-indexed','KCI 등재후보':'KCI candidate','일반논문':'Article','국제학술지':'International journal','저서(공저)':'Co-authored book','교재(공저)':'Co-authored textbook','이슈브리프':'Issue brief','박사학위논문':'Doctoral dissertation'},
+    zh:{'KCI 등재':'KCI 收录','KCI 등재후보':'KCI 候补','일반논문':'一般论文','국제학술지':'国际学术期刊','저서(공저)':'合著','교재(공저)':'合编教材','이슈브리프':'议题简报','박사학위논문':'博士学位论文'}
   };
   function gradeOf(p){
     if(state.lang !== 'ko' && GRADES[state.lang] && GRADES[state.lang][p.grade]) return GRADES[state.lang][p.grade];

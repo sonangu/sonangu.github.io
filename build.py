@@ -52,6 +52,7 @@ GRADE_EN = {
     "KCI 등재": "KCI-indexed", "KCI 등재후보": "KCI candidate", "일반논문": "Article",
     "국제학술지": "International journal", "저서(공저)": "Co-authored book",
     "교재(공저)": "Co-authored textbook", "이슈브리프": "Issue brief",
+    "박사학위논문": "Doctoral dissertation",
 }
 
 # 개별 페이지 메타 키워드용 주제 사전 — 제목·초록에 실제로 나오는 말만 붙인다.
@@ -1075,7 +1076,7 @@ def pub_authors(p, lang):
 
 GRADE_ZH = {"KCI 등재": "KCI 收录", "KCI 등재후보": "KCI 候补", "일반논문": "一般论文",
             "국제학술지": "国际学术期刊", "저서(공저)": "合著", "교재(공저)": "合编教材",
-            "이슈브리프": "议题简报"}
+            "이슈브리프": "议题简报", "박사학위논문": "博士学位论文"}
 
 
 def pub_grade(p, lang):
