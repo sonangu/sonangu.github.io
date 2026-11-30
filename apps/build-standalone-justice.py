@@ -33,17 +33,21 @@ sub1('<span><a href="../#apps">연구 App</a> · <a href="https://yslee.pe.kr/#c
      '<span><a href="https://yslee.pe.kr/#apps">연구 App</a> · <a href="https://yslee.pe.kr/#contact">연락처</a></span>')
 
 # 3) 공유 미리보기 + canonical
+#    앱 원본에는 yslee.pe.kr 쪽 canonical 이 이미 있다. 그대로 두면 독립 주소판에
+#    canonical 이 둘(yslee + surge)이 되어 서로 충돌하므로, 원본 것을 지우고
+#    독립 주소용 하나만 남긴다. (2026-11-30 확인·수정)
+sub1('<link rel="canonical" href="https://yslee.pe.kr/apps/what-is-justice.html">\n', '')
 sub1('<meta name="robots" content="index,follow">',
      '''<meta name="robots" content="index,follow">
 <link rel="canonical" href="{site}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{site}">
 <meta property="og:title" content="정의란 무엇인가 · 딜레마 수업 앱 — 이용승 교수">
-<meta property="og:description" content="수단·자격·한계·주체 네 축으로 배치한 열여섯 장면에 A / B / 제3의 길로 답하면, 공리적 조화·인간의 존엄·시스템적 공정 세 준거 위에 내가 선 자리와 수업의 정의관 6유형을 보여 줍니다. 강의실에서는 거수 숫자를 바로 집계하는 수업 진행 모드까지.">
+<meta property="og:description" content="수단·자격·한계·주체 네 축에 지원을 더해 배치한 스물한 장면에 A / B / 제3의 길로 답하면, 공리적 조화·인간의 존엄·시스템적 공정 세 준거 위에 내가 선 자리와 수업의 정의관 6유형을 보여 줍니다. 강의실에서는 거수 숫자를 바로 집계하는 수업 진행 모드까지.">
 <meta property="og:image" content="https://yslee.pe.kr/assets/profile-hero.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="정의란 무엇인가 · 딜레마 수업 앱 — 이용승 교수">
-<meta name="twitter:description" content="열여섯 장면 → 세 준거 삼각형 → 정의관 6유형 → 기록지 4번. 수업 진행 모드에서 A/B/제3의 길 실시간 집계.">'''.format(site=SITE))
+<meta name="twitter:description" content="스물한 장면 → 세 준거 삼각형 → 정의관 6유형 → 기록지 4번. 수업 진행 모드에서 A/B/제3의 길 실시간 집계.">'''.format(site=SITE))
 
 assert '"../#apps"' not in html, 'relative homepage link left behind'
 
