@@ -497,6 +497,18 @@ main{padding-bottom:60px}
     return n;
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+  /* curations.json의 title·source는 {ko,en,zh} 사전일 수 있다 */
+  function pick(v) {
+    if (v === null || v === undefined) return '';
+    if (typeof v === 'object') {
+      if (typeof v.ko === 'string' && v.ko) return v.ko;
+      if (typeof v.en === 'string' && v.en) return v.en;
+      if (typeof v.zh === 'string' && v.zh) return v.zh;
+      for (var k in v) if (typeof v[k] === 'string') return v[k];
+      return '';
+    }
+    return String(v);
+  }
   function nowStamp() {
     var d = new Date();
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' +
@@ -982,12 +994,12 @@ main{padding-bottom:60px}
     var row = el('div', 'orow' + (hideMap[item.id] ? ' off' : ''));
     row.appendChild(el('span', 'onum', String(idx + 1)));
     var main = el('div', 'omain');
-    main.appendChild(el('b', '', kind === 'cur' ? item.title : item.t));
+    main.appendChild(el('b', '', kind === 'cur' ? pick(item.title) : pick(item.t)));
     if (kind === 'cur') {
-      var d = el('span', '', (item.source || '') + (item.date ? ' · ' + item.date : ''));
+      var d = el('span', '', pick(item.source) + (item.date ? ' · ' + item.date : ''));
       main.appendChild(d);
     } else {
-      main.appendChild(el('span', '', item.year + ' · ' + (KIND[item.kind] || '글') + (item.v ? ' · ' + item.v : '')));
+      main.appendChild(el('span', '', item.year + ' · ' + (KIND[item.kind] || '글') + (item.v ? ' · ' + pick(item.v) : '')));
     }
     row.appendChild(main);
 
