@@ -304,6 +304,8 @@ footer .fl{display:flex; gap:18px; flex-wrap:wrap}
 footer .foot-visits{display:flex; align-items:baseline; gap:9px; margin:0}
 footer .foot-visits b{font-family:"Noto Serif KR",serif; font-size:15px; font-weight:600; color:var(--ink); letter-spacing:0}
 footer a:hover{color:var(--sage)}
+footer .foot-admin{opacity:.55; font-size:11.5px; letter-spacing:.02em}
+footer .foot-admin:hover{opacity:1}
 
 /* 하단 바로가기 (data/quicklinks.json → build.py가 칩 생성) */
 .quicklinks{padding:18px 0 6px}
@@ -886,6 +888,7 @@ body.lb-open{overflow:hidden}
       <span data-i18n="foot.copy">© 2026 이용승 · 대구대학교 자유전공학부</span>
       <span data-i18n="foot.src">서지 정보: KCI · DBpia, 교수님 제공 목록</span>
       <a href="#top" data-i18n="foot.top">맨 위로</a>
+      <a class="foot-admin" href="admin.html" data-i18n="foot.admin">관리자</a>
     </div>
   </div>
 </footer>
@@ -1025,7 +1028,7 @@ body.lb-open{overflow:hidden}
       'mail.inboxNote':'보내신 문의는 모두 yiyongseung@gmail.com 한 곳으로 접수됩니다. 고르신 구분은 제목에 표시됩니다.',
       'mail.fine':'보내신 내용은 교수님의 메일함으로만 전달되며, 홈페이지에는 저장되지 않습니다.',
       'ql.title':'바로가기','ql.sub':'자주 찾는 기관과 자료실로 바로 이동합니다.','ql.label':'바로가기 링크',
-      'foot.copy':'© 2026 이용승 · 대구대학교 자유전공학부','foot.src':'서지 정보: KCI · DBpia, 교수님 제공 목록','foot.top':'맨 위로',
+      'foot.copy':'© 2026 이용승 · 대구대학교 자유전공학부','foot.src':'서지 정보: KCI · DBpia, 교수님 제공 목록','foot.top':'맨 위로','foot.admin':'관리자',
       'abs':'초록','absEn':'Abstract','absEnNote':'Abstract (EN)','absKoNote':'초록','link.kci':'KCI 원문','link.doi':'DOI','link.dbpia':'DBpia','link.pub':'출판사 정보','pdf.soon':'PDF 준비 중','pdf.ko':'원문 PDF','pdf.koTrans':'한국어판 PDF','pdf.en':'영문판 PDF','pdf.enOrig':'영문 원문 PDF','pdf.zh':'중문판 PDF','slide.btn':'','slide.tip':'발표자료 PDF 열기',
       'cite.btn':'인용 복사','cite.done':'✓ 복사됨','cite.fail':'복사하지 못했습니다. 다시 눌러 주세요.','card.dl':'다운로드 수',
       'link.detail':'상세 · 공유','link.detail.title':'이 글의 개별 페이지(초록·서지·인용) 열기',
@@ -1088,7 +1091,7 @@ body.lb-open{overflow:hidden}
       'mail.inboxNote':'Every message reaches the same inbox, yiyongseung@gmail.com. Your choice is shown in the subject.',
       'mail.fine':'Your message goes only to the professor’s mailbox and is not stored on this website.',
       'ql.title':'Quick Links','ql.sub':'Direct links to the institutions and archives I keep coming back to.','ql.label':'Quick links',
-      'foot.copy':'© 2026 Yongseung Lee · Daegu University','foot.src':'Bibliographic data: KCI · DBpia, and the author’s own list','foot.top':'Back to top',
+      'foot.copy':'© 2026 Yongseung Lee · Daegu University','foot.src':'Bibliographic data: KCI · DBpia, and the author’s own list','foot.top':'Back to top','foot.admin':'Admin',
       'abs':'Abstract','absEn':'Abstract','absEnNote':'Abstract','absKoNote':'Abstract (Korean original)','link.kci':'KCI record','link.doi':'DOI','link.dbpia':'DBpia','link.pub':'Publisher','pdf.soon':'PDF forthcoming','pdf.ko':'Original PDF','pdf.koTrans':'Korean edition','pdf.en':'English edition','pdf.enOrig':'Original English PDF','pdf.zh':'Chinese edition','slide.btn':'Slides','slide.tip':'Open slides PDF',
       'cite.btn':'Copy Citation','cite.done':'✓ Copied','cite.fail':'Could not copy. Please try again.','card.dl':'Downloads',
       'link.detail':'Permalink · Share','link.detail.title':'Open this article’s own page (abstract, record, citation)',
@@ -1151,7 +1154,7 @@ body.lb-open{overflow:hidden}
       'mail.inboxNote':'您发送的邮件都会送达 yiyongseung@gmail.com 同一个邮箱，所选类别会标注在标题中。',
       'mail.fine':'您发送的内容只会传送到教授的邮箱，不会保存在网站上。',
       'ql.title':'常用链接','ql.sub':'常去的机构与资料库，点击即可前往。','ql.label':'常用链接',
-      'foot.copy':'© 2026 李容承 · 大邱大学 自由专攻学部','foot.src':'书目信息：KCI · DBpia 及作者提供目录','foot.top':'回到顶部',
+      'foot.copy':'© 2026 李容承 · 大邱大学 自由专攻学部','foot.src':'书目信息：KCI · DBpia 及作者提供目录','foot.top':'回到顶部','foot.admin':'管理',
       'abs':'摘要','absEn':'Abstract','absEnNote':'Abstract (EN)','absKoNote':'摘要（韩语原文）','link.kci':'KCI 原文','link.doi':'DOI','link.dbpia':'DBpia','link.pub':'出版社信息','pdf.soon':'PDF 准备中','pdf.ko':'韩语原文 PDF','pdf.koTrans':'韩文译本','pdf.en':'英文译本','pdf.enOrig':'英语原文 PDF','pdf.zh':'中文译本','slide.btn':'幻灯片','slide.tip':'打开幻灯片 PDF',
       'cite.btn':'复制引文','cite.done':'✓ 已复制','cite.fail':'复制失败，请重试。','card.dl':'下载次数',
       'link.detail':'详情 · 分享','link.detail.title':'打开本文的独立页面（摘要、书目、引用）',
