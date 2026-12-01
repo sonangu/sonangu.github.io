@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>나를 읽는 세 개의 창 — 동서양 고전 · 사주 · MBTI | 이용승 교수</title>
-<meta name="description" content="나를 읽는 세 개의 창 — 고민을 한 줄 적으면 세 갈래가 답합니다. 동서양 고전 여섯 전통의 원전 구절과 종합 조언, 만세력으로 세운 사주·오행·십성 풀이, MBTI 성향별 맹점과 돌파구·실천. 서버도 인공지능도 쓰지 않고 브라우저 안에서만 계산하며, 복사하거나 인쇄해 가져가실 수 있습니다.">
+<title>(고민상담) 나를 읽는 세 개의 창 — 동서양 고전 · 사주 · MBTI | 이용승 교수</title>
+<meta name="description" content="(고민상담) 나를 읽는 세 개의 창 — 고민을 한 줄 적으면 세 갈래가 답합니다. 동서양 고전 여섯 전통의 원전 구절과 종합 조언, 만세력으로 세운 사주·오행·십성 풀이, MBTI 성향별 맹점과 돌파구·실천. 서버도 인공지능도 쓰지 않고 브라우저 안에서만 계산하며, 복사하거나 인쇄해 가져가실 수 있습니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://yslee.pe.kr/apps/eastern-classics-counsel.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yslee.pe.kr/apps/eastern-classics-counsel.html">
-<meta property="og:title" content="나를 읽는 세 개의 창 — 고전 · 사주 · MBTI | 이용승 교수">
-<meta property="og:description" content="나를 읽는 세 개의 창 — 동서양 고전 여섯 전통과 종합 지혜, 만세력 사주·오행·십성 풀이, MBTI 성향별 조언.">
+<meta property="og:title" content="(고민상담) 나를 읽는 세 개의 창 — 고전 · 사주 · MBTI | 이용승 교수">
+<meta property="og:description" content="(고민상담) 나를 읽는 세 개의 창 — 동서양 고전 여섯 전통과 종합 지혜, 만세력 사주·오행·십성 풀이, MBTI 성향별 조언.">
 <meta property="og:site_name" content="이용승 교수 연구실">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235F7767'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle' fill='%23FAF8F5' font-family='serif'%3E古%3C/text%3E%3C/svg%3E">
@@ -65,6 +65,7 @@ button{font-family:inherit}
 .eyebrow::before{content:""; width:24px; height:1px; background:var(--sage-2); display:inline-block; flex:none}
 .hero h1{font-size:clamp(28px,5.2vw,44px); line-height:1.26; margin:0}
 .hero h1 em{font-style:normal; color:var(--sage); border-bottom:2px solid var(--gold); padding-bottom:2px}
+.hero h1 .kind{font-size:.46em; font-weight:500; letter-spacing:0; color:var(--sage); vertical-align:.42em; margin-right:.3em}
 .hero .lede{margin:15px 0 0; font-size:clamp(15px,2.1vw,17px); line-height:1.72; color:var(--ink-2); max-width:46em}
 
 /* ---------- input panel ---------- */
@@ -569,7 +570,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 
   <section class="hero wrap no-print">
     <p class="eyebrow">동서양 고전 · 사주 · MBTI 세 갈래 상담</p>
-    <h1>나를 읽는 <em>세 개의 창</em></h1>
+    <h1><span class="kind">(고민상담)</span> 나를 읽는 <em>세 개의 창</em></h1>
     <p class="lede">마음의 고민을, MBTI · 사주 · 동서양 고전으로 읽어 봅니다.</p>
   </section>
 
@@ -801,7 +802,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
   </div>
 
   <footer class="foot wrap no-print">
-    <span>나를 읽는 세 개의 창 · 고전 상담 · 사주 · MBTI · 이용승 교수 · 대구대학교 자유전공학부</span>
+    <span>(고민상담) 나를 읽는 세 개의 창 · 고전 상담 · 사주 · MBTI · 이용승 교수 · 대구대학교 자유전공학부</span>
     <span><a href="https://yslee.pe.kr/#apps">연구 App</a> · <a href="https://yslee.pe.kr/#contact">연락처</a></span>
   </footer>
 </main>
@@ -2530,7 +2531,7 @@ function todayLabel(d){
         '<button class="btn primary" type="button" id="comCopyBtn">종합 조언 복사</button>' +
         '<button class="btn line" type="button" id="comPrintBtn">인쇄 / PDF 저장</button>' +
       '</div>' +
-      '<p class="credit"><span>나를 읽는 세 개의 창 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
+      '<p class="credit"><span>(고민상담) 나를 읽는 세 개의 창 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
     $('comCopyBtn').addEventListener('click', copyCombined);
     $('comPrintBtn').addEventListener('click', function(){ window.print(); });
     $('comwrap').hidden = false;
@@ -2564,7 +2565,7 @@ function todayLabel(d){
       lines.push('', '————————————————————', '');
       lines.push(secondText(), '');
     }
-    lines.push('— 나를 읽는 세 개의 창 · 이용승 교수 · yslee.pe.kr');
+    lines.push('— (고민상담) 나를 읽는 세 개의 창 · 이용승 교수 · yslee.pe.kr');
     return lines.join('\n');
   }
 
@@ -2837,7 +2838,7 @@ function todayLabel(d){
         '<button class="btn primary" type="button" id="secondCopyBtn">두 번째 조언만 복사</button>' +
         '<button class="btn line" type="button" id="comPrintBtn2">인쇄 / PDF 저장</button>' +
       '</div>' +
-      '<p class="credit"><span>나를 읽는 세 개의 창 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
+      '<p class="credit"><span>(고민상담) 나를 읽는 세 개의 창 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
     $('secondCopyBtn').addEventListener('click', copySecond);
     $('comPrintBtn2').addEventListener('click', function(){ window.print(); });
     el.hidden = false;
@@ -2851,7 +2852,7 @@ function todayLabel(d){
     lines.push('', '[심화 조언]');
     s.paras.forEach(function(p){ lines.push(p); });
     lines.push('', '[한 걸음 더 들어간 질문]', s.rq, '', '[내일 해 볼 실천]', s.pr, '');
-    lines.push('— 나를 읽는 세 개의 창 · 이용승 교수 · yslee.pe.kr');
+    lines.push('— (고민상담) 나를 읽는 세 개의 창 · 이용승 교수 · yslee.pe.kr');
     return lines.join('\n');
   }
 

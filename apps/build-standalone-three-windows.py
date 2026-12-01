@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""《나를 읽는 세 개의 창》 '독립 주소' 판본을 만든다.
+"""《(고민상담) 나를 읽는 세 개의 창》 '독립 주소' 판본을 만든다.
 
 sites/leeyongseung/apps/eastern-classics-counsel.html (홈페이지 안 앱) 을 원본으로,
 canonical·og 메타를 독립 주소로 바꿔 sites/three-windows/index.html 로 쓴다.
@@ -35,12 +35,12 @@ sub1('<meta property="og:url" content="https://yslee.pe.kr/apps/eastern-classics
 
 # 3) 사이트 이름
 sub1('<meta property="og:site_name" content="이용승 교수 연구실">',
-     '<meta property="og:site_name" content="나를 읽는 세 개의 창 · 이용승 교수">')
+     '<meta property="og:site_name" content="(고민상담) 나를 읽는 세 개의 창 · 이용승 교수">')
 
 # 4) 트위터 미리보기 제목·설명 (제목은 이미 있으므로 설명만 덧붙인다)
 sub1('<meta name="twitter:card" content="summary">',
      '''<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="나를 읽는 세 개의 창 — 고전 · 사주 · MBTI | 이용승 교수">
+<meta name="twitter:title" content="(고민상담) 나를 읽는 세 개의 창 — 고전 · 사주 · MBTI | 이용승 교수">
 <meta name="twitter:description" content="고민을 한 줄 적으면 세 갈래가 답합니다. 동서양 고전 여섯 전통의 원전 구절, 만세력 사주·오행·십성 풀이, MBTI 성향별 조언. 서버도 인공지능도 쓰지 않고 브라우저 안에서만 계산합니다.">''')
 
 # 5) 독립 주소에서도 돌아가기 링크가 살아 있는지 확인
