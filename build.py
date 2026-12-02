@@ -51,6 +51,7 @@ APPS = [
 
 # 해설 글 — 손으로 쓴 정적 페이지(빌드 산출물 아님). 사이트맵에만 빌드가 싣는다.
 GUIDES = [
+    ("guides/fake-news.html", "0.8"),
     ("guides/poly-convivialism.html", "0.8"),
 ]
 

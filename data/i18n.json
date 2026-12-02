@@ -221,7 +221,11 @@
   "badge.planned": "예정",
   "filter.year": "연도 필터",
   "filter.type": "유형",
-  "profile.label": "프로필"
+  "profile.label": "프로필",
+  "curation.g2.k": "새 해설 글 · 5분 읽기",
+  "curation.g2.t": "가짜뉴스는 왜 팩트체크를 해도 사라지지 않을까?",
+  "curation.g2.d": "‘외국인 건보 먹튀’는 왜 여러 차례 팩트체크에도 사라지지 않았을까 — 논문을 쉽게 풀어쓴 5분 해설입니다.",
+  "curation.g2.btn": "해설 읽기 →"
  },
  "en": {
   "nav.label": "Section shortcuts",
@@ -236,7 +240,7 @@
   "curation.t": "Pieces worth keeping, and the highlights",
   "curation.d": "A small shelf of articles chosen alongside Glasp highlights, with their sources and links to the original.",
   "curation.btn": "Browse curated reads →",
-  "curation.g.k": "New guide · 5 min read",
+  "curation.g.k": "Guide · 5 min read",
   "curation.g.t": "What Is Poly-convivialism?",
   "curation.g.d": "A plain-language guide (in Korean) to living with neighbours that multiculturalism alone cannot hold.",
   "curation.g.btn": "Read the guide →",
@@ -445,7 +449,11 @@
   "badge.planned": "planned",
   "filter.year": "Year filter",
   "filter.type": "Type",
-  "profile.label": "Profile"
+  "profile.label": "Profile",
+  "curation.g2.k": "New guide · 5 min read",
+  "curation.g2.t": "Why Does Fake News Survive Fact-Checking?",
+  "curation.g2.d": "A plain-language guide (in Korean): why the “foreigners’ health insurance free-riding” story outlived every fact-check.",
+  "curation.g2.btn": "Read the guide →"
  },
  "zh": {
   "nav.label": "章节快捷链接",
@@ -669,6 +677,10 @@
   "badge.planned": "筹备中",
   "filter.year": "年份筛选",
   "filter.type": "类型",
-  "profile.label": "简介"
+  "profile.label": "简介",
+  "curation.g2.k": "新解说 · 5分钟阅读",
+  "curation.g2.t": "假新闻为何历经事实核查仍不消失？",
+  "curation.g2.d": "以浅白语言解说（韩文）：“外国人健康保险白吃”之说为何在多次事实核查后仍不消散。",
+  "curation.g2.btn": "阅读解说 →"
  }
 }

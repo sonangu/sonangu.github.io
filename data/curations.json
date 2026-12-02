@@ -3,6 +3,49 @@
   "updated": "2026-12-02",
   "items": [
     {
+      "id": "2026-12-02-fake-news-guide",
+      "date": "2026-12-02",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "가짜뉴스는 왜 팩트체크를 해도 사라지지 않을까? — ‘외국인 건보 먹튀’ 사례로 본 확산의 메커니즘",
+        "en": "Why Does Fake News Survive Fact-Checking? — How the ‘Foreigners’ Health Insurance Free-Riding’ Story Spread",
+        "zh": "假新闻为何历经事实核查仍不消失？——从“外国人健康保险白吃”案例看扩散机制"
+      },
+      "url": "guides/fake-news.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "2024년 외국인 건강보험은 9,439억 원 흑자였는데도 ‘먹튀’는 왜 정책까지 움직였을까요. 인간·알고리즘·플랫폼이 얽혀 만든 확산의 구조를 5분으로 풀었습니다.",
+        "en": "Foreign members’ health insurance ran a surplus of 943.9 billion won in 2024 — so why did the ‘free-riding’ story move policy? A five-minute reading of the network of people, algorithms and platforms behind it.",
+        "zh": "2024年外国人健康保险实现9,439亿韩元盈余，“白吃”之说为何仍能推动政策？以五分钟解读由人、算法与平台交织而成的扩散结构。"
+      },
+      "tags": [
+        {
+          "ko": "가짜뉴스",
+          "en": "Fake news",
+          "zh": "假新闻"
+        },
+        {
+          "ko": "행위자-네트워크 이론",
+          "en": "ANT",
+          "zh": "行动者网络理论"
+        },
+        {
+          "ko": "건강보험",
+          "en": "Health insurance",
+          "zh": "健康保险"
+        }
+      ]
+    },
+    {
       "id": "2026-12-02-poly-convivialism-guide",
       "date": "2026-12-02",
       "lang": "ko",
