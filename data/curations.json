@@ -89,6 +89,54 @@
       ]
     },
     {
+      "id": "2026-12-01-kyosu-education-budget",
+      "date": "2026-12-01",
+      "lang": "ko",
+      "source": {
+        "ko": "교수신문",
+        "en": "The University News (Kyosu Shinmun)",
+        "zh": "教授新闻"
+      },
+      "author": {
+        "ko": "지병근 조선대 정치외교학과 교수",
+        "en": "Ji Byung-guen, Professor of Political Science, Chosun University",
+        "zh": "池炳根 朝鲜大学政治外交学科教授"
+      },
+      "title": {
+        "ko": "교육 예산, ‘제로섬 게임’ 아닌 불균형 조정을",
+        "en": "The Education Budget Is Not a Zero-Sum Game — It Needs Rebalancing",
+        "zh": "教育预算不是“零和游戏”，而应调整不均衡"
+      },
+      "url": "https://www.kyosu.net/news/articleView.html?idxno=212961",
+      "cta": {
+        "ko": "원문 보기",
+        "en": "Read the original",
+        "zh": "阅读原文"
+      },
+      "note": {
+        "ko": "대학문제연구소 칼럼 「고슴도치와 여우」. 지방교육재정교부금 개편과 사립대 등록금 지원, 대구대 비정년트랙 전임교원 차별 철폐 농성을 한자리에서 다루며, 임용 유형이 아니라 교원의 역량과 교육의 공공성을 기준으로 예산의 불균형을 조정하자고 제안합니다.",
+        "en": "From the column “Hedgehog and Fox” of the University Policy Institute. It takes up the local education grant overhaul, tuition support for private universities and the protest by non-tenure-track faculty at Daegu University in one breath, arguing that the budget imbalance should be adjusted by teachers’ competence and the public good of education rather than by appointment type.",
+        "zh": "大学问题研究所专栏《刺猬与狐狸》。文章一并讨论地方教育财政交付金改编、私立大学学费支援与大邱大学非终身轨专任教师歧视废除示威，主张应以教师的能力与教育的公共性、而非聘用类型为标准来调整预算的不均衡。"
+      },
+      "tags": [
+        {
+          "ko": "교육재정",
+          "en": "Education Budget",
+          "zh": "教育财政"
+        },
+        {
+          "ko": "비정년트랙",
+          "en": "Non-tenure-track",
+          "zh": "非终身轨"
+        },
+        {
+          "ko": "고등교육",
+          "en": "Higher Education",
+          "zh": "高等教育"
+        }
+      ]
+    },
+    {
       "id": "2026-11-23-glasp-boat-and-water",
       "date": "2026-11-23",
       "lang": "ko",
