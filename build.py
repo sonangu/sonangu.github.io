@@ -46,6 +46,12 @@ APPS = [
     ("apps/big-concept-compass.html", "0.7"),
     ("apps/power-duty-freedom.html", "0.7"),
     ("apps/what-is-justice.html", "0.7"),
+    ("apps/eastern-classics-counsel.html", "0.6"),   # 2026-12-02 sitemap 누락 보완
+]
+
+# 해설 글 — 손으로 쓴 정적 페이지(빌드 산출물 아님). 사이트맵에만 빌드가 싣는다.
+GUIDES = [
+    ("guides/poly-convivialism.html", "0.8"),
 ]
 
 GRADE_EN = {
@@ -966,6 +972,8 @@ def sitemap_xml(items):
             (SITE + "/en.html", "0.9", "weekly"),
             (SITE + "/zh.html", "0.9", "weekly"),
             (SITE + "/curation.html", "0.7", "weekly")]
+    for path, pri in GUIDES:
+        urls.append(("%s/%s" % (SITE, path), pri, "monthly"))
     for path, pri in APPS:
         urls.append(("%s/%s" % (SITE, path), pri, "monthly"))
     for p in items:
@@ -1401,7 +1409,7 @@ def main():
     print("built p/ — %d individual pages + detail.css" % len(items))
     print("built curation.html (%d bytes) — %d curated items"
           % (len(cur_html.encode()), len(cur_items)))
-    print("built sitemap.xml — %d urls" % (4 + len(APPS) + len(items)))
+    print("built sitemap.xml — %d urls" % (4 + len(GUIDES) + len(APPS) + len(items)))
 
 
 if __name__ == "__main__":

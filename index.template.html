@@ -264,6 +264,14 @@ section.curation-band{padding:0 0 10px}
 .curation-card p{font-size:13.5px; color:var(--muted); margin:0; line-height:1.72}
 .curation-go{display:inline-flex; align-items:center; gap:7px; font-size:13.5px; font-weight:500; color:#fff; background:var(--sage); border-radius:999px; padding:10px 20px; min-height:42px; white-space:nowrap; transition:background .16s ease}
 .curation-card:hover .curation-go{background:#4F6557}
+/* 해설 글 카드 — 추천 글 진입 카드 위에 놓는 새 글 안내 */
+.curation-band .wrap{display:grid; gap:14px}
+.curation-card.guide{background:linear-gradient(115deg,#FDF6F1 0%,#F3F1E9 100%); border-color:#EADDD2}
+.curation-card.guide:hover,.curation-card.guide:focus-visible{border-color:#DFC7B8}
+.curation-card.guide .k{color:var(--terra)}
+.curation-card.guide h3{font-size:19px}
+.curation-card.guide .curation-go{background:var(--terra)}
+.curation-card.guide:hover .curation-go{background:#8E4E32}
 @media (max-width:700px){
   .curation-card{grid-template-columns:1fr; gap:15px; padding:20px}
   .curation-go{justify-self:start}
@@ -634,6 +642,14 @@ __PAGE_LD__
   <!-- CURATED READS -->
   <section id="curation" class="curation-band" aria-labelledby="curation-h">
     <div class="wrap">
+      <a class="curation-card guide" href="guides/poly-convivialism.html">
+        <div>
+          <span class="k" data-i18n="curation.g.k">해설 글 · 5분 읽기</span>
+          <h3 data-i18n="curation.g.t">다공존주의(Poly-convivialism)란 무엇인가</h3>
+          <p data-i18n="curation.g.d">‘다문화’ 하나로 다 담기지 않는 우리의 이웃과 공존 — 논문을 쉽게 풀어쓴 5분 해설입니다.</p>
+        </div>
+        <span class="curation-go" data-i18n="curation.g.btn">해설 읽기 →</span>
+      </a>
       <a class="curation-card" href="curation.html">
         <div>
           <span class="k" data-i18n="curation.k">추천 글 · 큐레이션</span>

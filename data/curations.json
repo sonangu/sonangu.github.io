@@ -1,7 +1,50 @@
 {
   "schema": 1,
-  "updated": "2026-11-26",
+  "updated": "2026-12-02",
   "items": [
+    {
+      "id": "2026-12-02-poly-convivialism-guide",
+      "date": "2026-12-02",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "다공존주의(Poly-convivialism)란 무엇인가 — ‘다문화’ 하나로 다 담기지 않는 우리의 이웃과 공존",
+        "en": "What Is Poly-convivialism? — Neighbours That Multiculturalism Alone Cannot Hold",
+        "zh": "何谓多元共存主义（Poly-convivialism）——仅凭“多元文化”无法涵盖的邻里共存"
+      },
+      "url": "guides/poly-convivialism.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "한국 이민정책 20년의 성찰 위에서, 동화·다문화·상호문화를 한꺼번에 덮는 '지붕 개념'과 그것이 제멋대로 흐르지 않게 붙드는 네 가지 문턱을 5분으로 풀었습니다.",
+        "en": "A five-minute walk through the 'roof concept' that covers assimilation, multiculturalism and interculturalism at once, and the four thresholds that keep it from drifting into arbitrary rule.",
+        "zh": "以五分钟梳理：能同时覆盖同化、多元文化与跨文化主义的“屋顶概念”，以及防止其沦为任意统治的四道门槛。"
+      },
+      "tags": [
+        {
+          "ko": "다공존주의",
+          "en": "Poly-convivialism",
+          "zh": "多元共存主义"
+        },
+        {
+          "ko": "이민정책",
+          "en": "Immigration Policy",
+          "zh": "移民政策"
+        },
+        {
+          "ko": "공존",
+          "en": "Convivialism",
+          "zh": "共存"
+        }
+      ]
+    },
     {
       "id": "2026-11-23-glasp-boat-and-water",
       "date": "2026-11-23",

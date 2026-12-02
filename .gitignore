@@ -5,3 +5,5 @@ data/publications.backup-*.json
 .DS_Store
 tmp/
 TRANSLATION-GUIDELINES.md
+data/curations.backup-*.json
+data/i18n.backup-*.json

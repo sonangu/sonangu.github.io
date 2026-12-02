@@ -244,8 +244,13 @@ footer a:hover{color:var(--sage)}
     return String(v);
   }
   function safeUrl(u){
-    return /^https?:\/\/[^\s"'<>]+$/i.test(String(u || '')) ? String(u) : '';
+    var s = String(u || '');
+    if(/^https?:\/\/[^\s"'<>]+$/i.test(s)) return s;
+    /* 사이트 안 문서(상대 경로)도 카드 링크로 허용한다 — guides/… .html */
+    if(/^(?:[a-z0-9][a-z0-9._\-]*\/)*[a-z0-9][a-z0-9._\-]*\.html(?:#[A-Za-z0-9._\-]+)?$/i.test(s)) return s;
+    return '';
   }
+  function isExternal(u){ return /^https?:\/\//i.test(String(u || '')); }
   function fmtDate(iso){
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
     if(!m) return String(iso || '');
@@ -261,6 +266,7 @@ footer a:hover{color:var(--sage)}
   function cardHTML(it){
     var title = pick(it.title);
     var url = safeUrl(it.url);
+    var ext = isExternal(url);
     var meta = [];
     var src = pick(it.source), author = pick(it.author);
     if(src || author){
@@ -278,7 +284,7 @@ footer a:hover{color:var(--sage)}
       h += '<p class="c-metarow">' + meta.join('<span class="c-dot" aria-hidden="true">·</span>') + '</p>';
     }
     h += '<h2 class="c-title">' + (url
-      ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(title) + '</a>'
+      ? '<a href="' + esc(url) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(title) + '</a>'
       : esc(title)) + '</h2>';
     if(quote){
       h += '<blockquote class="c-quote"><span class="lbl">' + esc(t('curation.highlight')) + '</span><p>' + esc(quote) + '</p></blockquote>';
@@ -289,8 +295,8 @@ footer a:hover{color:var(--sage)}
     if(url || tags){
       h += '<div class="c-acts">';
       if(url){
-        h += '<a class="c-open" href="' + esc(url) + '" target="_blank" rel="noopener">'
-           + esc(t('curation.open')) + ' <span aria-hidden="true">↗</span></a>';
+        h += '<a class="c-open" href="' + esc(url) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>'
+           + esc(pick(it.cta) || t('curation.open')) + ' <span aria-hidden="true">' + (ext ? '↗' : '→') + '</span></a>';
       }
       h += tags + '</div>';
     }
