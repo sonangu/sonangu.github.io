@@ -2529,10 +2529,14 @@ function todayLabel(d){
       '</div>' +
       '<div class="cacts">' +
         '<button class="btn primary" type="button" id="comCopyBtn">종합 조언 복사</button>' +
+        '<button class="btn line" type="button" id="comShareBtn">결과 공유하기</button>' +
+        '<button class="btn line" type="button" id="comImgBtn">이미지 카드 저장</button>' +
         '<button class="btn line" type="button" id="comPrintBtn">인쇄 / PDF 저장</button>' +
       '</div>' +
       '<p class="credit"><span>(고민상담) 나를 읽는 세 개의 창 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
     $('comCopyBtn').addEventListener('click', copyCombined);
+    $('comShareBtn').addEventListener('click', shareCombined);
+    $('comImgBtn').addEventListener('click', saveCombinedCard);
     $('comPrintBtn').addEventListener('click', function(){ window.print(); });
     $('comwrap').hidden = false;
     renderFollow();
@@ -2567,6 +2571,55 @@ function todayLabel(d){
     }
     lines.push('— (고민상담) 나를 읽는 세 개의 창 · 이용승 교수 · yslee.pe.kr');
     return lines.join('\n');
+  }
+
+  /* ---------- 결과 공유 · 이미지 카드 ---------- */
+  function fileDate(){
+    var d = new Date();
+    return d.getFullYear() + ('0' + (d.getMonth()+1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+  }
+
+  function shareSummaryCombined(){
+    var dom = state.domain, c = COMBINED[dom.id];
+    var summary = state.summary || summarize(worry.value, dom.sample);
+    var L = ['[오늘의 종합 조언] ' + c.title, '내 고민: ' + summary];
+    if (state.situation && state.situation.label) L.push('상황: ' + dom.name + ' › ' + state.situation.label);
+    L.push('');
+    c.verses.forEach(function(v){ L.push('· ' + SCHOOL[v.s].tag + ' — ' + v.line); });
+    L.push('');
+    L.push('오늘의 질문: ' + c.rq);
+    L.push('작은 실천: ' + c.pr);
+    return L.join('\n');
+  }
+
+  function shareCombined(){
+    var dom = state.domain, c = COMBINED[dom.id];
+    if (!dom || !c) return;
+    window.SHARECARD.share({
+      title: '(고민상담) 나를 읽는 세 개의 창 — 오늘의 종합 조언',
+      text: shareSummaryCombined(),
+      url: 'https://three-windows.surge.sh'
+    }, toast);
+  }
+
+  function saveCombinedCard(){
+    var dom = state.domain, c = COMBINED[dom.id];
+    if (!dom || !c) return;
+    var summary = state.summary || summarize(worry.value, dom.sample);
+    window.SHARECARD.save({
+      seal: ['綜','合'],
+      kicker: '오늘의 종합 조언 · One Counsel',
+      title: c.title,
+      meta: todayLabel() + ' · ' + dom.name,
+      worry: summary,
+      sectionLabel: '한데 모은 지혜 · ' + c.verses.length + '갈래의 목소리',
+      items: c.verses.map(function(v){ return { tag: SCHOOL[v.s].tag, text: v.line, src: v.from }; }),
+      lead: [c.lead[0]],
+      duo: [{ h:'오늘의 성찰 질문', p: c.rq }, { h:'작은 실천 하나', p: c.pr }],
+      footer: '(고민상담) 나를 읽는 세 개의 창 · 이용승 교수',
+      url: 'three-windows.surge.sh',
+      filename: 'three-windows-counsel-' + fileDate() + '.png'
+    }, toast);
   }
 
   function copyCombined(){
@@ -4548,10 +4601,54 @@ var FACET = (function(){
       '</div>' +
       '<div class="cacts">' +
         '<button class="btn primary" type="button" id="sajuCopyBtn">사주 풀이 복사</button>' +
+        '<button class="btn line" type="button" id="sajuShareBtn">결과 공유하기</button>' +
+        '<button class="btn line" type="button" id="sajuImgBtn">이미지 카드 저장</button>' +
         '<button class="btn line" type="button" id="sajuPrintBtn">인쇄 / PDF 저장</button>' +
       '</div>' +
       '<p class="credit"><span>사주 · 오행 · 십성 풀이 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
+    /* 공유 · 이미지 카드에 담을 내용 */
+    var sxItems = [
+      { tag:'일간', text: dayStem + ' ' + SAJU.STEM_KO[r.day.stem] },
+      { tag:'강한 기운', text: overEl + ' ' + elc[maxI] + '개' },
+      { tag:(elc[minI] === 0 ? '빈 기운' : '약한 기운'), text: underEl + ' ' + elc[minI] + '개' },
+      { tag:'두드러진 십성', text: topGroup + ' ' + r.groups[topGroup] + '개' },
+      { tag:'사주', text: r.year.hz + ' ' + r.month.hz + ' ' + r.day.hz + (r.hour ? ' ' + r.hour.hz : '') }
+    ];
+    if (facet) sxItems.push({ tag:'고민의 단면', text: facet.name });
+    last.share = {
+      title: '(고민상담) 나를 읽는 세 개의 창 — 사주 풀이',
+      text: (function(){
+        var L = ['[사주 풀이] ' + title,
+                 '생년월일: ' + r.solar.y + '.' + r.solar.m + '.' + r.solar.d + ' · ' + hourTxt];
+        if (worry && worry.trim()) L.push('내 고민: ' + summary);
+        L.push('', '일간 ' + dayLabel + ' · ' + topGroup + ' 기운이 가장 많음',
+               '오늘의 질문: ' + rq, '작은 실천: ' + pr);
+        return L.join('\n');
+      })(),
+      url: 'https://three-windows.surge.sh'
+    };
+    last.spec = {
+      seal: ['命','理'],
+      kicker: '사주 풀이 · Saju Reading',
+      title: title,
+      meta: todayLabel() + ' · ' + r.solar.y + '.' + r.solar.m + '.' + r.solar.d + ' · ' + hourTxt,
+      worry: (worry && worry.trim()) ? summary : '',
+      sectionLabel: facet ? '여덟 글자에서 읽은 것 · ' + facet.name : '여덟 글자에서 읽은 것',
+      items: sxItems,
+      lead: [p2],
+      duo: [{ h:'오늘의 성찰 질문', p: rq }, { h:'작은 실천 하나', p: pr }],
+      footer: '사주 · 오행 · 십성 풀이 · 이용승 교수',
+      url: 'three-windows.surge.sh',
+      filename: 'three-windows-saju-' + r.solar.y + ('0' + r.solar.m).slice(-2) + ('0' + r.solar.d).slice(-2) + '.png'
+    };
+
     $('sajuCopyBtn').addEventListener('click', copySaju);
+    $('sajuShareBtn').addEventListener('click', function(){
+      if (last && last.share) window.SHARECARD.share(last.share, toast);
+    });
+    $('sajuImgBtn').addEventListener('click', function(){
+      if (last && last.spec) window.SHARECARD.save(last.spec, toast);
+    });
     $('sajuPrintBtn').addEventListener('click', function(){ window.print(); });
 
     $('sajuOut').hidden = false;
@@ -5064,10 +5161,49 @@ var FACET = (function(){
       '<div class="msec b3 act"><h4><span class="n">③</span>지금 당장 해 볼 실천 1가지</h4><p>' + EMPH(act) + ' ' + esc(flavor) + '</p></div>' +
       '<div class="cacts">' +
         '<button class="btn primary" type="button" id="mbtiCopyBtn">성향 조언 복사</button>' +
+        '<button class="btn line" type="button" id="mbtiShareBtn">결과 공유하기</button>' +
+        '<button class="btn line" type="button" id="mbtiImgBtn">이미지 카드 저장</button>' +
         '<button class="btn line" type="button" id="mbtiPrintBtn">인쇄 / PDF 저장</button>' +
       '</div>' +
       '<p class="credit"><span>MBTI 성향별 조언 · 이용승 교수</span><span>yslee.pe.kr</span></p>';
+    /* 공유 · 이미지 카드에 담을 내용 */
+    var hasWorry = !!(last.text && last.text.trim());
+    var shareLines = ['[MBTI 성향 풀이] ' + cur + ' ' + t.nick + ' (' + t.t + ' 기질)'];
+    if (hasWorry) shareLines.push('내 고민: ' + summary);
+    shareLines.push('고민 영역: ' + dom.name + (facet ? ' · ' + facet.name : ''), '',
+             '① 빠지기 쉬운 맹점: ' + blind,
+             '② 강점을 살리는 돌파구: ' + turn,
+             '③ 지금 해 볼 실천: ' + act + ' ' + flavor);
+    last.share = {
+      title: 'MBTI ' + cur + ' ' + t.nick + ' — 이 고민에 맞춘 조언',
+      text: shareLines.join('\n'),
+      url: 'https://three-windows.surge.sh'
+    };
+    last.spec = {
+      seal: ['性','向'],
+      kicker: 'MBTI 성향 풀이 · Temperament Counsel',
+      title: cur + ' ' + t.nick,
+      meta: todayLabel() + ' · ' + dom.name + (facet ? ' · ' + facet.name + '으로 읽기' : ''),
+      worry: hasWorry ? summary : '',
+      sectionLabel: '기질과 기능 배치 · ' + t.stack,
+      items: [
+        { tag:'유형의 결', text: lead },
+        { tag:'빠지기 쉬운 맹점', text: blind },
+        { tag:'강점의 돌파구', text: turn },
+        { tag:'지금 해 볼 실천', text: (act + ' ' + flavor).trim() }
+      ],
+      footer: 'MBTI 성향별 조언 · 이용승 교수',
+      url: 'three-windows.surge.sh',
+      filename: 'three-windows-mbti-' + cur + '.png'
+    };
+
     $('mbtiCopyBtn').addEventListener('click', copyMbti);
+    $('mbtiShareBtn').addEventListener('click', function(){
+      if (last && last.share) window.SHARECARD.share(last.share, toast);
+    });
+    $('mbtiImgBtn').addEventListener('click', function(){
+      if (last && last.spec) window.SHARECARD.save(last.spec, toast);
+    });
     $('mbtiPrintBtn').addEventListener('click', function(){ window.print(); });
     $('mbtiCardWrap').hidden = false;
   }
@@ -5248,5 +5384,387 @@ var FACET = (function(){
 //</TABS_UI>
 
 </script>
+<!-- SHARECARD:BEGIN (결과 공유·이미지 카드 공용 블록 — 앱마다 같은 코드) -->
+<script>
+/* ============================================================
+   결과 공유 · 이미지 카드 (SHARECARD)
+   ------------------------------------------------------------
+   · 공유: navigator.share 가 있으면 공유 시트, 없으면 요약+링크를 클립보드로.
+   · 이미지: 외부 라이브러리 없이 canvas 로 1080px 폭 결과 카드를 그려 PNG 저장.
+   · 앱 안에 그대로 넣어 쓰는 자기완결 코드 (CDN·서버 없음).
+   ============================================================ */
+window.SHARECARD = (function(){
+  'use strict';
+
+  var C = {
+    bg:'#FAF8F5', ink:'#22262A', ink2:'#4A5057', muted:'#7E7A73',
+    line:'#E8E1D6', box:'#FBFAF8', boxLine:'#F0EAE1', sep:'#F2ECE2',
+    sage:'#5F7767', sageSoft:'#EDF1EC', terra:'#A9613F', gold:'#C0A16B'
+  };
+  var SERIF = 'serif';
+  var SANS  = 'sans-serif';
+  var W = 1080, PAD = 76, SCALE = 2;
+
+  /* ---------- 주소·문자 정리 ---------- */
+  function appUrl(){
+    var l = document.querySelector('link[rel=canonical]');
+    if (l && l.href) return l.href;
+    return location.href.split('#')[0];
+  }
+  function plain(s){
+    return String(s == null ? '' : s)
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function stamp(){
+    var d = new Date();
+    return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+  }
+
+  /* ---------- 복사 ---------- */
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+  function copyText(text, cb){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ cb(true); }, function(){ cb(fallbackCopy(text)); });
+    } else { cb(fallbackCopy(text)); }
+  }
+
+  /* ---------- 공유 ----------
+     모바일(터치 기기)에서 공유 시트가 있으면 시트를, 데스크톱은 복사로.
+     데스크톱 브라우저의 navigator.share 는 공유 대상이 없으면 아무 반응 없이
+     멈춰 있을 수 있어, 손가락으로 쓰는 기기에서만 시트를 띄운다. */
+  function canShareSheet(){
+    if (!navigator.share) return false;
+    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return true;
+    return (navigator.maxTouchPoints || 0) > 0 || ('ontouchstart' in window);
+  }
+
+  function doShare(opts, toast){
+    opts = opts || {};
+    var url = opts.url || appUrl();
+    var title = opts.title || document.title || '';
+    var text = plain(opts.text || '');
+    function copied(){
+      copyText(text + (url ? '\n\n' + url : ''), function(ok){
+        if (!toast) return;
+        toast(ok ? '결과 요약과 링크를 복사했습니다. 붙여넣어 공유하세요.'
+                 : '복사하지 못했습니다. 화면의 결과를 길게 눌러 선택해 주세요.');
+      });
+    }
+    if (canShareSheet()){
+      try{
+        navigator.share({ title: title, text: text, url: url }).then(function(){
+          if (toast) toast('공유했습니다.');
+        }, function(err){
+          if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return;
+          copied();
+        });
+        return;
+      } catch(e){ /* 아래 복사로 */ }
+    }
+    copied();
+  }
+
+  /* ---------- canvas 도구 ---------- */
+  function rr(ctx, x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function wrap(ctx, text, maxW){
+    var out = [];
+    String(text == null ? '' : text).split('\n').forEach(function(par){
+      par = par.replace(/\s+/g, ' ').trim();
+      if (!par) return;
+      var words = par.split(' '), line = '';
+      for (var i = 0; i < words.length; i++){
+        var w = words[i];
+        var test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width <= maxW){ line = test; continue; }
+        if (line) out.push(line);
+        if (ctx.measureText(w).width > maxW){
+          var buf = '';
+          for (var k = 0; k < w.length; k++){
+            var ch = w.charAt(k);
+            if (buf && ctx.measureText(buf + ch).width > maxW){ out.push(buf); buf = ch; }
+            else buf += ch;
+          }
+          line = buf;
+        } else { line = w; }
+      }
+      if (line) out.push(line);
+    });
+    return out;
+  }
+  function tracked(ctx, str, x, y, sp){
+    if ('letterSpacing' in ctx){
+      var prev = ctx.letterSpacing;
+      ctx.letterSpacing = sp + 'px';
+      ctx.fillText(str, x, y);
+      ctx.letterSpacing = prev || '0px';
+      return;
+    }
+    ctx.fillText(str, x, y);
+  }
+  function block(ctx, str, x, top, font, size, lh, color, maxW, sp, maxLines){
+    ctx.font = font; ctx.fillStyle = color;
+    var lines = wrap(ctx, str, maxW);
+    if (maxLines && lines.length > maxLines){
+      lines = lines.slice(0, maxLines);
+      lines[maxLines - 1] = lines[maxLines - 1].replace(/[\s,·]+$/, '') + '…';
+    }
+    for (var i = 0; i < lines.length; i++){
+      var base = top + i * lh + size * 0.80;
+      if (sp) tracked(ctx, lines[i], x, base, sp); else ctx.fillText(lines[i], x, base);
+    }
+    return top + lines.length * lh;
+  }
+
+  /* ---------- 카드 그리기 ----------
+     spec = { seal:['綜','合'], kicker, title, meta, worryLabel, worry,
+              sectionLabel, items:[{tag,text,src}], lead:[문단],
+              duo:[{h,p}], footer, url }                        */
+  function layout(ctx, s){
+    var cw = W - PAD * 2, x = PAD, y = 0, i;
+
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'start';
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, 30000);
+
+    var g = ctx.createLinearGradient(0, 0, W, 0);
+    g.addColorStop(0, '#5F7767'); g.addColorStop(0.34, '#C0A16B');
+    g.addColorStop(0.66, '#7D5468'); g.addColorStop(1, '#4C6673');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, 12);
+
+    if (s.seal && s.seal.length){
+      var sw = 92, sx = W - PAD - sw, sy = 92;
+      ctx.save();
+      ctx.strokeStyle = C.terra; ctx.lineWidth = 2; ctx.globalAlpha = 0.8;
+      rr(ctx, sx, sy, sw, sw, 10); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.fillStyle = C.terra; ctx.textAlign = 'center';
+      ctx.font = '600 30px ' + SERIF;
+      ctx.fillText(s.seal[0] || '', sx + sw / 2, sy + 40);
+      if (s.seal[1]) ctx.fillText(s.seal[1], sx + sw / 2, sy + 76);
+      ctx.restore();
+    }
+
+    y = 108;
+    var tw = (s.seal && s.seal.length) ? cw - 128 : cw;
+
+    if (s.kicker){
+      ctx.font = '600 19px ' + SANS; ctx.fillStyle = C.sage;
+      tracked(ctx, s.kicker, x, y, 2.4);
+      y += 34;
+    }
+    if (s.title){
+      y = block(ctx, s.title, x, y, '700 46px ' + SERIF, 46, 62, C.ink, tw, 0, 4);
+    }
+    if (s.meta){
+      y = block(ctx, s.meta, x, y + 10, '400 21px ' + SANS, 21, 32, C.muted, cw, 0, 2);
+    }
+
+    y += 26;
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, y + 0.5); ctx.lineTo(x + cw, y + 0.5); ctx.stroke();
+    y += 30;
+
+    if (s.worry){
+      ctx.font = '500 28px ' + SERIF;
+      var wl = wrap(ctx, s.worry, cw - 56);
+      if (wl.length > 6){ wl = wl.slice(0, 6); }
+      var bh = 54 + wl.length * 44 + 22;
+      rr(ctx, x, y, cw, bh, 16);
+      ctx.fillStyle = C.box; ctx.fill();
+      ctx.strokeStyle = C.boxLine; ctx.stroke();
+      ctx.font = '600 16px ' + SANS; ctx.fillStyle = C.sage;
+      tracked(ctx, s.worryLabel || '내 고민 한 줄', x + 28, y + 34, 2);
+      ctx.font = '500 28px ' + SERIF; ctx.fillStyle = C.ink;
+      for (i = 0; i < wl.length; i++){
+        ctx.fillText(wl[i], x + 28, y + 76 + i * 44);
+      }
+      y += bh + 36;
+    }
+
+    if (s.leadFirst && s.lead && s.lead.length){
+      for (i = 0; i < s.lead.length; i++){
+        y = block(ctx, s.lead[i], x, y + (i ? 10 : 0), '400 26px ' + SANS, 26, 42, C.ink2, cw, 0, 6);
+      }
+      y += 24;
+    }
+
+    if (s.sectionLabel){
+      ctx.font = '600 17px ' + SANS; ctx.fillStyle = C.sage;
+      tracked(ctx, s.sectionLabel, x, y + 15, 2);
+      y += 42;
+    }
+
+    if (s.items && s.items.length){
+      for (i = 0; i < s.items.length; i++){
+        var it = s.items[i];
+        var textX = x + 176, textW = cw - 176;
+        ctx.font = '600 18px ' + SANS;
+        var chipW = Math.min(ctx.measureText(it.tag).width + 28, 166);
+        rr(ctx, x, y + 1, chipW, 34, 17);
+        ctx.fillStyle = C.sageSoft; ctx.fill();
+        ctx.fillStyle = C.sage;
+        ctx.fillText(it.tag, x + 14, y + 25);
+        var endY = block(ctx, it.text, textX, y, '400 24px ' + SANS, 24, 38, C.ink, textW, 0, 4);
+        if (it.src) endY = block(ctx, it.src, textX, endY + 4, '400 17px ' + SANS, 17, 26, C.muted, textW, 0, 2);
+        y = Math.max(endY, y + 36);
+        if (i < s.items.length - 1){
+          ctx.strokeStyle = C.sep; ctx.beginPath();
+          ctx.moveTo(x, y + 12.5); ctx.lineTo(x + cw, y + 12.5); ctx.stroke();
+          y += 26;
+        }
+      }
+      y += 12;
+    }
+
+    if (s.lead && s.lead.length && !s.leadFirst){
+      for (i = 0; i < s.lead.length; i++){
+        y = block(ctx, s.lead[i], x, y + (i ? 10 : 0), '400 24px ' + SANS, 24, 40, C.ink2, cw, 0, 8);
+      }
+      y += 20;
+    }
+
+    if (s.duo && s.duo.length){
+      var n = Math.min(s.duo.length, 2), gap = 18, bw = (cw - gap * (n - 1)) / n;
+      var tallest = 0, boxes = [];
+      for (i = 0; i < n; i++){
+        var d = s.duo[i];
+        ctx.font = '400 21px ' + SANS;
+        var pl = wrap(ctx, d.p, bw - 44);
+        if (pl.length > 6) pl = pl.slice(0, 6);
+        var hh = 46 + 10 + pl.length * 33 + 22;
+        if (hh > tallest) tallest = hh;
+        boxes.push({ d: d, pl: pl });
+      }
+      for (i = 0; i < n; i++){
+        var bx = x + i * (bw + gap);
+        rr(ctx, bx, y, bw, tallest, 14);
+        ctx.fillStyle = C.box; ctx.fill();
+        ctx.strokeStyle = C.boxLine; ctx.stroke();
+        ctx.font = '600 16px ' + SANS; ctx.fillStyle = C.sage;
+        tracked(ctx, boxes[i].d.h, bx + 22, y + 34, 1.6);
+        ctx.font = '400 21px ' + SANS; ctx.fillStyle = C.ink;
+        for (var k = 0; k < boxes[i].pl.length; k++){
+          ctx.fillText(boxes[i].pl[k], bx + 22, y + 56 + k * 33 + 17);
+        }
+      }
+      y += tallest + 30;
+    }
+
+    y += 16;
+    ctx.strokeStyle = C.line; ctx.beginPath();
+    ctx.moveTo(x, y + 0.5); ctx.lineTo(x + cw, y + 0.5); ctx.stroke();
+    y += 30;
+
+    var foot = plain(s.footer || ''), url = s.url || '';
+    ctx.font = '400 17px ' + SANS;
+    if (foot && url && ctx.measureText(foot).width + ctx.measureText(url).width + 40 > cw){
+      ctx.fillStyle = C.muted; ctx.fillText(foot, x, y + 17);
+      ctx.fillStyle = C.sage; ctx.fillText(url, x, y + 47);
+      y += 60;
+    } else {
+      if (foot){ ctx.fillStyle = C.muted; ctx.fillText(foot, x, y + 17); }
+      if (url){
+        ctx.fillStyle = C.sage; ctx.textAlign = 'right';
+        ctx.fillText(url, x + cw, y + 17);
+        ctx.textAlign = 'start';
+      }
+      y += 30;
+    }
+
+    return y + 56;
+  }
+
+  function build(spec){
+    var meas = document.createElement('canvas');
+    meas.width = W; meas.height = 8;
+    var H = layout(meas.getContext('2d'), spec);
+    var cv = document.createElement('canvas');
+    cv.width = W * SCALE;
+    cv.height = Math.ceil(H * SCALE);
+    var ctx = cv.getContext('2d');
+    ctx.scale(SCALE, SCALE);
+    layout(ctx, spec);
+    return cv;
+  }
+
+  function withFonts(fn){
+    if (document.fonts && document.fonts.ready){
+      document.fonts.ready.then(fn).catch(fn);
+    } else fn();
+  }
+
+  function dataFallback(cv, name, toast){
+    try{
+      var url = cv.toDataURL('image/png');
+      var w = window.open('', '_blank');
+      if (w && w.document){
+        w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>' + name +
+          '</title><body style="margin:0;background:#222;text-align:center">' +
+          '<p style="color:#fff;font:14px/1.6 sans-serif;padding:14px">이미지를 길게 눌러 ‘사진에 저장’하세요.</p>' +
+          '<img src="' + url + '" style="max-width:100%;height:auto" alt="결과 카드"></body>');
+        w.document.close();
+      } else {
+        location.href = url;
+      }
+      if (toast) toast('이미지를 새 창에서 열었습니다. 길게 눌러 저장하세요.');
+    } catch(e){
+      if (toast) toast('이미지를 저장하지 못했습니다. 화면을 캡처해 주세요.');
+    }
+  }
+
+  function saveCard(spec, toast){
+    withFonts(function(){
+      var cv;
+      try { cv = build(spec); }
+      catch(e){ if (toast) toast('이미지 카드를 만들지 못했습니다.'); return; }
+      var name = spec.filename || ('result-card-' + stamp() + '.png');
+      if (cv.toBlob){
+        cv.toBlob(function(blob){
+          if (!blob){ dataFallback(cv, name, toast); return; }
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url; a.download = name; a.style.display = 'none';
+          document.body.appendChild(a); a.click();
+          setTimeout(function(){ a.remove(); URL.revokeObjectURL(url); }, 6000);
+          if (toast) toast('이미지 카드를 저장했습니다. 다운로드 폴더를 확인해 보세요.');
+        }, 'image/png');
+      } else {
+        dataFallback(cv, name, toast);
+      }
+    });
+  }
+
+  return {
+    share: doShare,
+    save: saveCard,
+    copyText: copyText,
+    plain: plain,
+    url: appUrl,
+    build: build
+  };
+})();
+</script>
+<!-- SHARECARD:END -->
 </body>
 </html>

@@ -667,6 +667,8 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
 
     <div class="actions">
       <button type="button" class="btn btn-primary" id="copyBtn">결과 요약 복사</button>
+      <button type="button" class="btn btn-ghost" id="shareBtn">결과 공유하기</button>
+      <button type="button" class="btn btn-ghost" id="imgBtn">이미지 카드 저장</button>
       <button type="button" class="btn btn-ghost" id="printBtn">인쇄 / PDF로 저장</button>
       <button type="button" class="btn btn-ghost" id="restartBtn">처음부터 다시 하기</button>
     </div>
@@ -2293,6 +2295,70 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     });
 
     $('copyBtn').addEventListener('click', function(){ copyText(buildText(), '결과를 복사했습니다. 붙여넣기로 제출·공유할 수 있습니다.'); });
+
+    /* 결과 공유 · 이미지 카드 */
+    function justiceParts(){
+      var answered = answeredIds();
+      var sh = computeShares(answered);
+      var tal = viewTally(answered);
+      var tv = topView(tal);
+      var name = ($('nameIn').value || '').trim();
+      var v = tv.key ? VIEWS[tv.key] : null;
+      return { answered: answered, sh: sh, tv: tv, v: v, name: name, date: $('dateTxt').textContent || '' };
+    }
+    function justiceDate(sep){
+      var d = new Date();
+      return d.getFullYear() + sep + ('0'+(d.getMonth()+1)).slice(-2) + sep + ('0'+d.getDate()).slice(-2);
+    }
+
+    $('shareBtn').addEventListener('click', function(){
+      var r = justiceParts();
+      if(!r.answered.length){ toast('한 장면 이상 답하면 결과를 공유할 수 있습니다.'); return; }
+      var L = ['나의 정의 좌표 — 《정의란 무엇인가》', '대구대학교 균형교양 · 이용승 교수',
+               r.date + (r.name ? ' · ' + r.name : ''), '',
+               '공리적 조화 ' + r.sh.u + '% · 존엄과 권리 ' + r.sh.r + '% · 시스템적 공정 ' + r.sh.s + '%'];
+      if(r.v){
+        L.push('정의관 유형: ' + r.v.k + ' · ' + r.v.name + ' — ' + r.v.prem);
+        L.push('취약점: ' + r.v.weak);
+        L.push('정면으로 시험받는 주제: ' + r.v.topics);
+      }
+      var qs = [];
+      r.answered.forEach(function(id){
+        var d = byId(id), o = d.opts[S.ans[id]];
+        if(o && o.ask) qs.push(o.ask);
+      });
+      if(qs.length){ L.push('', '■ 수업에서 내가 던져볼 질문'); qs.slice(0,3).forEach(function(q, i){ L.push((i+1) + '. ' + q); }); }
+      SHARECARD.share({
+        title: '나의 정의 좌표 — ' + (r.v ? r.v.name : '《정의란 무엇인가》'),
+        text: L.join('\n'),
+        url: 'https://what-is-justice.surge.sh'
+      }, toast);
+    });
+
+    $('imgBtn').addEventListener('click', function(){
+      var r = justiceParts();
+      if(!r.answered.length){ toast('한 장면 이상 답하면 이미지 카드를 만들 수 있습니다.'); return; }
+      var items = [];
+      if(r.v){
+        items.push({ tag: '출발점', text: r.v.prem });
+        items.push({ tag: '취약점', text: r.v.weak });
+        items.push({ tag: '시험받는 주제', text: r.v.topics });
+        if(r.v.stmts && r.v.stmts[0]) items.push({ tag: '정의관 문장', text: r.v.stmts[0].replace(/^[①-⑳]\s*/, '') });
+      }
+      SHARECARD.save({
+        seal: ['定','義'],
+        kicker: '나의 정의 좌표 · 《정의란 무엇인가》',
+        title: r.v ? r.v.k + ' · ' + r.v.name : '나의 정의 좌표',
+        meta: r.date + (r.name ? ' · ' + r.name : '') + ' · ' + r.answered.length + '장면',
+        worry: '공리적 조화 ' + r.sh.u + '% · 존엄과 권리 ' + r.sh.r + '% · 시스템적 공정 ' + r.sh.s + '%',
+        worryLabel: '세 준거의 무게',
+        sectionLabel: items.length ? '내 정의관의 결' : '',
+        items: items,
+        footer: '《정의란 무엇인가》 딜레마 수업 · 대구대학교 이용승 교수',
+        url: 'what-is-justice.surge.sh',
+        filename: 'what-is-justice-' + justiceDate('') + '.png'
+      }, toast);
+    });
     $('printBtn').addEventListener('click', function(){ try{ window.print(); }catch(e){ toast('인쇄 창을 열지 못했습니다.'); } });
     $('restartBtn').addEventListener('click', function(){ S.order = []; S.idx = 0; S.ans = {}; S.shared = null; $('nameIn').value = ''; show('s0'); });
 
@@ -2389,5 +2455,387 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
   if(!loadHash()) show('s0');
 })();
 </script>
+<!-- SHARECARD:BEGIN (결과 공유·이미지 카드 공용 블록 — 앱마다 같은 코드) -->
+<script>
+/* ============================================================
+   결과 공유 · 이미지 카드 (SHARECARD)
+   ------------------------------------------------------------
+   · 공유: navigator.share 가 있으면 공유 시트, 없으면 요약+링크를 클립보드로.
+   · 이미지: 외부 라이브러리 없이 canvas 로 1080px 폭 결과 카드를 그려 PNG 저장.
+   · 앱 안에 그대로 넣어 쓰는 자기완결 코드 (CDN·서버 없음).
+   ============================================================ */
+window.SHARECARD = (function(){
+  'use strict';
+
+  var C = {
+    bg:'#FAF8F5', ink:'#22262A', ink2:'#4A5057', muted:'#7E7A73',
+    line:'#E8E1D6', box:'#FBFAF8', boxLine:'#F0EAE1', sep:'#F2ECE2',
+    sage:'#5F7767', sageSoft:'#EDF1EC', terra:'#A9613F', gold:'#C0A16B'
+  };
+  var SERIF = 'serif';
+  var SANS  = 'sans-serif';
+  var W = 1080, PAD = 76, SCALE = 2;
+
+  /* ---------- 주소·문자 정리 ---------- */
+  function appUrl(){
+    var l = document.querySelector('link[rel=canonical]');
+    if (l && l.href) return l.href;
+    return location.href.split('#')[0];
+  }
+  function plain(s){
+    return String(s == null ? '' : s)
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function stamp(){
+    var d = new Date();
+    return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+  }
+
+  /* ---------- 복사 ---------- */
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+  function copyText(text, cb){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ cb(true); }, function(){ cb(fallbackCopy(text)); });
+    } else { cb(fallbackCopy(text)); }
+  }
+
+  /* ---------- 공유 ----------
+     모바일(터치 기기)에서 공유 시트가 있으면 시트를, 데스크톱은 복사로.
+     데스크톱 브라우저의 navigator.share 는 공유 대상이 없으면 아무 반응 없이
+     멈춰 있을 수 있어, 손가락으로 쓰는 기기에서만 시트를 띄운다. */
+  function canShareSheet(){
+    if (!navigator.share) return false;
+    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return true;
+    return (navigator.maxTouchPoints || 0) > 0 || ('ontouchstart' in window);
+  }
+
+  function doShare(opts, toast){
+    opts = opts || {};
+    var url = opts.url || appUrl();
+    var title = opts.title || document.title || '';
+    var text = plain(opts.text || '');
+    function copied(){
+      copyText(text + (url ? '\n\n' + url : ''), function(ok){
+        if (!toast) return;
+        toast(ok ? '결과 요약과 링크를 복사했습니다. 붙여넣어 공유하세요.'
+                 : '복사하지 못했습니다. 화면의 결과를 길게 눌러 선택해 주세요.');
+      });
+    }
+    if (canShareSheet()){
+      try{
+        navigator.share({ title: title, text: text, url: url }).then(function(){
+          if (toast) toast('공유했습니다.');
+        }, function(err){
+          if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return;
+          copied();
+        });
+        return;
+      } catch(e){ /* 아래 복사로 */ }
+    }
+    copied();
+  }
+
+  /* ---------- canvas 도구 ---------- */
+  function rr(ctx, x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function wrap(ctx, text, maxW){
+    var out = [];
+    String(text == null ? '' : text).split('\n').forEach(function(par){
+      par = par.replace(/\s+/g, ' ').trim();
+      if (!par) return;
+      var words = par.split(' '), line = '';
+      for (var i = 0; i < words.length; i++){
+        var w = words[i];
+        var test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width <= maxW){ line = test; continue; }
+        if (line) out.push(line);
+        if (ctx.measureText(w).width > maxW){
+          var buf = '';
+          for (var k = 0; k < w.length; k++){
+            var ch = w.charAt(k);
+            if (buf && ctx.measureText(buf + ch).width > maxW){ out.push(buf); buf = ch; }
+            else buf += ch;
+          }
+          line = buf;
+        } else { line = w; }
+      }
+      if (line) out.push(line);
+    });
+    return out;
+  }
+  function tracked(ctx, str, x, y, sp){
+    if ('letterSpacing' in ctx){
+      var prev = ctx.letterSpacing;
+      ctx.letterSpacing = sp + 'px';
+      ctx.fillText(str, x, y);
+      ctx.letterSpacing = prev || '0px';
+      return;
+    }
+    ctx.fillText(str, x, y);
+  }
+  function block(ctx, str, x, top, font, size, lh, color, maxW, sp, maxLines){
+    ctx.font = font; ctx.fillStyle = color;
+    var lines = wrap(ctx, str, maxW);
+    if (maxLines && lines.length > maxLines){
+      lines = lines.slice(0, maxLines);
+      lines[maxLines - 1] = lines[maxLines - 1].replace(/[\s,·]+$/, '') + '…';
+    }
+    for (var i = 0; i < lines.length; i++){
+      var base = top + i * lh + size * 0.80;
+      if (sp) tracked(ctx, lines[i], x, base, sp); else ctx.fillText(lines[i], x, base);
+    }
+    return top + lines.length * lh;
+  }
+
+  /* ---------- 카드 그리기 ----------
+     spec = { seal:['綜','合'], kicker, title, meta, worryLabel, worry,
+              sectionLabel, items:[{tag,text,src}], lead:[문단],
+              duo:[{h,p}], footer, url }                        */
+  function layout(ctx, s){
+    var cw = W - PAD * 2, x = PAD, y = 0, i;
+
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'start';
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, 30000);
+
+    var g = ctx.createLinearGradient(0, 0, W, 0);
+    g.addColorStop(0, '#5F7767'); g.addColorStop(0.34, '#C0A16B');
+    g.addColorStop(0.66, '#7D5468'); g.addColorStop(1, '#4C6673');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, 12);
+
+    if (s.seal && s.seal.length){
+      var sw = 92, sx = W - PAD - sw, sy = 92;
+      ctx.save();
+      ctx.strokeStyle = C.terra; ctx.lineWidth = 2; ctx.globalAlpha = 0.8;
+      rr(ctx, sx, sy, sw, sw, 10); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.fillStyle = C.terra; ctx.textAlign = 'center';
+      ctx.font = '600 30px ' + SERIF;
+      ctx.fillText(s.seal[0] || '', sx + sw / 2, sy + 40);
+      if (s.seal[1]) ctx.fillText(s.seal[1], sx + sw / 2, sy + 76);
+      ctx.restore();
+    }
+
+    y = 108;
+    var tw = (s.seal && s.seal.length) ? cw - 128 : cw;
+
+    if (s.kicker){
+      ctx.font = '600 19px ' + SANS; ctx.fillStyle = C.sage;
+      tracked(ctx, s.kicker, x, y, 2.4);
+      y += 34;
+    }
+    if (s.title){
+      y = block(ctx, s.title, x, y, '700 46px ' + SERIF, 46, 62, C.ink, tw, 0, 4);
+    }
+    if (s.meta){
+      y = block(ctx, s.meta, x, y + 10, '400 21px ' + SANS, 21, 32, C.muted, cw, 0, 2);
+    }
+
+    y += 26;
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, y + 0.5); ctx.lineTo(x + cw, y + 0.5); ctx.stroke();
+    y += 30;
+
+    if (s.worry){
+      ctx.font = '500 28px ' + SERIF;
+      var wl = wrap(ctx, s.worry, cw - 56);
+      if (wl.length > 6){ wl = wl.slice(0, 6); }
+      var bh = 54 + wl.length * 44 + 22;
+      rr(ctx, x, y, cw, bh, 16);
+      ctx.fillStyle = C.box; ctx.fill();
+      ctx.strokeStyle = C.boxLine; ctx.stroke();
+      ctx.font = '600 16px ' + SANS; ctx.fillStyle = C.sage;
+      tracked(ctx, s.worryLabel || '내 고민 한 줄', x + 28, y + 34, 2);
+      ctx.font = '500 28px ' + SERIF; ctx.fillStyle = C.ink;
+      for (i = 0; i < wl.length; i++){
+        ctx.fillText(wl[i], x + 28, y + 76 + i * 44);
+      }
+      y += bh + 36;
+    }
+
+    if (s.leadFirst && s.lead && s.lead.length){
+      for (i = 0; i < s.lead.length; i++){
+        y = block(ctx, s.lead[i], x, y + (i ? 10 : 0), '400 26px ' + SANS, 26, 42, C.ink2, cw, 0, 6);
+      }
+      y += 24;
+    }
+
+    if (s.sectionLabel){
+      ctx.font = '600 17px ' + SANS; ctx.fillStyle = C.sage;
+      tracked(ctx, s.sectionLabel, x, y + 15, 2);
+      y += 42;
+    }
+
+    if (s.items && s.items.length){
+      for (i = 0; i < s.items.length; i++){
+        var it = s.items[i];
+        var textX = x + 176, textW = cw - 176;
+        ctx.font = '600 18px ' + SANS;
+        var chipW = Math.min(ctx.measureText(it.tag).width + 28, 166);
+        rr(ctx, x, y + 1, chipW, 34, 17);
+        ctx.fillStyle = C.sageSoft; ctx.fill();
+        ctx.fillStyle = C.sage;
+        ctx.fillText(it.tag, x + 14, y + 25);
+        var endY = block(ctx, it.text, textX, y, '400 24px ' + SANS, 24, 38, C.ink, textW, 0, 4);
+        if (it.src) endY = block(ctx, it.src, textX, endY + 4, '400 17px ' + SANS, 17, 26, C.muted, textW, 0, 2);
+        y = Math.max(endY, y + 36);
+        if (i < s.items.length - 1){
+          ctx.strokeStyle = C.sep; ctx.beginPath();
+          ctx.moveTo(x, y + 12.5); ctx.lineTo(x + cw, y + 12.5); ctx.stroke();
+          y += 26;
+        }
+      }
+      y += 12;
+    }
+
+    if (s.lead && s.lead.length && !s.leadFirst){
+      for (i = 0; i < s.lead.length; i++){
+        y = block(ctx, s.lead[i], x, y + (i ? 10 : 0), '400 24px ' + SANS, 24, 40, C.ink2, cw, 0, 8);
+      }
+      y += 20;
+    }
+
+    if (s.duo && s.duo.length){
+      var n = Math.min(s.duo.length, 2), gap = 18, bw = (cw - gap * (n - 1)) / n;
+      var tallest = 0, boxes = [];
+      for (i = 0; i < n; i++){
+        var d = s.duo[i];
+        ctx.font = '400 21px ' + SANS;
+        var pl = wrap(ctx, d.p, bw - 44);
+        if (pl.length > 6) pl = pl.slice(0, 6);
+        var hh = 46 + 10 + pl.length * 33 + 22;
+        if (hh > tallest) tallest = hh;
+        boxes.push({ d: d, pl: pl });
+      }
+      for (i = 0; i < n; i++){
+        var bx = x + i * (bw + gap);
+        rr(ctx, bx, y, bw, tallest, 14);
+        ctx.fillStyle = C.box; ctx.fill();
+        ctx.strokeStyle = C.boxLine; ctx.stroke();
+        ctx.font = '600 16px ' + SANS; ctx.fillStyle = C.sage;
+        tracked(ctx, boxes[i].d.h, bx + 22, y + 34, 1.6);
+        ctx.font = '400 21px ' + SANS; ctx.fillStyle = C.ink;
+        for (var k = 0; k < boxes[i].pl.length; k++){
+          ctx.fillText(boxes[i].pl[k], bx + 22, y + 56 + k * 33 + 17);
+        }
+      }
+      y += tallest + 30;
+    }
+
+    y += 16;
+    ctx.strokeStyle = C.line; ctx.beginPath();
+    ctx.moveTo(x, y + 0.5); ctx.lineTo(x + cw, y + 0.5); ctx.stroke();
+    y += 30;
+
+    var foot = plain(s.footer || ''), url = s.url || '';
+    ctx.font = '400 17px ' + SANS;
+    if (foot && url && ctx.measureText(foot).width + ctx.measureText(url).width + 40 > cw){
+      ctx.fillStyle = C.muted; ctx.fillText(foot, x, y + 17);
+      ctx.fillStyle = C.sage; ctx.fillText(url, x, y + 47);
+      y += 60;
+    } else {
+      if (foot){ ctx.fillStyle = C.muted; ctx.fillText(foot, x, y + 17); }
+      if (url){
+        ctx.fillStyle = C.sage; ctx.textAlign = 'right';
+        ctx.fillText(url, x + cw, y + 17);
+        ctx.textAlign = 'start';
+      }
+      y += 30;
+    }
+
+    return y + 56;
+  }
+
+  function build(spec){
+    var meas = document.createElement('canvas');
+    meas.width = W; meas.height = 8;
+    var H = layout(meas.getContext('2d'), spec);
+    var cv = document.createElement('canvas');
+    cv.width = W * SCALE;
+    cv.height = Math.ceil(H * SCALE);
+    var ctx = cv.getContext('2d');
+    ctx.scale(SCALE, SCALE);
+    layout(ctx, spec);
+    return cv;
+  }
+
+  function withFonts(fn){
+    if (document.fonts && document.fonts.ready){
+      document.fonts.ready.then(fn).catch(fn);
+    } else fn();
+  }
+
+  function dataFallback(cv, name, toast){
+    try{
+      var url = cv.toDataURL('image/png');
+      var w = window.open('', '_blank');
+      if (w && w.document){
+        w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>' + name +
+          '</title><body style="margin:0;background:#222;text-align:center">' +
+          '<p style="color:#fff;font:14px/1.6 sans-serif;padding:14px">이미지를 길게 눌러 ‘사진에 저장’하세요.</p>' +
+          '<img src="' + url + '" style="max-width:100%;height:auto" alt="결과 카드"></body>');
+        w.document.close();
+      } else {
+        location.href = url;
+      }
+      if (toast) toast('이미지를 새 창에서 열었습니다. 길게 눌러 저장하세요.');
+    } catch(e){
+      if (toast) toast('이미지를 저장하지 못했습니다. 화면을 캡처해 주세요.');
+    }
+  }
+
+  function saveCard(spec, toast){
+    withFonts(function(){
+      var cv;
+      try { cv = build(spec); }
+      catch(e){ if (toast) toast('이미지 카드를 만들지 못했습니다.'); return; }
+      var name = spec.filename || ('result-card-' + stamp() + '.png');
+      if (cv.toBlob){
+        cv.toBlob(function(blob){
+          if (!blob){ dataFallback(cv, name, toast); return; }
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url; a.download = name; a.style.display = 'none';
+          document.body.appendChild(a); a.click();
+          setTimeout(function(){ a.remove(); URL.revokeObjectURL(url); }, 6000);
+          if (toast) toast('이미지 카드를 저장했습니다. 다운로드 폴더를 확인해 보세요.');
+        }, 'image/png');
+      } else {
+        dataFallback(cv, name, toast);
+      }
+    });
+  }
+
+  return {
+    share: doShare,
+    save: saveCard,
+    copyText: copyText,
+    plain: plain,
+    url: appUrl,
+    build: build
+  };
+})();
+</script>
+<!-- SHARECARD:END -->
 </body>
 </html>
