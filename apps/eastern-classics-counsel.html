@@ -849,7 +849,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
           <label class="sr-only" for="mbtiWorry" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">MBTI 탭 고민</label>
           <textarea id="mbtiWorry" maxlength="1000" placeholder="예) 팀에서 제 의견을 계속 접어 두게 되는데, 속이 답답합니다."></textarea>
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap">
-            <span class="cntline" id="mbtiCnt">0 / 600</span>
+            <span class="cntline" id="mbtiCnt">0 / 1,000자</span>
             <div style="display:flex; gap:8px">
               <button class="btn ghost" type="button" id="mbtiClear">지우기</button>
               <button class="btn primary" type="button" id="mbtiGo">성향별 조언 보기 →</button>
@@ -5018,7 +5018,7 @@ var FACET = (function(){
     $('sajuMonth').addEventListener('change', syncDays);
     if ($('leapChk')) $('leapChk').addEventListener('change', syncDays);
     var ta = $('sajuWorry'), cnt = $('sajuCnt');
-    function sync(){ if (cnt && ta) cnt.textContent = (ta.value || '').length + ' / 600'; }
+    function sync(){ if (cnt && ta) cnt.textContent = String((ta.value || '').length).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' / 1,000자'; }
     if (ta){ ta.addEventListener('input', sync); sync(); }
     if ($('sajuClear')) $('sajuClear').addEventListener('click', function(){
       if (ta){ ta.value = ''; sync(); ta.focus(); }
@@ -5689,7 +5689,7 @@ var FACET = (function(){
     });
 
     var ta = $('mbtiWorry'), cnt = $('mbtiCnt');
-    function sync(){ if (cnt && ta) cnt.textContent = (ta.value || '').length + ' / 600'; }
+    function sync(){ if (cnt && ta) cnt.textContent = String((ta.value || '').length).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' / 1,000자'; }
     if (ta){ ta.addEventListener('input', sync); sync(); }
     if ($('mbtiClear')) $('mbtiClear').addEventListener('click', function(){
       if (ta){ ta.value = ''; sync(); ta.focus(); }
