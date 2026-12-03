@@ -39,7 +39,7 @@ html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--bg); color:var(--ink);
   font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  font-weight:400; line-height:1.75; letter-spacing:-.01em; font-size:16px;
+  font-weight:400; line-height:1.75; letter-spacing:-.01em; font-size:18px;
   background-image:radial-gradient(1200px 600px at 78% -10%, #F3EDE2 0%, rgba(243,237,226,0) 60%),
                    radial-gradient(900px 500px at 6% 4%, #EFF3EE 0%, rgba(239,243,238,0) 58%);
   background-repeat:no-repeat; background-attachment:fixed;
@@ -57,31 +57,31 @@ button{font-family:inherit}
 /* ---------- top bar ---------- */
 .topbar{position:sticky; top:0; z-index:60; background:rgba(250,248,245,.92); backdrop-filter:saturate(140%) blur(10px); border-bottom:1px solid var(--line-soft)}
 .topbar .in{max-width:var(--max); margin:0 auto; padding:9px 20px; display:flex; align-items:center; gap:12px; min-height:56px}
-.back{display:inline-flex; align-items:center; gap:7px; font-size:13.5px; color:var(--ink-2); padding:7px 12px 7px 10px; border-radius:999px; transition:background .16s ease,color .16s ease}
+.back{display:inline-flex; align-items:center; gap:7px; font-size:15.8px; color:var(--ink-2); padding:7px 12px 7px 10px; border-radius:999px; transition:background .16s ease,color .16s ease}
 .back:hover{background:var(--sage-soft); color:var(--sage)}
-.back .a{font-size:14px; line-height:1}
+.back .a{font-size:16.4px; line-height:1}
 
 /* ---------- hero ---------- */
 .hero{padding-top:42px; padding-bottom:4px}
-.eyebrow{font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); font-weight:500; margin:0 0 16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.eyebrow{font-size:14.6px; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); font-weight:500; margin:0 0 16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
 .eyebrow::before{content:""; width:24px; height:1px; background:var(--sage-2); display:inline-block; flex:none}
 .hero h1{font-size:clamp(28px,5.2vw,44px); line-height:1.26; margin:0}
 .hero h1 em{font-style:normal; color:var(--sage); border-bottom:2px solid var(--gold); padding-bottom:2px}
-.hero h1 .kind{font-size:.46em; font-weight:500; letter-spacing:0; color:var(--sage); vertical-align:.42em; margin-right:.3em}
+.hero h1 .kind{font-size:.56em; font-weight:500; letter-spacing:0; color:var(--sage); vertical-align:.36em; margin-right:.3em}
 .hero .lede{margin:15px 0 0; font-size:clamp(15px,2.1vw,17px); line-height:1.72; color:var(--ink-2); max-width:46em}
 
 /* ---------- input panel ---------- */
 .panel{margin:26px auto 0}
 .pcard{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:24px}
 .pcard .lbl{display:flex; align-items:baseline; gap:10px; margin:0 0 10px; flex-wrap:wrap}
-.pcard .lbl h2{font-size:16px; margin:0}
-.pcard .lbl .hint{font-size:12px; color:var(--muted)}
-textarea#worry{width:100%; min-height:104px; resize:vertical; padding:14px 16px; font-family:inherit; font-size:15.5px; line-height:1.75; color:var(--ink); background:#FDFCFA; border:1px solid var(--line); border-radius:12px; transition:border-color .16s ease, box-shadow .16s ease}
+.pcard .lbl h2{font-size:18px; margin:0}
+.pcard .lbl .hint{font-size:15.2px; color:var(--muted)}
+textarea#worry{width:100%; min-height:168px; resize:vertical; padding:15px 17px; font-family:inherit; font-size:17px; line-height:1.8; color:var(--ink); background:#FDFCFA; border:1px solid var(--line); border-radius:12px; transition:border-color .16s ease, box-shadow .16s ease}
 textarea#worry::placeholder{color:#A9A49B}
 textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 3px rgba(95,119,103,.09)}
 .tinyrow{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:10px 0 0; flex-wrap:wrap}
-.tinyrow .cnt{font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums}
-.btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; border-radius:999px; padding:11px 20px; font-size:14px; border:1px solid transparent; cursor:pointer; transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s ease; background:none; color:var(--ink)}
+.tinyrow .cnt{font-size:14.6px; color:var(--muted); font-variant-numeric:tabular-nums}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; border-radius:999px; padding:11px 20px; font-size:16.4px; border:1px solid transparent; cursor:pointer; transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s ease; background:none; color:var(--ink)}
 .btn:active{transform:translateY(1px)}
 .btn.primary{background:var(--sage); color:#fff; box-shadow:0 6px 16px rgba(95,119,103,.18)}
 .btn.primary:hover{background:#51695a}
@@ -91,20 +91,20 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .btn.ghost:hover{color:var(--ink)}
 .btn[disabled]{opacity:.55; cursor:default; box-shadow:none}
 .exblock{margin:18px 0 0; padding-top:16px; border-top:1px dashed var(--line)}
-.exblock .cap{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 9px}
+.exblock .cap{font-size:14.6px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 9px}
 .chips{display:flex; flex-wrap:wrap; gap:8px}
-.chip{border:1px solid var(--line); background:#fff; color:var(--ink-2); border-radius:999px; padding:7px 13px; font-size:12.5px; cursor:pointer; line-height:1.5; transition:all .15s ease; text-align:left}
+.chip{border:1px solid var(--line); background:#fff; color:var(--ink-2); border-radius:999px; padding:7px 13px; font-size:15.2px; cursor:pointer; line-height:1.5; transition:all .15s ease; text-align:left}
 .chip:hover{border-color:var(--sage-2); color:var(--sage); background:var(--sage-soft)}
-.chip .n{color:var(--gold); font-size:11px; margin-right:5px; font-family:"Noto Serif KR",serif}
+.chip .n{color:var(--gold); font-size:14.6px; margin-right:5px; font-family:"Noto Serif KR",serif}
 .topics{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:4px 0 0}
 @media(max-width:760px){ .topics{grid-template-columns:repeat(2,1fr)} }
 .tchip{border:1px solid var(--line); background:#fff; border-radius:11px; padding:11px 12px; cursor:pointer; text-align:left; transition:all .15s ease; display:flex; gap:9px; align-items:flex-start}
 .tchip:hover{border-color:var(--sage-2); background:var(--sage-soft)}
-.tchip .no{font-family:"Noto Serif KR",serif; font-size:11px; color:var(--gold); line-height:1.9}
-.tchip .tx{font-size:12.5px; color:var(--ink-2); line-height:1.55}
+.tchip .no{font-family:"Noto Serif KR",serif; font-size:14.6px; color:var(--gold); line-height:1.9}
+.tchip .tx{font-size:15.2px; color:var(--ink-2); line-height:1.55}
 .tchip[aria-pressed="true"]{border-color:var(--sage); background:var(--sage-soft)}
 .tchip[aria-pressed="true"] .tx{color:var(--sage); font-weight:500}
-.tchip .caret{margin-left:auto; font-size:10px; color:var(--muted); transition:transform .18s ease}
+.tchip .caret{margin-left:auto; font-size:14px; color:var(--muted); transition:transform .18s ease}
 .tchip[aria-expanded="true"]{border-color:var(--sage); background:var(--sage-soft)}
 .tchip[aria-expanded="true"] .tx{color:var(--sage); font-weight:500}
 .tchip[aria-expanded="true"] .caret{transform:rotate(180deg); color:var(--sage)}
@@ -112,11 +112,11 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 /* ---------- results ---------- */
 .rhead{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:38px 0 4px}
 .rhead h2{font-size:clamp(20px,2.6vw,25px); margin:0}
-.rhead .tag{font-size:11.5px; color:var(--muted); letter-spacing:.04em}
+.rhead .tag{font-size:14.6px; color:var(--muted); letter-spacing:.04em}
 .readrow{display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin:10px 0 20px}
-.readrow .cap{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-right:2px}
-.kw{font-size:11.5px; color:var(--sage); background:var(--sage-soft); border:1px solid #DCE6DD; border-radius:999px; padding:4px 10px}
-.notice{background:var(--gold-soft); border:1px solid #E8DCC2; border-radius:12px; padding:12px 16px; font-size:13px; color:#6B5A3B; margin:0 0 18px; line-height:1.7}
+.readrow .cap{font-size:14.6px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-right:2px}
+.kw{font-size:14.6px; color:var(--sage); background:var(--sage-soft); border:1px solid #DCE6DD; border-radius:999px; padding:4px 10px}
+.notice{background:var(--gold-soft); border:1px solid #E8DCC2; border-radius:12px; padding:12px 16px; font-size:15.8px; color:#6B5A3B; margin:0 0 18px; line-height:1.7}
 .cols{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; align-items:stretch}
 @media(max-width:1019px){ .cols{grid-template-columns:repeat(2,1fr); gap:14px} }
 @media(max-width:679px){ .cols{grid-template-columns:1fr; gap:14px} }
@@ -127,129 +127,129 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .rx[data-s="bul"]::before{background:var(--plum)}
 .rx[data-s="bib"]::before{background:var(--slate)}
 .rx[data-s="grc"]::before{background:var(--olive)}
-.rx .sch{display:flex; align-items:center; gap:7px; font-size:10.5px; letter-spacing:.12em; color:var(--sage); font-weight:600; margin:0 0 8px}
+.rx .sch{display:flex; align-items:center; gap:7px; font-size:14px; letter-spacing:.12em; color:var(--sage); font-weight:600; margin:0 0 8px}
 .rx[data-s="do"] .sch{color:#9A7B37}
 .rx[data-s="sil"] .sch{color:var(--terra)}
 .rx[data-s="bul"] .sch{color:var(--plum)}
 .rx[data-s="bib"] .sch{color:var(--slate)}
 .rx[data-s="grc"] .sch{color:var(--olive)}
 .rx .sch .dot{width:6px; height:6px; border-radius:50%; background:currentColor; flex:none}
-.rx .sch .who{margin-left:auto; font-size:10px; letter-spacing:.01em; color:var(--muted); font-weight:400; white-space:nowrap}
-.rx .say{font-size:12.8px; line-height:1.7; color:#79837B; margin:0 0 10px}
-.rx .ko{font-family:"Noto Serif KR",serif; font-weight:500; font-size:16.5px; line-height:1.72; color:var(--ink); margin:0 0 13px; padding:2px 0 2px 12px; border-left:3px solid var(--sage-2); word-break:keep-all}
+.rx .sch .who{margin-left:auto; font-size:14px; letter-spacing:.01em; color:var(--muted); font-weight:400; white-space:nowrap}
+.rx .say{font-size:15.2px; line-height:1.7; color:#79837B; margin:0 0 10px}
+.rx .ko{font-family:"Noto Serif KR",serif; font-weight:500; font-size:18px; line-height:1.72; color:var(--ink); margin:0 0 13px; padding:2px 0 2px 12px; border-left:3px solid var(--sage-2); word-break:keep-all}
 .rx[data-s="do"] .ko{border-left-color:var(--gold)}
 .rx[data-s="sil"] .ko{border-left-color:var(--terra)}
 .rx[data-s="bul"] .ko{border-left-color:var(--plum)}
 .rx[data-s="bib"] .ko{border-left-color:var(--slate)}
 .rx[data-s="grc"] .ko{border-left-color:var(--olive)}
-.rx .cs{font-size:13.6px; line-height:1.9; color:var(--ink-2); margin:0}
+.rx .cs{font-size:15.8px; line-height:1.9; color:var(--ink-2); margin:0}
 .rx .duo{margin:15px 0 0; display:grid; gap:8px}
-.rx .duo div{font-size:12.6px; line-height:1.7; color:var(--ink-2); background:#FBFAF7; border:1px solid var(--line-soft); border-radius:10px; padding:10px 12px}
-.rx .duo b{display:block; font-size:10px; letter-spacing:.12em; color:var(--sage); font-weight:600; margin-bottom:3px}
+.rx .duo div{font-size:15.2px; line-height:1.7; color:var(--ink-2); background:#FBFAF7; border:1px solid var(--line-soft); border-radius:10px; padding:10px 12px}
+.rx .duo b{display:block; font-size:14px; letter-spacing:.12em; color:var(--sage); font-weight:600; margin-bottom:3px}
 .rx[data-s="do"] .duo b{color:#9A7B37}
 .rx[data-s="sil"] .duo b{color:var(--terra)}
 .rx[data-s="bul"] .duo b{color:var(--plum)}
 .rx[data-s="bib"] .duo b{color:var(--slate)}
 .rx[data-s="grc"] .duo b{color:var(--olive)}
 .rx .srcbox{margin:16px 0 0; padding:9px 11px 8px; background:#FBFAF7; border:1px solid var(--line-soft); border-radius:9px}
-.rx .srcbox .lbl{display:block; font-size:9px; letter-spacing:.16em; color:#A79E8B; font-weight:600; margin:0 0 3px}
-.rx .srcbox .hz{font-family:"Noto Serif KR",serif; font-size:12.3px; line-height:1.7; color:#8B8579; margin:0; letter-spacing:.01em; word-break:keep-all}
-.rx .srcbox .orig{font-size:11px; line-height:1.55; color:#A79E8B; margin:3px 0 0; word-break:break-word}
-.rx .srcbox .from{font-size:10.5px; color:#A79E8B; margin:4px 0 0}
+.rx .srcbox .lbl{display:block; font-size:14px; letter-spacing:.16em; color:#A79E8B; font-weight:600; margin:0 0 3px}
+.rx .srcbox .hz{font-family:"Noto Serif KR",serif; font-size:15.2px; line-height:1.7; color:#8B8579; margin:0; letter-spacing:.01em; word-break:keep-all}
+.rx .srcbox .orig{font-size:14.6px; line-height:1.55; color:#A79E8B; margin:3px 0 0; word-break:break-word}
+.rx .srcbox .from{font-size:14px; color:#A79E8B; margin:4px 0 0}
 .extra{margin:16px 0 0; background:var(--gold-soft); border:1px solid #EBDFC6; border-radius:14px; padding:16px 20px}
-.extra .eh{display:flex; align-items:center; gap:8px; font-size:10.5px; letter-spacing:.14em; color:#8C7133; font-weight:600; margin:0 0 8px; flex-wrap:wrap}
+.extra .eh{display:flex; align-items:center; gap:8px; font-size:14px; letter-spacing:.14em; color:#8C7133; font-weight:600; margin:0 0 8px; flex-wrap:wrap}
 .extra .eh span:last-child{letter-spacing:.02em; font-weight:400; color:#8A7B5F}
-.extra .ez{font-family:"Noto Serif KR",serif; font-size:16px; line-height:1.95; letter-spacing:.04em; margin:0 0 6px; color:#3A3527}
-.extra .ek{margin:0; font-size:13px; color:#6B5F45; line-height:1.75}
+.extra .ez{font-family:"Noto Serif KR",serif; font-size:18px; line-height:1.95; letter-spacing:.04em; margin:0 0 6px; color:#3A3527}
+.extra .ek{margin:0; font-size:15.8px; color:#6B5F45; line-height:1.75}
 /* ---------- 교수님 서재에서 꺼낸 한 마디 · 철학/인문학 ---------- */
 .lib{margin:16px 0 0; background:#FBF9F3; border:1px solid #E6DFD0; border-radius:14px; padding:18px 20px 8px}
-.lib .lh{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:10.5px; letter-spacing:.14em; color:var(--sage); font-weight:600; margin:0 0 12px}
+.lib .lh{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:14px; letter-spacing:.14em; color:var(--sage); font-weight:600; margin:0 0 12px}
 .lib .lh span:last-child{letter-spacing:.02em; font-weight:400; color:var(--muted)}
 .lib .lcard{padding:0 0 14px; margin:0 0 14px; border-bottom:1px dashed #E4DBCB}
 .lib .lcard:last-child{border-bottom:0; padding-bottom:2px; margin-bottom:0}
-.lib .lbook{font-family:"Noto Serif KR",serif; font-size:14.5px; font-weight:600; color:var(--ink); margin:0; word-break:keep-all}
-.lib .lbook span{font-family:"Noto Sans KR",sans-serif; font-size:11.5px; font-weight:400; color:var(--muted); margin-left:7px; letter-spacing:0}
-.lib .lq{font-family:"Noto Serif KR",serif; font-size:15.5px; line-height:1.95; letter-spacing:.02em; color:#3A3527; margin:9px 0 5px; padding-left:13px; border-left:2px solid #E0D3B8; word-break:keep-all}
-.lib .lsrc{font-size:10.5px; color:#A79E8B; margin:0 0 9px; padding-left:14px}
-.lib .ln{font-size:13.4px; line-height:1.9; color:var(--ink-2); margin:0}
-@media(max-width:560px){ .lib{padding:16px 15px 6px} .lib .lq{font-size:14.8px} .lib .ln{font-size:13px} }
+.lib .lbook{font-family:"Noto Serif KR",serif; font-size:16.4px; font-weight:600; color:var(--ink); margin:0; word-break:keep-all}
+.lib .lbook span{font-family:"Noto Sans KR",sans-serif; font-size:14.6px; font-weight:400; color:var(--muted); margin-left:7px; letter-spacing:0}
+.lib .lq{font-family:"Noto Serif KR",serif; font-size:17px; line-height:1.95; letter-spacing:.02em; color:#3A3527; margin:9px 0 5px; padding-left:13px; border-left:2px solid #E0D3B8; word-break:keep-all}
+.lib .lsrc{font-size:14px; color:#A79E8B; margin:0 0 9px; padding-left:14px}
+.lib .ln{font-size:15.8px; line-height:1.9; color:var(--ink-2); margin:0}
+@media(max-width:560px){ .lib{padding:16px 15px 6px} .lib .lq{font-size:16.4px} .lib .ln{font-size:15.8px} }
 @media print{ .lib{break-inside:avoid; background:#fff} }
 .relate{margin:22px 0 0; display:flex; flex-wrap:wrap; gap:8px; align-items:center}
-.relate .cap{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-right:2px}
+.relate .cap{font-size:14.6px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-right:2px}
 
 /* ---------- 2단 주제 선택 ---------- */
-.subhint-top{font-size:12px; color:var(--muted); margin:-2px 0 10px}
+.subhint-top{font-size:15.2px; color:var(--muted); margin:-2px 0 10px}
 .subpanel{margin-top:12px; padding:14px 14px 15px; background:#FCFAF5; border:1px solid var(--line); border-radius:12px; animation:rise .24s ease both}
 .subhead{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin:0 0 11px}
-.subhead .sno{font-family:"Noto Serif KR",serif; font-size:11px; color:var(--gold); letter-spacing:.06em}
-.subhead .st{font-size:13.5px; font-weight:600; color:var(--ink)}
-.subhead .sh{font-size:11.5px; color:var(--muted)}
-.subhead .subclose{margin-left:auto; border:0; background:none; color:var(--muted); font-size:13px; cursor:pointer; padding:3px 6px; border-radius:7px; line-height:1}
+.subhead .sno{font-family:"Noto Serif KR",serif; font-size:14.6px; color:var(--gold); letter-spacing:.06em}
+.subhead .st{font-size:15.8px; font-weight:600; color:var(--ink)}
+.subhead .sh{font-size:14.6px; color:var(--muted)}
+.subhead .subclose{margin-left:auto; border:0; background:none; color:var(--muted); font-size:15.8px; cursor:pointer; padding:3px 6px; border-radius:7px; line-height:1}
 .subhead .subclose:hover{color:var(--ink); background:#F1ECE2}
 .subs{display:flex; flex-wrap:wrap; gap:7px}
-.subchip{border:1px solid var(--line); background:#fff; color:var(--ink-2); border-radius:999px; padding:7px 13px; font-size:12.5px; cursor:pointer; line-height:1.55; text-align:left; max-width:100%; transition:all .15s ease}
+.subchip{border:1px solid var(--line); background:#fff; color:var(--ink-2); border-radius:999px; padding:7px 13px; font-size:15.2px; cursor:pointer; line-height:1.55; text-align:left; max-width:100%; transition:all .15s ease}
 .subchip:hover{border-color:var(--sage-2); color:var(--sage); background:var(--sage-soft)}
 .subchip:active{transform:translateY(1px)}
-.subchip .ar{color:var(--gold); margin-right:5px; font-size:11px}
+.subchip .ar{color:var(--gold); margin-right:5px; font-size:14.6px}
 .subchip.all{border-style:dashed; color:var(--muted)}
 .subchip.all .ar{color:var(--muted)}
 
 /* ---------- 선택한 상황 배너 · 전통 필터 ---------- */
-.sitbar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:34px 0 0; padding:11px 15px; background:#fff; border:1px solid var(--line); border-left:3px solid var(--sage); border-radius:12px; font-size:13.5px; color:var(--ink-2); box-shadow:var(--shadow)}
-.sitbar .cap{font-size:10.5px; letter-spacing:.14em; color:var(--sage); font-weight:600}
+.sitbar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:34px 0 0; padding:11px 15px; background:#fff; border:1px solid var(--line); border-left:3px solid var(--sage); border-radius:12px; font-size:15.8px; color:var(--ink-2); box-shadow:var(--shadow)}
+.sitbar .cap{font-size:14px; letter-spacing:.14em; color:var(--sage); font-weight:600}
 .sitbar b{color:var(--ink); font-weight:600}
 .sitbar .sep{color:var(--gold)}
-.sitbar .tag{margin-left:auto; font-size:11px; color:var(--muted); letter-spacing:.02em}
+.sitbar .tag{margin-left:auto; font-size:14.6px; color:var(--muted); letter-spacing:.02em}
 .sitbar ~ .rhead{margin-top:16px}
 
 /* ---------- 오늘의 종합 조언 ---------- */
 .comwrap{padding-top:40px; padding-bottom:6px}
 .comcard{max-width:780px; margin:0 auto; background:var(--surface); border:1px solid #E2D9C9; border-radius:18px; box-shadow:var(--shadow-lg); padding:32px 38px 28px; position:relative; overflow:hidden; animation:rise .45s ease both}
 .comcard::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; border-radius:18px 18px 0 0; background:linear-gradient(90deg,var(--sage) 0%,var(--gold) 34%,var(--plum) 66%,var(--slate) 100%)}
-.comcard .cseal{position:absolute; top:24px; right:26px; width:50px; height:50px; border:1.5px solid var(--terra); border-radius:6px; color:var(--terra); display:grid; place-items:center; font-family:"Noto Serif KR",serif; font-size:16px; line-height:1.05; text-align:center; opacity:.85}
+.comcard .cseal{position:absolute; top:24px; right:26px; width:50px; height:50px; border:1.5px solid var(--terra); border-radius:6px; color:var(--terra); display:grid; place-items:center; font-family:"Noto Serif KR",serif; font-size:18px; line-height:1.05; text-align:center; opacity:.85}
 .comcard .cseal span{display:block}
-.comcard .chead{font-size:10.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--sage); margin:0 0 8px; font-weight:600}
+.comcard .chead{font-size:14px; letter-spacing:.22em; text-transform:uppercase; color:var(--sage); margin:0 0 8px; font-weight:600}
 .comcard h3{font-family:"Noto Serif KR",serif; font-size:clamp(20px,2.6vw,25px); line-height:1.4; margin:0 46px 6px 0; letter-spacing:-.01em}
-.comcard .cmeta{font-size:11.5px; color:var(--muted); margin:0 0 18px; font-variant-numeric:tabular-nums}
-.comcard .cl{display:block; font-size:10.5px; letter-spacing:.14em; color:var(--sage); font-weight:600; margin:0 0 6px}
+.comcard .cmeta{font-size:14.6px; color:var(--muted); margin:0 0 18px; font-variant-numeric:tabular-nums}
+.comcard .cl{display:block; font-size:14px; letter-spacing:.14em; color:var(--sage); font-weight:600; margin:0 0 6px}
 .comcard .cl span{letter-spacing:.02em; color:var(--muted); font-weight:400; margin-left:6px}
 .comcard .cmy{background:#FBFAF7; border:1px solid var(--line-soft); border-radius:12px; padding:13px 16px; margin:0 0 20px}
-.comcard .cmy p{font-family:"Noto Serif KR",serif; font-size:15.5px; line-height:1.75; margin:0; color:var(--ink)}
+.comcard .cmy p{font-family:"Noto Serif KR",serif; font-size:17px; line-height:1.75; margin:0; color:var(--ink)}
 .comcard .cmix{margin:0 0 20px}
 .comcard .mix{list-style:none; margin:0; padding:0; display:grid; gap:7px}
 .comcard .mix li{display:grid; grid-template-columns:76px 1fr; gap:3px 10px; align-items:baseline; padding:9px 12px; background:#FBFAF8; border:1px solid var(--line-soft); border-radius:10px; transition:opacity .2s ease}
-.comcard .mix .tg{font-size:11px; font-weight:600; color:var(--sage); background:var(--sage-soft); border-radius:999px; padding:2px 8px; text-align:center; white-space:nowrap; justify-self:start}
+.comcard .mix .tg{font-size:14.6px; font-weight:600; color:var(--sage); background:var(--sage-soft); border-radius:999px; padding:2px 8px; text-align:center; white-space:nowrap; justify-self:start}
 .comcard .mix li[data-s="do"] .tg{color:#8C7133; background:#F7F1E4}
 .comcard .mix li[data-s="sil"] .tg{color:var(--terra); background:var(--terra-soft)}
 .comcard .mix li[data-s="bul"] .tg{color:var(--plum); background:var(--plum-soft)}
 .comcard .mix li[data-s="bib"] .tg{color:var(--slate); background:var(--slate-soft)}
 .comcard .mix li[data-s="grc"] .tg{color:var(--olive); background:var(--olive-soft)}
-.comcard .mix .ln{font-size:13.5px; line-height:1.65; color:var(--ink)}
-.comcard .mix .sr{grid-column:2; font-size:11px; color:var(--muted)}
+.comcard .mix .ln{font-size:15.8px; line-height:1.65; color:var(--ink)}
+.comcard .mix .sr{grid-column:2; font-size:14.6px; color:var(--muted)}
 .comcard .clead{margin:0 0 20px; padding-top:2px}
-.comcard .clead p{font-size:14.5px; line-height:1.92; color:var(--ink-2); margin:0 0 12px}
+.comcard .clead p{font-size:16.4px; line-height:1.92; color:var(--ink-2); margin:0 0 12px}
 .comcard .clead p:last-child{margin-bottom:0}
-.comcard .cduo{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 22px}
-.comcard .cduo div{font-size:13.5px; line-height:1.75; color:var(--ink-2); background:#FBFAF7; border:1px solid var(--line-soft); border-radius:11px; padding:12px 14px}
-.comcard .cduo b{display:block; font-size:10.5px; letter-spacing:.12em; color:var(--sage); margin-bottom:4px}
+.comcard .cduo{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin:0 0 22px}
+.comcard .cduo div{font-size:15.8px; line-height:1.75; color:var(--ink-2); background:#FBFAF7; border:1px solid var(--line-soft); border-radius:11px; padding:12px 14px}
+.comcard .cduo b{display:block; font-size:14px; letter-spacing:.12em; color:var(--sage); margin-bottom:4px}
 .comcard .cduo p{margin:0; color:var(--ink)}
 .comcard .cacts{display:flex; flex-wrap:wrap; gap:9px; padding-top:18px; border-top:1px solid var(--line-soft)}
-.comcard .credit{margin:16px 0 0; font-size:11px; color:#9A948A; letter-spacing:.03em; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.comcard .credit{margin:16px 0 0; font-size:14.6px; color:#9A948A; letter-spacing:.03em; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap}
 @media(max-width:640px){
   .comcard{padding:24px 20px 22px}
-  .comcard .cseal{width:42px; height:42px; top:18px; right:16px; font-size:13px}
+  .comcard .cseal{width:42px; height:42px; top:18px; right:16px; font-size:15.8px}
   .comcard h3{margin-right:40px}
   .comcard .mix li{grid-template-columns:62px 1fr; padding:8px 10px}
   .comcard .cduo{grid-template-columns:1fr}
 }
 
 /* ---------- footer ---------- */
-.foot{padding-top:26px; padding-bottom:54px; font-size:11.5px; color:var(--muted); display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center}
+.foot{padding-top:26px; padding-bottom:54px; font-size:14.6px; color:var(--muted); display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center}
 .foot a{color:var(--ink-2); border-bottom:1px solid var(--line)}
 .foot a:hover{color:var(--sage); border-color:var(--sage-2)}
 
 /* ---------- toast ---------- */
-.toast{position:fixed; left:50%; bottom:30px; transform:translate(-50%,14px); background:#2E3A32; color:#fff; padding:11px 20px; border-radius:999px; font-size:13.5px; box-shadow:0 10px 30px rgba(0,0,0,.18); opacity:0; pointer-events:none; transition:opacity .22s ease, transform .22s ease; z-index:90; max-width:90vw; text-align:center}
+.toast{position:fixed; left:50%; bottom:30px; transform:translate(-50%,14px); background:#2E3A32; color:#fff; padding:11px 20px; border-radius:999px; font-size:15.8px; box-shadow:0 10px 30px rgba(0,0,0,.18); opacity:0; pointer-events:none; transition:opacity .22s ease, transform .22s ease; z-index:90; max-width:90vw; text-align:center}
 .toast.on{opacity:1; transform:translate(-50%,0)}
 
 @media(max-width:640px){
@@ -259,7 +259,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
   .hero{padding-top:28px; padding-bottom:4px}
   .subpanel{padding:12px}
   .subs{gap:6px}
-  .subchip{font-size:12px; padding:7px 11px}
+  .subchip{font-size:15.2px; padding:7px 11px}
   .subhead .sh{display:none}
   .pcard{padding:18px 16px}
   .comcard{padding:22px 16px 20px}
@@ -301,8 +301,8 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .tabs{position:sticky; top:56px; z-index:55; background:rgba(250,248,245,.94); -webkit-backdrop-filter:saturate(140%) blur(10px); backdrop-filter:saturate(140%) blur(10px); border-bottom:1px solid var(--line-soft)}
 .tabs .tin{max-width:var(--max); margin:0 auto; padding:0 20px; display:flex; gap:2px; overflow-x:auto; scrollbar-width:none}
 .tabs .tin::-webkit-scrollbar{display:none}
-.tab{position:relative; border:0; background:none; padding:13px 14px 12px; font-size:13.5px; color:var(--muted); cursor:pointer; white-space:nowrap; display:flex; align-items:center; gap:7px; transition:color .16s ease}
-.tab .no{font-family:"Noto Serif KR",serif; font-size:10.5px; color:var(--gold); letter-spacing:.06em}
+.tab{position:relative; border:0; background:none; padding:13px 14px 12px; font-size:15.8px; color:var(--muted); cursor:pointer; white-space:nowrap; display:flex; align-items:center; gap:7px; transition:color .16s ease}
+.tab .no{font-family:"Noto Serif KR",serif; font-size:14px; color:var(--gold); letter-spacing:.06em}
 .tab .tx{letter-spacing:-.01em}
 .tab:hover{color:var(--ink-2)}
 .tab[aria-selected="true"]{color:var(--ink); font-weight:600}
@@ -310,30 +310,30 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .tab[aria-selected="true"]::after{content:""; position:absolute; left:11px; right:11px; bottom:-1px; height:2px; background:var(--sage); border-radius:2px}
 @media(max-width:560px){
   .tabs .tin{padding:0 12px}
-  .tab{padding:12px 9px 11px; font-size:12.5px; gap:5px}
-  .tab .no{font-size:10px}
+  .tab{padding:12px 9px 11px; font-size:15.2px; gap:5px}
+  .tab .no{font-size:14px}
 }
 
 /* ---------- 이어서 더 묻기 ---------- */
 .follow{margin:22px auto 0; max-width:780px; background:#fff; border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:14px; padding:20px 22px 18px; box-shadow:var(--shadow); animation:rise .3s ease both}
 .follow .fh{display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; margin:0 0 4px}
-.follow .fh h4{font-family:"Noto Serif KR",serif; font-size:15.5px; margin:0}
-.follow .fh .sub{font-size:11.5px; color:var(--muted)}
-.follow .flead{font-size:13px; color:var(--ink-2); margin:0 0 12px; line-height:1.75}
+.follow .fh h4{font-family:"Noto Serif KR",serif; font-size:17px; margin:0}
+.follow .fh .sub{font-size:14.6px; color:var(--muted)}
+.follow .flead{font-size:15.8px; color:var(--ink-2); margin:0 0 12px; line-height:1.75}
 .follow .fchips{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 13px}
-.follow .fchip{border:1px solid var(--line); background:#FCFAF5; color:var(--ink-2); border-radius:999px; padding:7px 12px; font-size:12.3px; cursor:pointer; line-height:1.55; text-align:left; transition:all .15s ease}
+.follow .fchip{border:1px solid var(--line); background:#FCFAF5; color:var(--ink-2); border-radius:999px; padding:7px 12px; font-size:15.2px; cursor:pointer; line-height:1.55; text-align:left; transition:all .15s ease}
 .follow .fchip:hover{border-color:var(--gold); color:#8C7133; background:var(--gold-soft)}
 .follow .frow{display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap}
-.follow textarea{flex:1 1 260px; min-height:46px; height:46px; resize:vertical; padding:11px 13px; font-family:inherit; font-size:13.5px; line-height:1.6; color:var(--ink); background:#FDFCFA; border:1px solid var(--line); border-radius:11px}
+.follow textarea{flex:1 1 260px; min-height:46px; height:46px; resize:vertical; padding:11px 13px; font-family:inherit; font-size:15.8px; line-height:1.6; color:var(--ink); background:#FDFCFA; border:1px solid var(--line); border-radius:11px}
 .follow textarea:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 3px rgba(95,119,103,.09)}
 .follow .fbtns{display:flex; gap:7px}
-.follow .fcnt{font-size:11px; color:var(--muted); margin:6px 0 0; font-variant-numeric:tabular-nums}
+.follow .fcnt{font-size:14.6px; color:var(--muted); margin:6px 0 0; font-variant-numeric:tabular-nums}
 @media(max-width:560px){ .follow{padding:17px 15px 15px} .follow .frow{flex-direction:column; align-items:stretch} .follow .fbtns{justify-content:flex-end} }
 
 /* ---------- 2차 종합 조언 카드 ---------- */
 .comcard.second{margin-top:22px}
 .comcard.second::before{background:linear-gradient(90deg,var(--gold) 0%,var(--terra) 42%,var(--plum) 100%)}
-.comcard .cfrom{margin:0 0 16px; font-size:12.5px; color:#6B5F45; background:var(--gold-soft); border:1px solid #E8DCC2; border-radius:10px; padding:10px 13px; line-height:1.7}
+.comcard .cfrom{margin:0 0 16px; font-size:15.2px; color:#6B5F45; background:var(--gold-soft); border:1px solid #E8DCC2; border-radius:10px; padding:10px 13px; line-height:1.7}
 .comcard .cfrom b{color:#7C6432; font-weight:600}
 
 /* ---------- 사주 입력 ---------- */
@@ -341,54 +341,54 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .fgrid.two{grid-template-columns:1fr 1fr}
 @media(max-width:560px){ .fgrid{grid-template-columns:1fr 1fr} .fgrid .full{grid-column:1 / -1} }
 .fld{display:flex; flex-direction:column; gap:5px; min-width:0}
-.fld label{font-size:11.5px; letter-spacing:.04em; color:var(--muted)}
-.fld select,.fld input[type="number"],.fld input[type="text"]{width:100%; padding:10px 12px; font-family:inherit; font-size:14px; color:var(--ink); background:#FDFCFA; border:1px solid var(--line); border-radius:10px; appearance:none; -webkit-appearance:none}
+.fld label{font-size:14.6px; letter-spacing:.04em; color:var(--muted)}
+.fld select,.fld input[type="number"],.fld input[type="text"]{width:100%; padding:10px 12px; font-family:inherit; font-size:16.4px; color:var(--ink); background:#FDFCFA; border:1px solid var(--line); border-radius:10px; appearance:none; -webkit-appearance:none}
 .fld select:focus,.fld input:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 3px rgba(95,119,103,.09)}
-.fld .note{font-size:10.5px; color:#A39C8F; line-height:1.5}
+.fld .note{font-size:14px; color:#A39C8F; line-height:1.5}
 .seg{display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:2px; background:#fff; gap:2px}
-.seg button{border:0; background:none; border-radius:999px; padding:6px 14px; font-size:12.5px; color:var(--ink-2); cursor:pointer; transition:all .15s ease}
+.seg button{border:0; background:none; border-radius:999px; padding:6px 14px; font-size:15.2px; color:var(--ink-2); cursor:pointer; transition:all .15s ease}
 .seg button[aria-pressed="true"]{background:var(--sage); color:#fff}
-.seg.small button{padding:5px 11px; font-size:12px}
-.chk{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--ink-2); cursor:pointer}
+.seg.small button{padding:5px 11px; font-size:15.2px}
+.chk{display:inline-flex; align-items:center; gap:6px; font-size:15.2px; color:var(--ink-2); cursor:pointer}
 .chk input{width:15px; height:15px; accent-color:var(--sage)}
 .optline{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:12px 0 0; padding-top:12px; border-top:1px dashed var(--line)}
 .sajuworry{margin:14px 0 0; padding-top:14px; border-top:1px dashed var(--line)}
 .sajuworry .lbl2{display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; margin:0 0 8px}
-.sajuworry .lbl2 b{font-size:13.5px}
-.sajuworry .lbl2 span{font-size:11.5px; color:var(--muted)}
-.sajuworry textarea{width:100%; min-height:72px; resize:vertical; padding:12px 14px; font-family:inherit; font-size:14px; line-height:1.7; color:var(--ink); background:#FDFCFA; border:1px solid var(--line); border-radius:11px}
+.sajuworry .lbl2 b{font-size:15.8px}
+.sajuworry .lbl2 span{font-size:14.6px; color:var(--muted)}
+.sajuworry textarea{width:100%; min-height:72px; resize:vertical; padding:12px 14px; font-family:inherit; font-size:16.4px; line-height:1.7; color:var(--ink); background:#FDFCFA; border:1px solid var(--line); border-radius:11px}
 .sajuworry textarea:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 3px rgba(95,119,103,.09)}
-.sajuworry .cntline{font-size:11px; color:var(--muted); margin:6px 0 0; font-variant-numeric:tabular-nums}
-.sharedhint{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; color:var(--sage); background:var(--sage-soft); border:1px solid #DCE6DD; border-radius:999px; padding:4px 10px}
+.sajuworry .cntline{font-size:14.6px; color:var(--muted); margin:6px 0 0; font-variant-numeric:tabular-nums}
+.sharedhint{display:inline-flex; align-items:center; gap:6px; font-size:14.6px; color:var(--sage); background:var(--sage-soft); border:1px solid #DCE6DD; border-radius:999px; padding:4px 10px}
 .sharedhint[hidden]{display:none}
 
 /* ---------- 사주 결과 ---------- */
 .sxhead{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:38px 0 12px}
 .sxhead h2{font-size:clamp(20px,2.6vw,25px); margin:0}
-.sxhead .tag{font-size:11.5px; color:var(--muted)}
-.sxmeta{font-size:12.5px; color:var(--ink-2); margin:0 0 16px; line-height:1.8}
+.sxhead .tag{font-size:14.6px; color:var(--muted)}
+.sxmeta{font-size:15.2px; color:var(--ink-2); margin:0 0 16px; line-height:1.8}
 .sxmeta b{color:var(--ink)}
 .wonbox{background:#fff; border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:20px 18px; margin:0 0 16px}
 .won{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
 .wcol{border:1px solid var(--line-soft); border-radius:11px; background:#FCFAF6; padding:10px 8px 12px; text-align:center}
-.wcol .wl{display:block; font-size:10px; letter-spacing:.12em; color:var(--muted); margin:0 0 8px}
+.wcol .wl{display:block; font-size:14px; letter-spacing:.12em; color:var(--muted); margin:0 0 8px}
 .wcol .wc{padding:6px 0}
 .wcol .wc + .wc{border-top:1px dashed var(--line-soft)}
-.wcol .hz{display:block; font-family:"Noto Serif KR",serif; font-size:30px; line-height:1.25; color:var(--ink)}
-.wcol .ko{display:block; font-size:11px; color:var(--muted); letter-spacing:.04em; margin:1px 0 4px}
-.wcol .tg{display:inline-block; font-size:10.5px; color:var(--sage); background:var(--sage-soft); border-radius:999px; padding:2px 8px}
+.wcol .hz{display:block; font-family:"Noto Serif KR",serif; font-size:31.8px; line-height:1.25; color:var(--ink)}
+.wcol .ko{display:block; font-size:14.6px; color:var(--muted); letter-spacing:.04em; margin:1px 0 4px}
+.wcol .tg{display:inline-block; font-size:14px; color:var(--sage); background:var(--sage-soft); border-radius:999px; padding:2px 8px}
 .wcol .tg.none{color:#8C7133; background:var(--gold-soft)}
 .wcol[data-el="목"] .hz{color:#4E7A4A}
 .wcol[data-el="화"] .hz{color:#A9532F}
 .wcol[data-el="토"] .hz{color:#93773A}
 .wcol[data-el="금"] .hz{color:#5B6675}
 .wcol[data-el="수"] .hz{color:#3F5F70}
-.wdon{font-size:11px; color:var(--muted); margin:10px 0 0; line-height:1.6}
+.wdon{font-size:14.6px; color:var(--muted); margin:10px 0 0; line-height:1.6}
 .ohbox{background:#fff; border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:20px 18px; margin:0 0 16px}
-.ohbox h3,.sxg h3{font-family:"Noto Serif KR",serif; font-size:15px; margin:0 0 3px}
-.ohbox .cap,.sxg .cap{font-size:11.5px; color:var(--muted); margin:0 0 14px; line-height:1.6}
+.ohbox h3,.sxg h3{font-family:"Noto Serif KR",serif; font-size:17px; margin:0 0 3px}
+.ohbox .cap,.sxg .cap{font-size:14.6px; color:var(--muted); margin:0 0 14px; line-height:1.6}
 .obar{display:grid; grid-template-columns:34px 1fr 74px; align-items:center; gap:9px; margin:0 0 8px}
-.obar .onm{font-family:"Noto Serif KR",serif; font-size:13px; color:var(--ink-2); text-align:center}
+.obar .onm{font-family:"Noto Serif KR",serif; font-size:15.8px; color:var(--ink-2); text-align:center}
 .otrack{height:10px; background:#F2EEE6; border-radius:999px; overflow:hidden}
 .otrack i{display:block; height:100%; border-radius:999px; transition:width .4s ease}
 .obar[data-el="목"] i{background:#6E9169}
@@ -396,69 +396,69 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .obar[data-el="토"] i{background:#C0A16B}
 .obar[data-el="금"] i{background:#84919E}
 .obar[data-el="수"] i{background:#5C7C8D}
-.obar .onum{font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums}
+.obar .onum{font-size:14.6px; color:var(--muted); font-variant-numeric:tabular-nums}
 .obar .onum b{color:var(--ink); font-weight:600}
-.obar .onum em{display:block; font-style:normal; font-size:10px; color:#A9613F}
+.obar .onum em{display:block; font-style:normal; font-size:14px; color:#A9613F}
 .sxg{background:#fff; border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:20px 18px; margin:0 0 16px}
 .tgchips{display:flex; flex-wrap:wrap; gap:7px}
-.tgchip{border:1px solid var(--line); background:#FCFAF6; border-radius:999px; padding:6px 12px; font-size:12.3px; color:var(--ink-2)}
+.tgchip{border:1px solid var(--line); background:#FCFAF6; border-radius:999px; padding:6px 12px; font-size:15.2px; color:var(--ink-2)}
 .tgchip b{color:var(--sage); font-weight:600; margin-left:4px}
 .tgchip.zero{color:#A9A49B}
 .tgchip.zero b{color:#A9A49B}
 .sxflow{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 16px}
 @media(max-width:640px){ .sxflow{grid-template-columns:1fr} }
-.sxnote{background:var(--gold-soft); border:1px solid #E8DCC2; border-radius:10px; padding:11px 13px; font-size:12px; color:#6B5A3B; line-height:1.7; margin:0 0 14px}
+.sxnote{background:var(--gold-soft); border:1px solid #E8DCC2; border-radius:10px; padding:11px 13px; font-size:15.2px; color:#6B5A3B; line-height:1.7; margin:0 0 14px}
 .sxnote b{font-weight:600}
 /* ---------- 오늘의 일진 ---------- */
 .tday{margin:0 0 16px; border:1px solid #E5D6B8; border-radius:var(--r); background:linear-gradient(180deg,#FFFDF7 0%,#FAF4E7 100%); box-shadow:var(--shadow); padding:18px 18px 16px; position:relative; overflow:hidden}
 .tday::before{content:""; position:absolute; inset:0 0 auto 0; height:3px; background:linear-gradient(90deg,var(--gold) 0%,var(--terra) 100%)}
-.tday .tdh{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:11.5px; letter-spacing:.12em; color:#8C7133; font-weight:600}
-.tday .tdh .ic{font-size:14px; letter-spacing:0}
+.tday .tdh{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:14.6px; letter-spacing:.12em; color:#8C7133; font-weight:600}
+.tday .tdh .ic{font-size:16.4px; letter-spacing:0}
 .tday .tdbig{font-family:"Noto Serif KR",serif; font-size:clamp(18px,2.4vw,22px); line-height:1.45; margin:9px 0 3px; color:#2E2A20}
 .tday .tdbig b{color:#8C5A2B}
-.tday .tdsub{font-size:12px; color:var(--muted); margin:0 0 11px; line-height:1.65}
+.tday .tdsub{font-size:15.2px; color:var(--muted); margin:0 0 11px; line-height:1.65}
 .tday .tdchips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px}
-.tday .tdchip{font-size:11.8px; color:var(--ink-2); background:#fff; border:1px solid #E7DAC0; border-radius:999px; padding:5px 11px; line-height:1.5}
+.tday .tdchip{font-size:14.6px; color:var(--ink-2); background:#fff; border:1px solid #E7DAC0; border-radius:999px; padding:5px 11px; line-height:1.5}
 .tday .tdchip b{color:#8C7133; font-weight:600; margin-left:3px}
-.tday p{margin:0 0 9px; font-size:14.5px; line-height:1.78; color:#3F3A2E}
+.tday p{margin:0 0 9px; font-size:16.4px; line-height:1.78; color:#3F3A2E}
 .tday p:last-child{margin-bottom:0}
-.tday p.tdact{margin:4px 0 0; background:#fff; border:1px solid #E7DAC0; border-left:3px solid var(--terra); border-radius:10px; padding:10px 13px; font-size:14px}
-.tday p.tdact b{display:block; font-size:10.5px; letter-spacing:.12em; color:var(--terra); margin:0 0 2px}
-@media(max-width:640px){ .tday{padding:15px 14px} .tday p{font-size:14px} .tday .tdchip{font-size:11.2px} }
+.tday p.tdact{margin:4px 0 0; background:#fff; border:1px solid #E7DAC0; border-left:3px solid var(--terra); border-radius:10px; padding:10px 13px; font-size:16.4px}
+.tday p.tdact b{display:block; font-size:14px; letter-spacing:.12em; color:var(--terra); margin:0 0 2px}
+@media(max-width:640px){ .tday{padding:15px 14px} .tday p{font-size:16.4px} .tday .tdchip{font-size:14.6px} }
 @media print{ .tday{break-inside:avoid; box-shadow:none; background:#fff; border:1px solid #CCC} }
 .comcard .sxk{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px}
-.comcard .sxk span{font-size:11px; color:var(--ink-2); background:#FBFAF7; border:1px solid var(--line-soft); border-radius:999px; padding:4px 10px}
+.comcard .sxk span{font-size:14.6px; color:var(--ink-2); background:#FBFAF7; border:1px solid var(--line-soft); border-radius:999px; padding:4px 10px}
 .comcard .sxk span b{color:var(--sage); font-weight:600}
 
 /* ---------- MBTI ---------- */
 .mgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin:4px 0 0}
 @media(max-width:560px){ .mgrid{grid-template-columns:repeat(4,1fr); gap:5px} }
 .mbtn{border:1px solid var(--line); background:#fff; border-radius:10px; padding:9px 4px 8px; cursor:pointer; transition:all .15s ease; text-align:center}
-.mbtn b{display:block; font-family:"Noto Serif KR",serif; font-size:13.5px; letter-spacing:.02em; color:var(--ink)}
-.mbtn i{display:block; font-style:normal; font-size:9.5px; color:var(--muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mbtn b{display:block; font-family:"Noto Serif KR",serif; font-size:15.8px; letter-spacing:.02em; color:var(--ink)}
+.mbtn i{display:block; font-style:normal; font-size:14px; color:var(--muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .mbtn:hover{border-color:var(--sage-2); background:var(--sage-soft)}
 .mbtn[aria-pressed="true"]{border-color:var(--sage); background:var(--sage-soft); box-shadow:0 0 0 2px rgba(95,119,103,.08)}
 .mbtn[aria-pressed="true"] b{color:var(--sage)}
 .axrows{margin:0 0 0}
 .axrow{display:grid; grid-template-columns:82px 1fr 1fr; align-items:center; gap:7px; margin:0 0 7px}
-.axrow .axn{font-size:11.5px; color:var(--muted); letter-spacing:.02em}
-.axbtn{border:1px solid var(--line); background:#fff; border-radius:9px; padding:7px 9px; font-size:12.3px; color:var(--ink-2); cursor:pointer; transition:all .15s ease; text-align:center}
+.axrow .axn{font-size:14.6px; color:var(--muted); letter-spacing:.02em}
+.axbtn{border:1px solid var(--line); background:#fff; border-radius:9px; padding:7px 9px; font-size:15.2px; color:var(--ink-2); cursor:pointer; transition:all .15s ease; text-align:center}
 .axbtn i{font-style:normal; color:var(--sage); font-weight:600; margin-right:4px}
 .axbtn:hover{border-color:var(--sage-2)}
 .axbtn[aria-pressed="true"]{border-color:var(--sage); background:var(--sage-soft); color:var(--ink)}
-@media(max-width:560px){ .axrow{grid-template-columns:64px 1fr 1fr; gap:5px} .axbtn{padding:7px 4px; font-size:11.5px} }
+@media(max-width:560px){ .axrow{grid-template-columns:64px 1fr 1fr; gap:5px} .axbtn{padding:7px 4px; font-size:14.6px} }
 .mtype{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 4px}
 .mtype .mt{font-family:"Noto Serif KR",serif; font-size:clamp(22px,3.2vw,28px); letter-spacing:.02em; color:var(--sage); margin:0}
-.mtype .mn{font-size:13px; color:var(--ink-2)}
+.mtype .mn{font-size:15.8px; color:var(--ink-2)}
 .mstack{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 18px}
-.mstack span{font-size:11.5px; color:var(--ink-2); background:#FBFAF7; border:1px solid var(--line-soft); border-radius:999px; padding:4px 10px; line-height:1.5}
-.mstack span b{color:var(--sage); font-weight:600; margin-right:5px; font-size:10px; letter-spacing:.02em}
+.mstack span{font-size:14.6px; color:var(--ink-2); background:#FBFAF7; border:1px solid var(--line-soft); border-radius:999px; padding:4px 10px; line-height:1.5}
+.mstack span b{color:var(--sage); font-weight:600; margin-right:5px; font-size:14px; letter-spacing:.02em}
 .mstack span.last{border-color:#E7D9C6; background:var(--gold-soft)}
 .mstack span.last b{color:#9A7B37}
 .comcard .msec{margin:0 0 16px; padding:0 0 0 14px; border-left:3px solid var(--sage-2)}
-.comcard .msec h4{font-family:"Noto Serif KR",serif; font-size:14.5px; margin:0 0 6px; display:flex; align-items:baseline; gap:7px}
-.comcard .msec h4 .n{font-size:10.5px; color:var(--gold); letter-spacing:.08em}
-.comcard .msec p{font-size:14px; line-height:1.9; color:var(--ink-2); margin:0}
+.comcard .msec h4{font-family:"Noto Serif KR",serif; font-size:16.4px; margin:0 0 6px; display:flex; align-items:baseline; gap:7px}
+.comcard .msec h4 .n{font-size:14px; color:var(--gold); letter-spacing:.08em}
+.comcard .msec p{font-size:16.4px; line-height:1.9; color:var(--ink-2); margin:0}
 .comcard .msec.act{background:#FBFAF7; border:1px solid var(--line-soft); border-left:3px solid var(--gold); border-radius:11px; padding:12px 14px}
 .comcard .msec.act p{color:var(--ink)}
 .comcard .msec.b2{border-left-color:var(--sage)}
@@ -488,6 +488,21 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
   .obar{margin-bottom:3pt}
   .obar .onm{font-size:8.5pt}
   .obar .onum{font-size:7pt}
+  .obar .odesc{font-size:7.8pt; line-height:1.5; margin-top:3pt}
+  .obar .odesc .okw,.obar .odesc .otag{font-size:6.6pt; padding:1pt 5pt}
+  .ohsum{font-size:8.2pt; padding:5pt 7pt}
+  .deepread{box-shadow:none; border:1px solid #DDD; background:#fff; padding:7pt 8pt; margin:0 0 8pt}
+  .deepread .drh h3{font-size:10.5pt}
+  .deepread .drh .badge{font-size:7pt; padding:1pt 6pt}
+  .deepread .drsub{font-size:8.4pt; line-height:1.6; margin-bottom:6pt}
+  .deepread .drgrid{gap:4pt; margin-bottom:5pt; grid-template-columns:1fr 1fr}
+  .deepread .drk{padding:4pt 6pt}
+  .deepread .drk b{font-size:6.8pt}
+  .deepread .drk span{font-size:8.4pt}
+  .deepread .drnote{font-size:7pt; margin-top:5pt}
+  .rx .mine{background:#fff; border:1px solid #DDD; padding:5pt 6pt; break-inside:avoid}
+  .rx .mine b{font-size:6.8pt}
+  .rx .mine p{font-size:8.2pt; line-height:1.55}
   .sxhead h2{font-size:12pt}
   .sxhead .tag,.sxmeta{font-size:8pt}
   .sxnote{font-size:8pt; padding:5pt 7pt}
@@ -511,26 +526,26 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 /* ---------- 바이런 케이티 · 네 가지 질문 ---------- */
 .comcard.work{margin-top:22px}
 .comcard.work::before{background:linear-gradient(90deg,var(--plum) 0%,var(--gold) 52%,var(--sage) 100%)}
-.work .wlead{font-size:13.5px; color:var(--ink-2); line-height:1.9; margin:0 0 18px}
+.work .wlead{font-size:15.8px; color:var(--ink-2); line-height:1.9; margin:0 0 18px}
 .work .wlead b{color:var(--ink); font-weight:600}
 .work .wfield{margin:0 0 6px}
 .work .wlabel{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin:0 0 7px}
-.work .wlabel b{font-size:13.5px; color:var(--ink)}
-.work .wlabel span{font-size:11.5px; color:var(--muted)}
-.work textarea{width:100%; min-height:56px; resize:vertical; padding:11px 13px; font-family:inherit; font-size:14px; line-height:1.7; color:var(--ink); background:#FDFCFA; border:1px solid var(--line); border-radius:11px}
+.work .wlabel b{font-size:15.8px; color:var(--ink)}
+.work .wlabel span{font-size:14.6px; color:var(--muted)}
+.work textarea{width:100%; min-height:56px; resize:vertical; padding:11px 13px; font-family:inherit; font-size:16.4px; line-height:1.7; color:var(--ink); background:#FDFCFA; border:1px solid var(--line); border-radius:11px}
 .work textarea:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 3px rgba(95,119,103,.09)}
 .work textarea::placeholder{color:#ACA69C}
 .work .wkchips{display:flex; flex-wrap:wrap; gap:6px; margin:9px 0 0}
-.work .wkchip{border:1px solid var(--line); background:#FBFAF7; color:var(--ink-2); border-radius:999px; padding:5px 10px; font-size:11.5px; cursor:pointer; line-height:1.5; transition:all .15s ease}
+.work .wkchip{border:1px solid var(--line); background:#FBFAF7; color:var(--ink-2); border-radius:999px; padding:5px 10px; font-size:14.6px; cursor:pointer; line-height:1.5; transition:all .15s ease}
 .work .wkchip:hover{border-color:var(--sage-2); color:var(--sage); background:var(--sage-soft)}
 .work .wq{margin:20px 0 0; padding:0 0 0 14px; border-left:2px solid var(--line)}
 .work .wq:nth-of-type(even){border-left-color:#E4D9C4}
-.work .wq h4{font-family:"Noto Serif KR",serif; font-size:14.5px; line-height:1.5; margin:0 0 4px; color:var(--ink)}
-.work .wq .qn{display:inline-block; min-width:16px; color:var(--gold); font-size:11.5px; letter-spacing:.06em; margin-right:6px}
-.work .wq .qg{font-size:11.5px; color:var(--muted); line-height:1.65; margin:0 0 8px}
+.work .wq h4{font-family:"Noto Serif KR",serif; font-size:16.4px; line-height:1.5; margin:0 0 4px; color:var(--ink)}
+.work .wq .qn{display:inline-block; min-width:16px; color:var(--gold); font-size:14.6px; letter-spacing:.06em; margin-right:6px}
+.work .wq .qg{font-size:14.6px; color:var(--muted); line-height:1.65; margin:0 0 8px}
 .work .turn{margin:24px 0 0; padding:15px 17px; background:var(--gold-soft); border:1px solid #E8DCC2; border-radius:12px}
-.work .turn b{display:block; font-size:13px; color:#6B5A3B; margin:0 0 4px}
-.work .turn .tg2{font-size:11.8px; color:#6B5F45; line-height:1.7; margin:0 0 9px}
+.work .turn b{display:block; font-size:15.8px; color:#6B5A3B; margin:0 0 4px}
+.work .turn .tg2{font-size:14.6px; color:#6B5F45; line-height:1.7; margin:0 0 9px}
 .work .turn textarea{background:#FFFDF8; border-color:#E6D9BE}
 .work .wrempty{display:none}
 #wkRecord{display:none}
@@ -548,6 +563,49 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 
 /* 고정 바 아래로 스크롤할 때 제목이 가리지 않도록 */
 .sxhead,.wonbox,.ohbox,.sxg,.comwrap,#results{scroll-margin-top:108px}
+
+/* ---------- 입력 안내 · 맞춤 읽기 (2026-12-03) ---------- */
+.inputhint{margin:8px 0 0; font-size:14.6px; line-height:1.7; color:var(--muted)}
+.deepread{margin:4px 0 22px; background:linear-gradient(180deg,#FFFDF9 0%,#FBF7EF 100%); border:1px solid #E4D8C0; border-left:4px solid var(--terra); border-radius:var(--r); padding:22px 24px 20px; box-shadow:var(--shadow)}
+.deepread .drh{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 6px}
+.deepread .drh h3{font-family:"Noto Serif KR",serif; font-size:20px; margin:0; letter-spacing:-.01em}
+.deepread .drh .badge{font-size:14px; letter-spacing:.06em; color:#8C5A2B; background:#F6E9D8; border:1px solid #E7D3B4; border-radius:999px; padding:3px 10px; white-space:nowrap}
+.deepread .drsub{font-size:16px; line-height:1.85; color:#5F563F; margin:0 0 16px}
+.deepread .drgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0 0 14px}
+.deepread .drk{background:#fff; border:1px solid var(--line-soft); border-radius:11px; padding:11px 13px}
+.deepread .drk b{display:block; font-size:14px; letter-spacing:.04em; color:var(--sage); font-weight:600; margin:0 0 4px}
+.deepread .drk span{font-size:16px; color:var(--ink); line-height:1.7; display:block; word-break:keep-all}
+.deepread .drk.quote{grid-column:1 / -1; border-left:3px solid var(--gold)}
+.deepread .drk.quote span{font-family:"Noto Serif KR",serif; font-size:16.5px; color:#3A3527}
+.deepread .drlead{font-size:16.4px; line-height:1.95; color:var(--ink-2); margin:0}
+.deepread .drlead b{color:var(--ink)}
+.deepread .drnote{margin:12px 0 0; font-size:14.6px; color:#8A7F6B; line-height:1.7}
+@media(max-width:640px){ .deepread{padding:17px 15px 15px} .deepread .drgrid{grid-template-columns:1fr} .deepread .drh h3{font-size:18px} }
+
+/* 기둥 안의 맞춤 문단 */
+.rx .mine{margin:13px 0 0; background:#FBF7EF; border:1px solid #EADFCB; border-radius:10px; padding:11px 13px}
+.rx .mine b{display:block; font-size:14px; letter-spacing:.05em; color:#8C5A2B; font-weight:600; margin:0 0 5px}
+.rx .mine p{font-size:16px; line-height:1.85; color:var(--ink-2); margin:0}
+.rx .mine p.act{margin:8px 0 0; color:var(--ink)}
+.rx .mine p.act::before{content:"↳ "; color:var(--terra); font-weight:600}
+
+/* 오행 비율 옆 성향 */
+.obar{grid-template-columns:42px minmax(0,1fr) 96px; margin:0 0 15px; row-gap:0}
+.obar .onum{white-space:nowrap; font-size:14.6px}
+.obar .onum em{display:block; font-style:normal; font-size:14px; color:#A9613F; letter-spacing:0}
+.obar .odesc{grid-column:1 / -1; margin:7px 0 0; font-size:15.6px; line-height:1.75; color:var(--ink-2)}
+.obar .odesc .okw{display:inline-block; font-size:14px; color:var(--sage); background:var(--sage-soft); border-radius:999px; padding:2px 9px; margin-right:7px; white-space:nowrap}
+.obar .odesc .otag{display:inline-block; font-size:13.6px; color:#8C5A2B; background:#F7EBD9; border:1px solid #E7D3B4; border-radius:999px; padding:1px 8px; margin-right:7px; white-space:nowrap}
+.obar .odesc.lv-over .okw{color:#8C5A2B; background:#F7EBD9}
+.obar .odesc.lv-low .okw{color:#6E6A63; background:#F1EEE9}
+.ohsum{margin:16px 0 0; padding:13px 15px; background:#FBF8F2; border:1px solid #EADFCB; border-radius:11px; font-size:16px; line-height:1.85; color:var(--ink-2)}
+.ohsum b{color:var(--ink)}
+.comcard .cwho{margin:-6px 0 16px; font-size:15.4px; color:#6B5A3B; background:#FBF3E6; border:1px solid #EADFCB; border-radius:10px; padding:9px 13px; line-height:1.7}
+.comcard .cwho b{color:#8C5A2B; letter-spacing:.02em}
+.comcard .cmix2{margin-top:-8px}
+.comcard .cmix2 .cl{color:var(--terra)}
+.comcard .clead p.pers{background:#FBF7EF; border-left:3px solid var(--terra); border-radius:0 10px 10px 0; padding:11px 14px; color:var(--ink)}
+@media(max-width:560px){ .obar{grid-template-columns:34px minmax(0,1fr) 88px; gap:7px} .obar .odesc{font-size:15px} .obar .onum{font-size:14px} }
 
 </style>
 </head>
@@ -583,9 +641,10 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
         <span class="hint">자유롭게 적으셔도 되고, 아래 주제를 고르셔도 됩니다. 적으신 고민은 위의 사주·MBTI 탭에도 그대로 이어집니다.</span>
       </div>
       <label class="sr-only" for="worry" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">고민 내용</label>
-      <textarea id="worry" placeholder="예) 친한 친구와 오해가 생겼는데, 먼저 말을 걸기가 어렵습니다." maxlength="600"></textarea>
+      <textarea id="worry" placeholder="예) 친한 친구와 오해가 생겼습니다. 요즘은 그 친구를 만날 때마다 말을 고르게 되고, 제가 서운했던 건지 예민한 건지도 모르겠습니다." maxlength="1000"></textarea>
+      <p class="inputhint">길게 적으실수록 좋습니다. 누가·어떤 일·어떤 마음인지까지 적어 주시면, 예시 답변이 아니라 그 문장을 기준으로 여섯 전통의 답을 다시 골라 드립니다. (최대 1,000자)</p>
       <div class="tinyrow">
-        <span class="cnt" id="cnt">0 / 600</span>
+        <span class="cnt" id="cnt">0 / 1,000자</span>
         <div style="display:flex; gap:8px; flex-wrap:wrap">
           <button class="btn ghost" id="clearBtn" type="button">지우기</button>
           <button class="btn primary" id="askBtn" type="button">고전에 물어보기 →</button>
@@ -621,6 +680,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
       <span class="tag" id="rTag"></span>
     </div>
     <div class="readrow no-print" id="readrow"></div>
+    <div class="deepread" id="deepread" hidden aria-live="polite"></div>
     <p class="notice no-print" id="fallbackNote" hidden></p>
     <div class="cols" id="cols"></div>
     <div class="extra" id="extra" hidden></div>
@@ -704,7 +764,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
         </div>
 
         <div class="optline">
-          <span class="note" style="font-size:11px">음력·윤달은 한국천문연구원 음양력 기준으로 양력으로 바꾸어 계산합니다. 절입 시각은 천문 계산으로 구한 값입니다. 시주는 표준시(동경 135도) 기준 시진으로 세우며, 태어난 곳의 진태양시까지 보정하는 만세력과는 시진 경계 부근에서 한 칸 달라질 수 있어요.</span>
+          <span class="note" style="font-size:14.6px">음력·윤달은 한국천문연구원 음양력 기준으로 양력으로 바꾸어 계산합니다. 절입 시각은 천문 계산으로 구한 값입니다. 시주는 표준시(동경 135도) 기준 시진으로 세우며, 태어난 곳의 진태양시까지 보정하는 만세력과는 시진 경계 부근에서 한 칸 달라질 수 있어요.</span>
         </div>
 
         <div class="sajuworry">
@@ -713,9 +773,9 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
             <span>비워 두셔도 사주 풀이는 나옵니다. 적으시면 그 고민에 맞춰 조언을 엮습니다.</span>
           </div>
           <label class="sr-only" for="sajuWorry" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">사주 탭 고민</label>
-          <textarea id="sajuWorry" maxlength="600" placeholder="예) 마음은 정했는데 자꾸 흔들리고, 지금 가는 길이 맞는지 두렵습니다."></textarea>
+          <textarea id="sajuWorry" maxlength="1000" placeholder="예) 마음은 정했는데 자꾸 흔들리고, 지금 가는 길이 맞는지 두렵습니다."></textarea>
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap">
-            <span class="cntline" id="sajuCnt">0 / 600</span>
+            <span class="cntline" id="sajuCnt">0 / 1,000자</span>
             <div style="display:flex; gap:8px">
               <button class="btn ghost" type="button" id="sajuClear">지우기</button>
               <button class="btn primary" type="button" id="sajuGo">사주 풀어 보기 →</button>
@@ -744,6 +804,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
         <h3>오행의 분포</h3>
         <p class="cap" id="ohCap">여덟 글자의 천간과 지지(본기)를 오행으로 세었습니다.</p>
         <div id="ohBars"></div>
+        <div class="ohsum" id="ohSum"></div>
       </div>
 
       <div class="sxg">
@@ -786,7 +847,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
             <span class="sharedhint" id="mbtiShared" hidden></span>
           </div>
           <label class="sr-only" for="mbtiWorry" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">MBTI 탭 고민</label>
-          <textarea id="mbtiWorry" maxlength="600" placeholder="예) 팀에서 제 의견을 계속 접어 두게 되는데, 속이 답답합니다."></textarea>
+          <textarea id="mbtiWorry" maxlength="1000" placeholder="예) 팀에서 제 의견을 계속 접어 두게 되는데, 속이 답답합니다."></textarea>
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap">
             <span class="cntline" id="mbtiCnt">0 / 600</span>
             <div style="display:flex; gap:8px">
@@ -1027,6 +1088,414 @@ function todayLabel(d){
 }
 //</ENGINE>
 </script>
+
+<script>
+//<DEEPREAD>
+/* ============================================================
+   맞춤 읽기 — 직접 적은 고민을 사람·감정·갈등 구조로 나누어 읽는다.
+   예시·주제 버튼으로 고른 경우에는 쓰지 않고, 직접 적었을 때만 켠다.
+   ============================================================ */
+var DEEP = (function(){
+
+  /* ---------- 조사 맞추기 ---------- */
+  function hasJong(w){
+    if (!w) return false;
+    var c = w.charCodeAt(w.length-1);
+    if (c < 0xAC00 || c > 0xD7A3) return false;
+    return ((c - 0xAC00) % 28) !== 0;
+  }
+  function j(w, jong, nojong){ return w + (hasJong(w) ? jong : nojong); }
+  function part(w, jong, nojong){ return hasJong(w) ? jong : nojong; }
+
+  /* ---------- 사람 ---------- */
+  var PEOPLE = [
+    { g:'inlaw', re:/(시어머니|시아버지|장모님|장인어른|장모|장인|시댁|처가|며느리|사위)/, label:'시댁 식구' },
+    { g:'family', re:/(어머니|엄마|모친)/, label:'어머니' },
+    { g:'family', re:/(아버지|아빠|부친)/, label:'아버지' },
+    { g:'family', re:/(아내|와이프|남편|신랑|배우자)/, label:'배우자' },
+    { g:'family', re:/(딸|아들|자녀|아이|아이가)/, label:'자녀' },
+    { g:'family', re:/(형|오빠|누나|언니|동생|형제|자매|삼촌|이모|고모)/, label:'형제·자매' },
+    { g:'lover', re:/(전남친|전여친|전 애인|전애인)/, label:'헤어진 사람' },
+    { g:'lover', re:/(연인|애인|남자친구|여자친구|남친|여친|썸)/, label:'연인' },
+    { g:'friend', re:/(절친|친한 친구|친구|동창|친구들)/, label:'친구' },
+    { g:'work', re:/(상사|팀장|부장|과장|사장|사수|상관|윗사람)/, label:'상사' },
+    { g:'work', re:/(동료|직장 동료|직장동료|팀원|직원|동기)/, label:'동료' },
+    { g:'work', re:/(후배|부하|신입|아랫사람)/, label:'후배' },
+    { g:'work', re:/(선배|선배님)/, label:'선배' },
+    { g:'school', re:/(지도교수|교수님|교수|선생님|담임|교사)/, label:'교수·선생님' },
+    { g:'school', re:/(학생|제자|수강생|학부모)/, label:'학생·학부모' },
+    { g:'other', re:/(고객|거래처|환자|이웃|윗집|아랫집)/, label:'그 사람' }
+  ];
+  function detectWho(t){
+    /* “아이들은 아빠와 놀고 싶어”처럼 3인칭으로 언급된 가족 호칭은 건너뛴다 */
+    t = t.replace(/(아이들?|자녀|딸|아들|애들)[^.]{0,10}(아빠|엄마)/g, '$1');
+    /* 문장 단위로 나누어, 감정·갈등이 함께 있는 문장의 사람만 센다 */
+    var sents = t.replace(/([.。!?！?\n])\s*/g, '$1\u0001').split('\u0001');
+    var bounds = [], pos = 0;
+    for (var s=0;s<sents.length;s++){ bounds.push([pos, pos + sents[s].length]); pos += sents[s].length; }
+    function sentHasCue(idx){
+      for (var s=0;s<bounds.length;s++){
+        if (idx >= bounds[s][0] && idx < bounds[s][1]){
+          var seg = sents[s];
+          for (var j=0;j<EMOS.length;j++) if (EMOS[j].re.test(seg)) return true;
+          for (var k=0;k<STRUCTS.length;k++) if (STRUCTS[k].re.test(seg)) return true;
+          return false;
+        }
+      }
+      return false;
+    }
+    var best = null, bestScore = -1;
+    for (var i=0;i<PEOPLE.length;i++){
+      var re = new RegExp(PEOPLE[i].re.source, 'g'), m, count = 0, near = 0;
+      while ((m = re.exec(t)) !== null){
+        count++;
+        if (sentHasCue(m.index)) near++;
+        if (re.lastIndex === m.index) re.lastIndex++;
+      }
+      if (!count) continue;
+      var score = count * 2 + near * 3;
+      /* 스쳐 지나간 언급은 사람으로 세지 않는다 — 감정·갈등과 붙어 있을 때만 */
+      if (score < 3) continue;
+      if (score > bestScore){ bestScore = score; best = PEOPLE[i]; }
+    }
+    return best;
+  }
+
+  /* ---------- 감정 ---------- */
+  var EMOS = [
+    { k:'서운함', re:/(서운|섭섭|배신|무시|소외|따돌)/ },
+    { k:'억울함', re:/(억울|누명|모함)/ },
+    { k:'분노', re:/(화가|분노|짜증|열받|빡치|억장)/ },
+    { k:'두려움', re:/(두렵|무서|무섭|겁이|떨리|덜컥)/ },
+    { k:'불안', re:/(불안|초조|조급|걱정|근심|마음이 급)/ },
+    { k:'지침', re:/(지치|지쳐|피곤|피로|번아웃|무기력|버겁|힘들|녹초|숨이 차)/ },
+    { k:'우울', re:/(우울|침울|가라앉|눈물)/ },
+    { k:'허무', re:/(허무|공허|무의미|회의감|권태|재미가 없|재미없|흥미가 없|의욕이 없|의욕도 없|하기 싫)/ },
+    { k:'자책', re:/(자책|내 탓|내탓|죄책|후회|한심)/ },
+    { k:'부끄러움', re:/(부끄|창피|수치|쪽팔)/ },
+    { k:'답답함', re:/(답답|막막|갑갑|숨이 막)/ },
+    { k:'외로움', re:/(외로|고독|혼자 있)/ }
+  ];
+  function detectEmos(t){
+    var out = [];
+    for (var i=0;i<EMOS.length;i++) if (EMOS[i].re.test(t)) out.push(EMOS[i].k);
+    return out.slice(0,3);
+  }
+
+  /* ---------- 갈등 구조 ---------- */
+  var STRUCTS = [
+    { k:'choice', label:'결정의 갈림길', re:/(어떡|어쩌|할까|말까|갈까|그만둘까|계속할까|결정|선택|둘 중|고를|선택지|할지|말지)/ },
+    { k:'conflict', label:'사람과의 어긋남', re:/(갈등|오해|다툼|다퉜|다투|싸웠|싸움|서운|무시|소외|따돌|화해|손절|절교|말다툼|어색|연락이 없|답장이 없|지적|불만|말대꾸|예민|부딪|무례|함부로)/ },
+    { k:'selfblame', label:'나를 탓하는 마음', re:/(자책|후회|내 탓|내탓|실수|잘못|부끄|창피|망쳤|실패|한심)/ },
+    { k:'depletion', label:'기운이 바닥난 때', re:/(지치|지쳐|번아웃|무기력|의욕|피곤|피로|잠을|불면|압박|숨이|과로|야근|버티|벅차)/ },
+    { k:'direction', label:'방향을 잃은 때', re:/(진로|앞날|미래|뭘 해야|무엇을 해야|방황|방향|인생|취업|이직|퇴사|전공|유학|사직)/ },
+    { k:'comparison', label:'남과 견주는 마음', re:/(비교|부럽|초라|남들|남보다|SNS|인스타|자존감|열등|자격지심)/ },
+    { k:'stuck', label:'멈춰 선 자리', re:/(미루|못 하|못하|안 되|진도|시작|꾸준|습관|집중|멈춰)/ },
+    { k:'meaning', label:'의미가 흐려진 때', re:/(무의미|허무|권태|왜 사|재미없|재미가 없|지루|반복)/ }
+  ];
+  var DOM_STRUCT = { relation:'conflict', anxiety:'depletion', career:'direction', compare:'comparison', lead:'choice', failure:'selfblame', speech:'conflict', study:'stuck', boredom:'meaning' };
+
+  function detectStructs(t, domId, who, emos){
+    emos = emos || [];
+    var bonus = {
+      conflict: (who ? 2 : 0) + ((emos.indexOf('서운함') >= 0 || emos.indexOf('분노') >= 0 || emos.indexOf('억울함') >= 0) ? 1 : 0),
+      selfblame: emos.indexOf('자책') >= 0 ? 2 : 0,
+      depletion: (emos.indexOf('지침') >= 0 || emos.indexOf('우울') >= 0) ? 1 : 0,
+      comparison: domId === 'compare' ? 1 : 0,
+      direction: domId === 'career' ? 1 : 0,
+      stuck: domId === 'study' ? 1 : 0,
+      meaning: domId === 'boredom' ? 1 : 0,
+      choice: 0
+    };
+    var scored = [];
+    for (var i=0;i<STRUCTS.length;i++){
+      var m = t.match(new RegExp(STRUCTS[i].re.source, 'g'));
+      var hits = m ? m.length : 0;
+      scored.push({ k:STRUCTS[i].k, label:STRUCTS[i].label, n: hits, total: hits + (bonus[STRUCTS[i].k] || 0) });
+    }
+    scored.sort(function(a,b){ return (b.total - a.total) || (b.n - a.n); });
+    var out = scored.filter(function(s){ return s.total > 0; }).slice(0,2);
+    if (!out.length){
+      var d = DOM_STRUCT[domId] || 'depletion';
+      for (var j=0;j<scored.length;j++) if (scored[j].k === d) out = [scored[j]];
+    }
+    return out;
+  }
+
+  /* ---------- 기간 ---------- */
+  function detectDur(t){
+    if (/(몇 년|몇년|십 년|10년|수년|오래전|오래전부터|오래)/.test(t)) return '오래';
+    if (/(몇 달|몇달|반년|석 달|세 달|두 달|한 달|지난해|작년|1년|2년|3년)/.test(t)) return '여러 달';
+    if (/(요즘|요새|최근|이번 달|이번달|며칠|일주일|지난주|계속|자꾸|매일|늘)/.test(t)) return '요즘';
+    return '';
+  }
+
+  /* ---------- 핵심어 ---------- */
+  var STOP = ('그냥 너무 정말 많이 조금 계속 요즘 요새 때문 때문에 생각 마음 마음이 사람 사람이 일이 하는 있어 없어 같아 같은 것 같 해서 하고 그런 이런 저런 그리고 하지만 그러나 그래서 저는 제가 내가 나는 우리 제 일도 더 잘 안 못 좀 이 그 저 수 등 및 몇 그게 이게 저게 뭐 왜 어떤 어떻게 그것 이것 저것').split(/\s+/);
+  function keywords(t){
+    var raw = t.toLowerCase().split(/[^0-9a-z가-힣]+/);
+    var freq = {}, order = [];
+    for (var i=0;i<raw.length;i++){
+      var w = raw[i];
+      if (!w || w.length < 2) continue;
+      if (STOP.indexOf(w) >= 0) continue;
+      if (/^[0-9]+$/.test(w)) continue;
+      if (!freq[w]) { freq[w] = 0; order.push(w); }
+      freq[w] += 1;
+    }
+    var arr = order.map(function(w){ return { w:w, n:freq[w], len:w.length }; });
+    arr.sort(function(a,b){ return (b.n*2 + Math.min(b.len,5)*0.3) - (a.n*2 + Math.min(a.len,5)*0.3); });
+    return arr.slice(0,4).map(function(x){ return x.w; });
+  }
+
+  /* ---------- 직접 쓰신 문장 고르기 ---------- */
+  function pickQuote(t, sts, emos){
+    var sents = t.replace(/([.。!?！?])\s*/g, '$1\n').split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if (!sents.length) sents = [t];
+    var best = sents[0], bestScore = -1;
+    for (var i=0;i<sents.length;i++){
+      var s = sents[i], score = 0;
+      for (var j=0;j<sts.length;j++) if (new RegExp(STRUCTS.filter(function(x){ return x.k===sts[j].k; })[0].re.source).test(s)) score += 2;
+      for (var m=0;m<emos.length;m++){
+        var e = EMOS.filter(function(x){ return x.k===emos[m]; })[0];
+        if (e && e.re.test(s)) score += 2;
+      }
+      if (s.length > 12) score += 1;
+      if (s.length > 70) score -= 1;
+      if (score > bestScore){ bestScore = score; best = s; }
+    }
+    if (best.length > 62) best = best.slice(0, 60).replace(/[\s,·]+$/, '') + '…';
+    return best;
+  }
+
+  /* ---------- 학교별 해석 (사람을 지목하지 않는 문장) ---------- */
+  var PERSONA = {
+    ru: {
+      choice:'공자님의 눈으로 보면 이 갈림길은 “무엇이 이로운가”가 아니라 “어떤 사람이 되려는가”의 문제예요. 두 길 가운데 오늘의 나를 부끄럽지 않게 하는 쪽을 먼저 세워 보세요.',
+      conflict:'유가는 사람 사이의 어긋남을 “예(禮)가 흐트러진 자리”로 읽어요. 상대의 잘못을 세기 전에, 내가 지키지 못한 작은 예 하나를 찾아보면 대개 그 자리에 실마리가 있어요.',
+      selfblame:'공자님은 나를 탓하는 마음보다 다시 배우는 마음을 앞세우셨어요. 그 일에서 내가 배운 한 가지를 오늘 한 줄로 적어 두면, 자책이 배움으로 옮겨 갑니다.',
+      depletion:'유가는 기운이 빠진 때를 “수양의 속도가 느려진 때”로 봐요. 오늘은 크게 바꾸지 말고, 지킬 수 있는 작은 약속 하나만 지키세요. 그 하나가 나를 다시 세웁니다.',
+      direction:'공자님은 길을 묻는 사람에게 “네 자신을 먼저 밝혀라”고 하셨어요. 남이 정해 준 길과 내가 걸어 본 길을 나눠 적어 보면, 답이 그 사이에서 보입니다.',
+      comparison:'유가는 남과 견주는 마음을 “내 자리를 잃은 때”로 봐요. 남의 속도보다 어제의 나와 오늘의 나 사이를 재 보세요. 그 눈금이 훨씬 정확합니다.',
+      stuck:'공자님은 배움의 멈춤을 재능 탓으로 보지 않으셨어요. 오늘 10분만 다시 잡아 보세요. 멈춘 자리가 아니라 이어 붙인 자리가 됩니다.',
+      meaning:'유가는 의미를 찾는 일을 “사람을 가까이하는 일”에서 시작하라고 해요. 오늘 곁에 있는 사람에게 닿는 작은 일 하나가 흐려진 의미의 자리를 다시 잡아 줍니다.'
+    },
+    do: {
+      choice:'장자님은 두 길 중 하나를 고르라는 물음 자체를 한 번 의심해 보라고 해요. 고르지 않으려는 마음을 잠시 내려놓으면, 그 사이에 있던 세 번째 길이 보이는 때가 많아요.',
+      conflict:'도가는 어긋난 사이를 “물이 돌을 만난 자리”로 봐요. 밀어내지 말고 비켜 흐르면, 같은 일이 덜 아프게 지나갑니다.',
+      selfblame:'장자님은 나를 탓하는 마음도 붙잡고 있는 것 가운데 하나라고 해요. 그 마음을 놓아 주는 연습, 그것이 회복의 시작입니다.',
+      depletion:'도가는 기운이 빠지는 것을 “쓰는 곳이 많은 것”으로 읽어요. 오늘은 더하지 말고 하나를 비워 보세요. 비운 자리에 기운이 돌아옵니다.',
+      direction:'노자님은 “곧은 나무는 먼저 베인다”고 했어요. 서두르지 않아도 되는 이유가 여기에 있습니다.',
+      comparison:'도가는 남과 견주는 마음을 “물에 비친 달을 붙잡는 일”로 봐요. 남의 속도가 아니라 내 물결의 속도를 보세요.',
+      stuck:'장자님은 멈춘 것을 실패로 세지 않았어요. 안 될 때는 힘을 빼야 할 때입니다. 힘을 빼면 다시 흐르기 시작해요.',
+      meaning:'도가는 의미를 쓸모에서 찾지 말라고 해요. 아무 쓸모 없는 시간이 사람 사이를 다시 열어 주기도 합니다.'
+    },
+    sil: {
+      choice:'다산은 결정을 “조건을 세우는 일”이라고 봤어요. 두 길의 비용과 기한을 종이에 적어 보세요. 감정이 아니라 조건이 답을 좁혀 줍니다.',
+      conflict:'법가는 사이의 어긋남을 “규칙이 흐려진 자리”로 읽어요. 서운함의 크기보다, 앞으로 지킬 약속 한 줄을 정하는 게 낫습니다.',
+      selfblame:'실학은 자책을 검토로 바꾸라고 해요. 내 몫과 상황의 몫을 나눠 적으면, 자책의 절반은 검토가 됩니다.',
+      depletion:'법가는 기운이 빠진 이유를 “일이 많아서”보다 “우선순위가 없어서”로 봐요. 오늘 할 일을 종이에서 셋으로 줄여 보세요.',
+      direction:'다산은 길을 “만들어 가는 것”이라고 했어요. 막연한 불안을 이번 주 할 수 있는 한 가지로 좁혀 보세요.',
+      comparison:'실학은 비교를 “눈금을 잘못 잡은 것”으로 봐요. 남의 성과가 내 눈금이 될 수는 없습니다. 내 목표를 숫자로 다시 세우세요.',
+      stuck:'법가는 습관을 의지가 아니라 장치로 만든다고 해요. 시작할 시간과 자리를 미리 정해 두면, 의지가 약한 날에도 굴러갑니다.',
+      meaning:'실학은 의미를 “쓸모 있는 일 한 가지”에서 찾아요. 오늘 누군가에게 실제로 도움이 되는 일 하나가 허무를 밀어냅니다.'
+    },
+    bul: {
+      choice:'부처님은 갈림길에서 “집착”과 “바람”을 나눠 보라고 하세요. 한쪽을 놓쳤을 때 무엇이 무너지는지 보면, 내가 붙잡고 있는 것이 보입니다.',
+      conflict:'불교는 사람에게 향한 서운함을 “내 마음에 쌓인 상처”로 읽어요. 상대를 바꾸기 전에 내 안의 상처를 먼저 알아차리세요.',
+      selfblame:'부처님은 자책을 “두 번째 화살”이라고 했어요. 이미 지나간 일에 아픔을 한 겹 더 얹지 않아도 됩니다.',
+      depletion:'불교는 기운이 빠진 때를 “쉼이 필요하다는 신호”로 봐요. 오늘은 숨을 세는 것부터 하세요. 그것도 충분한 일입니다.',
+      direction:'부처님은 길을 잃은 마음을 안개에 비유해요. 흐릴 때는 서두르지 말고 호흡을 먼저 세어 보세요.',
+      comparison:'불교는 비교를 “남의 업을 내 것으로 세는 일”이라고 해요. 남의 몫과 내 몫은 애초에 다른 그릇입니다.',
+      stuck:'부처님은 미루는 마음도 알아차리면 줄어든다고 해요. “못 한다”를 세 번 알아차리는 것부터 시작하세요.',
+      meaning:'불교는 허무를 “비어 있음”과 구별하라고 해요. 비어 있기에 새것이 들어올 자리가 생깁니다.'
+    },
+    bib: {
+      choice:'예수님은 갈림길에서 “가장 작은 이에게 하는 일”을 기준으로 삼으셨어요. 어느 쪽을 고르든, 그 선택이 누군가에게 어떤 사랑이 되는지 물어보세요.',
+      conflict:'성경은 어긋난 사이에서 “먼저 가는 사람”을 말해요. 감정이 클수록, 그 감정을 내려놓는 한 걸음이 먼저일 수 있습니다.',
+      selfblame:'예수님은 실패한 사람을 벌하지 않고 다시 부르셨어요. 자책은 회개의 자리가 아니라 회복의 자리로 옮겨야 해요.',
+      depletion:'성경은 지친 사람에게 먼저 “쉬라”고 말해요. 남을 돌보기 전에, 내가 먼저 쉬어야 할 자리를 인정하세요.',
+      direction:'예수님은 내일을 염려하지 말라고 하셨어요. 두려움을 오늘의 몫과 내일의 몫으로 나눠 보세요.',
+      comparison:'성경은 사람마다 다른 달란트를 주셨다고 해요. 남의 달란트가 내 것을 깎지는 않습니다.',
+      stuck:'예수님은 작은 씨앗 하나를 말씀하셨어요. 오늘 심는 가장 작은 한 알갱이면 충분합니다.',
+      meaning:'성경은 의미를 사랑에서 찾아요. 오늘 곁의 사람에게 건넬 사랑 한 마디가 의미의 자리를 다시 세웁니다.'
+    },
+    grc: {
+      choice:'소크라테스는 선택 앞에서 “너 자신을 알라”고 했어요. 내가 두려워하는 것이 무엇인지 먼저 적어 보면, 갈림길이 조금 좁아집니다.',
+      conflict:'아리스토텔레스는 어긋난 사이를 “우정의 종류가 시험받는 자리”로 봐요. 이 관계가 이익·즐거움·덕 가운데 무엇에 서 있는지 보세요.',
+      selfblame:'그리스 고전은 잘못을 “판단의 오류”로 봐요. 내가 판단을 서두른 자리를 찾으면, 자책이 교훈으로 바뀝니다.',
+      depletion:'아리스토텔레스는 덕을 습관으로 봤어요. 기운이 없을 때일수록 작은 습관 하나를 지키는 게 회복의 시작입니다.',
+      direction:'소크라테스는 물음으로 길을 찾았어요. 내가 가진 전제를 한 줄씩 적어 반박해 보세요.',
+      comparison:'그리스 고전은 비교를 “남의 자리에 서서 내 자리를 재는 일”로 봐요. 내 자리에서 무엇이 가능한지 보세요.',
+      stuck:'아리스토텔레스는 시작 없는 완성을 말하지 않았어요. 오늘 5분이면 충분합니다. 덕은 반복에서 생깁니다.',
+      meaning:'그리스 고전은 의미를 “활동”에서 찾아요. 생각만 하지 말고 몸을 움직이는 일 하나를 하세요.'
+    }
+  };
+
+  /* 사람이 지목되었을 때만 덧붙이는 학교별 한 문장 */
+  var WHO_LINE = {
+    ru:'마음에 걸리는 사람이 {W}라면, 그 사람과의 사이에서 오늘 지킬 예(禮) 한 가지를 먼저 정해 두세요.',
+    do:'상대가 {W}라면, 그 사람을 바꾸려 들기보다 그 사이의 거리를 한 뼘 넓혀 보세요.',
+    sil:'상대가 {W}라면, 그 사람과의 일에서 되풀이되는 장면 하나를 골라 규칙을 새로 정해 두세요.',
+    bul:'걸리는 사람이 {W}라면, 그 사람을 미워하는 마음보다 내 상처를 먼저 보살피세요.',
+    bib:'그 대상이 {W}라면, 먼저 다가가는 쪽을 오늘의 몫으로 잡아 보세요.',
+    grc:'상대가 {W}라면, 그 관계가 이익·즐거움·덕 가운데 무엇에 서 있는지 한 번 따져 보세요.'
+  };
+
+  /* 구조별 구체적 실천 — 사람이 지목되었을 때와 아닐 때 */
+  var STEP = {
+    choice:'두 길을 종이에 나란히 적고, 각 길의 석 달 뒤 하루를 한 줄씩 써 보기',
+    conflict:'{W에게} 해명을 구하지 않는 질문 하나 건네기',
+    selfblame:'그 일에서 내가 배운 것 한 가지를 한 줄로 적기',
+    depletion:'오늘 10분, 아무 일도 하지 않고 숨만 세어 보기',
+    direction:'이번 주에 할 수 있는 가장 작은 한 걸음 하나 정하기',
+    comparison:'내가 가진 것 세 가지를 적고 그중 하나에 감사 인사 보내기',
+    stuck:'5분만 시작해 보고 멈추기',
+    meaning:'{W와} 오늘 실제로 도움이 되는 작은 일 하나 하기'
+  };
+  var STEP_PLAIN = {
+    conflict:'마음에 걸리는 사람에게 해명을 구하지 않는 질문 하나 건네기',
+    meaning:'곁의 사람에게 오늘 실제로 도움이 되는 작은 일 하나 하기'
+  };
+  var STEP_FRAME = {
+    ru:'하고 나서 지킨 것 한 가지를 적어 두기',
+    do:'하고 나서 결과를 재지 않기',
+    sil:'할 시간과 자리를 미리 정해 두기',
+    bul:'하고 나서 잘했는지 세지 않기',
+    bib:'그 사람의 사정 한 가지를 먼저 떠올리기',
+    grc:'끝나고 세 줄로 되짚어 보기'
+  };
+
+  /* 구조별 맞춤 질문 */
+  var RQ = {
+    choice:'두 길 가운데 어느 쪽도 고르지 않고 미룰 때, 나는 무엇을 지키고 있는 걸까요?',
+    conflict:'내가 바라는 것과 그 사람의 사정이 부딪히는 지점은 어디일까요?',
+    selfblame:'이 일에서 내 몫이 아닌 것을 내가 얼마나 가져왔을까요?',
+    depletion:'지금 가장 먼저 비워야 할 것은 무엇일까요?',
+    direction:'남이 정해 준 기대와 내가 원하는 길이 갈라지는 자리는 어디일까요?',
+    comparison:'부러운 것이 그 사람의 삶일까요, 내가 세운 눈금일까요?',
+    stuck:'미룰 때, 그 미룸이 나를 지켜 주는 것은 무엇일까요?',
+    meaning:'오늘 내가 만들 수 있는 작은 의미 하나는 무엇일까요?'
+  };
+
+  var EMO_NOTE = {
+    '서운함':'서운함은 관계의 온도가 아직 남아 있다는 신호예요.',
+    '억울함':'억울함은 사실과 해석이 어긋난 자리에서 커집니다.',
+    '분노':'분노는 대개 상처가 가려진 자리에 서 있어요.',
+    '두려움':'두려움은 준비가 덜 된 자리를 정확히 가리키기도 합니다.',
+    '불안':'불안은 아직 오지 않은 일을 미리 겪는 마음이에요.',
+    '지침':'지침은 멈추라는 몸의 신호이지, 의지의 부족이 아니에요.',
+    '우울':'우울은 기운이 안쪽으로 들어간 상태예요.',
+    '허무':'허무는 애쓰던 것이 의미를 잃었다는 알림이에요.',
+    '자책':'자책은 이미 끝난 일을 다시 벌하려는 마음이에요.',
+    '부끄러움':'부끄러움은 나를 남의 시선에 세워 둘 때 커집니다.',
+    '답답함':'답답함은 말이 나갈 자리를 찾지 못할 때 생깁니다.',
+    '외로움':'외로움은 곁에 사람이 있어도 생기는 마음이에요.'
+  };
+
+  function fill(tpl, c){
+    if (!tpl) return '';
+    return tpl.replace(/\{([^{}]+)\}/g, function(m, k){ return (c[k] != null ? c[k] : m); });
+  }
+
+  /* ---------- 읽기 ---------- */
+  function read(text, analysis, domId){
+    var t = normalize(text);
+    if (t.length < 8) return null;
+    var who = detectWho(t);
+    var emos = detectEmos(t);
+    var sts = detectStructs(t, domId, who, emos);
+    var dur = detectDur(t);
+    var kws = keywords(t);
+    var structuralHits = sts.reduce(function(n, s){ return n + s.n; }, 0);
+    var sig = (who ? 2 : 0) + emos.length + Math.min(structuralHits, 3) + (kws.length ? 1 : 0) + (dur ? 1 : 0);
+    if (sig < 3) return null;
+
+    var ctx = {
+      who: who ? who.label : '',
+      whoGroup: who ? who.g : '',
+      emotions: emos,
+      emotion: emos[0] || '',
+      structs: sts,
+      s1: sts[0].k, s1Label: sts[0].label,
+      s2: sts.length > 1 ? sts[1].k : '',
+      s2Label: sts.length > 1 ? sts[1].label : '',
+      dur: dur,
+      keywords: kws,
+      sig: sig,
+      empty: !t
+    };
+    var W = ctx.who || '그 사람';
+    ctx.W = W;
+    ctx['W와'] = j(W, '과', '와');
+    ctx['W을'] = j(W, '을', '를');
+    ctx['W에게'] = W + '에게';
+    ctx['W와'] = j(W, '과', '와');
+    ctx['W은'] = j(W, '은', '는');
+    ctx['W이'] = j(W, '이', '가');
+    var K = kws[0] || '';
+    ctx.K = K;
+    ctx['K을'] = K ? j(K, '을', '를') : '';
+    ctx['K은'] = K ? j(K, '은', '는') : '';
+    ctx['K이'] = K ? j(K, '이', '가') : '';
+    ctx.Q = pickQuote(t, sts, emos);
+    ctx.D = dur === '오래' ? '오래' : (dur === '여러 달' ? '여러 달' : '요즘');
+    return ctx;
+  }
+
+  /* 초안 막대·기둥에 넣을 문단 */
+  function forSchool(school, ctx){
+    if (!ctx) return null;
+    var a = (PERSONA[school] && PERSONA[school][ctx.s1]) || '';
+    var b = ctx.who ? fill(WHO_LINE[school], ctx) : '';
+    var step = (ctx.who ? STEP[ctx.s1] : (STEP_PLAIN[ctx.s1] || STEP[ctx.s1])) || STEP.conflict;
+    var act = fill(step, ctx);
+    act = act + ' — ' + STEP_FRAME[school];
+    return { line: (a + ' ' + b).trim(), act: act };
+  }
+
+  function introLine(ctx, dom, sec){
+    if (!ctx) return '';
+    var who = ctx.who ? ' 적어 주신 문장은 ' + ctx.who + '와의 일로 읽힙니다.' : ' 특정한 사람은 지목되지 않아, 나와의 일로 읽었습니다.';
+    var emo = ctx.emotion ? ' 마음에는 <b>' + ctx.emotion + '</b>' + part(ctx.emotion, '이', '가') + ' 깔려 있습니다. ' + (EMO_NOTE[ctx.emotion] || '') : '';
+    var secTxt = sec ? ' <b>' + sec.short + '</b>의 결도 함께 읽혀, 두 갈래의 목소리를 겹쳤습니다.' : '';
+    var dTxt = ctx.D === '여러 달' ? '여러 달째' : ctx.D;
+    return dTxt + ' <b>' + ctx.s1Label + '</b>' + part(ctx.s1Label, '을', '를') + ' 안고 계신 것으로 읽었습니다.' + who + emo +
+      ' 같은 고민이라도 어떤 자리에서 생겼는지에 따라 답이 달라지기에, 예시 답변 대신 직접 쓰신 <b>“' + escapeS(ctx.Q) + '”</b>를 기준으로 여섯 전통의 말을 다시 골랐습니다.' + secTxt;
+  }
+
+  function escapeS(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  /* 종합 카드 도입 — 구조별 한 문단 */
+  var SYN = {
+    choice:'두 길 중 하나를 고르지 못하는 마음은 대개 게을러서가 아니라, 어느 쪽도 잃고 싶지 않아서 생깁니다. 그래서 오늘의 조언은 “정답 찾기”가 아니라 “잃어도 되는 것 정하기”에 모았습니다.',
+    conflict:'사람과의 어긋남은 대개 악의가 아니라 서로의 사정이 겹치지 않은 자리에서 생깁니다. 그래서 오늘의 조언은 상대를 이기는 법이 아니라, 내가 더 볼 수 있는 것을 늘리는 쪽에 모았습니다.',
+    selfblame:'자책은 이미 지나간 일을 지금의 나에게 다시 청구하는 마음입니다. 그래서 오늘의 조언은 “왜 그랬을까”보다 “무엇을 배웠고 무엇을 내려놓을까”에 모았습니다.',
+    depletion:'기운이 바닥난 때에는 좋은 조언도 무겁게만 느껴집니다. 그래서 오늘의 조언은 더 하라는 말이 아니라, 하나를 비우고 하나만 지키라는 쪽에 모았습니다.',
+    direction:'방향을 잃었다는 느낌은 길이 없는 것이 아니라 눈금이 흔들린 것일 때가 많습니다. 그래서 오늘의 조언은 큰 결심보다 이번 주의 한 걸음에 모았습니다.',
+    comparison:'남과 견주는 마음은 내 삶이 부족해서가 아니라 눈금을 남에게 맡겼기 때문에 생깁니다. 그래서 오늘의 조언은 남의 자리가 아니라 내 자리를 재는 쪽에 모았습니다.',
+    stuck:'멈춰 선 자리는 의지의 문제라기보다 시작의 크기가 너무 큰 문제일 때가 많습니다. 그래서 오늘의 조언은 작게 시작해 이어 붙이는 쪽에 모았습니다.',
+    meaning:'의미가 흐려진 때에는 큰 물음보다 작은 손길이 먼저입니다. 그래서 오늘의 조언은 의미를 찾기보다 오늘 누군가에게 닿는 일에 모았습니다.'
+  };
+  function mixLead(ctx, dom, sec){
+    if (!ctx) return '';
+    var line = SYN[ctx.s1] || SYN.conflict;
+    var whoTxt = ctx.who ? '적어 주신 ' + ctx.who + ' 이야기를 염두에 두고, ' : '';
+    var emoTxt = ctx.emotion ? ' ' + ctx.emotion + part(ctx.emotion, '이', '가') + ' 남아 있다면 그 감정을 판단하지 말고 먼저 이름을 붙여 주세요.' : '';
+    var secTxt = sec ? ' ' + sec.name + '의 결도 함께 읽혔으므로, 그 갈래의 목소리 두 줄을 아래에 곁들였습니다.' : '';
+    return whoTxt + line + emoTxt + secTxt;
+  }
+
+  return {
+    read: read, forSchool: forSchool, introLine: introLine, mixLead: mixLead, fill: fill,
+    RQ: RQ, EMO_NOTE: EMO_NOTE, STEP: STEP, escapeS: escapeS, j: j
+  };
+})();
+//</DEEPREAD>
+</script>
+
 
 <script>
 /* ============================================================
@@ -2232,7 +2701,7 @@ function todayLabel(d){
 
   var EXAMPLE_IDS = ['relation','anxiety','career','compare','failure','boredom'];
 
-  var state = { analysis:null, domain:null, rx:null, rxIndex:0, summary:'' };
+  var state = { analysis:null, domain:null, rx:null, rxIndex:0, summary:'', deep:null, sec:null };
 
   /* ---------- 토스트 ---------- */
   var toastEl = $('toast'), toastTimer = null;
@@ -2245,8 +2714,16 @@ function todayLabel(d){
 
   /* ---------- 입력 ---------- */
   var worry = $('worry'), cnt = $('cnt');
+  function num(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function autoGrow(ta){
+    if (!ta) return;
+    ta.style.height = 'auto';
+    var h = Math.min(Math.max(ta.scrollHeight + 2, 150), 420);
+    ta.style.height = h + 'px';
+  }
   function syncCount(){
-    cnt.textContent = (worry.value || '').length + ' / 600';
+    cnt.textContent = num((worry.value || '').length) + ' / 1,000자';
+    autoGrow(worry);
   }
   worry.addEventListener('input', syncCount);
   worry.addEventListener('keydown', function(e){
@@ -2352,6 +2829,15 @@ function todayLabel(d){
     var dom = domainById(domId) || domainById('anxiety');
     state.analysis = a;
     state.domain = dom;
+    /* 직접 적었을 때만 맞춤 읽기 — 예시·주제 버튼으로 고른 경우는 보편 답 */
+    state.deep = forcedId ? null : DEEP.read(text, a, dom.id);
+    state.sec = null;
+    if (state.deep){
+      var secHit = a.others[0];
+      if (secHit && secHit.id !== dom.id && secHit.score >= Math.max(4, a.primaryScore * 0.45)){
+        state.sec = domainById(secHit.id);
+      }
+    }
     state.situation = (typeof sitLabel === 'string') ? { domId: dom.id, label: sitLabel } : null;
     state.rxIndex = 0;
     state.rx = null;
@@ -2366,6 +2852,7 @@ function todayLabel(d){
     markTopics(dom.id);
     renderSit(dom);
     renderHead(a, dom, !!forcedId);
+    renderDeep(dom, a);
     renderCols(dom);
     renderExtra(dom);
     renderLibrary(dom);
@@ -2421,6 +2908,34 @@ function todayLabel(d){
     row.appendChild(b2);
   }
 
+  function renderDeep(dom, a){
+    var box = $('deepread');
+    if (!box) return;
+    var d = state.deep;
+    if (!d){ box.hidden = true; box.innerHTML = ''; return; }
+    var ranked = (a.ranked || []).filter(function(r){ return r.score > 0; }).slice(0,3);
+    var total = ranked.reduce(function(n, r){ return n + r.score; }, 0) || 1;
+    var domTxt = ranked.map(function(r){
+      return escapeHtml(r.name) + ' ' + Math.round(r.score / total * 100) + '%';
+    }).join(' · ');
+    var secTxt = state.sec ? state.sec.name : '';
+    box.innerHTML =
+      '<div class="drh"><h3>적어 주신 고민을 먼저 읽었습니다</h3><span class="badge">맞춤 읽기 · 직접 입력</span></div>' +
+      '<p class="drsub">' + DEEP.introLine(d, dom, state.sec) + '</p>' +
+      '<div class="drgrid">' +
+        '<div class="drk"><b>갈등의 구조</b><span>' + escapeHtml(d.s1Label) +
+          (d.s2Label ? ' · 함께 읽힌 결: ' + escapeHtml(d.s2Label) : '') + '</span></div>' +
+        '<div class="drk"><b>등장하는 사람</b><span>' + (d.who ? escapeHtml(d.who) : '특정되지 않음 (나와의 일로 읽음)') + '</span></div>' +
+        '<div class="drk"><b>마음의 결</b><span>' + (d.emotions.length ? d.emotions.map(escapeHtml).join(' · ') : '문장에 감정어가 없어 구조로만 읽음') + '</span></div>' +
+        '<div class="drk"><b>읽힌 영역</b><span>' + domTxt + '</span></div>' +
+        '<div class="drk quote"><b>직접 쓰신 문장</b><span>“' + escapeHtml(d.Q) + '”</span></div>' +
+      '</div>' +
+      '<p class="drnote">이 답은 예시 문장에 붙는 보편 답이 아니라, 위 문장의 사람·감정·구조를 기준으로 다시 고른 답입니다' +
+        (secTxt ? ' (' + escapeHtml(secTxt) + '의 결도 겹쳐 읽었습니다)' : '') +
+        '. 아래 여섯 갈래마다 ‘적어 주신 고민에 대입하면’ 한 단락이 함께 붙습니다.</p>';
+    box.hidden = false;
+  }
+
   function renderCols(dom){
     var cols = $('cols');
     cols.innerHTML = '';
@@ -2430,6 +2945,7 @@ function todayLabel(d){
       el.className = 'rx';
       el.setAttribute('data-s', rx.s);
       el.setAttribute('data-rx', dom.id + ':' + i);
+      var mine = state.deep ? DEEP.forSchool(rx.s, state.deep) : null;
       el.innerHTML =
         '<p class="sch"><span class="dot"></span>' + escapeHtml(sc.full) +
           '<span class="who">' + escapeHtml(sc.who) + '</span></p>' +
@@ -2440,6 +2956,8 @@ function todayLabel(d){
           '<div><b>스스로에게 던질 질문</b>' + escapeHtml(rx.rq) + '</div>' +
           '<div><b>오늘의 작은 실천</b>' + escapeHtml(rx.pr) + '</div>' +
         '</div>' +
+        (mine ? '<div class="mine"><b>적어 주신 고민에 대입하면</b><p>' + escapeHtml(mine.line) + '</p>' +
+          '<p class="act">' + escapeHtml(mine.act) + '</p></div>' : '') +
         '<div class="srcbox"><span class="lbl">원전 출처</span>' +
           '<p class="hz">' + escapeHtml(rx.hz) + '</p>' +
           (rx.or ? '<p class="orig">' + escapeHtml(rx.or) + '</p>' : '') +
@@ -2516,19 +3034,45 @@ function todayLabel(d){
         '<span class="sr">' + escapeHtml(v.from) + '</span></li>';
     }).join('');
     var el = $('com');
+    var d = state.deep, sec = state.sec;
+    var cwho = '';
+    if (d){
+      cwho = '<p class="cwho"><b>맞춤 읽기</b> · ' + escapeHtml(d.s1Label) +
+        (d.s2Label ? ' · ' + escapeHtml(d.s2Label) : '') +
+        ' · ' + (d.who ? escapeHtml(d.who) : '나 자신') +
+        (d.emotion ? ' · ' + escapeHtml(d.emotion) : '') + '</p>';
+    }
+    var leadHtml = (d ? '<p class="pers">' + EMPH(DEEP.mixLead(d, dom, sec)) + '</p>' : '') +
+      c.lead.map(function(p){ return '<p>' + EMPH(p) + '</p>'; }).join('');
+    var secHtml = '';
+    if (d && sec){
+      var c2 = COMBINED[sec.id];
+      if (c2){
+        var two = c2.verses.slice(0, 2).map(function(v){
+          return '<li data-s="' + v.s + '"><span class="tg">' + escapeHtml(SCHOOL[v.s].tag) + '</span>' +
+            '<span class="ln">' + escapeHtml(v.line) + '</span>' +
+            '<span class="sr">' + escapeHtml(v.from) + '</span></li>';
+        }).join('');
+        secHtml = '<div class="cmix cmix2"><p class="cl">함께 읽힌 결 · ' + escapeHtml(sec.name) +
+          ' <span>이 갈래에서는 두 목소리만</span></p><ul class="mix">' + two + '</ul></div>';
+      }
+    }
+    var duoHtml =
+      '<div><b>오늘의 성찰 질문</b><p>' + escapeHtml(c.rq) + '</p></div>' +
+      '<div><b>작은 실천 하나</b><p>' + escapeHtml(c.pr) + '</p></div>' +
+      (d ? '<div><b>이 고민에 맞춘 질문</b><p>' + escapeHtml(DEEP.RQ[d.s1] || '') + '</p></div>' : '');
     el.innerHTML =
       '<div class="cseal" aria-hidden="true"><span>綜</span><span>合</span></div>' +
       '<p class="chead">오늘의 종합 조언 · One Counsel</p>' +
       '<h3>' + escapeHtml(c.title) + '</h3>' +
       '<p class="cmeta">' + escapeHtml(todayLabel()) + ' · ' + escapeHtml(dom.name) + '</p>' +
+      cwho +
       '<div class="cmy"><span class="cl">내 고민 한 줄</span><p>' + escapeHtml(summary) + '</p></div>' +
       '<div class="cmix"><p class="cl">한데 모은 지혜 <span>' + c.verses.length + '갈래의 목소리</span></p>' +
         '<ul class="mix">' + items + '</ul></div>' +
-      '<div class="clead">' + c.lead.map(function(p){ return '<p>' + EMPH(p) + '</p>'; }).join('') + '</div>' +
-      '<div class="cduo">' +
-        '<div><b>오늘의 성찰 질문</b><p>' + escapeHtml(c.rq) + '</p></div>' +
-        '<div><b>작은 실천 하나</b><p>' + escapeHtml(c.pr) + '</p></div>' +
-      '</div>' +
+      secHtml +
+      '<div class="clead">' + leadHtml + '</div>' +
+      '<div class="cduo">' + duoHtml + '</div>' +
       '<div class="cacts">' +
         '<button class="btn primary" type="button" id="comCopyBtn">종합 조언 복사</button>' +
         '<button class="btn line" type="button" id="comShareBtn">결과 공유하기</button>' +
@@ -2548,7 +3092,13 @@ function todayLabel(d){
   function combinedText(){
     var dom = state.domain, c = COMBINED[dom.id];
     var summary = state.summary || summarize(worry.value, dom.sample);
+    var d = state.deep, sec = state.sec;
     var lines = ['오늘의 종합 조언 · ' + todayLabel(), '', '[내 고민] ' + summary];
+    if (d){
+      lines.push('[맞춤 읽기] ' + d.s1Label + (d.s2Label ? ' · ' + d.s2Label : '') +
+        ' · ' + (d.who || '나 자신') + (d.emotion ? ' · ' + d.emotion : ''));
+      lines.push('  문장: “' + d.Q + '”');
+    }
     if (state.situation && state.situation.label){
       lines.push('[선택한 상황] ' + dom.name + ' › ' + state.situation.label);
     }
@@ -2556,8 +3106,16 @@ function todayLabel(d){
     c.verses.forEach(function(v){
       lines.push('· ' + SCHOOL[v.s].tag + ' — ' + v.line + ' (' + v.from + ')');
     });
+    if (d && sec && COMBINED[sec.id]){
+      lines.push('', '[함께 읽힌 결 · ' + sec.name + ']');
+      COMBINED[sec.id].verses.slice(0,2).forEach(function(v){
+        lines.push('· ' + SCHOOL[v.s].tag + ' — ' + v.line + ' (' + v.from + ')');
+      });
+    }
     lines.push('', '[통합 조언]');
+    if (d) lines.push(DEEP.fill(DEEP.mixLead(d, dom, sec), d));
     c.lead.forEach(function(p){ lines.push(p); });
+    if (d && DEEP.RQ[d.s1]) lines.push('', '[이 고민에 맞춘 질문]', DEEP.RQ[d.s1]);
     var shelf = LIBRARY[dom.id];
     if (shelf && shelf.length){
       lines.push('', '[서재에서 꺼낸 한 마디 · 철학/인문학]');
@@ -2584,7 +3142,9 @@ function todayLabel(d){
   function shareSummaryCombined(){
     var dom = state.domain, c = COMBINED[dom.id];
     var summary = state.summary || summarize(worry.value, dom.sample);
+    var d = state.deep;
     var L = ['[오늘의 종합 조언] ' + c.title, '내 고민: ' + summary];
+    if (d) L.push('맞춤 읽기: ' + d.s1Label + (d.who ? ' · ' + d.who : '') + (d.emotion ? ' · ' + d.emotion : '') + ' · “' + d.Q + '”');
     if (state.situation && state.situation.label) L.push('상황: ' + dom.name + ' › ' + state.situation.label);
     L.push('');
     c.verses.forEach(function(v){ L.push('· ' + SCHOOL[v.s].tag + ' — ' + v.line); });
@@ -2616,8 +3176,12 @@ function todayLabel(d){
       worry: summary,
       sectionLabel: '한데 모은 지혜 · ' + c.verses.length + '갈래의 목소리',
       items: c.verses.map(function(v){ return { tag: SCHOOL[v.s].tag, text: v.line, src: v.from }; }),
-      lead: [c.lead[0]],
-      duo: [{ h:'오늘의 성찰 질문', p: c.rq }, { h:'작은 실천 하나', p: c.pr }],
+      lead: (state.deep ? [DEEP.mixLead(state.deep, dom, state.sec)] : [c.lead[0]]),
+      duo: (function(){
+        var arr = [{ h:'오늘의 성찰 질문', p: c.rq }, { h:'작은 실천 하나', p: c.pr }];
+        if (state.deep) arr.push({ h:'이 고민에 맞춘 질문', p: DEEP.RQ[state.deep.s1] || '' });
+        return arr;
+      })(),
       footer: '(고민상담) 나를 읽는 세 개의 창 · 이용승 교수',
       url: 'three-windows.surge.sh',
       filename: 'three-windows-counsel-' + fileDate() + '.png'
@@ -4351,6 +4915,50 @@ var FACET = (function(){
   };
 
   var EL_ORDER = ['목','화','토','금','수'];
+
+  /* 오행 비율 옆에 붙는 성향 — 비율 단계별 한 줄 */
+  var EL_READ = {
+    목: { kw:'성장 · 추진 · 기획',
+      over:'시작과 확장이 빠르고 계획을 세우는 힘이 큽니다. 다만 벌여 놓은 일이 많아 마무리가 느슨해지기 쉬워요.',
+      high:'밀고 나가는 힘이 좋고 새 일을 여는 데 능합니다. 속도를 조금만 늦추면 완성도가 올라갑니다.',
+      mid:'추진과 마무리의 균형이 잡혀 있어, 시작한 일을 끝까지 끌고 가는 힘이 있습니다.',
+      low:'새로 시작하는 데 힘이 덜 드는 편이에요. 작은 계획 하나를 정해 두면 움직이기 쉬워집니다.',
+      none:'시작의 불씨가 약합니다. 남이 정한 일정보다 내가 정한 작은 약속 하나가 도움이 됩니다.' },
+    화: { kw:'열정 · 표현 · 확산',
+      over:'열정과 표현이 넘쳐 사람을 끌어당기지만, 감정의 기복과 지출도 함께 커지기 쉬워요.',
+      high:'드러내는 힘이 좋아 분위기를 띄우고 알리는 일에 강합니다. 쉬는 리듬을 함께 챙기세요.',
+      mid:'표현과 절제가 균형을 이룹니다. 필요한 자리에서 온기를 내는 힘이 있습니다.',
+      low:'감정을 밖으로 내는 일이 적어 “속을 모르겠다”는 말을 듣기 쉬워요. 한 번씩 말로 꺼내 보세요.',
+      none:'열기를 밖으로 내는 문이 좁습니다. 몸을 움직이거나 소리 내어 말하는 일이 기운을 열어 줍니다.' },
+    토: { kw:'안정 · 중재 · 신뢰',
+      over:'중심을 잡고 사람을 품는 힘이 크지만, 걱정을 혼자 떠안고 변화를 미루기 쉬워요.',
+      high:'믿음직한 자리를 만들어 사람들이 기대는 편입니다. 다만 내 몫의 부담을 먼저 덜어내세요.',
+      mid:'안정과 변화가 알맞게 섮여 있어, 곁의 사람이 편안해하는 자리입니다.',
+      low:'뿌리를 내리는 힘이 약해 마음이 자주 흔들려요. 같은 시간·같은 자리의 작은 습관이 도움이 됩니다.',
+      none:'중심을 잡아 주는 기운이 비어 있습니다. 정해진 시간과 자리를 만들어 두면 마음이 덜 뜹니다.' },
+    금: { kw:'결단 · 질서 · 정리',
+      over:'끊고 정리하는 힘이 강해 결정이 빠릅니다. 다만 말이 날카로워지고 관계가 정리되기 쉬워요.',
+      high:'기준이 분명하고 마무리가 깔끔합니다. 그 기준을 나에게는 조금 느슨하게 적용해 보세요.',
+      mid:'정리와 유연함이 균형을 이룹니다. 필요한 만큼 끊고 필요한 만큼 남길 수 있어요.',
+      low:'끊어 내는 힘이 약해 미련과 미룸이 남기 쉬워요. 작은 것부터 하나 정리해 보세요.',
+      none:'정리의 기운이 비어 있어 쌷아 두는 쪽으로 기울기 쉬워요. 오늘 버릴 것 하나를 정해 보세요.' },
+    수: { kw:'지혜 · 유연 · 사고',
+      over:'생각이 깊고 흐름을 읽는 힘이 좋지만, 결론을 미루고 혼자 곱씹는 시간이 길어지기 쉬워요.',
+      high:'상황을 읽고 물러설 줄 아는 지혜가 있습니다. 생각을 말로 옮기는 연습을 더해 보세요.',
+      mid:'생각과 행동의 속도가 알맞게 맞춰져 있습니다.',
+      low:'쉬어 가며 돌아보는 힘이 약해 몸이 먼저 지칠 수 있어요. 잠과 물, 짧은 산책을 챙기세요.',
+      none:'쉼과 사색의 기운이 비어 있습니다. 하루 한 번 아무것도 하지 않는 시간을 정해 두세요.' }
+  };
+  var EL_TOK = { 목:'시작과 확장', 화:'표현과 열기', 토:'중심과 신뢰', 금:'결단과 정리', 수:'사고와 유연함' };
+  var EL_NEED = { 목:'마무리할 시간', 화:'쉼과 감정의 진정', 토:'변화와 내 몫 덜어내기', 금:'유연함과 관계의 온도', 수:'몸의 휴식과 실행' };
+  function elLevel(pct, n){
+    if (n === 0 || pct === 0) return 'none';
+    if (pct >= 35) return 'over';
+    if (pct >= 25) return 'high';
+    if (pct >= 13) return 'mid';
+    return 'low';
+  }
+  var EL_LVL_KO = { over:'과다', high:'발달', mid:'보통', low:'부족', none:'결여' };
   var GROUP_ORDER = ['비겁','식상','재성','관성','인성'];
 
   var cal = 'solar';
@@ -4523,20 +5131,40 @@ var FACET = (function(){
       } catch(err){ $('todayBox').hidden = true; }
     }
 
-    /* 오행 막대 */
+    /* 오행 막대 — 비율 옆에 그 비율에 맞는 성향을 함께 */
+    var pcts = EL_ORDER.map(function(_, k){ return total ? (elc[k]/total*100) : 0; });
+    var floors = pcts.map(function(x){ return Math.floor(x); });
+    var sumF = floors.reduce(function(a,b){ return a+b; }, 0);
+    var order = [0,1,2,3,4].sort(function(a,b){ return (pcts[b]-floors[b]) - (pcts[a]-floors[a]) || a-b; });
+    var left = total ? (100 - sumF) : 0;
+    for (i=0;i<order.length && left>0;i++){ if (elc[order[i]] > 0 || total === 0){ floors[order[i]] += 1; left--; } }
+    for (i=0;i<5;i++) pcts[i] = floors[i];
     var bars = '', min = elc[minI];
     for (i=0;i<5;i++){
-      var n = elc[i], pct = total ? Math.round(n/total*100) : 0;
+      var n = elc[i], pct = pcts[i];
+      var lv = elLevel(pct, n);
+      var rd = EL_READ[EL_ORDER[i]];
       var mark = '';
-      if (i === maxI && n > 0) mark = '<em>가장 강함</em>';
-      else if (n === min) mark = (n === 0 ? '<em>비어 있음</em>' : '<em>가장 약함</em>');
-      bars += '<div class="obar" data-el="' + EL_ORDER[i] + '"><span class="onm">' + EL_ORDER[i] + '</span>' +
+      if (i === maxI && n > 0) mark = '<span class="otag">가장 강함</span>';
+      else if (i === minI) mark = (n === 0 ? '<span class="otag">비어 있음</span>' : '<span class="otag">가장 약함</span>');
+      bars += '<div class="obar" data-el="' + EL_ORDER[i] + '" data-lv="' + lv + '">' +
+        '<span class="onm">' + EL_ORDER[i] + '</span>' +
         '<div class="otrack"><i style="width:' + (total ? n/total*100 : 0) + '%"></i></div>' +
-        '<span class="onum"><b>' + n + '</b>개 ' + pct + '%' + mark + '</span></div>';
+        '<span class="onum"><b>' + n + '</b>개 ' + pct + '%<em>' + EL_LVL_KO[lv] + '</em></span>' +
+        '<p class="odesc' + (lv === 'over' ? ' lv-over' : (lv === 'low' || lv === 'none' ? ' lv-low' : '')) + '">' +
+          '<span class="okw">' + rd.kw + '</span>' + mark + esc(rd[lv]) + '</p></div>';
     }
     $('ohBars').innerHTML = bars;
     var zeros = [];
     for (i=0;i<5;i++) if (elc[i] === 0) zeros.push(EL_ORDER[i]);
+    var topPct = pcts[maxI];
+    var lowPct = pcts[minI];
+    var sumEl = $('ohSum');
+    if (sumEl){
+      sumEl.innerHTML = '<b>' + EL_ORDER[maxI] + '</b> 기운이 ' + elc[maxI] + '개(' + topPct + '%)로 가장 넉넉하고, <b>' + EL_ORDER[minI] + '</b> 기운이 ' + elc[minI] + '개(' + lowPct + '%)로 가장 적습니다. ' +
+        '그래서 이 사주는 <b>' + EL_TOK[EL_ORDER[maxI]] + '</b>에 힘이 있고, <b>' + EL_NEED[EL_ORDER[minI]] + '</b>을 의식적으로 챙길 때 균형이 잡힙니다.' +
+        (zeros.length ? ' ' + zeros.join('·') + ' 기운이 아예 없으니, 그 자리는 사람이나 습관으로 대신 채워 주세요.' : '');
+    }
     $('ohCap').textContent = (r.hour ? '여덟 글자' : '여섯 글자(시간 모름)') + '의 천간과 지지 본기를 오행으로 세었습니다. 가장 강한 기운은 ' + EL_ORDER[maxI] + ' ' + elc[maxI] + '개, ' +
       (zeros.length > 1 ? '비어 있는 기운은 ' + zeros.join('·') + '입니다.' : '가장 약한 기운은 ' + EL_ORDER[minI] + ' ' + elc[minI] + '개입니다.');
 
