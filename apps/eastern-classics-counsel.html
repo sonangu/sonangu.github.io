@@ -361,6 +361,7 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .sajuworry .cntline{font-size:14.6px; color:var(--muted); margin:6px 0 0; font-variant-numeric:tabular-nums}
 .sharedhint{display:inline-flex; align-items:center; gap:6px; font-size:14.6px; color:var(--sage); background:var(--sage-soft); border:1px solid #DCE6DD; border-radius:999px; padding:4px 10px}
 .sharedhint[hidden]{display:none}
+#genderSeg{align-self:flex-start}
 
 /* ---------- 사주 결과 ---------- */
 .sxhead{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:38px 0 12px}
@@ -429,6 +430,50 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .comcard .sxk{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px}
 .comcard .sxk span{font-size:14.6px; color:var(--ink-2); background:#FBFAF7; border:1px solid var(--line-soft); border-radius:999px; padding:4px 10px}
 .comcard .sxk span b{color:var(--sage); font-weight:600}
+
+/* ---------- 시간축 4단 조언 (오늘·이번 달·올해·10년) ---------- */
+.tline{margin:6px 0 0}
+.tlhead{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:0 0 4px}
+.tlhead h3{font-family:"Noto Serif KR",serif; font-size:clamp(19px,2.4vw,23px); margin:0; letter-spacing:-.01em}
+.tlhead .tag{font-size:14.6px; color:var(--muted)}
+.tlsub{font-size:15.6px; color:var(--ink-2); line-height:1.8; margin:0 0 16px}
+.tline .tday{margin:0 0 12px}
+.tline .tday .tdh{font-size:15px}
+.tline .tday .tdh .ic{display:inline-flex; align-items:center; justify-content:center; width:23px; height:23px; border-radius:50%; background:#F3E5C9; color:#8C7133; font-size:13.6px; letter-spacing:0; font-weight:700; flex:none}
+.tline .tday .tdh .tdwhen{margin-left:auto; font-size:14px; letter-spacing:0; font-weight:500; color:#8C7133; background:#fff; border:1px solid #E7DAC0; border-radius:999px; padding:3px 10px; white-space:nowrap}
+.tline .tm-month::before{background:linear-gradient(90deg,#6E9169 0%,#93773A 100%)}
+.tline .tm-month .tdh .ic{background:#E7EFE4; color:#4E6B4A}
+.tline .tm-month .tdh .tdwhen{color:#4E6B4A; border-color:#D7E3D3}
+.tline .tm-year::before{background:linear-gradient(90deg,var(--terra) 0%,var(--gold) 100%)}
+.tline .tm-decade::before{background:linear-gradient(90deg,#3F5F70 0%,#5B6675 100%)}
+.tline .tm-decade .tdh .ic{background:#E4EBEF; color:#3F5F70}
+.tline .tm-decade .tdh .tdwhen{color:#3F5F70; border-color:#D3DEE4}
+.luckseq{display:flex; gap:6px; margin:2px 0 12px}
+.luckcell{flex:1 1 0; min-width:0; border:1px solid #E7DAC0; background:#fff; border-radius:10px; padding:8px 5px; text-align:center}
+.luckcell .lk{display:block; font-size:13.6px; color:var(--muted); letter-spacing:.02em}
+.luckcell .lh{display:block; font-family:"Noto Serif KR",serif; font-size:19px; line-height:1.35; color:var(--ink); margin:2px 0 1px}
+.luckcell .la{display:block; font-size:13.6px; color:var(--muted)}
+.luckcell.on{border-color:#CFA96A; background:#FFFDF7; box-shadow:0 0 0 2px rgba(160,120,60,.08)}
+.luckcell.on .lk{color:#8C5A2B; font-weight:600}
+.luckcell.on .lh{color:#8C5A2B}
+.dualuck{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:2px 0 12px}
+.dualuck .luckcell{padding:10px 8px}
+.dualuck .luckcell .lh{font-size:20px}
+.tline .tdgap{margin:10px 0 0; padding-top:10px; border-top:1px dashed #E7DAC0; font-size:14.6px; color:#8A7F6B; line-height:1.7}
+.tline .tday p.tdact{margin-top:12px}
+@media(max-width:560px){
+  .tline .tday .tdh{font-size:14.6px; gap:6px}
+  .tline .tday .tdh .tdwhen{margin-left:0; order:3}
+  .luckcell .lh{font-size:17px}
+  .luckcell .lk,.luckcell .la{font-size:13px}
+  .dualuck{gap:6px}
+  .dualuck .luckcell .lh{font-size:18px}
+}
+@media print{
+  .tline .tday{break-inside:avoid; box-shadow:none; background:#fff; border:1px solid #CCC}
+  .tline .tday .tdh .ic{background:#fff; border:1px solid #CCC}
+  .luckcell{background:#fff}
+}
 
 /* ---------- MBTI ---------- */
 .mgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin:4px 0 0}
@@ -763,6 +808,15 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
           </div>
         </div>
 
+        <div class="fld" style="margin-top:12px">
+          <label>성별 <span class="note" style="display:inline">— 10년 대운의 순행·역행을 가릅니다 (선택)</span></label>
+          <div class="seg" id="genderSeg" role="group" aria-label="성별 — 대운 계산">
+            <button type="button" data-g="m" aria-pressed="false">남성</button>
+            <button type="button" data-g="f" aria-pressed="false">여성</button>
+          </div>
+          <span class="note">고르지 않아도 오늘·이번 달·올해 조언은 그대로 나옵니다. 대운만 성별에 따라 순행·역행이 갈리니, 고르시면 대운 간지와 대운수까지 정확히 짚어 드립니다.</span>
+        </div>
+
         <div class="optline">
           <span class="note" style="font-size:14.6px">음력·윤달은 한국천문연구원 음양력 기준으로 양력으로 바꾸어 계산합니다. 절입 시각은 천문 계산으로 구한 값입니다. 시주는 표준시(동경 135도) 기준 시진으로 세우며, 태어난 곳의 진태양시까지 보정하는 만세력과는 시진 경계 부근에서 한 칸 달라질 수 있어요.</span>
         </div>
@@ -798,8 +852,6 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
         <p class="wdon" id="wonNote"></p>
       </div>
 
-      <div class="tday" id="todayBox" hidden aria-live="polite"></div>
-
       <div class="ohbox">
         <h3>오행의 분포</h3>
         <p class="cap" id="ohCap">여덟 글자의 천간과 지지(본기)를 오행으로 세었습니다.</p>
@@ -811,6 +863,18 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
         <h3>십성의 흐름</h3>
         <p class="cap">일간(나)을 기준으로 다른 글자와의 관계를 열 가지 이름으로 나눈 것입니다. 많은 무리가 지금의 나를 밀어 주는 힘, 적은 무리가 채워야 할 힘입니다.</p>
         <div class="tgchips" id="tgChips"></div>
+      </div>
+
+      <div class="tline" id="timeLine" hidden>
+        <div class="tlhead">
+          <h3>오늘 · 이번 달 · 올해 · 10년</h3>
+          <span class="tag">시간의 흐름으로 읽는 네 가지 조언</span>
+        </div>
+        <p class="tlsub">오늘과 이번 달, 올해의 간지는 만세력의 절기와 60갑자로 계산하고, 10년은 생년월일시와 성별로 대운을 세웠습니다. 네 조언은 모두 같은 원국 위에서 읽은 것이라, 겹쳐 보면 흐름이 보입니다.</p>
+        <article class="tday" id="todayBox" aria-live="polite"></article>
+        <article class="tday tm-month" id="monthBox"></article>
+        <article class="tday tm-year" id="yearBox"></article>
+        <article class="tday tm-decade" id="decadeBox"></article>
       </div>
     </section>
 
@@ -4765,7 +4829,7 @@ var FACET = (function(){
 
   function html(tr){
     if (!tr) return '';
-    return '<div class="tdh"><span class="ic">📅</span> 오늘의 기운 · ' + e(tr.dateLabel) + '</div>' +
+    return '<div class="tdh"><span class="ic">1</span> 오늘의 조언 · 일진<span class="tdwhen">' + e(tr.dateLabel) + '</span></div>' +
       '<p class="tdbig">' + e(tr.ko) + '(' + e(tr.hz) + ')일 · <b>' + e(tr.elKo) + '의 날</b></p>' +
       '<p class="tdsub">오늘 날짜의 일진을 만세력 60갑자로 계산해 내 사주와 만난 자리를 읽었습니다. 날짜가 바뀌면 이 풀이도 함께 바뀝니다.</p>' +
       '<div class="tdchips">' + tr.chips.map(function(c){ return '<span class="tdchip">' + e(c.k) + ' <b>' + e(c.v) + '</b></span>'; }).join('') + '</div>' +
@@ -4785,6 +4849,423 @@ var FACET = (function(){
   };
 })();
 //</FACET>
+
+</script>
+
+<script>
+//<TIMEAXIS>
+/* ============================================================
+   시간축 조언 — 이번 달(월운) · 올해(세운) · 10년(대운)
+   - 오늘(일진)은 FACET 모듈이 이미 계산한다.
+   - 절기·60갑자는 SAJU 엔진을 그대로 쓰고, 대운은 성별로 순행·역행을 가른다.
+   - 서버도 외부 API도 쓰지 않는다.
+   ============================================================ */
+var TIMEAXIS = (function(){
+  'use strict';
+
+  var EL_ORDER = ['목','화','토','금','수'];
+  var EL_KO = { 목:'나무(木)', 화:'불(火)', 토:'흙(土)', 금:'쇠(金)', 수:'물(水)' };
+  var EL_TOK = { 목:'시작과 확장', 화:'표현과 열기', 토:'중심과 신뢰', 금:'결단과 정리', 수:'사고와 유연함' };
+  var EL_LONG = {
+    목:'아침 햇빛을 십 분 쬐고 초록 잎이 있는 길을 걷는 일',
+    화:'사람과 짧게 웃으며 이야기하고 좋은 것을 소리 내어 말하는 일',
+    토:'같은 시간에 밥을 먹고 같은 자리에서 일하는 일',
+    금:'끝낼 수 있는 작은 일 하나를 마무리하고 버릴 것 세 가지를 골라 내는 일',
+    수:'밤에 화면을 십 분 끄고 물 한 잔을 천천히 마시는 일'
+  };
+  var GOD_HZ = { 비견:'比肩', 겁재:'劫財', 식신:'食神', 상관:'傷官', 편재:'偏財',
+                 정재:'正財', 편관:'偏官', 정관:'正官', 편인:'偏印', 정인:'正印' };
+  var GRP = { 비견:'비겁', 겁재:'비겁', 식신:'식상', 상관:'식상', 편재:'재성',
+              정재:'재성', 편관:'관성', 정관:'관성', 편인:'인성', 정인:'인성' };
+  var SUBJ = { month:{ s:'이번 달 지지는', n:'이번 달은' },
+               year:{ s:'올해 지지는', n:'올해는' },
+               decade:{ s:'이 10년 대운의 지지는', n:'이 10년은' } };
+  var AX = { month:'이번 달', year:'올해', decade:'이 10년' };
+  var ACT_PRE = { month:'이번 달 안에 ', year:'올해 안에 ', decade:'이 10년 안에 ' };
+  var ACT_BASE = {
+    비겁:'내가 정한 일 하나를 남의 지시 없이 끝내기',
+    식상:'느낀 것을 말이나 글로 밖에 남기기',
+    재성:'끝낸 일을 눈에 보이게 남기기',
+    관성:'지킬 규칙 하나를 정해 시간과 범위를 지키기',
+    인성:'배운 것 하나를 누군가에게 설명하기'
+  };
+
+  /* 십성 — 이번 달·올해·10년의 흐름 문안 */
+  var GOD_MONTH = {
+    '비견':'이번 달은 나와 같은 기운이 들어옵니다. 내 뜻을 세우기 좋고, 동시에 사람과 견주는 자리가 함께 열립니다. 함께 하는 일에서는 내 몫을 처음부터 분명히 해 두면 힘이 덜 빠집니다.',
+    '겁재':'이번 달은 같은 기운이 경쟁의 모양으로 들어옵니다. 남의 몫까지 겨루고 싶은 마음이 올라오니, 돈과 약속은 말로만 하지 말고 적어 두세요.',
+    '식신':'이번 달은 내가 밖으로 내보내는 기운이 흐릅니다. 만들고 말하고 먹이는 일이 잘 풀리니, 미뤄 둔 결과물 하나를 이번 달 안에 세상에 내놓기 좋습니다.',
+    '상관':'이번 달은 표현이 앞서는 기운이 들어옵니다. 하고 싶은 말이 목까지 올라오니, 말이 나가기 전에 한 번만 골라도 오해 없이 통합니다.',
+    '편재':'이번 달은 현실을 다루는 기운이 들어옵니다. 눈에 보이는 성과와 사람을 향한 마음이 함께 움직이니, 벌일 것과 쓸 것을 나눠 보세요.',
+    '정재':'이번 달은 현실을 알뜰히 챙기는 기운이 들어옵니다. 해야 할 일과 셈이 분명해지니, 미뤄 둔 정산과 서류를 이번 달에 끝내기 좋습니다.',
+    '편관':'이번 달은 나를 조이는 기운이 들어옵니다. 책임과 압박이 함께 오니, 감당할 일의 수를 먼저 정하고 시작하세요.',
+    '정관':'이번 달은 나를 세우는 기운이 들어옵니다. 규칙과 질서가 편하게 느껴지니, 자리를 지키는 일과 공적인 약속에 힘을 쓰기 좋습니다.',
+    '편인':'이번 달은 나를 채우는 기운이 들어옵니다. 생각이 깊어지고 혼자 읽고 정리하는 시간이 필요해지니, 배움 하나를 골라 끝까지 붙들어 보세요.',
+    '정인':'이번 달은 나를 채우고 감싸는 기운이 들어옵니다. 배움과 돌봄이 잘 통하니, 도움을 청하고 받는 일을 미루지 마세요.'
+  };
+  var GOD_YEAR = {
+    '비견':'올해는 내가 서는 해입니다. 내 이름으로 결정할 일이 생기고, 그 결정이 몇 해를 끌고 갑니다. 남의 길보다 내 길을 고르되, 혼자 다 짊어지지는 마세요.',
+    '겁재':'올해는 겨루는 해입니다. 사람과 몫을 나누는 일이 많아지니, 돈과 약속은 처음부터 분명히 해 두는 편이 오래 갑니다.',
+    '식신':'올해는 내보내는 해입니다. 만들고 쓰고 가르치는 일이 잘 풀리니, 미뤄 둔 원고와 결과물을 올해 안에 세상에 내놓기 좋습니다.',
+    '상관':'올해는 말과 표현이 앞서는 해입니다. 하고 싶은 말이 많아지니, 한 번 고른 말이 오래 남는다는 것을 기억하세요. 대신 표현으로 길이 열리는 해이기도 합니다.',
+    '편재':'올해는 판을 넓히는 해입니다. 사람과 일이 바깥으로 넓어지니, 벌일 것과 지킬 것을 나눠 두면 성과가 남습니다.',
+    '정재':'올해는 현실을 다지는 해입니다. 셈과 살림, 맡은 자리의 실무가 분명해지니, 미뤄 둔 정리와 문서를 올해 안에 매듭짓기 좋습니다.',
+    '편관':'올해는 압박이 큰 해입니다. 책임이 무거워지고 몸이 굳기 쉬우니, 감당할 일의 수를 정하고 한 번에 하나씩 두는 편이 낫습니다.',
+    '정관':'올해는 자리가 서는 해입니다. 규칙과 절차가 힘이 되니, 공적인 일과 맡은 자리를 지키는 데 힘을 쓰기 좋습니다.',
+    '편인':'올해는 안으로 깊어지는 해입니다. 배우고 정리하는 시간이 길어지니, 읽고 아는 데서 멈추지 말고 하나를 써서 내놓으세요.',
+    '정인':'올해는 채워지는 해입니다. 배움과 도움이 자연스럽게 오니, 받은 것을 내 것으로 만드는 시간을 꼭 두세요.'
+  };
+  var GOD_DECADE = {
+    '비견':'이 10년은 내가 서는 10년입니다. 내 이름으로 세운 일이 오래 남고, 사람과의 경계를 정하는 일이 숙제로 옵니다.',
+    '겁재':'이 10년은 나누고 겨루는 10년입니다. 함께 벌이는 일이 커지는 만큼 몫과 약속을 처음부터 적어 두세요.',
+    '식신':'이 10년은 내보내는 10년입니다. 만들고 가르치고 기르는 일이 쌓여, 몇 해 뒤에 이름이 됩니다.',
+    '상관':'이 10년은 표현의 10년입니다. 하고 싶은 말과 만들고 싶은 것이 많아지니, 한 우물을 골라 깊이 파면 그것이 자리가 됩니다.',
+    '편재':'이 10년은 판이 넓어지는 10년입니다. 사람과 일이 바깥으로 퍼지니, 벌이는 만큼 매듭짓는 규칙을 함께 두세요.',
+    '정재':'이 10년은 살림이 서는 10년입니다. 한 자리에서 실력을 쌓아 눈에 보이는 것을 남기기 좋습니다.',
+    '편관':'이 10년은 무게를 지는 10년입니다. 책임이 커지고 몸이 먼저 지치니, 일의 수를 정하고 회복의 시간을 일정에 먼저 넣으세요.',
+    '정관':'이 10년은 자리가 굳는 10년입니다. 맡은 자리와 이름이 오래 남으니, 그 자리에 맞는 원칙을 세우세요.',
+    '편인':'이 10년은 안으로 들어가는 10년입니다. 배움과 사색이 깊어지니, 아는 것을 세상에 꺼내 놓는 일을 미루지 마세요.',
+    '정인':'이 10년은 채우는 10년입니다. 배움과 돌봄이 넉넉해지니, 받은 만큼을 다음 사람에게 건네는 자리가 됩니다.'
+  };
+
+  /* 내 일지와 월·년·대운 지지의 관계 */
+  var RELB = {
+    six:'{S} 내 일지와 육합을 이룹니다. 사람과 일이 부드럽게 맞물리니, 미뤄 둔 대화를 꺼내기 좋습니다.',
+    clash:'{S} 내 일지와 충을 이룹니다. 마음이 급해지고 말이 세지기 쉬우니, 결정은 하루 두고 보세요.',
+    half:'{S} 내 일지와 반합을 이룹니다. 흩어져 있던 힘이 한 방향으로 모이니, 미뤄 둔 일 하나를 밀어붙이기 좋습니다.',
+    bang:'{S} 내 일지와 방합을 이룹니다. 기운이 한쪽으로 크게 쏠리니, 잘 될 때일수록 쉬는 날을 먼저 정하세요.',
+    same:'{S} 내 일지와 같은 글자로 겹칩니다. 같은 자리가 두 번 눌려 피로가 쌓이니, 일의 양을 줄이는 것이 이때의 기술입니다.',
+    nourish:'{S} 내 일지를 생해 줍니다. 채워지고 도움을 받는 자리라, 청할 것이 있다면 이때 청하세요.',
+    give:'{N} 내 일지가 기운을 내보내는 자리입니다. 애쓴 만큼 나가니, 베푸는 일에 한도를 정해 두세요.',
+    press:'{S} 내 일지를 누릅니다. 압박이 크고 몸이 굳기 쉬우니, 감당할 일을 줄이고 몸을 먼저 풀어 두세요.',
+    control:'{N} 내가 그 기운을 다루는 자리입니다. 주도권이 내게 있으니, 미뤄 둔 판단을 이때 내려도 좋습니다.',
+    twin:'{S} 내 일지와 같은 오행입니다. 같은 결이 겹쳐 익숙하지만 정체되기 쉬우니, 한 가지를 일부러 바꿔 보세요.'
+  };
+
+  /* 성별을 고르지 않았을 때 — 태어난 해부터 세는 10년 단위 안내 */
+  var BAND = {
+    0:'이 10년은 자라고 배우는 시간입니다. 무엇을 오래 좋아하는지 알아차리는 데 쓰면 좋습니다.',
+    1:'이 10년은 문을 여는 시간입니다. 하나를 깊이 파기보다 여러 문을 열어 보고, 두세 개를 남기세요.',
+    2:'이 10년은 자리를 만드는 시간입니다. 실력으로 이름이 나기 시작하니, 한 우물을 골라 깊이 파세요.',
+    3:'이 10년은 무게를 지는 시간입니다. 맡은 일이 커지니, 넘길 것과 붙들 것을 먼저 나누세요.',
+    4:'이 10년은 매듭짓는 시간입니다. 벌여 둔 일을 하나씩 완성해 남기는 데 쓰면, 다음 10년이 가벼워집니다.',
+    5:'이 10년은 건네는 시간입니다. 쌓은 것을 사람과 다음 세대에게 옮기는 일이 가장 값집니다.',
+    6:'이 10년은 가려내는 시간입니다. 남길 것과 내려놓을 것을 정하면 마음이 한결 가벼워집니다.',
+    7:'이 10년은 깊어지는 시간입니다. 오래 곁에 둘 사람과 일을 몇 개로 좁히면 하루가 넉넉해집니다.'
+  };
+
+  function mod(a,b){ return ((a%b)+b)%b; }
+  function hasJong(s){
+    s = String(s || ''); if (!s) return false;
+    var c = s.charCodeAt(s.length-1);
+    if (c < 0xAC00 || c > 0xD7A3) return false;
+    return (c - 0xAC00) % 28 !== 0;
+  }
+  function josa(w,a,b){ return hasJong(w) ? a : b; }
+  function eul(w){ return hasJong(w) ? '을' : '를'; }
+  function isa(w){ return hasJong(w) ? '이' : '가'; }
+  function euro(w){
+    var t = String(w), c = t.charCodeAt(t.length-1);
+    if (c >= 48 && c <= 57) return '013678'.indexOf(t.charAt(t.length-1)) >= 0 ? '으로' : '로';
+    return hasJong(t) ? '으로' : '로';
+  }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function diy(y){ return SAJU.jdn(y+1,1,1) - SAJU.jdn(y,1,1); }
+  function sixtyIndex(stem, branch){
+    var i = stem;
+    while (i % 12 !== branch) i += 10;
+    return i % 60;
+  }
+  function relChip(r, branch, rel){
+    if (rel === 'six' || rel === 'clash' || rel === 'half' || rel === 'bang'){
+      return SAJU.BRANCH[r.day.branch] + SAJU.BRANCH[branch] + ' ' + FACET.REL_LABEL[rel];
+    }
+    if (rel === 'same') return SAJU.BRANCH[branch] + ' ' + FACET.REL_LABEL[rel];
+    return FACET.REL_LABEL[rel];
+  }
+  function relText(axis, rel){
+    var s = SUBJ[axis];
+    return (RELB[rel] || '').replace(/\{S\}/g, s.s).replace(/\{N\}/g, s.n);
+  }
+  function elText(axis, kind){
+    var ax = AX[axis];
+    if (kind === 'fill') return '기운이 원국에 없던 기운이라, 비어 있던 자리를 채우는 ' + ax + '입니다.';
+    if (kind === 'boost') return '기운이 원국에서 가장 약한 쪽이라, 모자란 자리를 보태는 ' + ax + '입니다.';
+    if (kind === 'over') return '기운이 이미 원국에서 가장 강한 쪽이라, 넘치는 기운이 더 실리는 ' + ax + '입니다.';
+    return '기운이 원국에 이미 있는 쪽이라, 균형을 크게 흔들지 않는 ' + ax + '입니다.';
+  }
+
+  /* 사주 결과 + 입력값 → 이번 달·올해·10년의 조언 */
+  function compute(r, opt){
+    if (!r || typeof SAJU === 'undefined') return null;
+    var now = new Date();
+    var today = SAJU.pillars({ calendar:'solar', year:now.getFullYear(), month:now.getMonth()+1, day:now.getDate() });
+    if (!today || today.error) return null;
+
+    var elc = r.elements, maxI = 0, minI = 0, i;
+    for (i=1;i<5;i++){
+      if (elc[i] > elc[maxI]) maxI = i;
+      if (elc[i] < elc[minI]) minI = i;
+    }
+    var over = EL_ORDER[maxI], under = EL_ORDER[minI];
+    var underWord = elc[minI] === 0 ? '비어 있는' : '모자란';
+    var dayStem = r.day.stem;
+
+    /* ---------- 이번 달 ---------- */
+    var mS = today.month.stem, mB = today.month.branch;
+    var mGod = SAJU.tenGod(dayStem, mS);
+    var mRel = FACET.branchRel(r.day.branch, mB);
+    var mKind = FACET.elementKind(r, SAJU.STEM_EL[mS]);
+    var mEl = SAJU.EL_NAME[SAJU.STEM_EL[mS]];
+    var mBr = SAJU.EL_NAME[SAJU.BRANCH_EL[mB]];
+    var mGuide = '이번 달에는 ' + underWord + ' ' + under + ' 기운을 채우는 쪽이 잘 맞습니다. ' + EL_LONG[under] +
+      '부터 해 보세요. 넘치는 ' + over + ' 기운은 ' + EL_TOK[over] + ' 쪽으로만 쓰고, 나머지는 덜어 두세요.';
+    var month = {
+      key:'month', n:2, cls:'tm-month', label:'이번 달의 조언 · 월운',
+      when:'절기 ' + today.term.prevName + '~' + today.term.nextName,
+      big: esc(today.month.ko) + '(' + esc(today.month.hz) + ')월 · <b>' + EL_KO[mEl] + '의 달</b>',
+      sub: esc(today.term.prevName + '(' + today.term.prevAt + ')을 지나 ' + today.term.nextName + '(' + today.term.nextAt + ') 전까지 — 절기로 세는 이번 달입니다. 달력의 ' + (now.getMonth()+1) + '월과는 시작과 끝이 다릅니다.'),
+      chips: [
+        { k:'천간', v: SAJU.STEM[mS] + ' ' + SAJU.STEM_KO[mS] + ' · ' + mEl },
+        { k:'지지', v: SAJU.BRANCH[mB] + ' ' + SAJU.BRANCH_KO[mB] + ' · ' + mBr },
+        { k:'천간 십성', v: mGod + '(' + GOD_HZ[mGod] + ')' },
+        { k:'내 일지와', v: relChip(r, mB, mRel) },
+        { k:'오행', v: mEl + ' · ' + FACET.EL_LABEL[mKind] }
+      ],
+      plain: [
+        GOD_MONTH[mGod],
+        relText('month', mRel),
+        mEl + ' ' + elText('month', mKind),
+        mGuide
+      ],
+      actLabel: '이번 달의 한 줄',
+      act: ACT_PRE.month + ACT_BASE[GRP[mGod]] + '.',
+      hz: today.month.hz, ko: today.month.ko, god: mGod, el: mEl,
+      relLabel: FACET.REL_LABEL[mRel]
+    };
+
+    /* ---------- 올해 ---------- */
+    var yNow = now.getFullYear();
+    var cand = mod(yNow - 4, 60);
+    var yy = (today.year.stem === cand % 10 && today.year.branch === cand % 12) ? yNow : yNow - 1;
+    var yS = today.year.stem, yB = today.year.branch;
+    var yGod = SAJU.tenGod(dayStem, yS);
+    var yRel = FACET.branchRel(r.day.branch, yB);
+    var yKind = FACET.elementKind(r, SAJU.STEM_EL[yS]);
+    var yEl = SAJU.EL_NAME[SAJU.STEM_EL[yS]];
+    var yBr = SAJU.EL_NAME[SAJU.BRANCH_EL[yB]];
+    var yTermFrom = yy + '년 ' + SAJU.mdLabel(yy, SAJU.TERMS[yy][1]);
+    var yTermTo = (yy+1) + '년 ' + SAJU.mdLabel(yy+1, SAJU.TERMS[yy+1][1]);
+    var yGuide = '올해는 ' + over + ' 기운을 길게 쓰는 해입니다. ' + EL_TOK[over] + eul(EL_TOK[over]) +
+      ' 세상에 내놓는 일 하나를 골라 한 해를 걸쳐 보세요. ' + underWord + ' ' + under + ' 기운은 ' + EL_LONG[under] + ' 같은 습관으로 채우면 됩니다.';
+    var year = {
+      key:'year', n:3, cls:'tm-year', label:'올해의 조언 · 세운',
+      when:'절기 ' + yy + '년 입춘~' + (yy+1) + '년 입춘',
+      big: esc(today.year.ko) + '(' + esc(today.year.hz) + ')년 · <b>' + EL_KO[yEl] + '의 해</b>',
+      sub: esc('입춘(' + yTermFrom + ')부터 다음 해 입춘(' + yTermTo + ') 전까지가 세운으로 세는 한 해입니다.') +
+        (yy !== yNow ? esc(' 오늘은 아직 입춘 전이라 ' + yy + '년의 세운이 이어지고 있습니다.') : ''),
+      chips: [
+        { k:'천간', v: SAJU.STEM[yS] + ' ' + SAJU.STEM_KO[yS] + ' · ' + yEl },
+        { k:'지지', v: SAJU.BRANCH[yB] + ' ' + SAJU.BRANCH_KO[yB] + ' · ' + yBr },
+        { k:'천간 십성', v: yGod + '(' + GOD_HZ[yGod] + ')' },
+        { k:'내 일지와', v: relChip(r, yB, yRel) },
+        { k:'오행', v: yEl + ' · ' + FACET.EL_LABEL[yKind] }
+      ],
+      plain: [
+        GOD_YEAR[yGod],
+        relText('year', yRel),
+        yEl + ' ' + elText('year', yKind),
+        yGuide
+      ],
+      actLabel: '올해의 한 줄',
+      act: ACT_PRE.year + ACT_BASE[GRP[yGod]] + '.',
+      hz: today.year.hz, ko: today.year.ko, god: yGod, el: yEl,
+      relLabel: FACET.REL_LABEL[yRel]
+    };
+
+    /* ---------- 10년 (대운) ---------- */
+    var birthY = r.solar.y, bm = r.solar.m, bd = r.solar.d;
+    var hb = (opt.hourBranch === 0 || opt.hourBranch) ? Number(opt.hourBranch) : null;
+    var hour = hb === null ? 0 : ((opt.hourStart === 0 || opt.hourStart) ? Number(opt.hourStart) : SAJU.HOURS[hb]);
+    var bMins = (SAJU.jdn(birthY, bm, bd) - SAJU.jdn(birthY, 1, 1)) * 1440 + hour * 60;
+    var T = SAJU.TERMS[birthY];
+    var mIdx = sixtyIndex(r.month.stem, r.month.branch);
+    var yang = (r.year.stem % 2 === 0);
+    var gender = opt.gender === 'm' || opt.gender === 'f' ? opt.gender : '';
+
+    function luckCalc(forward){
+      var termMins, termLabel, days, idx;
+      if (forward){
+        idx = -1;
+        for (i=0;i<12;i++){ if (T[i] > bMins){ idx = i; break; } }
+        if (idx >= 0){ termMins = T[idx]; termLabel = birthY + '년 ' + SAJU.mdLabel(birthY, T[idx]); }
+        else {
+          var Tn = SAJU.TERMS[birthY+1];
+          if (Tn){ termMins = diy(birthY) * 1440 + Tn[0]; termLabel = (birthY+1) + '년 ' + SAJU.mdLabel(birthY+1, Tn[0]); }
+          else { termMins = diy(birthY) * 1440; termLabel = (birthY+1) + '년 초'; }
+        }
+        days = (termMins - bMins) / 1440;
+      } else {
+        idx = -1;
+        for (i=11;i>=0;i--){ if (T[i] < bMins){ idx = i; break; } }
+        if (idx >= 0){ termMins = T[idx]; termLabel = birthY + '년 ' + SAJU.mdLabel(birthY, T[idx]); }
+        else {
+          var Tp = SAJU.TERMS[birthY-1];
+          if (Tp){ termMins = Tp[11] - diy(birthY-1) * 1440; termLabel = (birthY-1) + '년 ' + SAJU.mdLabel(birthY-1, Tp[11]); }
+          else { termMins = bMins - 1; termLabel = birthY + '년 초'; }
+        }
+        days = (bMins - termMins) / 1440;
+      }
+      var n = Math.round(days / 3);
+      if (!(n >= 1)) n = 1;
+      if (n > 10) n = 10;
+      var list = [];
+      for (var k=0;k<8;k++){
+        var i60 = mod(mIdx + (forward ? (k+1) : -(k+1)), 60);
+        list.push({ stem: i60 % 10, branch: i60 % 12, hz: SAJU.STEM[i60 % 10] + SAJU.BRANCH[i60 % 12] });
+      }
+      return { forward: forward, days: days, n: n, termLabel: termLabel, list: list };
+    }
+
+    var man = now.getFullYear() - birthY;
+    if (now.getMonth()+1 < bm || (now.getMonth()+1 === bm && now.getDate() < bd)) man -= 1;
+    if (man < 0) man = 0;
+    var se = now.getFullYear() - birthY + 1;
+
+    function cells(luck, ageNow){
+      var k = Math.floor((ageNow - luck.n) / 10);
+      if (k < 0) k = 0;
+      if (k > luck.list.length - 1) k = luck.list.length - 1;
+      var out = '';
+      for (var j = k-1; j <= k+1; j++){
+        if (j < 0 || j >= luck.list.length) continue;
+        var p = luck.list[j], st = luck.n + j*10, en = st + 9;
+        out += '<div class="luckcell' + (j === k ? ' on' : '') + '">' +
+          '<span class="lk">' + (j === k ? '지금' : (j < k ? '지난' : '다음')) + '</span>' +
+          '<span class="lh">' + SAJU.STEM[p.stem] + SAJU.BRANCH[p.branch] + '</span>' +
+          '<span class="la">만 ' + (st-1) + '~' + (en-1) + '세</span></div>';
+      }
+      return { html:'<div class="luckseq">' + out + '</div>', k:k, luck:luck };
+    }
+
+    var decade;
+    if (gender){
+      var forward = (yang && gender === 'm') || (!yang && gender === 'f');
+      var luck = luckCalc(forward);
+      var box = cells(luck, se);
+      var cur = luck.list[box.k];
+      var dGod = SAJU.tenGod(dayStem, cur.stem);
+      var dRel = FACET.branchRel(r.day.branch, cur.branch);
+      var dKind = FACET.elementKind(r, SAJU.STEM_EL[cur.stem]);
+      var dEl = SAJU.EL_NAME[SAJU.STEM_EL[cur.stem]];
+      var dBr = SAJU.EL_NAME[SAJU.BRANCH_EL[cur.branch]];
+      var st = luck.n + box.k * 10, en = st + 9;
+      var dirTxt = '태어난 해의 천간이 ' + (yang ? '양(陽)' : '음(陰)') + '이고 ' + (gender === 'm' ? '남성' : '여성') +
+        '이라 대운은 ' + (forward ? '순행' : '역행') + '으로 흐릅니다. 대운수 ' + luck.n + ' — 세는나이 ' + luck.n + '세부터 10년마다 대운이 바뀝니다.';
+      var countTxt = '태어난 때에서 ' + (forward ? '다음' : '앞') + ' 절입(' + luck.termLabel + ')까지 ' +
+        luck.days.toFixed(1) + '일을 3일=1년으로 세어 대운수를 ' + luck.n + euro(luck.n) + ' 잡았습니다.' +
+        (hb === null ? ' 태어난 시각을 몰라 그날 0시를 기준으로 셈했으니, 시진에 따라 한 해 달라질 수 있습니다.' : '');
+      var dGuide = '이 10년은 ' + dEl + ' 기운의 시간입니다. ' + EL_TOK[dEl] + eul(EL_TOK[dEl]) +
+        ' 오래 붙들 일 하나를 골라 10년을 걸쳐 보세요. ' + underWord + ' ' + under + ' 기운은 ' + EL_LONG[under] + ' 같은 습관으로 천천히 채우세요.';
+      decade = {
+        key:'decade', n:4, cls:'tm-decade', label:'10년 조언 · 대운',
+        when:'만 ' + man + '세 · 세는나이 ' + se + '세',
+        big: esc(SAJU.STEM_KO[cur.stem] + SAJU.BRANCH_KO[cur.branch]) + '(' + esc(cur.hz) + ')대운 · <b>' + EL_KO[dEl] + '의 10년</b>',
+        sub: (se < luck.n ? esc('아직 첫 대운이 시작되기 전이라, 첫 대운을 미리 보여 드립니다. ') : '') + esc(dirTxt) + '<br>' + esc(countTxt),
+        chips: [
+          { k:'지금 대운', v: cur.hz + ' · 만 ' + (st-1) + '~' + (en-1) + '세' },
+          { k:'천간 십성', v: dGod + '(' + GOD_HZ[dGod] + ')' },
+          { k:'내 일지와', v: relChip(r, cur.branch, dRel) },
+          { k:'오행', v: dEl + '·' + dBr + ' · ' + FACET.EL_LABEL[dKind] },
+          { k:'대운수', v: luck.n + ' · ' + (forward ? '순행' : '역행') }
+        ],
+        seq: box.html,
+        plain: [
+          GOD_DECADE[dGod],
+          relText('decade', dRel),
+          dEl + ' ' + elText('decade', dKind),
+          dGuide
+        ],
+        actLabel: '이 10년의 한 줄',
+        act: ACT_PRE.decade + ACT_BASE[GRP[dGod]] + '.',
+        hz: cur.hz, ko: SAJU.STEM_KO[cur.stem] + SAJU.BRANCH_KO[cur.branch],
+        god: dGod, el: dEl, relLabel: FACET.REL_LABEL[dRel],
+        short: SAJU.STEM[cur.stem] + SAJU.BRANCH[cur.branch] + '대운 (만 ' + (st-1) + '~' + (en-1) + '세)'
+      };
+    } else {
+      var lf = luckCalc(true), lb = luckCalc(false);
+      var cf = cells(lf, se), cb = cells(lb, se);
+      var curF = lf.list[cf.k], curB = lb.list[cb.k];
+      var band = Math.floor(man / 10), bandTxt = BAND[band] || BAND[7];
+      var dual = '<div class="dualuck">' +
+        '<div class="luckcell"><span class="lk">순행 · ' + lf.n + '세 시작</span><span class="lh">' + SAJU.STEM[curF.stem] + SAJU.BRANCH[curF.branch] + '</span><span class="la">지금 대운</span></div>' +
+        '<div class="luckcell"><span class="lk">역행 · ' + lb.n + '세 시작</span><span class="lh">' + SAJU.STEM[curB.stem] + SAJU.BRANCH[curB.branch] + '</span><span class="la">지금 대운</span></div>' +
+        '</div>';
+      var dGuide2 = '이 10년은 ' + over + ' 기운이 쌓이는 시간입니다. ' + EL_TOK[over] + eul(EL_TOK[over]) +
+        ' 오래 붙들 일 하나를 골라 10년을 걸쳐 보세요. ' + underWord + ' ' + under + ' 기운은 ' + EL_LONG[under] + ' 같은 습관으로 천천히 채우세요.';
+      decade = {
+        key:'decade', n:4, cls:'tm-decade', label:'10년 조언 · 대운',
+        when:'만 ' + man + '세 · 세는나이 ' + se + '세',
+        big:'<b>대운은 성별로 갈립니다</b> · 지금 10년의 방향을 골라 주세요',
+        sub: esc('대운은 태어난 해의 음양과 성별로 순행·역행이 갈립니다. 성별을 고르지 않으셔서 두 방향의 지금 대운을 함께 계산했습니다.') +
+          '<br>' + esc('같은 원국이라도 어느 방향으로 흐르느냐에 따라 이 10년의 간지가 달라집니다.'),
+        chips: [
+          { k:'대운수', v: '순행 ' + lf.n + ' · 역행 ' + lb.n },
+          { k:'오행의 균형', v: over + ' 강함 · ' + under + ' ' + (elc[minI] === 0 ? '없음' : '약함') },
+          { k:'나이', v: '만 ' + man + '세 · 세는 ' + se + '세' }
+        ],
+        seq: dual,
+        plain: [
+          '지금은 태어나신 해부터 세어 만 ' + (band*10) + '~' + (band*10+9) + '세의 10년입니다. ' + bandTxt,
+          '원국의 균형으로만 보면 이 10년에 ' + over + ' 기운을 길게 쓰고 ' + under + ' 기운을 채우는 것이 중심입니다.',
+          dGuide2
+        ],
+        actLabel: '이 10년의 한 줄',
+        act: '이 10년 안에 남기고 싶은 일 하나를 정해, 매달 조금씩 쌓아 보세요.',
+        note: '성별을 고르시면 순행·역행과 대운 간지, 그 10년의 십성까지 정확히 짚어 드립니다. 사주 원국과 오늘·이번 달·올해의 조언은 성별과 무관합니다.',
+        short: '순행 ' + SAJU.STEM[curF.stem] + SAJU.BRANCH[curF.branch] + ' / 역행 ' + SAJU.STEM[curB.stem] + SAJU.BRANCH[curB.branch],
+        hz: '', ko: '', god: '', el: ''
+      };
+    }
+
+    return { month:month, year:year, decade:decade };
+  }
+
+  function html(spec){
+    if (!spec) return '';
+    var paras = (spec.plain || []).map(function(t, i){
+      return '<p>' + (i === 0 && window.EMPH ? window.EMPH(t) : esc(t)) + '</p>';
+    }).join('');
+    return '<div class="tdh"><span class="ic">' + spec.n + '</span> ' + esc(spec.label) +
+        (spec.when ? '<span class="tdwhen">' + esc(spec.when) + '</span>' : '') + '</div>' +
+      '<p class="tdbig">' + spec.big + '</p>' +
+      (spec.sub ? '<p class="tdsub">' + spec.sub + '</p>' : '') +
+      (spec.chips && spec.chips.length ? '<div class="tdchips">' + spec.chips.map(function(c){
+        return '<span class="tdchip">' + esc(c.k) + ' <b>' + esc(c.v) + '</b></span>';
+      }).join('') + '</div>' : '') +
+      (spec.seq || '') + paras +
+      (spec.act ? '<p class="tdact"><b>' + esc(spec.actLabel || '한 줄') + '</b>' + esc(spec.act) + '</p>' : '') +
+      (spec.note ? '<p class="tdgap">' + esc(spec.note) + '</p>' : '');
+  }
+
+  function textLines(a){
+    if (!a) return [];
+    var L = [];
+    L.push('[이번 달의 조언] ' + a.month.ko + '(' + a.month.hz + ')월 · 천간 ' + a.month.god +
+      ' · 내 일지와 ' + a.month.relLabel + ' · ' + a.month.el);
+    L.push(a.month.plain.join(' '));
+    L.push('[올해의 조언] ' + a.year.ko + '(' + a.year.hz + ')년 · 천간 ' + a.year.god +
+      ' · 내 일지와 ' + a.year.relLabel + ' · ' + a.year.el);
+    L.push(a.year.plain.join(' '));
+    L.push('[10년 조언] ' + a.decade.short + (a.decade.god ? ' · 천간 ' + a.decade.god + ' · 내 일지와 ' + a.decade.relLabel : ''));
+    L.push(a.decade.plain.join(' '));
+    return L;
+  }
+
+  return { compute: compute, html: html, textLines: textLines,
+           GOD_HZ: GOD_HZ };
+})();
+//</TIMEAXIS>
 
 </script>
 
@@ -4966,6 +5447,7 @@ var FACET = (function(){
   var GROUP_ORDER = ['비겁','식상','재성','관성','인성'];
 
   var cal = 'solar';
+  var gender = '';
   var last = null;
 
   function fillSelect(el, from, to, sel, suffix){
@@ -5024,6 +5506,18 @@ var FACET = (function(){
       if (ta){ ta.value = ''; sync(); ta.focus(); }
       if (window.TABS && TABS.broadcast) TABS.broadcast('sajuWorry', '');
     });
+    var gseg = $('genderSeg');
+    if (gseg){
+      Array.prototype.forEach.call(gseg.querySelectorAll('button'), function(b){
+        b.addEventListener('click', function(){
+          var on = b.getAttribute('aria-pressed') === 'true';
+          Array.prototype.forEach.call(gseg.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', 'false'); });
+          if (!on) b.setAttribute('aria-pressed', 'true');
+          gender = on ? '' : b.getAttribute('data-g');
+          if (last && $('sajuOut') && !$('sajuOut').hidden) runSaju();
+        });
+      });
+    }
     if ($('sajuGo')) $('sajuGo').addEventListener('click', runSaju);
     if (ta) ta.addEventListener('keydown', function(e){
       if ((e.metaKey || e.ctrlKey) && e.key === 'Enter'){ e.preventDefault(); runSaju(); }
@@ -5039,7 +5533,7 @@ var FACET = (function(){
     var hs = null;
     if (hb === 12){ hs = 0; hb = 0; }
     return { calendar: cal, year:y, month:m, day:d, leap: !!(cal==='lunar' && $('leapChk') && $('leapChk').checked),
-             hourBranch: hb, hourStart: hs, joja: !!($('jojaChk') && $('jojaChk').checked) };
+             hourBranch: hb, hourStart: hs, joja: !!($('jojaChk') && $('jojaChk').checked), gender: gender };
   }
 
   function elName(i){ return EL_ORDER[i]; }
@@ -5183,6 +5677,20 @@ var FACET = (function(){
     $('tgChips').innerHTML = chips +
       '<span class="tgchip" style="background:#F2F6F1;border-color:#DCE6DD;color:#5F7767">가장 많은 무리 · ' + topGroup + '</span>';
 
+    /* 시간축 — 이번 달(월운) · 올해(세운) · 10년(대운) */
+    if (window.TIMEAXIS && $('timeLine')){
+      try {
+        var axis = TIMEAXIS.compute(r, opt);
+        if (axis){
+          $('monthBox').innerHTML = TIMEAXIS.html(axis.month);
+          $('yearBox').innerHTML = TIMEAXIS.html(axis.year);
+          $('decadeBox').innerHTML = TIMEAXIS.html(axis.decade);
+          $('timeLine').hidden = false;
+          last.axis = axis;
+        } else { $('timeLine').hidden = true; }
+      } catch(err){ $('timeLine').hidden = true; }
+    }
+
     /* 조언 카드 — 성격 요약을 넉넉히, 그 위에 고민 맞춤 조언 */
     var dayHz = r.day.hz;
     var dayStem = SAJU.STEM[r.day.stem];
@@ -5255,8 +5763,12 @@ var FACET = (function(){
         var L = ['[사주 풀이] ' + title,
                  '생년월일: ' + r.solar.y + '.' + r.solar.m + '.' + r.solar.d + ' · ' + hourTxt];
         if (worry && worry.trim()) L.push('내 고민: ' + summary);
-        L.push('', '일간 ' + dayLabel + ' · ' + topGroup + ' 기운이 가장 많음',
-               '오늘의 질문: ' + rq, '작은 실천: ' + pr);
+        L.push('', '일간 ' + dayLabel + ' · ' + topGroup + ' 기운이 가장 많음');
+        if (last && last.axis){
+          L.push('[흐름] 이번 달 ' + last.axis.month.hz + '월(' + last.axis.month.god + ') · 올해 ' +
+                 last.axis.year.hz + '년(' + last.axis.year.god + ') · ' + last.axis.decade.short);
+        }
+        L.push('오늘의 질문: ' + rq, '작은 실천: ' + pr);
         return L.join('\n');
       })(),
       url: 'https://three-windows.surge.sh'
@@ -5308,6 +5820,11 @@ var FACET = (function(){
     if (last && last.today && window.FACET && FACET.textLines){
       var tl = FACET.textLines(last.today);
       for (var q=0;q<tl.length;q++) lines.push(tl[q]);
+      lines.push('');
+    }
+    if (last && last.axis && window.TIMEAXIS && TIMEAXIS.textLines){
+      var tx = TIMEAXIS.textLines(last.axis);
+      for (var z=0;z<tx.length;z++) lines.push(tx[z]);
       lines.push('');
     }
     var lead = $('sajuCard').querySelectorAll('.clead p');
