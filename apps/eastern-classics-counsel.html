@@ -1458,7 +1458,7 @@ var DEEP = (function(){
     if (!ctx) return '';
     var who = ctx.who ? ' 적어 주신 문장은 ' + ctx.who + '와의 일로 읽힙니다.' : ' 특정한 사람은 지목되지 않아, 나와의 일로 읽었습니다.';
     var emo = ctx.emotion ? ' 마음에는 <b>' + ctx.emotion + '</b>' + part(ctx.emotion, '이', '가') + ' 깔려 있습니다. ' + (EMO_NOTE[ctx.emotion] || '') : '';
-    var secTxt = sec ? ' <b>' + sec.short + '</b>의 결도 함께 읽혀, 두 갈래의 목소리를 겹쳤습니다.' : '';
+    var secTxt = sec ? ' <b>' + sec.short + '</b> 영역의 목소리도 함께 읽혀, 두 갈래를 겹쳤습니다.' : '';
     var dTxt = ctx.D === '여러 달' ? '여러 달째' : ctx.D;
     return dTxt + ' <b>' + ctx.s1Label + '</b>' + part(ctx.s1Label, '을', '를') + ' 안고 계신 것으로 읽었습니다.' + who + emo +
       ' 같은 고민이라도 어떤 자리에서 생겼는지에 따라 답이 달라지기에, 예시 답변 대신 직접 쓰신 <b>“' + escapeS(ctx.Q) + '”</b>를 기준으로 여섯 전통의 말을 다시 골랐습니다.' + secTxt;
@@ -2930,7 +2930,7 @@ var DEEP = (function(){
         '<div class="drk quote"><b>직접 쓰신 문장</b><span>“' + escapeHtml(d.Q) + '”</span></div>' +
       '</div>' +
       '<p class="drnote">이 답은 예시 문장에 붙는 보편 답이 아니라, 위 문장의 사람·감정·구조를 기준으로 다시 고른 답입니다' +
-        (state.sec ? ' (' + escapeHtml(state.sec.short) + '의 결도 겹쳐 읽었습니다)' : '') +
+        (state.sec ? ' (' + escapeHtml(state.sec.short) + ' 영역도 함께 읽었습니다)' : '') +
         '. 아래 여섯 갈래마다 ‘적어 주신 고민에 대입하면’ 한 단락이 함께 붙습니다.</p>';
     box.hidden = false;
   }
