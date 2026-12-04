@@ -237,7 +237,45 @@ main{padding-bottom:60px}
 .save-bar .state b{color:var(--terra); font-weight:600}
 .save-bar .btn{min-height:38px; padding:8px 14px; font-size:12.5px}
 
-/* 탭3 */
+/* 탭3 — 파일 보관함 */
+.pick{display:flex; align-items:center; gap:12px; width:100%; border:1px dashed #D8D0C0; background:#FCFAF6;
+  border-radius:13px; padding:14px 15px; cursor:pointer; text-align:left; margin:2px 0 11px;
+  transition:border-color .15s ease, background .15s ease}
+.pick:hover,.pick:focus-visible{border-color:var(--sage-2); background:var(--sage-soft); outline:none}
+.pick-ic{flex:none; width:36px; height:36px; border-radius:10px; background:#fff; border:1px solid var(--line);
+  color:var(--sage); font-size:19px; line-height:1; display:flex; align-items:center; justify-content:center}
+.pick-tx{min-width:0; flex:1 1 auto}
+.pick-tx b{display:block; font-size:13.5px; font-weight:500; color:var(--ink); word-break:break-all; line-height:1.45}
+.pick-tx span{display:block; font-size:11px; color:var(--muted); margin-top:2px; word-break:keep-all}
+.note-field{margin-top:2px}
+.up-row{display:flex; gap:9px; align-items:center; flex-wrap:wrap; margin-top:11px}
+.up-row .btn{min-height:38px; padding:8px 16px; font-size:12.5px}
+.prog{font-size:11.5px; color:var(--sage); font-variant-numeric:tabular-nums}
+.up-bar{height:6px; border-radius:999px; background:#EFEAE0; overflow:hidden; margin-top:10px}
+.up-bar[hidden]{display:none}
+.up-bar-fill{height:100%; width:0; border-radius:999px; background:var(--sage-2); transition:width .2s ease}
+.flist{display:grid; gap:8px; margin-top:10px}
+.frow{display:flex; gap:11px; align-items:flex-start; border:1px solid var(--line-soft); border-radius:12px;
+  padding:11px 12px; background:#fff}
+.frow:hover{border-color:#E2D9C9}
+.fic{flex:none; width:34px; height:34px; border-radius:9px; background:var(--sage-soft); border:1px solid #DCE5DC;
+  color:#4E6A58; font-size:15px; line-height:1; display:flex; align-items:center; justify-content:center}
+.fmain{flex:1 1 auto; min-width:0}
+.fmain b{display:block; font-size:13px; font-weight:500; color:var(--ink); line-height:1.5;
+  word-break:keep-all; overflow-wrap:anywhere}
+.fmain .fm{display:block; font-size:10.5px; color:var(--muted); margin-top:2px}
+.fmain p{margin:5px 0 0; font-size:11.5px; color:var(--ink-2); line-height:1.6;
+  word-break:keep-all; overflow-wrap:anywhere}
+.fctl{flex:none; display:flex; gap:6px; align-items:center}
+.fctl .btn{min-height:32px; padding:5px 11px; font-size:11.5px}
+@media (max-width:560px){
+  .frow{flex-wrap:wrap; row-gap:8px}
+  .fmain{flex:1 1 calc(100% - 46px)}
+  .fctl{margin-left:auto}
+  .fctl .btn{min-height:34px}
+}
+
+/* 탭4 */
 .kv{display:grid; gap:0; margin:6px 0 2px}
 .kv div{display:flex; gap:12px; align-items:baseline; padding:9px 0; border-top:1px solid var(--line-soft); font-size:12.5px}
 .kv div:first-child{border-top:0}
@@ -339,7 +377,8 @@ main{padding-bottom:60px}
       <nav class="tabs" role="tablist" aria-label="작업실 탭">
         <button type="button" class="tab" role="tab" id="tabBtn1" aria-selected="true" aria-controls="tab1" data-tab="1"><span class="ic" aria-hidden="true">📝</span>작업·기록</button>
         <button type="button" class="tab" role="tab" id="tabBtn2" aria-selected="false" aria-controls="tab2" data-tab="2"><span class="ic" aria-hidden="true">📚</span>순서·노출</button>
-        <button type="button" class="tab" role="tab" id="tabBtn3" aria-selected="false" aria-controls="tab3" data-tab="3"><span class="ic" aria-hidden="true">⚙️</span>설정</button>
+        <button type="button" class="tab" role="tab" id="tabBtn3" aria-selected="false" aria-controls="tab3" data-tab="3"><span class="ic" aria-hidden="true">📎</span>파일</button>
+        <button type="button" class="tab" role="tab" id="tabBtn4" aria-selected="false" aria-controls="tab4" data-tab="4"><span class="ic" aria-hidden="true">⚙️</span>설정</button>
       </nav>
 
       <!-- ---------- 탭1 ---------- -->
@@ -407,6 +446,60 @@ main{padding-bottom:60px}
 
       <!-- ---------- 탭3 ---------- -->
       <div id="tab3" class="panel" role="tabpanel" aria-labelledby="tabBtn3" hidden>
+        <div class="card" id="fDeploy" hidden>
+          <div class="card-head"><h2>새 Code.gs 배포가 필요합니다</h2></div>
+          <p class="hint" id="fDeployWhy">파일 보관함은 이번에 새로 붙인 기능입니다. 구글 시트의 Apps Script에 새 <b>Code.gs</b>를 한 번 배포하면 켜집니다.</p>
+          <div class="deploy">
+            <b>배포 순서</b>
+            <ol>
+              <li>아래 <b>Code.gs 열기 ↗</b>를 눌러 전체를 복사합니다.</li>
+              <li>시트의 「확장 프로그램 → Apps Script」에서 Code.gs를 새로 통째로 붙여 넣고 저장합니다.</li>
+              <li>오른쪽 위 <b>배포 → 배포 관리</b> → 연필(수정) → 버전 <b>새 버전</b> → <b>배포</b>. 드라이브 권한을 묻으면 <b>허용</b>을 한 번 눌러 주세요.</li>
+              <li>이 화면을 새로 고칩니다. 예전 화면이 남아 있으면 <b>시크릿 창</b>(비공개 탭)에서 열면 확실합니다.</li>
+            </ol>
+            <p style="margin-top:8px">
+              <a id="fCodeLink" href="https://github.com/sonangu/sonangu.github.io/blob/wip/appsscript/Code.gs" target="_blank" rel="noopener">Code.gs 열기 ↗</a>
+              &nbsp;·&nbsp;
+              <a href="https://script.google.com/d/1teDnW-2sfhYvs7Ooaib-CUdrb1l_58xQ-Z4bQVP9ZpILOC47RgpPKhs0/edit" target="_blank" rel="noopener">Apps Script 편집기 ↗</a>
+              &nbsp;·&nbsp;
+              <a href="https://docs.google.com/spreadsheets/d/12beSAYPwUunsRVp7uX4oiqqthxd7BcHajMSMVje5pDM/edit" target="_blank" rel="noopener">구글 시트 ↗</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="card" id="fUpCard">
+          <div class="card-head"><h2>파일 올리기</h2></div>
+          <p class="hint">작업 파일을 구글 드라이브의 <b>이용승_작업실_파일</b> 폴더에 보관합니다. <b>15MB 이하 파일 권장</b> (PDF, HWP, DOCX, 이미지 등).</p>
+          <input type="file" id="fFile" hidden
+            accept=".pdf,.hwp,.hwpx,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.md,.csv,.zip,.jpg,.jpeg,.png,.gif,.webp,.svg,.mp3,.mp4">
+          <button type="button" class="pick" id="fPick">
+            <span class="pick-ic" aria-hidden="true">＋</span>
+            <span class="pick-tx"><b id="fPickName">파일 고르기</b><span id="fPickMeta">PDF · HWP · DOCX · 이미지 · 15MB 이하</span></span>
+          </button>
+          <label class="field note-field"><span>메모 (선택)</span>
+            <input type="text" id="fNote" maxlength="200" placeholder="예: 12월 학회 발표자료 초안">
+          </label>
+          <div class="up-row">
+            <button type="button" class="btn primary" id="fUpload" disabled>올리기</button>
+            <span class="prog" id="fProg"></span>
+          </div>
+          <div class="up-bar" id="fBarWrap" hidden><div class="up-bar-fill" id="fBar"></div></div>
+          <p class="msg" id="fMsg" role="alert" aria-live="polite"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>보관한 파일</h2>
+            <button type="button" class="btn" id="fReload">새로 고침</button>
+          </div>
+          <p class="count-line"><span id="fCount">–</span></p>
+          <div class="flist" id="fList"></div>
+          <div class="empty" id="fEmpty" hidden></div>
+        </div>
+      </div>
+
+      <!-- ---------- 탭4 ---------- -->
+      <div id="tab4" class="panel" role="tabpanel" aria-labelledby="tabBtn4" hidden>
         <div class="card">
           <div class="card-head">
             <h2>연동 상태</h2>
@@ -419,6 +512,7 @@ main{padding-bottom:60px}
             <div><dt>Apps Script</dt><dd><a id="scriptLinkTab" href="https://script.google.com/d/1teDnW-2sfhYvs7Ooaib-CUdrb1l_58xQ-Z4bQVP9ZpILOC47RgpPKhs0/edit" target="_blank" rel="noopener">이용승 홈페이지 방문·다운로드 카운터 ↗</a></dd></div>
             <div><dt>기록</dt><dd id="stNotes">–</dd></div>
             <div><dt>순서 저장</dt><dd id="stOrder">–</dd></div>
+            <div><dt>보관 파일</dt><dd id="stFiles">–</dd></div>
             <div><dt>비밀번호 변경</dt><dd id="stPw">–</dd></div>
             <div><dt>마지막 확인</dt><dd id="stChecked">–</dd></div>
           </dl>
@@ -495,12 +589,14 @@ main{padding-bottom:60px}
   var CATS = ['아이디어', '작업기록', '강의·수업', '논문·연구', '홈페이지'];
   var STATUSES = ['아이디어', '진행 중', '완료', '보류'];
   var KIND = { article: '논문', brief: '이슈브리프', book: '저서', dissertation: '박사학위논문' };
+  var MAX_UPLOAD = 15 * 1024 * 1024;   // 15MB — Code.gs의 MAX_FILE_BYTES와 같다
 
   /* ================= 상태 ================= */
   var S = {
     token: '', tab: 1, notes: [], order: { publications: null, curations: null, drafts: [] },
     pubs: [], curs: [], hidePubs: {}, hideCurs: {}, drafts: [],
-    dirty: false, editingId: '', busy: false, loaded: { notes: false, order: false }, stats: null
+    dirty: false, editingId: '', busy: false, loaded: { notes: false, order: false, files: false },
+    files: [], filesCap: null, uploading: false, picked: null, stats: null
   };
 
   /* ================= 도우미 ================= */
@@ -593,11 +689,7 @@ main{padding-bottom:60px}
         throw new ApiError('bad_response', '응답을 읽지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
       }
       if (d.ok === false) {
-        if (d.error === 'unknown_action') throw new ApiError('unknown_action', 'Apps Script 새 버전 배포가 필요합니다.');
-        if (d.error === 'unauthorized' || d.error === 'session_expired') throw new ApiError(d.error, d.message || '로그인이 필요합니다.');
-        var e2 = new ApiError(d.error || 'error', d.message || '처리하지 못했습니다.');
-        e2.data = d;
-        throw e2;
+        return readApiJson(d);
       }
       return d;
     }).catch(function (err) {
@@ -605,6 +697,44 @@ main{padding-bottom:60px}
       if (err && err.name === 'AbortError') throw new ApiError('timeout', '응답이 없습니다. 연결을 확인하고 다시 시도해 주세요.');
       if (err instanceof ApiError) throw err;
       throw new ApiError('network', '서버에 연결하지 못했습니다. 연결을 확인해 주세요.');
+    });
+  }
+
+  /** 응답 JSON을 검사한다 — fetch·XHR 양쪽에서 같이 쓴다. */
+  function readApiJson(d) {
+    if (!d || typeof d !== 'object') {
+      throw new ApiError('bad_response', '응답을 읽지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
+    }
+    if (d.ok === false) {
+      if (d.error === 'unknown_action') throw new ApiError('unknown_action', 'Apps Script 새 버전 배포가 필요합니다.');
+      if (d.error === 'unauthorized' || d.error === 'session_expired') throw new ApiError(d.error, d.message || '로그인이 필요합니다.');
+      var e2 = new ApiError(d.error || 'error', d.message || '처리하지 못했습니다.');
+      e2.data = d;
+      throw e2;
+    }
+    return d;
+  }
+
+  /** 파일처럼 큰 본문을 올릴 때 — 올리는 진행률을 받으려고 XHR을 쓴다. */
+  function postRaw(body, onProgress) {
+    return new Promise(function (resolve, reject) {
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', API, true);
+      xhr.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
+      xhr.timeout = 180000;
+      if (xhr.upload && onProgress) {
+        xhr.upload.onprogress = function (e) { if (e.lengthComputable) onProgress(e.loaded / e.total); };
+      }
+      xhr.onload = function () {
+        var d = null;
+        if (xhr.responseText) { try { d = JSON.parse(xhr.responseText); } catch (e) { d = null; } }
+        try { resolve(readApiJson(d)); } catch (err) { reject(err); }
+      };
+      xhr.onerror = function () { reject(new ApiError('network', '서버에 연결하지 못했습니다. 연결을 확인해 주세요.')); };
+      xhr.ontimeout = function () { reject(new ApiError('timeout', '응답이 없습니다. 잠시 뒤 다시 시도해 주세요.')); };
+      try { xhr.send(JSON.stringify(body)); } catch (err) {
+        reject(new ApiError('network', '올리지 못했습니다. 연결을 확인해 주세요.'));
+      }
     });
   }
 
@@ -693,6 +823,9 @@ main{padding-bottom:60px}
     setConn('', '로그인하지 않음');
     S.loaded.notes = false;
     S.loaded.order = false;
+    S.loaded.files = false;
+    S.filesCap = null;
+    S.files = [];
     if (reason) loginMsg(reason);
     var p = $('pw');
     p.value = '';
@@ -712,14 +845,15 @@ main{padding-bottom:60px}
   /* ================= 탭 ================= */
   function switchTab(n) {
     S.tab = n;
-    [1, 2, 3].forEach(function (i) {
+    [1, 2, 3, 4].forEach(function (i) {
       var btn = $('tabBtn' + i), panel = $('tab' + i);
       var on = i === n;
       btn.setAttribute('aria-selected', on ? 'true' : 'false');
       panel.hidden = !on;
     });
     if (n === 2 && !S.loaded.order) loadOrder();
-    if (n === 3) loadStatus();
+    if (n === 3) initFiles();
+    if (n === 4) loadStatus();
   }
 
   /* ================= 탭1 — 기록 ================= */
@@ -1214,7 +1348,295 @@ main{padding-bottom:60px}
     toast('JSON 파일을 내려받았습니다. (' + name + ')');
   }
 
-  /* ================= 탭3 — 설정 ================= */
+  /* ================= 탭3 — 파일 보관함 ================= */
+
+  function fmtSize(n) {
+    n = Number(n) || 0;
+    if (n < 1024) return n + 'B';
+    if (n < 1048576) return (n < 10240 ? (n / 1024).toFixed(1) : Math.round(n / 1024)) + 'KB';
+    return (n / 1048576).toFixed(1) + 'MB';
+  }
+
+  function fileIcon(name, mime) {
+    var ext = String(name || '').toLowerCase().replace(/^.*\./, '');
+    if (ext === 'pdf') return '📕';
+    if (ext === 'hwp' || ext === 'hwpx') return '📄';
+    if (ext === 'doc' || ext === 'docx') return '📝';
+    if (ext === 'ppt' || ext === 'pptx') return '📊';
+    if (ext === 'xls' || ext === 'xlsx' || ext === 'csv') return '📈';
+    if (ext === 'zip') return '🗜';
+    if (/^(jpg|jpeg|png|gif|webp|svg|heic)$/.test(ext) || String(mime || '').indexOf('image/') === 0) return '🖼';
+    if (/^(mp3|m4a|wav|mp4|mov)$/.test(ext)) return '🎬';
+    return '📄';
+  }
+
+  function fileMsg(t, ok) {
+    var m = $('fMsg');
+    m.textContent = t || '';
+    m.className = 'msg' + (ok ? ' ok' : '');
+  }
+
+  function setBar(pct) {
+    var p = Math.max(0, Math.min(100, Math.round(pct || 0)));
+    $('fBar').style.width = p + '%';
+    $('fProg').textContent = p ? p + '%' : '';
+  }
+
+  /** 이 웹앱이 파일 보관함을 아는 버전인지 — GET으로 물어본다. */
+  function filesVersion() {
+    return fetch(API + '?action=admin_status', { cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        var d = null;
+        try { d = JSON.parse(txt); } catch (e) { d = null; }
+        if (d && d.files === true) return 'ok';
+        if (d && d.admin === true) return 'old';      // 관리자는 아는데 파일 기능이 없다 = 예전 Code.gs
+        if (d && d.error === 'unknown_action') return 'old';
+        return 'unknown';
+      })
+      .catch(function () { return 'offline'; });
+  }
+
+  function showFileDeploy(state) {
+    var box = $('fDeploy');
+    box.hidden = false;
+    var why = $('fDeployWhy');
+    if (state === 'offline') {
+      why.innerHTML = '서버에 연결하지 못했습니다. 연결을 확인하고 <b>새로 고침</b>을 눌러 주세요.';
+    } else if (state === 'unknown') {
+      why.innerHTML = '웹앱이 예상과 다른 응답을 보냈습니다. 새 <b>Code.gs</b>를 배포했는지 확인해 주세요.';
+    } else {
+      why.innerHTML = '파일 보관함은 이번에 새로 붙인 기능입니다. 구글 시트의 Apps Script에 새 <b>Code.gs</b>를 한 번 배포하면 켜집니다.';
+    }
+    $('fUpload').disabled = true;
+    $('fCount').textContent = '';
+    $('fList').textContent = '';
+    $('fEmpty').hidden = false;
+    $('fEmpty').textContent = '';
+    $('fEmpty').appendChild(el('b', '', '아직 파일 보관함을 쓸 수 없습니다'));
+    $('fEmpty').appendChild(document.createTextNode('위 안내대로 새 Code.gs를 배포하면 이 자리에 보관한 파일이 나옵니다.'));
+  }
+
+  function initFiles() {
+    if (S.filesCap === 'ok') { if (!S.loaded.files) loadFiles(); return; }
+    if (S.filesCap === 'old' || S.filesCap === 'offline') { showFileDeploy(S.filesCap); return; }
+    $('fDeploy').hidden = true;
+    $('fCount').textContent = '확인 중…';
+    filesVersion().then(function (state) {
+      S.filesCap = state;
+      if (state === 'ok') {
+        $('fDeploy').hidden = true;
+        $('fCount').textContent = '불러오는 중…';
+        loadFiles();
+      } else {
+        showFileDeploy(state);
+      }
+    });
+  }
+
+  function loadFiles() {
+    if (S.filesCap !== 'ok') return Promise.resolve();
+    return api('admin_files_list').then(function (d) {
+      S.files = d.items || [];
+      S.loaded.files = true;
+      renderFiles(d.total_bytes);
+    }).catch(function (err) {
+      if (err.code === 'unauthorized' || err.code === 'session_expired') { leaveApp('로그인이 만료되었습니다. 다시 넣어 주세요.'); return; }
+      if (err.code === 'unknown_action') { S.filesCap = 'old'; showFileDeploy('old'); return; }
+      $('fCount').textContent = apiErrText(err);
+      $('fList').textContent = '';
+    });
+  }
+
+  function renderFiles(totalBytes) {
+    var list = $('fList'), empty = $('fEmpty');
+    list.textContent = '';
+    var items = S.files;
+    var total = typeof totalBytes === 'number' ? totalBytes : items.reduce(function (a, b) { return a + (Number(b.size) || 0); }, 0);
+    $('fCount').textContent = items.length
+      ? items.length + '개 · 모두 ' + fmtSize(total)
+      : '아직 올린 파일이 없습니다.';
+
+    if (!items.length) {
+      empty.hidden = false;
+      empty.textContent = '';
+      empty.appendChild(el('b', '', '첫 파일을 올려 보세요'));
+      empty.appendChild(document.createTextNode('위에서 파일을 고르고 「올리기」를 누르면 드라이브 「이용승_작업실_파일」 폴더에 보관됩니다.'));
+      return;
+    }
+    empty.hidden = true;
+    items.forEach(function (f) { list.appendChild(fileRow(f)); });
+  }
+
+  function fileRow(f) {
+    var row = el('div', 'frow');
+    var ic = el('span', 'fic', fileIcon(f.name, f.mime));
+    ic.setAttribute('aria-hidden', 'true');
+    row.appendChild(ic);
+    var main = el('div', 'fmain');
+    var name = el('b', '', f.name || '(이름 없음)');
+    name.title = f.name || '';
+    main.appendChild(name);
+    main.appendChild(el('span', 'fm', fmtSize(f.size) + ' · ' + shortTime(f.updated_at)));
+    if (f.note) main.appendChild(el('p', '', f.note));
+    row.appendChild(main);
+
+    var ctl = el('div', 'fctl');
+    if (f.drive_url) {
+      var a = el('a', 'btn', '드라이브 열기 ↗');
+      a.href = f.drive_url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      ctl.appendChild(a);
+    }
+    var del = el('button', 'btn danger', '삭제');
+    del.type = 'button';
+    del.setAttribute('aria-label', (f.name || '파일') + ' 삭제');
+    del.addEventListener('click', function () { deleteFile(f, del); });
+    ctl.appendChild(del);
+    row.appendChild(ctl);
+    return row;
+  }
+
+  function pickFile() {
+    if (S.uploading) return;
+    $('fFile').click();
+  }
+
+  function onFilePicked() {
+    var inp = $('fFile');
+    var f = (inp.files && inp.files[0]) || null;
+    S.picked = f;
+    var up = $('fUpload');
+    if (!f) {
+      $('fPickName').textContent = '파일 고르기';
+      $('fPickMeta').textContent = 'PDF · HWP · DOCX · 이미지 · 15MB 이하';
+      up.disabled = S.filesCap !== 'ok';
+      return;
+    }
+    $('fPickName').textContent = f.name;
+    $('fPickMeta').textContent = fmtSize(f.size) + (f.type ? ' · ' + f.type : '') + ' — 눌러서 다른 파일 고르기';
+    if (f.size > MAX_UPLOAD) {
+      fileMsg('15MB를 넘는 파일입니다. (' + fmtSize(f.size) + ') 나누거나 줄여서 올려 주세요.');
+      up.disabled = true;
+      return;
+    }
+    fileMsg('');
+    up.disabled = S.filesCap !== 'ok';
+  }
+
+  function uploadBusy(on, label) {
+    var btn = $('fUpload');
+    var pick = $('fPick');
+    S.uploading = on;
+    if (on) {
+      btn.disabled = true;
+      btn.textContent = label || '올리는 중…';
+      pick.disabled = true;
+    } else {
+      btn.textContent = '올리기';
+      btn.disabled = !S.picked || S.picked.size > MAX_UPLOAD || S.filesCap !== 'ok';
+      pick.disabled = false;
+    }
+  }
+
+  function failUpload(msg, err) {
+    uploadBusy(false);
+    $('fBarWrap').hidden = true;
+    setBar(0);
+    fileMsg(msg);
+    if (err && (err.code === 'network' || err.code === 'timeout' || err.code === 'bad_response')) {
+      // 서버에 닿았는지 알 수 없을 때는 목록을 다시 읽어 실제 상태를 보여 준다
+      S.loaded.files = false;
+      loadFiles();
+    }
+  }
+
+  function doUpload() {
+    if (S.uploading) return;
+    var f = S.picked;
+    if (!f) { fileMsg('먼저 파일을 골라 주세요.'); return; }
+    if (f.size > MAX_UPLOAD) { fileMsg('15MB를 넘는 파일입니다. (' + fmtSize(f.size) + ')'); return; }
+    if (S.filesCap !== 'ok') { showFileDeploy(S.filesCap || 'old'); return; }
+
+    var note = ($('fNote').value || '').trim().slice(0, 200);
+    uploadBusy(true, '올리는 중…');
+    $('fBarWrap').hidden = false;
+    setBar(0);
+    fileMsg('파일을 읽는 중… 0%');
+
+    var reader = new FileReader();
+    reader.onprogress = function (e) {
+      if (e.lengthComputable) {
+        var pct = Math.round(e.loaded / e.total * 25);
+        setBar(pct);
+        fileMsg('파일을 읽는 중… ' + pct + '%');
+      }
+    };
+    reader.onerror = function () { failUpload('파일을 읽지 못했습니다. 다시 시도해 주세요.'); };
+    reader.onload = function () {
+      var dataUrl = String(reader.result || '');
+      var cut = dataUrl.indexOf('base64,');
+      var b64 = cut > 0 ? dataUrl.slice(cut + 7) : dataUrl;
+      if (!b64) { failUpload('파일 내용을 읽지 못했습니다. 다시 골라 주세요.'); return; }
+      setBar(25);
+      fileMsg('올리는 중… 25% (큰 파일은 1분쯤 걸릴 수 있습니다)');
+      var body = {
+        action: 'admin_files_upload', token: S.token,
+        name: f.name, mime: f.type || '', data_base64: b64, note: note
+      };
+      postRaw(body, function (p) {
+        var pct = 25 + Math.round(p * 75);
+        setBar(pct);
+        fileMsg('올리는 중… ' + pct + '%');
+      }).then(function () {
+        uploadBusy(false);
+        setBar(100);
+        setTimeout(function () { $('fBarWrap').hidden = true; setBar(0); }, 500);
+        $('fFile').value = '';
+        S.picked = null;
+        $('fNote').value = '';
+        $('fPickName').textContent = '파일 고르기';
+        $('fPickMeta').textContent = 'PDF · HWP · DOCX · 이미지 · 15MB 이하';
+        fileMsg('올렸습니다. 아래 목록에서 드라이브로 열 수 있습니다.', true);
+        toast('파일을 보관함에 올렸습니다.');
+        S.loaded.files = false;
+        return loadFiles();
+      }).catch(function (err) {
+        if (err.code === 'unauthorized' || err.code === 'session_expired') { leaveApp('로그인이 만료되었습니다. 다시 넣어 주세요.'); return; }
+        if (err.code === 'unknown_action') { uploadBusy(false); S.filesCap = 'old'; showFileDeploy('old'); return; }
+        if (err.code === 'file_too_large') { failUpload('15MB를 넘는 파일은 올릴 수 없습니다. (' + fmtSize(f.size) + ')'); return; }
+        failUpload(apiErrText(err) + ' 목록을 다시 읽어 확인해 주세요.', err);
+      });
+    };
+    reader.readAsDataURL(f);
+  }
+
+  function deleteFile(f, btn) {
+    if (!btn.dataset.armed) {
+      btn.dataset.armed = '1';
+      btn.textContent = '한 번 더 누르면 지움';
+      setTimeout(function () {
+        if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = '삭제'; }
+      }, 4000);
+      return;
+    }
+    delete btn.dataset.armed;
+    btn.disabled = true;
+    btn.textContent = '지우는 중…';
+    api('admin_files_delete', { id: f.id }).then(function (d) {
+      toast(d.drive_removed ? '파일을 지웠습니다. (드라이브 휴지통에 있습니다)' : '목록에서 지웠습니다. 드라이브 파일은 직접 확인해 주세요.');
+      S.loaded.files = false;
+      return loadFiles();
+    }).catch(function (err) {
+      btn.disabled = false;
+      btn.textContent = '삭제';
+      if (err.code === 'unauthorized' || err.code === 'session_expired') { leaveApp('로그인이 만료되었습니다. 다시 넣어 주세요.'); return; }
+      fileMsg(apiErrText(err));
+    });
+  }
+
+  /* ================= 탭4 — 설정 ================= */
   function badge(id, cls, text) {
     var dd = $(id);
     dd.textContent = '';
@@ -1261,10 +1683,14 @@ main{padding-bottom:60px}
         $('stOrder').textContent = (d.order_keys && d.order_keys.length)
           ? d.order_keys.join(' · ') + ' 저장됨'
           : '아직 저장한 순서가 없습니다';
+        $('stFiles').textContent = typeof d.files_count === 'number'
+          ? d.files_count + '개'
+          : '새 Code.gs 배포 뒤 켜집니다';
         $('stPw').textContent = d.pw_set_at ? shortTime(d.pw_set_at) + ' 바꿈' : '처음 설정한 비밀번호를 쓰고 있습니다';
       } else {
         $('stNotes').textContent = '로그인이 필요합니다';
         $('stOrder').textContent = '–';
+        $('stFiles').textContent = '–';
         $('stPw').textContent = '–';
       }
       $('stChecked').textContent = nowStamp();
@@ -1349,6 +1775,16 @@ main{padding-bottom:60px}
 
     $('recheck').addEventListener('click', loadStatus);
     $('pwForm').addEventListener('submit', changePw);
+
+    $('fPick').addEventListener('click', pickFile);
+    $('fFile').addEventListener('change', onFilePicked);
+    $('fUpload').addEventListener('click', doUpload);
+    $('fReload').addEventListener('click', function () {
+      S.loaded.files = false;
+      if (S.filesCap !== 'ok') { S.filesCap = null; initFiles(); return; }
+      $('fCount').textContent = '불러오는 중…';
+      loadFiles();
+    });
 
     window.addEventListener('beforeunload', function (e) {
       if (S.dirty) { e.preventDefault(); e.returnValue = ''; }

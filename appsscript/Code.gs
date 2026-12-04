@@ -16,14 +16,21 @@
  *   admin_notes_delete { token, id }
  *   admin_order_get    { token }                                     → { ok, order:{key:{data,updated_at}} }
  *   admin_order_save   { token, key, data }                          → { ok, key, updated_at }
- *   admin_status       { token? }                                    → { ok, admin, server_time }
+ *   admin_files_list   { token }                                     → { ok, items[] }  (최신순)
+ *   admin_files_upload { token, name, mime, data_base64, note }      → { ok, item }      (15MB까지)
+ *   admin_files_delete { token, id }                                 → { ok, id, drive_removed }
+ *   admin_status       { token? }                                    → { ok, admin, files, server_time }
  *
  * 시트 탭
  *   Counters · DailyLog   방문·다운로드 통계 (2026-11-21부터 사용, 이번 개편에서 손대지 않음)
- *   AdminConfig           key · value · updated_at   (pw_hash 등)
+ *   AdminConfig           key · value · updated_at   (pw_hash · files_folder_id 등)
  *   AdminNotes            id · title · category · status · starred · content · updated_at
  *   AdminOrderDrafts      key · data(JSON) · updated_at  (publications / curations / drafts)
- * 위 세 탭은 처음 요청이 들어올 때 없으면 머리글과 함께 자동으로 만든다.
+ *   AdminFiles            id · name · mime · size · drive_id · drive_url · note · updated_at
+ * 위 네 탭은 처음 요청이 들어올 때 없으면 머리글과 함께 자동으로 만든다.
+ *
+ * 파일 보관함은 교수님 구글 드라이브의 「이용승_작업실_파일」 폴더에 올린다.
+ * (2026-12-04 추가 — 위 액션과 탭이 없으면 이 파일이 예전 버전이다.)
  *
  * CORS 프리플라이트를 피하려고 GET 단일 엔드포인트로 시작했고, 관리자 쓰기는
  * POST + text/plain으로 보낸다. 숫자가 유실되지 않게 LockService로 잠근다.
@@ -38,10 +45,16 @@ var TZ = 'Asia/Seoul';
 var A_CONFIG = 'AdminConfig';
 var A_NOTES = 'AdminNotes';
 var A_ORDER = 'AdminOrderDrafts';
+var A_FILES = 'AdminFiles';
 
 var CONFIG_HEAD = ['key', 'value', 'updated_at'];
 var NOTES_HEAD = ['id', 'title', 'category', 'status', 'starred', 'content', 'updated_at'];
 var ORDER_HEAD = ['key', 'data', 'updated_at'];
+var FILES_HEAD = ['id', 'name', 'mime', 'size', 'drive_id', 'drive_url', 'note', 'updated_at'];
+
+var FILES_FOLDER_NAME = '이용승_작업실_파일';   // 드라이브에 없으면 루트에 만든다
+var MAX_FILE_BYTES = 15 * 1024 * 1024;          // 15MB
+var MAX_FILE_NOTE = 300;                        // 메모 길이
 
 var DEFAULT_PW = 'yslee2026';          // 첫 로그인 뒤 /admin.html 설정에서 바꾼다
 var SESSION_MS = 12 * 60 * 60 * 1000;  // 로그인 유지 12시간
@@ -215,6 +228,9 @@ function adminDispatch_(action, p) {
     admin_notes_delete: adminNotesDelete_,
     admin_order_get: adminOrderGet_,
     admin_order_save: adminOrderSave_,
+    admin_files_list: adminFilesList_,
+    admin_files_upload: adminFilesUpload_,
+    admin_files_delete: adminFilesDelete_,
     admin_status: adminStatus_
   };
   var fn = table[action];
@@ -357,6 +373,7 @@ function ensureAdminTabs_() {
   ensureSheet_(A_CONFIG, CONFIG_HEAD);
   ensureSheet_(A_NOTES, NOTES_HEAD);
   ensureSheet_(A_ORDER, ORDER_HEAD);
+  ensureSheet_(A_FILES, FILES_HEAD);
 }
 
 function props_() {
@@ -632,10 +649,174 @@ function adminOrderSave_(p) {
   }
 }
 
+/* ---------- 파일 보관함 (AdminFiles + 드라이브 폴더) ---------- */
+
+/**
+ * 저장 폴더를 찾는다. AdminConfig의 files_folder_id → 같은 이름의 폴더 → 없으면 루트에 만든다.
+ * cfgSet_이 자체적으로 잠그므로 이 함수는 LockService 없이 먼저 부를 것.
+ */
+function filesFolder_() {
+  var id = cfgGet_('files_folder_id');
+  if (id) {
+    try { return DriveApp.getFolderById(id); } catch (err) { /* 지워졌으면 다시 찾는다 */ }
+  }
+  var folder = null;
+  try {
+    var it = DriveApp.getFoldersByName(FILES_FOLDER_NAME);
+    if (it.hasNext()) folder = it.next();
+  } catch (err) { folder = null; }
+  if (!folder) folder = DriveApp.createFolder(FILES_FOLDER_NAME);
+  try { cfgSet_('files_folder_id', folder.getId()); } catch (err) {}
+  return folder;
+}
+
+function fileOut_(r) {
+  var size = Number(r.size);
+  return {
+    id: cellText_(r.id),
+    name: cellText_(r.name),
+    mime: cellText_(r.mime),
+    size: isNaN(size) ? 0 : size,
+    drive_id: cellText_(r.drive_id),
+    drive_url: cellText_(r.drive_url),
+    note: cellText_(r.note),
+    updated_at: cellText_(r.updated_at)
+  };
+}
+
+function adminFilesList_(p) {
+  var bad = needToken_(p);
+  if (bad) return bad;
+
+  var rows = readRows_(A_FILES, FILES_HEAD);
+  var items = rows.map(fileOut_);
+  // 최신순 — 같은 초에 올린 파일은 시트의 아래 줄(나중에 올린 것)이 위로
+  var order = {};
+  for (var k = 0; k < rows.length; k++) order[items[k].id] = rows[k]._row || 0;
+  items.sort(function (a, b) {
+    var d = String(b.updated_at).localeCompare(String(a.updated_at));
+    if (d !== 0) return d;
+    if (order[a.id] !== order[b.id]) return order[b.id] - order[a.id];
+    return String(b.id).localeCompare(String(a.id));
+  });
+  var total = 0;
+  for (var i = 0; i < items.length; i++) total += items[i].size;
+  return { ok: true, items: items, count: items.length, total_bytes: total, server_time: stamp() };
+}
+
+function adminFilesUpload_(p) {
+  var bad = needToken_(p);
+  if (bad) return bad;
+
+  var name = String(p.name == null ? '' : p.name).trim().replace(/[\/\\]/g, '-');
+  if (!name) return { ok: false, error: 'no_name', message: '파일 이름을 읽지 못했습니다. 다시 골라 주세요.' };
+  if (name.length > 180) name = name.slice(0, 180);
+  var mime = String(p.mime || '').trim() || 'application/octet-stream';
+  if (mime.length > 120) mime = mime.slice(0, 120);
+  var note = String(p.note == null ? '' : p.note).trim().slice(0, MAX_FILE_NOTE);
+
+  var data = String(p.data_base64 == null ? '' : p.data_base64);
+  var cut = data.indexOf('base64,');
+  if (data.slice(0, 5) === 'data:' && cut > 0) data = data.slice(cut + 7);
+  data = data.replace(/[\s]/g, '');
+  if (!data) return { ok: false, error: 'no_data', message: '파일 내용이 비어 있습니다.' };
+
+  // 디코딩 전에 크기를 어림한다(15MB 넘으면 메모리부터 아낀다)
+  var pad = 0;
+  if (data.charAt(data.length - 1) === '=') pad++;
+  if (data.length > 1 && data.charAt(data.length - 2) === '=') pad++;
+  var bytes = Math.floor(data.length * 3 / 4) - pad;
+  if (bytes > MAX_FILE_BYTES) {
+    return {
+      ok: false, error: 'file_too_large',
+      size: bytes, limit: MAX_FILE_BYTES,
+      message: '15MB를 넘는 파일은 올릴 수 없습니다. (이 파일 약 ' + Math.round(bytes / 1048576) + 'MB)'
+    };
+  }
+
+  var blob;
+  try {
+    blob = Utilities.newBlob(Utilities.base64Decode(data), mime, name);
+  } catch (err) {
+    return { ok: false, error: 'bad_data', message: '파일 내용을 읽지 못했습니다. 다시 시도해 주세요.' };
+  }
+
+  var folder;
+  try {
+    folder = filesFolder_();
+  } catch (err) {
+    return { ok: false, error: 'drive_unavailable', message: '구글 드라이브 폴더를 열지 못했습니다. 드라이브 권한을 한 번 허용해 주세요.' };
+  }
+
+  var file;
+  try {
+    file = folder.createFile(blob);
+  } catch (err) {
+    return { ok: false, error: 'drive_failed', message: '드라이브에 저장하지 못했습니다. ' + String((err && err.message) || err) };
+  }
+
+  var id = newToken_().slice(0, 12);
+  var now = stamp();
+  var size = 0;
+  try { size = Number(file.getSize()) || bytes; } catch (err) { size = bytes; }
+  var url = '';
+  try { url = file.getUrl(); } catch (err) { url = 'https://drive.google.com/file/d/' + file.getId() + '/view'; }
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sh = ensureSheet_(A_FILES, FILES_HEAD);
+    sh.appendRow([id, name, mime, size, file.getId(), url, note, now]);
+  } finally {
+    lock.releaseLock();
+  }
+
+  return {
+    ok: true,
+    item: { id: id, name: name, mime: mime, size: size, drive_id: file.getId(), drive_url: url, note: note, updated_at: now }
+  };
+}
+
+function adminFilesDelete_(p) {
+  var bad = needToken_(p);
+  if (bad) return bad;
+
+  var id = String(p.id || '').trim();
+  if (!id) return { ok: false, error: 'no_id', message: '지울 파일을 찾지 못했습니다.' };
+
+  var driveId = '';
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sh = ensureSheet_(A_FILES, FILES_HEAD);
+    var v = sh.getDataRange().getValues();
+    var row = 0;
+    for (var i = 1; i < v.length; i++) {
+      if (String(v[i][0]).trim() === id) { row = i + 1; driveId = String(v[i][4] || '').trim(); break; }
+    }
+    if (!row) return { ok: false, error: 'not_found', message: '이미 지워졌거나 없는 파일입니다.' };
+    sh.deleteRow(row);
+  } finally {
+    lock.releaseLock();
+  }
+
+  // 드라이브 파일은 휴지통으로. 실패해도 목록 삭제는 끝난 것으로 본다.
+  var trashed = false, driveError = '';
+  if (driveId) {
+    try {
+      DriveApp.getFileById(driveId).setTrashed(true);
+      trashed = true;
+    } catch (err) {
+      driveError = String((err && err.message) || err);
+    }
+  }
+  return { ok: true, id: id, drive_removed: trashed, drive_error: driveError };
+}
+
 /* ---------- 연동 상태 ---------- */
 
 function adminStatus_(p) {
-  var out = { ok: true, admin: true, server_time: stamp(), tz: TZ, sheet_id: SHEET_ID };
+  var out = { ok: true, admin: true, files: true, server_time: stamp(), tz: TZ, sheet_id: SHEET_ID };
   if (needToken_(p)) return out;   // 토큰 없이도 '이 버전이 관리자를 아는지'만 알려 준다
 
   ensureAdminTabs_();
@@ -645,6 +826,7 @@ function adminStatus_(p) {
   out.notes = notes.length;
   out.starred = notes.filter(function (r) { return boolOf_(r.starred); }).length;
   out.order_keys = keys;
+  out.files_count = readRows_(A_FILES, FILES_HEAD).length;
   out.pw_set_at = cfgGet_('pw_set_at');
   out.sessions = 0;
   var all = props_().getProperties();
