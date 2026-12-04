@@ -5,7 +5,7 @@
     1) index.template.html + data/publications.json  →  index.html
     2) 논문·이슈브리프·저서마다 개별 페이지           →  p/{id}.html  (+ 공용 스타일 p/detail.css)
     3) curation.template.html + data/curations.json   →  curation.html (추천 글 · 큐레이션)
-    4) 메인 + 앱 3개 + 추천 글 + 개별 페이지 전부      →  sitemap.xml
+    4) 메인 + 앱 + 해설 글 + 대표 PDF + 개별 페이지 전부  →  sitemap.xml
 
 정적 사이트입니다. (Supabase 연동은 2026-11-21 취소되어 코드에서 제거됨)
 
@@ -53,6 +53,15 @@ APPS = [
 GUIDES = [
     ("guides/fake-news.html", "0.8"),
     ("guides/poly-convivialism.html", "0.8"),
+]
+
+# 대표 PDF — 논문 페이지(p/{id}.html)가 내부 링크로 걸고 있는 원문 PDF 가운데
+# 검색엔진이 직접 발견하도록 사이트맵에 함께 싣는 대표작 (2026-12-04 교수님 승인).
+# 구글이 PDF를 "알 수 없는 URL"로 잡아 sitemap 색인 경로를 열어 준 것이다.
+PDFS = [
+    ("papers/poly-coexistence-ko.pdf", "0.8"),   # 2026-12-01 텍스트 복구판(다공존주의 국문)
+    ("papers/poly-coexistence-en.pdf", "0.8"),
+    ("papers/poly-coexistence-zh.pdf", "0.8"),
 ]
 
 GRADE_EN = {
@@ -977,6 +986,8 @@ def sitemap_xml(items):
             (SITE + "/curation.html", "0.7", "weekly")]
     for path, pri in GUIDES:
         urls.append(("%s/%s" % (SITE, path), pri, "monthly"))
+    for path, pri in PDFS:
+        urls.append(("%s/%s" % (SITE, path), pri, "monthly"))
     for path, pri in APPS:
         urls.append(("%s/%s" % (SITE, path), pri, "monthly"))
     for p in items:
@@ -1412,7 +1423,7 @@ def main():
     print("built p/ — %d individual pages + detail.css" % len(items))
     print("built curation.html (%d bytes) — %d curated items"
           % (len(cur_html.encode()), len(cur_items)))
-    print("built sitemap.xml — %d urls" % (4 + len(GUIDES) + len(APPS) + len(items)))
+    print("built sitemap.xml — %d urls" % (4 + len(GUIDES) + len(PDFS) + len(APPS) + len(items)))
 
 
 if __name__ == "__main__":
