@@ -6,6 +6,7 @@
     2) 논문·이슈브리프·저서마다 개별 페이지           →  p/{id}.html  (+ 공용 스타일 p/detail.css)
     3) curation.template.html + data/curations.json   →  curation.html (추천 글 · 큐레이션)
     4) 메인 + 앱 + 해설 글 + 대표 PDF + 개별 페이지 전부  →  sitemap.xml
+    5) AI 크롤러·AI 비서용 텍스트                      →  llms.txt (llmstxt.org 규격) · llms-full.txt (전체 서지·초록)
 
 정적 사이트입니다. (Supabase 연동은 2026-11-21 취소되어 코드에서 제거됨)
 
@@ -1000,7 +1001,414 @@ def sitemap_xml(items):
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
 
 
-# ── 언어별 정적 페이지 (index.html · en.html · zh.html) ─────────────────────
+# ── AI 크롤러·AI 비서용 텍스트 파일 — /llms.txt · /llms-full.txt (2026-12-06) ────
+# llmstxt.org 규격. data/publications.json·teaching.json·i18n.json 에 있는 검증된 값만 쓴다.
+
+LLMS_TITLE = "Yongseung Lee (이용승) — Political Scientist & Migration Researcher"
+LLMS_SUMMARY = (
+    "이용승은 대구대학교 자유전공학부 교수(정치학 박사)로, 이주·다문화·이민정책·사회통합을 연구한다. "
+    "다공존주의(Poly-convivialism), 관계적 시민권(Relational Citizenship), 주민권·성원권, "
+    "유사규범과 포섭·배제의 이중성, 행위자 연결망 이론(ANT)을 축으로 한국 이민정책 20년과 "
+    "이주민의 지역 정주를 분석한다."
+)
+LLMS_SUMMARY_EN = (
+    "Yongseung Lee is a political scientist and professor at the College of Liberal Arts, "
+    "Daegu University, South Korea. He researches migration, immigration policy, multiculturalism "
+    "and social integration, and proposed the frameworks of Poly-convivialism (2026) and "
+    "Relational Citizenship (2026). This site is the official archive of his publications, "
+    "with Korean, English and Chinese PDF editions."
+)
+
+# 대표 논문 — llms.txt의 'Selected papers'에 싣는 순서(모두 data/publications.json에 있음).
+LLMS_SELECTED = [
+    "2026-poly-convivialism",
+    "2026-relational-citizenship",
+    "2025-fake-news",
+    "2018-denizenship-joseonjok",
+    "2016-local-integration",
+    "2014-citizenship-aporia",
+    "2024-us-local-immigration",
+]
+
+# 연구 App — index.template.html의 #apps 카드와 같은 앱·같은 주소.
+LLMS_APPS = [
+    ("《빅컨셉》 진로·직업 나침반", SITE + "/apps/big-concept-compass.html",
+     "AI 시대 중범위 직업 영역 36개 가운데 나에게 가까운 3곳을 찾는 진로·직업 탐색 나침반"),
+    ("《권력·의무·자유》 딜레마 나침반", SITE + "/apps/power-duty-freedom.html",
+     "정치사상 12장면에 A·B·제3의 길로 답하며 권력·의무·자유의 무게를 확인하는 수업 앱"),
+    ("《정의란 무엇인가》 딜레마 수업", SITE + "/apps/what-is-justice.html",
+     "수단·자격·한계·주체·지원 5축 21장면의 정의론 수업 앱"),
+    ("알고리즘 분석기", "https://algorithmanalysis.lovable.app/",
+     "YouTube·Facebook URL의 참여율·댓글 감정·알고리즘 적합도를 분석"),
+    ("한글 마스터", "https://hangeulmaster.lovable.app/",
+     "TOPIK 1~6급·일상 상황에 맞춘 한국어 쓰기·어휘 트레이너"),
+    ("Gnosis — 개념·인물 지식 구조화", "https://conceptmaster.lovable.app/",
+     "인물·개념을 지식 카드·계보학 지도·검증된 인용·퀴즈로 구조화"),
+    ("(고민상담) 나를 읽는 세 개의 창", SITE + "/apps/eastern-classics-counsel.html",
+     "동서양 고전 여섯 전통의 구절·사주·MBTI·서재 인용으로 고민을 풀어 주는 앱 "
+     "(독립 주소 https://three-windows.surge.sh)"),
+    ("LexScope — 글로벌 판례 리서치", "https://lawjiwon.lovable.app/",
+     "세계 유사 판례를 찾아 한국 법체계에 대응시키고 5단계 대응 방안을 제시"),
+]
+
+LLMS_PROFILE = [
+    ("이름", "이용승 (Yongseung Lee · Yong-Seung Lee · Lee Yongseung · 李容承)"),
+    ("직위", "대구대학교 자유전공학부 부교수 (Associate Professor, College of Liberal Arts, "
+              "Daegu University), 정치학 박사"),
+    ("소속 주소", "경북 경산시 진량읍 대구대로 201, 인문대 3207 (대구대학교)"),
+    ("이메일", "leeyongseung@daegu.ac.kr"),
+    ("전화", "+82-53-850-4828"),
+    ("사용 언어", "한국어 · English · 中文"),
+]
+
+LLMS_EDU = [
+    ("2010", "고려대학교 대학원 정치외교학과, 정치학 박사"),
+    ("2004", "고려대학교 대학원 정치외교학과, 정치학 석사"),
+    ("1997", "고려대학교 정경대학 정치외교학과 졸업"),
+]
+
+LLMS_CAREER = [
+    ("2015 – 현재", "대구대학교 자유전공학부 조·부교수"),
+    ("2010 – 2015", "대구가톨릭대학교 다문화연구소 연구교수"),
+    ("", "『민족연구』(KCI 등재) 편집주간"),
+    ("", "『디아스포라연구』·『다문화콘텐츠연구』 편집위원"),
+    ("", "(전) 『현대사회와 다문화』 부편집위원장"),
+    ("", "(전) 대구대 다문화사회정책연구소 부소장"),
+    ("", "공인 노무사(10기)"),
+]
+
+# 연구의 틀 — 각 개념의 정의는 교수님 논문의 초록·본문 표현을 그대로 옮긴 것이다.
+LLMS_CONCEPTS = [
+    ("다공존주의 (Poly-convivialism)",
+     "2026년 『민족연구』 88호에서 제안한 통합이념. 동화주의·다문화주의·상호문화주의와 경쟁하는 "
+     "또 하나의 이념이 아니라, 이주민의 법적 지위와 생활 조건에 따라, 그리고 국가·지역·도시·마을·"
+     "초국적 스케일에 따라 이들을 선택적으로 동원하는 지붕개념이자 2차 규범이다. 선택이 자의적 "
+     "통치로 전유되지 않도록 최소공존조건의 사전적 우선성, 당사자 협상력의 보전, 비본질화원칙의 "
+     "준수, 다중공존을 향한 이행 가능성이라는 네 가지 판별 기준을 함께 제시한다.",
+     "p/2026-poly-convivialism.html"),
+    ("관계적 시민권 (Relational Citizenship)",
+     "시민권을 고정된 법적 지위가 아니라 여러 조건이 함께 만들어 내는 동적 구성체로 재정의하고, "
+     "행위·매개·배치·스케일·정당화 규칙·절단점과 수선 전략의 여섯 하위 구성요소로 정식화한 개념."
+     " 대구·경북 지역 이주민 9명의 인터뷰에서 이들이 비자·휴대전화 본인인증·통번역·온라인 "
+     "커뮤니티·비공식 노동 네트워크의 결합망 속에서 이미 시민으로 행위하고 있음을 보였다(2026).",
+     "p/2026-relational-citizenship.html"),
+    ("주민권 (Denizenship)과 성원권 (Membership)",
+     "주민권은 체류자격·법적 지위·인종·민족·출신국가·계급과 무관하게 그 지역의 주민이라는 이유만으로 "
+     "인정되어야 하는 권리와 지위, 정체성이다. 국적 중심의 시민권이 포착하지 못하는 지역 단위의 "
+     "시민됨을 설명하며, 2016년 「이주민의 지역사회통합과 주민권의 기능」과 2018년 조선족 여성 "
+     "이장 사례 연구로 이어졌다.",
+     "p/2018-denizenship-joseonjok.html"),
+    ("유사규범 (Quasi-norm)과 포섭과 배제의 이중성",
+     "유사규범은 한국의 다문화주의가 합리적 논쟁의 과정을 거쳐 도달했다기보다 그 과정이 생략된 채 "
+     "학계 연구와 정부 정책의 형태로 이식된 것으로, 견고한 철학적·이론적 지지가 부재해 목적에 "
+     "따라 내용이 바뀌어도 저항이 적다(2011, 「한국 다문화주의의 담론지형에 관한 소고」). "
+     "포섭과 배제의 이중성은 포섭이 언제나 특정 범주를 매개로 이루어져, 포섭이 깊어질수록 범주 "
+     "밖이 더 또렷하게 배제되는 구조를 가리킨다.",
+     "p/2011-discourse-topography.html"),
+    ("행위자 연결망 이론 (ANT)과 존재론적 전회",
+     "이주 현상을 인간과 비인간 행위자(기술, 플랫폼, 담론, 제도)의 복합적 연결망으로 재해석하는 "
+     "관점. 2025년 「가짜뉴스는 어떻게 확산되는가?」는 ‘외국인 건보 먹튀’ 가짜뉴스가 수많은 "
+     "행위자를 등록(enrol)시켜 의심할 여지 없는 사실로 자리 잡는 과정을 이 틀로 추적했다.",
+     "p/2025-fake-news.html"),
+]
+
+LLMS_GUIDES = [
+    ("다공존주의(Poly-convivialism)란 무엇인가 — ‘다문화’ 하나로 다 담기지 않는 우리의 이웃과 공존",
+     "/guides/poly-convivialism.html",
+     "검색·일반 독자를 위한 5분 해설. 다공존주의의 문제의식과 네 가지 판별 기준을 논문 밖에서 풀어 쓴 글"),
+    ("가짜뉴스는 왜 팩트체크를 해도 사라지지 않을까? — ‘외국인 건보 먹튀’ 사례로 본 확산의 메커니즘",
+     "/guides/fake-news.html",
+     "건강보험 외국인 수지 흑자 통계와 행위자-네트워크 이론(ANT)으로 가짜뉴스 확산의 메커니즘을 5분으로 풀어 쓴 글"),
+]
+
+
+def _llms_venue(p):
+    """학술지·출판사 + 권·총서 + 쪽수/ISBN을 한 줄로."""
+    bits = [p.get("v") or ""]
+    if p.get("vol"):
+        bits.append(str(p["vol"]))
+    if p.get("pages"):
+        bits.append(str(p["pages"]))
+    if p.get("isbn"):
+        bits.append("ISBN %s" % p["isbn"])
+    return " · ".join(b for b in bits if b)
+
+
+def _llms_when(p):
+    if p.get("month"):
+        return "%s. %d" % (p["year"], p["month"])
+    return str(p["year"])
+
+
+def _llms_pdfs(p):
+    """[(라벨, 절대 URL)] — pdf_entries()와 같은 규칙."""
+    return [(label, abs_url(href)) for _code, href, label, _key in pdf_entries(p)]
+
+
+def llms_txt(items):
+    """llmstxt.org 규격의 짧은 안내 파일."""
+    arts = [p for p in items if p.get("kind") == "article"]
+    books = [p for p in items if p.get("kind") == "book"]
+    by = {p["id"]: p for p in items}
+    L = []
+    a = L.append
+    a("# " + LLMS_TITLE)
+    a("")
+    a("> " + LLMS_SUMMARY)
+    a("")
+    a(LLMS_SUMMARY_EN)
+    a("")
+    a("이 문서는 %s 의 AI용 안내입니다. 논문 %d편, 저서·교재 %d종, 이슈브리프 1편, 박사학위논문 1편의 "
+      "서지와 초록, 한국어·영어·중국어 PDF, 해설 글, 수업·연구용 앱이 있습니다. "
+      "전체 서지·초록은 [llms-full.txt](%s/llms-full.txt) 한 파일로 받을 수 있습니다."
+      % (SITE, len(arts), len(books), SITE))
+    a("")
+    a("## 홈 (Home)")
+    a("")
+    a("- [이용승 | 대구대학교 자유전공학부 교수 (한국어)](%s/): 소개·논문·강의·저서·연구 App·연락처" % SITE)
+    a("- [Yongseung Lee — English](%s/en.html): the same archive in English" % SITE)
+    a("- [李容承 — 中文](%s/zh.html): 中文版论文目录与简介" % SITE)
+    a("- [추천 글 · 큐레이션](%s/curation.html): 읽고 권하는 글과 한 줄 평" % SITE)
+    a("")
+    a("## 핵심 개념 해설 (Key concept guides)")
+    a("")
+    for title, path, note in LLMS_GUIDES:
+        a("- [%s](%s%s): %s" % (title, SITE, path, note))
+    a("")
+    a("## 대표 논문 (Selected papers)")
+    a("")
+    for pid in LLMS_SELECTED:
+        p = by.get(pid)
+        if not p:
+            continue
+        tail = [x for x in (p.get("v"), p.get("vol"), str(p["year"])) if x]
+        line = "- [%s](%s/p/%s.html) — %s" % (p["t"], SITE, p["id"], ", ".join(tail))
+        if p.get("te"):
+            line += " / %s" % p["te"]
+        if p.get("doi"):
+            line += " · DOI %s" % p["doi"]
+        a(line)
+    a("")
+    a("## 전체 목록 (Full bibliography)")
+    a("")
+    a("- [전체 논문·저서 목록](%s/#pubs): 논문 %d편·저서 %d종·이슈브리프·박사학위논문, 검색·연도 필터"
+      % (SITE, len(arts), len(books)))
+    a("- [llms-full.txt](%s/llms-full.txt): 전체 서지·초록·PDF 링크·연구의 틀·경력 (마크다운 1파일)" % SITE)
+    a("- [sitemap.xml](%s/sitemap.xml): 사이트의 모든 페이지" % SITE)
+    a("")
+    a("## 수업·연구 앱 (Course apps)")
+    a("")
+    for name, url, note in LLMS_APPS:
+        a("- [%s](%s): %s" % (name, url, note))
+    a("")
+    a("## 연락처 (Contact)")
+    a("")
+    a("- 이메일: leeyongseung@daegu.ac.kr · 전화: +82-53-850-4828")
+    a("- 대구대학교 자유전공학부, 경북 경산시 진량읍 대구대로 201, 인문대 3207")
+    a("")
+    a("## Optional")
+    a("")
+    a("- 관리자·비공개 페이지(admin.html 등)는 사이트 운영용이며 색인에서 제외되어 있다. "
+      "AI 안내·인용에는 쓰지 않는다.")
+    a("- 사이트의 모든 문서는 한국어를 원본으로 하며 영어·중국어 페이지를 함께 제공한다. "
+      "인용할 때는 논문의 개별 페이지 URL과 DOI를 함께 적어 주면 좋다.")
+    a("")
+    return "\n".join(L)
+
+
+def llms_full_txt(items):
+    """전체 서지·초록·PDF를 한 파일로 담은 llms-full.txt."""
+    groups = [
+        ("논문 (Journal articles)", [p for p in items if p.get("kind") == "article"]),
+        ("저서·교재 (Books and textbooks)", [p for p in items if p.get("kind") == "book"]),
+        ("이슈브리프 (Issue brief)", [p for p in items if p.get("kind") == "brief"]),
+        ("박사학위논문 (Doctoral dissertation)", [p for p in items if p.get("kind") == "dissertation"]),
+    ]
+    total = sum(len(g[1]) for g in groups)
+    L = []
+    a = L.append
+    a("# Yongseung Lee (이용승) — 정치학자·이주 연구자의 전체 서지·초록·PDF")
+    a("")
+    a("> " + LLMS_SUMMARY)
+    a("")
+    a(LLMS_SUMMARY_EN)
+    a("")
+    a("이 문서는 %s 의 전체 내용을 AI가 파일 하나로 읽을 수 있도록 정리한 것입니다. "
+      "생성일 %s. 서지·초록·PDF 주소는 모두 사이트의 data/ 와 개별 페이지에 있는 값 그대로이며, "
+      "없는 정보는 비워 두었습니다. 전체 %d건(논문 %d·저서 %d·이슈브리프 %d·박사학위논문 %d)."
+      % (SITE, TODAY, total, len(groups[0][1]), len(groups[1][1]), len(groups[2][1]), len(groups[3][1])))
+    a("")
+    a("## 1. 프로필")
+    a("")
+    for k, v in LLMS_PROFILE:
+        a("- %s: %s" % (k, v))
+    a("- 홈페이지: %s" % SITE)
+    a("")
+    a("## 2. 학력")
+    a("")
+    for year, what in LLMS_EDU:
+        a("- %s — %s" % (year, what))
+    a("")
+    a("## 3. 주요 경력")
+    a("")
+    for when, what in LLMS_CAREER:
+        a("- %s%s" % (what, (" (%s)" % when) if when else ""))
+    a("")
+    a("## 4. 연구의 틀 — 핵심 개념")
+    a("")
+    for name, desc, path in LLMS_CONCEPTS:
+        a("### %s" % name)
+        a("")
+        a(desc)
+        a("")
+        a("- 관련 페이지: %s/%s" % (SITE, path))
+        a("")
+    a("## 5. 서지·초록 전체")
+    a("")
+    sec = 5
+    for gi, (gname, gitems) in enumerate(groups):
+        if not gitems:
+            continue
+        a("### 5.%d %s — %d건" % (gi + 1, gname, len(gitems)))
+        a("")
+        for i, p in enumerate(gitems, 1):
+            a("#### %d. %s" % (i, p["t"]))
+            a("")
+            if p.get("te"):
+                a("- English: %s" % p["te"])
+            if p.get("tz"):
+                a("- 中文: %s" % p["tz"])
+            a("- 저자: %s" % (", ".join(p.get("a") or []) or "이용승"))
+            head = ["%s" % _llms_when(p)]
+            ven = _llms_venue(p)
+            if ven:
+                head.append(ven)
+            if p.get("grade"):
+                head.append(p["grade"])
+            a("- 서지: %s" % " · ".join(head))
+            if p.get("doi"):
+                a("- DOI: https://doi.org/%s" % p["doi"])
+            if p.get("kci"):
+                a("- KCI: %s" % p["kci"])
+            langs = p.get("langs") or ["ko"]
+            a("- 언어: %s" % " · ".join(x.upper() for x in langs))
+            a("- 상세 페이지: %s/p/%s.html" % (SITE, p["id"]))
+            pdfs = _llms_pdfs(p)
+            if pdfs:
+                a("- PDF: %s" % " · ".join("[%s](%s)" % (label, url) for label, url in pdfs))
+            if p.get("abs"):
+                a("- 초록: %s" % re.sub(r"\s+", " ", p["abs"]).strip())
+            if p.get("absEn"):
+                a("- Abstract (English): %s" % re.sub(r"\s+", " ", p["absEn"]).strip())
+            a("")
+    a("## 6. 해설 글")
+    a("")
+    for title, path, note in LLMS_GUIDES:
+        a("- [%s](%s%s): %s" % (title, SITE, path, note))
+    a("")
+    a("## 7. 수업·연구 앱")
+    a("")
+    for name, url, note in LLMS_APPS:
+        a("- [%s](%s): %s" % (name, url, note))
+    a("")
+    a("## 8. 강의")
+    a("")
+    for c in TEACH:
+        ko = c.get("ko") or {}
+        if not ko.get("t"):
+            continue
+        a("- %s%s" % (ko["t"], (" (%s)" % ko["k"]) if ko.get("k") else ""))
+    a("")
+    a("## 9. 인용 안내")
+    a("")
+    a("논문을 인용할 때는 저자·연도·제목·학술지·권·쪽수와 DOI 또는 개별 페이지 URL을 함께 적어 주세요. "
+      "사이트의 각 논문 카드에는 이 형식의 인용 문구를 복사하는 버튼이 있습니다.")
+    a("")
+    a("## Site")
+    a("")
+    a("- 홈(한국어): %s/ · English: %s/en.html · 中文: %s/zh.html" % (SITE, SITE, SITE))
+    a("- 짧은 안내: %s/llms.txt · 사이트맵: %s/sitemap.xml" % (SITE, SITE))
+    a("")
+    return "\n".join(L)
+
+
+# ── FAQ 구조화 데이터 (2026-12-06) ───────────────────────────────────────────
+# AI 비서·검색이 인물·핵심 개념을 바로 인용할 수 있도록 FAQPage JSON-LD를
+# index.html(ko)과 en.html(en)의 @graph에 넣는다. 답변은 data/publications.json의
+# 초록과 페이지에 이미 적힌 소개 문장에서만 가져온다(새 주장 없음).
+FAQ_LD = {
+    "ko": [
+        ("이용승 교수는 누구인가요?",
+         "이용승은 대구대학교 자유전공학부 교수(정치학 박사)로, 이주와 이주민 통합, 이민정책, "
+         "다문화 수용성, 사회통합, 민족주의를 연구합니다. 고려대학교 정치외교학과에서 학사(1997)·"
+         "석사(2004)·박사(2010) 학위를 받았고, 2010~2015년 대구가톨릭대학교 다문화연구소 연구교수를 "
+         "거쳐 2015년부터 대구대학교에서 가르치고 있습니다."),
+        ("이용승 교수의 연구 분야는 무엇인가요?",
+         "다문화주의와 다문화정책, 이민정책과 지방이민정책, 이주민의 정주와 사회통합, "
+         "시민권·주민권·성원권, 다문화 수용성, 민족주의가 중심입니다. 최근에는 행위자 연결망 "
+         "이론(ANT)과 존재론적 전회의 관점에서 이주 연구를 넓히며, 이주민에 관한 가짜뉴스의 확산, "
+         "이주민의 관계적 시민권, 다공존주의를 다루고 있습니다."),
+        ("다공존주의(Poly-convivialism)란 무엇인가요?",
+         "이용승이 2026년 『민족연구』 88호에서 제안한 통합이념입니다. 동화주의·다문화주의·"
+         "상호문화주의와 경쟁하는 또 하나의 이념이 아니라, 이주민의 법적 지위와 생활 조건, 그리고 "
+         "국가·지역·도시·마을·초국적 스케일에 따라 이들을 선택적으로 동원하는 지붕개념이자 "
+         "2차 규범입니다. 선택이 자의적 통치로 전유되지 않도록 최소공존조건의 사전적 우선성, "
+         "당사자 협상력의 보전, 비본질화원칙의 준수, 다중공존을 향한 이행 가능성이라는 네 가지 "
+         "판별 기준을 함께 제시합니다."),
+        ("관계적 시민권(Relational Citizenship)이란 무엇인가요?",
+         "시민권을 국적이나 고정된 법적 지위가 아니라 여러 조건이 함께 만들어 내는 동적 구성체로 "
+         "보는 개념입니다. 이용승은 2026년 『시민과 세계』 48호에서 이를 행위, 매개, 배치, 스케일, "
+         "정당화 규칙, 절단점과 수선 전략의 여섯 가지 하위 구성요소로 정식화하고, 대구·경북 지역 "
+         "이주민 9명의 심층 인터뷰로 비자·휴대전화 본인인증·통번역·온라인 커뮤니티·비공식 노동 "
+         "네트워크가 얽힌 결합망 속에서 이들이 이미 시민으로 행위하고 있음을 보였습니다."),
+        ("대표 논문과 저서는 어디에서 볼 수 있나요?",
+         "홈페이지 논문 섹션(https://yslee.pe.kr/#pubs)에 논문 39편과 저서·교재 8종, 이슈브리프와 "
+         "박사학위논문의 서지·초록이 연도순으로 정리되어 있습니다. 논문마다 개별 페이지"
+         "(https://yslee.pe.kr/p/…html)에 한국어·영어·중국어 PDF가 연결되어 있고, 카드의 '인용 복사' "
+         "버튼으로 인용 문구를 바로 복사할 수 있습니다. 전체 서지와 초록은 "
+         "https://yslee.pe.kr/llms-full.txt 한 파일로도 받을 수 있습니다."),
+    ],
+    "en": [
+        ("Who is Yongseung Lee?",
+         "Yongseung Lee is a professor at the College of Liberal Arts, Daegu University, South Korea, "
+         "with a Ph.D. in political science. He researches migration and migrant integration, "
+         "immigration policy, multicultural receptivity, social integration and nationalism. He studied "
+         "political science at Korea University (B.A. 1997, M.A. 2004, Ph.D. 2010), was a research "
+         "professor at the Multiculture Research Institute of Daegu Catholic University (2010-2015), "
+         "and has taught at Daegu University since 2015."),
+        ("What are Yongseung Lee's research areas?",
+         "Multiculturalism and multicultural policy, immigration policy and local immigration policy, "
+         "migrant settlement and social integration, citizenship, denizenship and membership, "
+         "multicultural receptivity, and nationalism. Recent work extends migration research through "
+         "actor-network theory (ANT) and the ontological turn, and covers the spread of fake news about "
+         "migrants, migrants' relational citizenship, and poly-convivialism."),
+        ("What is Poly-convivialism?",
+         "Poly-convivialism is an integration framework proposed by Yongseung Lee in Minjok Yeonku 88 "
+         "(2026). It is not one more ideology competing with assimilationism, multiculturalism or "
+         "interculturalism, but an umbrella concept and secondary norm that selectively mobilises "
+         "migrants according to their legal status and living conditions and across national, regional, "
+         "urban, village and transnational scales. Four criteria keep that selection from becoming "
+         "arbitrary rule: the prior priority of minimum conditions of coexistence, preservation of the "
+         "parties' bargaining power, the principle of non-essentialisation, and the possibility of "
+         "transition toward multiple coexistence."),
+        ("What is Relational Citizenship?",
+         "Relational citizenship treats citizenship not as nationality or a fixed legal status but as a "
+         "dynamic construct produced jointly by many conditions. In Citizen & the World 48 (2026), "
+         "Yongseung Lee formalised it as six components - action, mediation, arrangement, scale, "
+         "justification rules, and cut-off points with repair strategies - and, through in-depth "
+         "interviews with nine migrants in the Daegu and Gyeongbuk region, showed that they already act "
+         "as citizens within networks that combine visas, mobile-phone identity verification, "
+         "interpretation, online communities and informal labour networks."),
+        ("Where can I find his publications?",
+         "The publications section of the website (https://yslee.pe.kr/en.html#pubs) lists 39 journal "
+         "articles and 8 books, an issue brief and a doctoral dissertation with bibliographic details "
+         "and abstracts. Each article has its own page (https://yslee.pe.kr/p/...html); where the "
+         "full text is available it links Korean, English and Chinese PDF editions, and a "
+         "'Copy citation' button is on every card. The full bibliography and "
+         "abstracts are also available as a single file at https://yslee.pe.kr/llms-full.txt."),
+    ],
+}
+
 
 def page_ld(lang):
     """메인 페이지 JSON-LD — Person · ProfilePage · WebSite (언어별 inLanguage)."""
@@ -1059,7 +1467,22 @@ def page_ld(lang):
         "inLanguage": list(LANG_TAG.values()),
         "publisher": {"@id": SITE + "/#person"},
     }
-    out = {"@context": "https://schema.org", "@graph": [person, profile, website]}
+    graph = [person, profile, website]
+    if lang in FAQ_LD:
+        graph.append({
+            "@type": "FAQPage",
+            "@id": url + "#faq",
+            "url": url + "#faq",
+            "inLanguage": LANG_TAG[lang],
+            "isPartOf": {"@id": SITE + "/#website"},
+            "about": {"@id": SITE + "/#person"},
+            "mainEntity": [
+                {"@type": "Question", "name": q,
+                 "acceptedAnswer": {"@type": "Answer", "text": a}}
+                for q, a in FAQ_LD[lang]
+            ],
+        })
+    out = {"@context": "https://schema.org", "@graph": graph}
     return json.dumps(out, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
@@ -1413,6 +1836,10 @@ def main():
     # 4) sitemap
     (BASE / "sitemap.xml").write_text(sitemap_xml(items), encoding="utf-8")
 
+    # 5) AI 크롤러·AI 비서용 텍스트 — llms.txt(짧은 안내) · llms-full.txt(전체 서지·초록)
+    (BASE / "llms.txt").write_text(llms_txt(items), encoding="utf-8")
+    (BASE / "llms-full.txt").write_text(llms_full_txt(items), encoding="utf-8")
+
     arts = [p for p in items if p["kind"] == "article"]
     books = [p for p in items if p["kind"] == "book"]
     briefs = [p for p in items if p["kind"] == "brief"]
@@ -1424,6 +1851,8 @@ def main():
     print("built curation.html (%d bytes) — %d curated items"
           % (len(cur_html.encode()), len(cur_items)))
     print("built sitemap.xml — %d urls" % (4 + len(GUIDES) + len(PDFS) + len(APPS) + len(items)))
+    print("built llms.txt (%d bytes) · llms-full.txt (%d bytes)"
+          % ((BASE / "llms.txt").stat().st_size, (BASE / "llms-full.txt").stat().st_size))
 
 
 if __name__ == "__main__":

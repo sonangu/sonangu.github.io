@@ -1,6 +1,31 @@
 User-agent: *
 Allow: /
 
+# AI 크롤러·AI 검색 — 학습·색인·인용·답변에 쓰도록 명시적으로 허용 (2026-12-06)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://yslee.pe.kr/sitemap.xml
 
 #DaumWebMasterTool:bf8cf207a0643ac900e5e5b9520595e24a12c9603e28a10b26ec8054d350a071:bBY3xhlFAprgQb834vQqzA==

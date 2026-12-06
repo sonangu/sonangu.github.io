@@ -1,0 +1,671 @@
+# Yongseung Lee (이용승) — 정치학자·이주 연구자의 전체 서지·초록·PDF
+
+> 이용승은 대구대학교 자유전공학부 교수(정치학 박사)로, 이주·다문화·이민정책·사회통합을 연구한다. 다공존주의(Poly-convivialism), 관계적 시민권(Relational Citizenship), 주민권·성원권, 유사규범과 포섭·배제의 이중성, 행위자 연결망 이론(ANT)을 축으로 한국 이민정책 20년과 이주민의 지역 정주를 분석한다.
+
+Yongseung Lee is a political scientist and professor at the College of Liberal Arts, Daegu University, South Korea. He researches migration, immigration policy, multiculturalism and social integration, and proposed the frameworks of Poly-convivialism (2026) and Relational Citizenship (2026). This site is the official archive of his publications, with Korean, English and Chinese PDF editions.
+
+이 문서는 https://yslee.pe.kr 의 전체 내용을 AI가 파일 하나로 읽을 수 있도록 정리한 것입니다. 생성일 2026-12-06. 서지·초록·PDF 주소는 모두 사이트의 data/ 와 개별 페이지에 있는 값 그대로이며, 없는 정보는 비워 두었습니다. 전체 49건(논문 39·저서 8·이슈브리프 1·박사학위논문 1).
+
+## 1. 프로필
+
+- 이름: 이용승 (Yongseung Lee · Yong-Seung Lee · Lee Yongseung · 李容承)
+- 직위: 대구대학교 자유전공학부 부교수 (Associate Professor, College of Liberal Arts, Daegu University), 정치학 박사
+- 소속 주소: 경북 경산시 진량읍 대구대로 201, 인문대 3207 (대구대학교)
+- 이메일: leeyongseung@daegu.ac.kr
+- 전화: +82-53-850-4828
+- 사용 언어: 한국어 · English · 中文
+- 홈페이지: https://yslee.pe.kr
+
+## 2. 학력
+
+- 2010 — 고려대학교 대학원 정치외교학과, 정치학 박사
+- 2004 — 고려대학교 대학원 정치외교학과, 정치학 석사
+- 1997 — 고려대학교 정경대학 정치외교학과 졸업
+
+## 3. 주요 경력
+
+- 대구대학교 자유전공학부 조·부교수 (2015 – 현재)
+- 대구가톨릭대학교 다문화연구소 연구교수 (2010 – 2015)
+- 『민족연구』(KCI 등재) 편집주간
+- 『디아스포라연구』·『다문화콘텐츠연구』 편집위원
+- (전) 『현대사회와 다문화』 부편집위원장
+- (전) 대구대 다문화사회정책연구소 부소장
+- 공인 노무사(10기)
+
+## 4. 연구의 틀 — 핵심 개념
+
+### 다공존주의 (Poly-convivialism)
+
+2026년 『민족연구』 88호에서 제안한 통합이념. 동화주의·다문화주의·상호문화주의와 경쟁하는 또 하나의 이념이 아니라, 이주민의 법적 지위와 생활 조건에 따라, 그리고 국가·지역·도시·마을·초국적 스케일에 따라 이들을 선택적으로 동원하는 지붕개념이자 2차 규범이다. 선택이 자의적 통치로 전유되지 않도록 최소공존조건의 사전적 우선성, 당사자 협상력의 보전, 비본질화원칙의 준수, 다중공존을 향한 이행 가능성이라는 네 가지 판별 기준을 함께 제시한다.
+
+- 관련 페이지: https://yslee.pe.kr/p/2026-poly-convivialism.html
+
+### 관계적 시민권 (Relational Citizenship)
+
+시민권을 고정된 법적 지위가 아니라 여러 조건이 함께 만들어 내는 동적 구성체로 재정의하고, 행위·매개·배치·스케일·정당화 규칙·절단점과 수선 전략의 여섯 하위 구성요소로 정식화한 개념. 대구·경북 지역 이주민 9명의 인터뷰에서 이들이 비자·휴대전화 본인인증·통번역·온라인 커뮤니티·비공식 노동 네트워크의 결합망 속에서 이미 시민으로 행위하고 있음을 보였다(2026).
+
+- 관련 페이지: https://yslee.pe.kr/p/2026-relational-citizenship.html
+
+### 주민권 (Denizenship)과 성원권 (Membership)
+
+주민권은 체류자격·법적 지위·인종·민족·출신국가·계급과 무관하게 그 지역의 주민이라는 이유만으로 인정되어야 하는 권리와 지위, 정체성이다. 국적 중심의 시민권이 포착하지 못하는 지역 단위의 시민됨을 설명하며, 2016년 「이주민의 지역사회통합과 주민권의 기능」과 2018년 조선족 여성 이장 사례 연구로 이어졌다.
+
+- 관련 페이지: https://yslee.pe.kr/p/2018-denizenship-joseonjok.html
+
+### 유사규범 (Quasi-norm)과 포섭과 배제의 이중성
+
+유사규범은 한국의 다문화주의가 합리적 논쟁의 과정을 거쳐 도달했다기보다 그 과정이 생략된 채 학계 연구와 정부 정책의 형태로 이식된 것으로, 견고한 철학적·이론적 지지가 부재해 목적에 따라 내용이 바뀌어도 저항이 적다(2011, 「한국 다문화주의의 담론지형에 관한 소고」). 포섭과 배제의 이중성은 포섭이 언제나 특정 범주를 매개로 이루어져, 포섭이 깊어질수록 범주 밖이 더 또렷하게 배제되는 구조를 가리킨다.
+
+- 관련 페이지: https://yslee.pe.kr/p/2011-discourse-topography.html
+
+### 행위자 연결망 이론 (ANT)과 존재론적 전회
+
+이주 현상을 인간과 비인간 행위자(기술, 플랫폼, 담론, 제도)의 복합적 연결망으로 재해석하는 관점. 2025년 「가짜뉴스는 어떻게 확산되는가?」는 ‘외국인 건보 먹튀’ 가짜뉴스가 수많은 행위자를 등록(enrol)시켜 의심할 여지 없는 사실로 자리 잡는 과정을 이 틀로 추적했다.
+
+- 관련 페이지: https://yslee.pe.kr/p/2025-fake-news.html
+
+## 5. 서지·초록 전체
+
+### 5.1 논문 (Journal articles) — 39건
+
+#### 1. 다공존주의(Poly-convivialism): 이주민 지역 정주를 위한 새로운 통합이념의 모색
+
+- English: Poly-Convivialism: Toward a New Integration Ideology for the Local Settlement of Migrants
+- 中文: 多元共存主义（Poly-convivialism）：为移民的地方定居探索新的整合理念
+- 저자: 이용승
+- 서지: 2026. 8 · 민족연구 · 88 · 226–254 · KCI 등재
+- DOI: https://doi.org/10.35431/minjok.88.8
+- KCI: ART003376140
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2026-poly-convivialism.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/poly-coexistence-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/poly-coexistence-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/poly-coexistence-zh.pdf)
+- 초록: 한국 이민정책 20년의 성찰에서 출발하여, 이주민의 지역 정주를 위한 새로운 통합이념으로 ‘다공존주의’(poly-convivialism)를 제안한다. 다공존주의는 동화주의·다문화주의·상호문화주의와 경쟁하는 또 하나의 이념이 아니라, 이주민의 법적 지위와 생활 조건에 따라, 그리고 국가·지역·도시·마을·초국적 스케일에 따라 이들을 선택적으로 동원하는 지붕개념이자 2차 규범이다. 선택이 자의적 통치로 전유되지 않도록 최소공존조건의 사전적 우선성, 당사자 협상력의 보전, 비본질화원칙의 준수, 다중공존을 향한 이행 가능성이라는 네 가지 판별 기준을 함께 제시한다.
+
+#### 2. 이주민의 ‘관계적 시민권’과 지역적 삶
+
+- English: Migrants’ ‘Relational Citizenship’ and Local Life
+- 中文: 移民的“关系性公民权”与地方生活
+- 저자: 이용승, 이은정
+- 서지: 2026. 6 · 시민과 세계 · 48 · 1–39 · KCI 등재
+- DOI: https://doi.org/10.35548/cw.2026.06.48.1
+- KCI: ART003352752
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2026-relational-citizenship.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/relational-citizenship-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/relational-citizenship-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/relational-citizenship-zh.pdf)
+- 초록: 국적 중심의 시민권 논의가 한국 사회에서 살아가는 이주민의 일상적 시민됨을 포착하지 못한다는 문제의식에서 출발한다. 시민권을 고정된 법적 지위가 아니라 여러 조건이 함께 만들어 내는 동적 구성체로 재정의하면서 ‘관계적 시민권’ 개념을 행위, 매개, 배치, 스케일, 정당화 규칙, 절단점과 수선 전략이라는 여섯 가지 하위 구성요소로 정식화하였다. 대구·경북 지역 이주민 9명에 대한 심층 인터뷰를 토대로, 이들이 비자·휴대전화 본인인증·통번역·온라인 커뮤니티·비공식 노동 네트워크의 결합망 속에서 이미 시민으로 행위하고 있음을 보였다.
+
+#### 3. 가짜뉴스는 어떻게 확산되는가? : ‘외국인 건보 먹튀’ 사례에 대한 ANT 분석
+
+- English: How Does Fake News Spread? An ANT Analysis of the ‘Foreigners’ Health Insurance Free-Riding’ Case
+- 中文: 假新闻是如何扩散的？——以“外国人健康保险白吃”案例为中心的行动者网络理论分析
+- 저자: 이용승
+- 서지: 2025. 12 · 다문화콘텐츠연구 · 54 · 289–327 · KCI 등재
+- DOI: https://doi.org/10.15400/mccs.2025.12.54.09
+- KCI: ART003291327
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2025-fake-news.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/fake-news-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/fake-news-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/fake-news-zh.pdf)
+- 초록: 이주민들을 배제하고 소외시키는 가짜뉴스가 어떻게 확산하고 자리를 잡는지, 그 복잡한 경로와 메커니즘을 추적한다. 이미 대중의 인식 속에 자명한 사실로 자리 잡은 ‘외국인 건보먹튀’를 사례로 삼아, “이주민에 관한 가짜뉴스는 어떻게 수많은 행위자를 성공적으로 등록(enrol)시켜 의심할 여지 없는 사실로 자리 잡게 되었는가?”를 묻는다. 행위자는 인간뿐 아니라 기술, 플랫폼, 담론 등의 비인간 행위자를 포함하며, 가짜뉴스는 정보의 오류가 아니라 인간과 비인간 행위자가 얽힌 사회적·기술적·정치적 현상임을 주장한다.
+
+#### 4. 미국 지방정부의 이민정책과 그 함의: 캘리포니아와 샌프란시스코를 중심으로
+
+- English: Immigration Policies and Implications of State and Local Government in the U.S.: Focusing on California and San Francisco
+- 中文: 美国地方政府的移民政策及其启示：以加利福尼亚州和旧金山市为中心
+- 저자: 이용승
+- 서지: 2024. 9 · 민족연구 · 84 · 12–39 · KCI 등재
+- DOI: https://doi.org/10.35431/minjok.84.2
+- KCI: ART003113032
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2024-us-local-immigration.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/us-local-immigration-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/us-local-immigration-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/us-local-immigration-zh.pdf)
+- 초록: 미국을 사례로 주(state) 및 시 정부의 이민정책을 살펴보고, 그것이 한국 지방정부의 이민정책에 줄 수 있는 함의를 도출한다. 캘리포니아 주정부와 샌프란시스코시를 사례로, 지역 정부가 독자적인 이민정책을 수립·실천할 수 있는 요인으로 지방의 이민정책 수요 확대와 정책 환경 변화를 제시하였다. 함의로 이주민 통합이라는 목표 설정, 지자체 역량 함양과 거버넌스 구축, 이주민의 시민적 참여 방안, 피난처 정책, 자격증 인정 등을 제안한다.
+
+#### 5. 유학 관련 자본의 경합과 경쟁
+
+- English: Competition and Struggle over Study-Abroad-Related Capital
+- 中文: 留学相关资本的竞合与竞争
+- 저자: 이용승, 이화숙
+- 서지: 2024. 6 · 디아스포라연구 · 18(1) · 233–271 · KCI 등재
+- DOI: https://doi.org/10.22735/JODS.2024.18.1.233
+- KCI: ART003087522
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2024-study-abroad-capital.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/study-abroad-capital-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/study-abroad-capital-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/study-abroad-capital-zh.pdf)
+- 초록: 한국의 대학에서 사회과학·인문학 전공자들이 학위를 받고 귀국한 뒤, 전공지식과 학위를 자본으로 어떤 직업을 갖게 되는가를 묻는다. 귀국한 유학생들이 전공과 무관하게 한국어 교육 분야에 종사하는 사례가 많다는 관찰에서 출발하여, 일자리를 찾는 과정에서 경험하는 전공지식과 한국어 능력 간의 경합, 그리고 한국어 능력과의 관련 하에서 직업을 얻는 과정을 추적한다.
+
+#### 6. 이주민의 참정권 논쟁과 다문화 민주주의의 모색
+
+- English: Controversy over Suffrage of Immigrants and the Search for Multicultural Democracy
+- 中文: 移住民参政权争论与多元文化民主主义的探索
+- 저자: 이용승, 심승우
+- 서지: 2023. 6 · 시민사회와 NGO · 21(1) · 263–297 · KCI 등재
+- KCI: ART002965844
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2023-suffrage.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/migrant-suffrage-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/migrant-suffrage-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/migrant-suffrage-zh.pdf)
+- 초록: 한국에서 이주민의 참정권을 중심으로 다양한 정치사회적 쟁점을 살펴보고, 민주주의의 관점에서 참정권의 발전 방향을 모색한다. 참정권에 반대하는 논리와 그 정치적·이념적 배경을 비판적으로 검토하고, 인권 규범의 관점에서 참정권의 정치철학적 함의를 재검토한다. 결론적으로 다문화 민주주의의 관점에서 이주민 참정권에 대한 전향적 모색, 주민권의 적극적 도입, 다문화 사회통합의 주체와 이민청의 역할 등을 제안하였다.
+
+#### 7. 언어장벽과 이주배경 주민의 문화권
+
+- English: Language Barriers and the Cultural Rights of Migrants
+- 中文: 语言与移住背景住民的文化权
+- 저자: 이용승
+- 서지: 2022. 12 · 한국이민학 · 9(2) · 79–97 · 일반논문
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2022-cultural-rights.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/cultural-rights-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/cultural-rights-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/cultural-rights-zh.pdf)
+- 초록: 한국 사회에서 이주배경 주민의 문화권을 고찰하며, 특히 언어와 문화권의 관계에 주목한다. 문화권은 소수자를 포함한 모든 사회 구성원의 문화적 ‘권리’에 초점을 둔다. 이주배경 주민의 문화권은 첫째 자신의 문화를 편견 없이 드러내고 향유할 권리, 둘째 주류 문화에 차별 없이 접근하고 향유할 권리로 나뉜다. 문화적 권리의 확대를 위해 ‘다문화 공간’ 기획과 한국어 교육의 관점 변화를 구체적 제안으로 제시한다.
+
+#### 8. 유학생의 학업 수행과 관련한 정의적 요인 연구의 동향 분석: 유학생 교육정책의 함의 모색을 위하여
+
+- English: Trend Analysis of Research on Affective Factors in International Students’ Academic Performance
+- 中文: 与留学生学业执行相关的情意因素研究动向分析：为探索留学生教育政策的含义
+- 저자: 이윤주, 이화숙, 이용승
+- 서지: 2022. 3 · 인문과학연구 · 72 · 319–361 · KCI 등재
+- KCI: ART002829655
+- 언어: KO
+- 상세 페이지: https://yslee.pe.kr/p/2022-affective-factors.html
+- 초록: 유학생의 학업 수행과 관련 있는 정의적 요인에 관한 연구 동향을 분석하여 교육적 함의를 모색한다. 학술지 논문 137편을 체계적 문헌 고찰의 방법으로 분석하였다. 연구는 2009년 ‘불안’과 ‘태도’ 연구에서 시작되었고, 2016년에서 2021년 3월 사이에 74%가 발표되었다. 전체의 약 84%가 양적 연구였으나 후반기에는 혼합 연구가 확대되고 있다.
+
+#### 9. 어느 난민 가족의 한국살이: ‘권리를 가질 권리’로서 성원의 자격에 대하여
+
+- English: A Refugee Family’s Life in Korea: Regarding the Qualifications for Members as a “Right to Have Rights”
+- 中文: 一个难民家庭的韩国生活：论作为“拥有权利的权利”的成员资格
+- 저자: 이용승, 이은정
+- 서지: 2022. 3 · 민족연구 · 79 · 92–116 · KCI 등재
+- DOI: https://doi.org/10.35431/minjok.79.4
+- KCI: ART002815969
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2022-refugee-family.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/refugee-family-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/refugee-family-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/refugee-family-zh.pdf)
+- 초록: ‘이미’ 난민이지만 ‘아직’ 난민은 아닌 어느 가족의 한국살이를 들여다보고, 이를 근거로 ‘성원의 자격’을 고민한다. 난민이 처한 어려움을 전시하고 어떤 정책이 필요한지를 설파하는 학술적 관성을 넘어서기 위한 방안으로 공동체 성원으로서의 권리인 ‘성원권’(membership)에 주목하였다. 한나 아렌트가 말한 정치 공동체에 속할 자격으로서 ‘권리를 가질 권리’를 논의의 축으로 삼는다.
+
+#### 10. 이음체의 관점에 기초한 민족과 민족주의의 한국적 재구성
+
+- English: Reconceptualization of Nation and Nationalism in the Korean Context Based on the View of Seriality
+- 中文: 基于接续体视角的民族与民族主义的韩国式重构
+- 저자: 이용승
+- 서지: 2021. 3 · 국제정치연구 · 24(1) · 31–57 · KCI 등재
+- DOI: https://doi.org/10.15235/jir.2021.03.24.1.31
+- KCI: ART002704650
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2021-nation-nationalism.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/nation-nationalism-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/nation-nationalism-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/nation-nationalism-zh.pdf)
+- 초록: 한국적 맥락에서 민족과 민족주의를 재사유하기 위해 기획되었다. 2018년 평창올림픽 남북 단일팀 구성을 둘러싼 사회적 논란은 민족과 민족주의에 대한 새로운 사유의 필요를 요청한다. 젊은 층을 중심으로 한 인식 변화와 ‘이음체’(seriality)의 관점에서 민족을 재구성한다.
+
+#### 11. 유학생 관련 명칭의 현황과 명칭 사용의 문제: 학술 논문의 제목을 중심으로
+
+- English: Current Status and Problems of Naming for International Students: Focusing on the Titles of Academic Papers
+- 中文: 留学生相关名称的现状与名称使用的问题——以学术论文的标题为中心
+- 저자: 이화숙, 이용승
+- 서지: 2020. 3 · 인문과학연구 · 39 · 83–108 · KCI 등재
+- KCI: ART002574394
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2020-student-naming.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/student-naming-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/student-naming-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/student-naming-zh.pdf)
+
+#### 12. 정치와 폭력: 공존의 (불)가능성 모색
+
+- English: Politics and Violence: Groping for the (Im)possibility of Coexistence
+- 中文: 政治与暴力：共存的（不）可能性探索
+- 저자: 이용승
+- 서지: 2019. 9 · 국제정치연구 · 22(3) · 207–236 · KCI 등재
+- DOI: https://doi.org/10.15235/jir.2019.09.22.3.207
+- KCI: ART002511713
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2019-politics-violence.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/politics-violence-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/politics-violence-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/politics-violence-zh.pdf)
+- 초록: 국가와 정치에서 폭력이 차지하는 위상을 성찰하고, 그것의 전환 가능성을 모색한다. 정치에서 폭력의 위상이 상당함에도 정치학과 현실 정치는 폭력의 문제를 깊이 성찰하지 않거나 뿌리 뽑아야 할 악으로 다루어왔다. 폭력은 인간 삶에서 근원적 위치를 점유하며 정치적 삶에서도 필수 불가결한 요소이지만, 현실의 폭력을 어찌할 수 없는 것으로 치부하는 것은 온당하지 못하다.
+
+#### 13. 난민은 누구이고, 우리의 태도는 어떠해야 하는가?
+
+- English: Who Is a Refugee, and What Should Our Attitude Be?
+- 中文: 何谓难民，我们应有的态度是什么？
+- 저자: 이용승
+- 서지: 2018. 9 · 민족연구 · 72 · 166–183 · 일반논문
+- KCI: ART002379385
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2018-who-is-refugee.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/who-is-refugee-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/who-is-refugee-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/who-is-refugee-zh.pdf)
+
+#### 14. 이주민의 주민권: 조선족 여성 이장 사례 연구
+
+- English: Denizenship of Migrants: A Case Study of a Korean-Chinese Female Village Head
+- 中文: 移住民的住民权：朝鲜族女性里长事例研究
+- 저자: 이용승, 이은정
+- 서지: 2018. 6 · 디아스포라연구 · 12(1) · 113–144 · KCI 등재
+- KCI: ART002353980
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2018-denizenship-joseonjok.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/denizenship-joseonjok-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/denizenship-joseonjok-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/denizenship-joseonjok-zh.pdf)
+- 초록: 주민권의 관점에서 농촌 지역에 정착한 결혼이주여성이 지역 사회에 안정적으로 편입·통합되는 과정을 분석한다. 유교적 전통이 강하게 작동하는 농촌사회에서 여성 이주민이 주민권을 획득하는 데 기여한 요인과 구조를 살핀다. 사례를 제공한 조선족 출신 결혼이주여성은 어려운 결혼생활에서 얻은 신뢰를 바탕으로 7년간(2010–2016) 마을 이장을 지냈다.
+
+#### 15. 헤테로토피아로서 퀘벡: 퀘벡의 분리주의에 관한 한 해석
+
+- English: Quebec as a Heterotopia: An Interpretation of Quebec Separatism
+- 中文: 作为异托邦的魁北克：对魁北克分离主义的一种解释
+- 저자: 이용승, 김영진
+- 서지: 2018. 3 · 민족연구 · 71 · 100–125 · KCI 등재
+- KCI: ART002319957
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2018-quebec-heterotopia.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/quebec-heterotopia-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/quebec-heterotopia-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/quebec-heterotopia-zh.pdf)
+- 초록: 여러 민주주의 국가에서 문제가 되고 있는 분리주의 사례를 퀘벡을 통해 살펴본다. 1980년과 1995년 독립 주민투표가 부결된 이후 독립 가능성은 낮아졌지만, 퀘벡의 독립은 휘발성이 강한 만큼 언제든지 부상할 수 있는 문제다. 기존의 정치·경제적, 사회문화적 분석과 달리 공간의 관점에서 접근하여, 퀘벡을 헤테로토피아로 규정하고 혼종성과 저항공간이라는 측면에서 해석한다.
+
+#### 16. 다문화주의의 국제적확산과 한국
+
+- English: The International Diffusion of Multiculturalism and Korea
+- 中文: 多元文化主义的国际扩散与韩国
+- 저자: 이용승
+- 서지: 2017. 10 · 로컬리티 인문학 · 18 · 327–338 · 일반논문
+- KCI: ART002279102
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2017-diffusion.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/multiculturalism-diffusion-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/multiculturalism-diffusion-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/multiculturalism-diffusion-zh.pdf)
+
+#### 17. 사드와 한국의 국익
+
+- English: THAAD and Korea’s National Interest
+- 中文: 萨德与韩国的国家利益
+- 저자: 정욱식, 이용승
+- 서지: 2016. 9 · 민족연구 · 67 · 4–26 · KCI 등재
+- KCI: ART002138718
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2016-thaad.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/thaad-national-interest-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/thaad-national-interest-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/thaad-national-interest-zh.pdf)
+- 초록: 사드 배치가 결정된 이후 한반도와 동아시아의 안보환경이 빠르게 변화하고 있다. 이 글은 사드 배치 찬반을 떠나 그것이 한국의 국익에 유익할 것인가라는 질문을 던지고 여러 관점에서 조망한다. 사드가 무엇인지, 미 국방부가 진행한 사드 시험의 내력을 살펴본 뒤, 사드 배치 정당화 논리를 효용성의 측면에서 검토한다.
+
+#### 18. 다문화수용성 제고, 왜 그리고 어떻게 해야 하는가?
+
+- English: The Enhancement of Multicultural Acceptance: Why and How to Do It?
+- 中文: 多元文化接受性的提升：为何与如何为之
+- 저자: 이용승
+- 서지: 2016. 6 · 현대사회와 다문화 · 6(1) · 1–26 · KCI 등재
+- KCI: ART002132605
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2016-acceptance.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/multicultural-receptivity-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/multicultural-receptivity-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/multicultural-receptivity-zh.pdf)
+- 초록: 다문화수용성 증대가 다문화정책 구현의 도구로서 의미가 있다는 전제 아래, ‘사실’, ‘당위’, ‘이익’, ‘옳음’의 관점에서 그 이유를 정당화하였다. 대안으로 담론과 교육, 정책을 제시하였고, 담론으로는 한국 사회의 이질성, 연구자의 역할, 반다문화주의 논쟁 활용, 주민권/구성원권, ‘다문화’라는 사람 지칭어의 폐지 등을 개진하였다. 교육 부문에서는 교육과정의 구조 변경과 다문화시민성 함양의 시민교육을, 정책으로는 정책 피로감 완화, 대상 확대, 차별금지법 제정, 차별 영향분석평가 등을 제안한다.
+
+#### 19. 북한이탈주민 통합, 어떻게 가능할 것인가?
+
+- English: How Can the Integration of North Korean Defectors Be Possible?
+- 中文: 脱北居民的统合，如何可能？
+- 저자: 이용승
+- 서지: 2016. 6 · 민족연구 · 66 · 4–23 · KCI 등재
+- KCI: ART002132680
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2016-north-korean-migrants.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/north-korean-migrants-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/north-korean-migrants-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/north-korean-migrants-zh.pdf)
+- 초록: 2016년 3월 국내 체류 북한이탈주민은 2만 9,137명이다. 이 글은 북한이탈주민의 남한 사회통합 방안 모색을 위해 그들은 누구이고, 차별의 작동방식은 어떠하며, 우리 사회는 이들을 어떻게 대우하고 있는가를 묻는다. 북한이탈주민의 남한 내 위상을 태생적 이중성과 성질상의 이중성으로 규정하고 통합의 조건을 검토한다.
+
+#### 20. 이주민 지역사회통합과 주민권의 기능
+
+- English: Social Integration of Migrants in a Local Community and the Function of Denizenship
+- 中文: 移住民的地区社会整合与居民权的功能
+- 저자: 이용승
+- 서지: 2016. 3 · 민족연구 · 65 · 4–25 · KCI 등재
+- KCI: ART002132634
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2016-local-integration.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/local-integration-denizenship-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/local-integration-denizenship-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/local-integration-denizenship-zh.pdf)
+- 초록: 주민권을 통해 이주민의 지역사회 통합방안을 제시한다. 주민권은 체류자격 내지는 법적 지위, 인종, 민족, 출신국가, 개인적 성향, 계급, 사회적 지위 등과 무관하게 단지 그/녀가 해당 지역의 주민이라는 이유만으로 마땅히 인정되어야 하는 권리와 지위, 정체성이 있다는 것을 말한다. 사회통합의 의미를 규정해 지역과 연결하고, 시민권의 내용으로부터 주민권의 내용을 구성하며 보편성·다문화주의·인권과의 관계를 통해 정당화를 시도하였다.
+
+#### 21. Multiculturalism and Anti-multiculturalism Phenomena in South Korea
+
+- English: Multiculturalism and Anti-multiculturalism Phenomena in South Korea
+- 中文: 韩国社会的多元文化主义与反多元文化主义现象
+- 저자: 이용승
+- 서지: 2016 · The Gakushuin Journal of International Studies · 3 · 17–36 · 국제학술지
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2016-gakushuin.html
+- PDF: [한국어판 PDF](https://yslee.pe.kr/papers/multiculturalism-anti-korea-ko.pdf) · [영문 원문 PDF](https://yslee.pe.kr/papers/multiculturalism-anti-korea-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/multiculturalism-anti-korea-zh.pdf)
+
+#### 22. 이주민의 가치 연구: 필리핀 CFO 교육 이주여성을 중심으로
+
+- English: A Study on the Values of Migrants: Focusing on Filipino Women in CFO Pre-Departure Education
+- 中文: 移住民的价值研究——以菲律宾 CFO 教育移住女性为中心
+- 저자: 이용승
+- 서지: 2015. 6 · 민족연구 · 62 · 120–150 · KCI 등재
+- KCI: ART001993687
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2015-migrant-values.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/migrant-values-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/migrant-values-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/migrant-values-zh.pdf)
+- 초록: 한국으로의 이주가 최종적으로 승인·결정되어 이주의 마지막 절차를 이수하고 있는 필리핀 이주여성의 가치체계를 살펴본다. 이주민이 수용국에 입국하기 전에 가지고 있던 일상적 가치는 초기 정착과정은 물론 이후 적응 및 통합과정에서 중대한 영향을 끼친다. 이들이 어떠한 가치를 체화하고 이주 수용국으로 들어오는지를 분석한다.
+
+#### 23. 이주민 사회자본에 관한 연구: 대구·경북 이주민과의 인터뷰를 중심으로
+
+- English: A Study on the Social Capital of Migrants: Focusing on Interviews with Migrants in Daegu and Gyeongbuk
+- 中文: 移住民社会资本研究——以与大邱·庆北移住民的访谈为中心
+- 저자: 이용승, 이은정
+- 서지: 2015. 5 · 오토피아 · 30(1) · 93–134 · KCI 등재
+- KCI: ART001993930
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2015-social-capital.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/migrant-social-capital-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/migrant-social-capital-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/migrant-social-capital-zh.pdf)
+- 초록: 이주민이 한국 사회 유입 이후 구축하게 되는 다양한 사회자본을 살펴본다. 출신국가 공동체, 시민단체, 정치조직, 노동조합 활동을 하고 있는 대구·경북 지역 이주민 6명을 심층 인터뷰하여, 연결망 참여를 통해 축적되는 사회자본의 내용과 성격, 그리고 그것이 이주민의 삶과 적응에 어떠한 기능을 하는지 분석하였다.
+
+#### 24. Discussion on Multiculturalism in Korea: The Origin of Lack of Opposition to Multiculturalism
+
+- English: Discussion on Multiculturalism in Korea: The Origin of Lack of Opposition to Multiculturalism
+- 中文: 韩国多元文化主义论议：反多元文化主义反对缺失的起源
+- 저자: 이용승
+- 서지: 2015. 1 · OMNES: Journal of Multicultural Society · 5(2) · 85–114 · KCI 등재
+- DOI: https://doi.org/10.15685/omnes.2015.01.5.2.85
+- KCI: ART001960324
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2015-omnes.html
+- PDF: [한국어판 PDF](https://yslee.pe.kr/papers/multiculturalism-omnes-ko.pdf) · [영문 원문 PDF](https://yslee.pe.kr/papers/multiculturalism-omnes-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/multiculturalism-omnes-zh.pdf)
+- Abstract (English): Multiculturalism is in the grip of a fierce dispute throughout the world. In contrast, multiculturalism in Korea has not yet been faced with meaningful and acute challenges. What could explain these differences? The purpose of this study is to answer this question, and it suggests three explanations for the lack of organized opposition to multiculturalism in Korea.
+
+#### 25. 다문화시대의 시민권 아포리아: 누가 시민이며, 시민권 향유의 주체는 누구인가?
+
+- English: Citizenship Aporia in the Age of Multiculturalism: Who Are Citizens and Who Has the Right to Enjoy Citizenship?
+- 中文: 多元文化时代的公民权阿波利亚：谁是公民，享有公民权的主体是谁？
+- 저자: 이용승
+- 서지: 2014. 12 · 한국정치학회보 · 48(5) · 185–206 · KCI 등재
+- KCI: ART001953559
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2014-citizenship-aporia.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/citizenship-aporia-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/citizenship-aporia-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/citizenship-aporia-zh.pdf)
+- 초록: 시민권은 국가적 경계를 확인하고 개별 구성원들의 보편성과 보편적 권리에 기초를 두는 반면, 다문화주의는 보편성보다 특수성과 다양성에 주목하며 문화 ‘집단’으로 호명될 수 있는 사람들에게 부여될 특수하고 차별적인 권리를 옹호한다. 이 글은 양자가 필연적으로 노정할 수밖에 없는 철학적 아포리아를 정식화하고, 양자 간의 긴장을 해소하고 상보성을 도모할 방안으로 ‘구성원권’(membership)과 ‘주민권’(denizenship)에 대한 새로운 해석을 제시한다.
+
+#### 26. 국제이주와 인간안보
+
+- English: International Migration and Human Security
+- 中文: 国际移住与人的安全
+- 저자: 이용승
+- 서지: 2014. 10 · 국제관계연구 · 19(2) · 137–169 · KCI 등재
+- DOI: https://doi.org/10.18031/jip.2014.10.19.2.137
+- KCI: ART001921285
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2014-human-security.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/migration-human-security-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/migration-human-security-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/migration-human-security-zh.pdf)
+- 초록: 이주는 국제정치연구의 적절한 주제인가? 이 글은 국가안보와 인간안보의 관점에서 이주의 주요 단계 및 국면을 살펴봄으로써 이주와 국제정치연구를 연계시키고자 한다. 이주는 지구화 시대의 핵심 이슈임에도 기존 국제정치 학계는 큰 관심을 두지 않았고, 특히 한국에서는 관련 연구가 매우 드물다. 이주를 전통적 안보와 인간안보의 관점에서 분석하여 이주가 국제정치연구의 주요 대상이 될 수 있음을 주장한다.
+
+#### 27. 국제 이주의 동기에 관한 연구: 필리핀 결혼이주여성의 내러티브를 중심으로
+
+- English: A Study on the Motivation for International Migration: Narratives of Filipino Marriage-Migrant Women
+- 中文: 国际移住动机研究：以菲律宾结婚移住女性的叙事为中心
+- 저자: 이용승
+- 서지: 2014. 6 · 디아스포라연구 · 8(1) · 119–144 · KCI 등재
+- KCI: ART001882354
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2014-motivation.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/migration-motivation-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/migration-motivation-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/migration-motivation-zh.pdf)
+- 초록: 필리핀 결혼이주여성이 한국으로 이주하는 동기와 배경을 탐색한다. 이주해 왔거나 이주할 예정인 필리핀 여성 9명을 한국과 필리핀에서 각각 인터뷰하여 그들의 이야기(narratives)를 분석하는 질적 연구를 수행하였다. 개별 이주민의 이야기에 주목하여, 이주를 선택하는 이유가 상당히 중첩적이라는 사실을 확인한다.
+
+#### 28. 다문화시대의 정책명칭 연구: ‘외국인정책’을 중심으로
+
+- English: A Study on Policy Naming in the Multicultural Era: Focusing on ‘Foreigner Policy’
+- 中文: 多元文化时代的政策名称研究——以“外国人政策”为中心
+- 저자: 이화숙, 이용승
+- 서지: 2013. 12 · 어문학 · 122 · 209–233 · KCI 등재
+- KCI: ART001835707
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2013-policy-naming.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/policy-naming-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/policy-naming-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/policy-naming-zh.pdf)
+
+#### 29. 다문화 시대의 사회통합과 한국어 교육정책: 이주민 참여율 분석을 중심으로
+
+- English: Social Integration and Korean Language Education Policy in the Multicultural Era: Focusing on Migrant Participation Rates
+- 中文: 多元文化时代的社会统合与韩国语教育政策——以移民参与率分析为中心
+- 저자: 이화숙, 이용승
+- 서지: 2013. 6 · 한국어교육 · 24(2) · 285–316 · KCI 등재
+- KCI: ART001771320
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2013-korean-education-policy.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/korean-education-policy-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/korean-education-policy-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/korean-education-policy-zh.pdf)
+
+#### 30. 한국과 서유럽의 이민자 시민통합정책 비교 연구
+
+- English: The Comparative Study on Civic Integration Policies in Korea and Western Europe
+- 中文: 韩国与西欧移民公民融合政策的比较研究
+- 저자: 이용승, 김용찬
+- 서지: 2013. 6 · 국제정치연구 · 16(1) · 143–162 · KCI 등재
+- DOI: https://doi.org/10.15235/jir.2013.06.16.1.143
+- KCI: ART001777341
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2013-civic-integration.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/civic-integration-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/civic-integration-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/civic-integration-zh.pdf)
+- 초록: 이민자 통합에 실패한 서유럽은 1990년대 후반부터 ‘시민통합정책’(civic integration policies)을 시행해 왔다. 이 글은 서유럽 이민자 통합 정책의 공통 요소를 시민통합정책으로 정식화하고, 한국의 유사한 정책과 비교 분석한다. 서유럽은 ‘통합의 위기’에 직면해 시민통합정책을 도입한 반면, 한국은 이민자 급증에 대응하기 위해 도입했다는 차이를 제시하며, 시민통합정책이 주류 사회의 가치 수용을 요구하는 동화주의적 요소를 내포한다는 점에서 유사성도 발견한다.
+
+#### 31. 이주민 정치참여 영향요인에 대한 탐색적 연구: 대구·경북지역 결혼이주여성을 중심으로
+
+- English: An Exploratory Study on the Factors Influencing Migrants’ Political Participation: Focusing on Marriage-Migrant Women in Daegu and Gyeongbuk
+- 中文: 移住民政治参与影响因素的探索性研究：以大邱·庆北地区婚姻移民女性为中心
+- 저자: 이용승, 이용재
+- 서지: 2013. 3 · 민족연구 · 53 · 110–129 · KCI 등재
+- KCI: ART001746580
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2013-political-participation.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/migrant-political-participation-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/migrant-political-participation-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/migrant-political-participation-zh.pdf)
+- Abstract (English): As migrants in Korea increase, the social and political participation of migrants becomes a very important issue. However, the participation and political representation of migrants in Korea is structurally restricted. This study analyzes the current situation of political participation of marriage-migrant women in the Daegu and Gyeongbuk region and examines the factors that influence it.
+
+#### 32. 결혼이주여성의 문화적응: 베트남과 필리핀 이주여성을 중심으로
+
+- English: Cultural Adaptation of Marriage-Migrant Women: Focusing on Vietnamese and Filipino Women
+- 中文: 结婚移住女性的文化适应：以越南与菲律宾移住女性为中心
+- 저자: 이용승, 이용재
+- 서지: 2013 · 다문화와 인간 · 2(1) · 163–185 · 일반논문
+- 언어: KO
+- 상세 페이지: https://yslee.pe.kr/p/2013-marriage-migrant-acculturation.html
+
+#### 33. 이주민 통합정책 국제비교: 법과 제도를 중심으로
+
+- English: International Comparison of Migrant Integration Policies: Focusing on Law and Institutions
+- 中文: 移住民整合政策的国际比较：以法律与制度为中心
+- 저자: 이용승
+- 서지: 2012 · 다문화와 인간 · 1(2) · 199–233 · 일반논문
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2012-integration-comparison.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/integration-comparison-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/integration-comparison-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/integration-comparison-zh.pdf)
+- Abstract (English): Currently, the critical topic of Korean society is a ‘integration’. The polarization of society - sharp decrease of the middle classes, widening of property disparity, the extreme unbalance of a conglomerates and small-medium sized enterprises, and the gap between regular employees and the temps, capital and local regions, urban and rural areas, owing to which, psychological polarization of a people - has aggravated a crisis consciousness of the Korean people. The long-and short-term fluctuation of population according to the low birth rate and the ageing that brings the increase of migrants is the key issues in arranging the problems of social integration. This study analyses the integration policy of several countries to deduce the implications for our society, which follows the definition of social integration. United Kingdom and France in Europe, United States and Canada as the traditional immigration countries, and Germany and Japan as the states of jus sanguinis are examined. The focus of analysis is put on the legal and institutional aspects of integration policies for the purpose of the institutional implications for Korean society.
+
+#### 34. 미국 다문화교육의 이론과 실제
+
+- English: Multicultural Education in the U.S.: Theory and Practice
+- 中文: 美国多元文化教育的理论与实践
+- 저자: 이용승
+- 서지: 2011. 1 · 민족연구 · 47 · 80–100 · KCI 등재후보
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2011-us-multicultural-education.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/us-multicultural-education-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/us-multicultural-education-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/us-multicultural-education-zh.pdf)
+- Abstract (English): Multicultural education in the United States is a good reference for designing Korean multicultural education programs and curricula, yet research on the characteristics and development of multicultural education in the U.S. is rare in Korea. This article analyzes changes in the U.S. population composition, the progress of multiculturalism, and the reality of multicultural education, and discusses the implications for Korean multicultural education.
+
+#### 35. 한국 다문화주의의 담론지형에 관한 소고
+
+- English: A Note on the Discursive Topography of Korean Multiculturalism
+- 中文: 试论韩国多元文化主义的话语地形
+- 저자: 이용승
+- 서지: 2011. 12 · 인문과학연구 · 16 · 133–159 · KCI 등재후보
+- KCI: ART001611786
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2011-discourse-topography.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/discourse-topography-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/discourse-topography-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/discourse-topography-zh.pdf)
+
+#### 36. 다문화정책에 대한 비판적 검토: 주체와 제도를 중심으로
+
+- English: A Critical Review of Multicultural Policy: Focusing on Subjects and Institutions
+- 中文: 对多文化政策的批判性检讨——以主体与制度为中心
+- 저자: 이용승
+- 서지: 2010 · 민족연구 · 44 · 126–144 · KCI 등재후보
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2010-critical-review.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/multicultural-policy-review-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/multicultural-policy-review-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/multicultural-policy-review-zh.pdf)
+
+#### 37. 다문화주의의 이론적 검토와 정당화
+
+- English: Theoretical Review and Justification of Multiculturalism
+- 中文: 多元文化主义的理论检视与正当化
+- 저자: 이용승
+- 서지: 2010. 3 · 민족연구 · 41 · 18–51 · KCI 등재
+- KCI: ART001428029
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2010-theory-justification.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/multiculturalism-theory-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/multiculturalism-theory-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/multiculturalism-theory-zh.pdf)
+- Abstract (English): The object of this study is to present a legitimate logic of multiculturalism through examining the existing theoretical controversy on both the pro and contra sides. Multiculturalism is based on the inevitable cultural plurality in human society, and as a cognitive framework it plays a positive role in a democratic and diverse society under globalization: it contributes to enhancing equality, promotes the integration of residents with diverse ethnic, language and religious backgrounds, and represents a deep concern for the inherent rights of human beings.
+
+#### 38. 독일의 다문화 가족 정책
+
+- English: Policy on Multicultural Family in Germany
+- 中文: 德国的多元文化家庭政策
+- 저자: 이용승
+- 서지: 2007 · 민족연구 · 31 · 113–129 · KCI 등재
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2007-germany-multicultural-family.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/germany-multicultural-family-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/germany-multicultural-family-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/germany-multicultural-family-zh.pdf)
+- 초록: 독일은 강한 단일민족 전통을 지닌 나라이다. 독일의 정책은 1990년대 후반까지 산업현장의 노동력 필요에 따라 외국인 노동력을 바라보았고, 그 이면에는 외국인의 수를 줄이려는 암묵적 목적이 놓여 있었다. 그러나 오늘날 독일은 외국인이 전체 인구의 약 9%를 차지하고 인구 다섯 명 가운데 한 명이 이민의 개인사를 지닌 다인종 국가이며, 2005년 처음으로 이민법을 제정하여 스스로를 이민국가이자 다문화 국가로 인정하는 인식전환을 이루었다. 이 글은 국적·출입국 및 귀화, 기회의 균등, 가족 통합정책과 관련한 젠더 주류화라는 영역에서 독일의 다문화 가족 정책과 그 함의를 검토하고, 이를 토대로 한국의 다문화 가족 정책이 나아갈 방향과 개선방안을 모색한다.
+- Abstract (English): Germany has a strong tradition of ethnic homogeneity. German policies have been oriented towards manual labor based on the industrial need until the late 1990s, and their implicit objective was to decrease the number of foreigners. Germany's population flow today shows a different trend, however. The motto “Ausländer sind Deutsche von morgen” (Foreigners are tomorrow's Germans) changes the German paradigm of a multicultural society establishment. The purpose of this paper is to examine the German multicultural family policy and its implications in four areas: nationality/immigration and naturalization, equal opportunity, and gender mainstreaming with respect to family integration policy. On this basis, this paper aims to seek a direction for the Korean multicultural family policies and improvement strategies.
+
+#### 39. 호주의 다문화주의
+
+- English: Multiculturalism in Australia
+- 中文: 澳大利亚的多元文化主义
+- 저자: 이용승
+- 서지: 2004 · 동아시아연구 · 8 · 177–205 · 일반논문
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/2004-australia.html
+- PDF: [원문 PDF](https://yslee.pe.kr/papers/australia-multiculturalism-ko.pdf) · [영문판 PDF](https://yslee.pe.kr/papers/australia-multiculturalism-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/australia-multiculturalism-zh.pdf)
+
+### 5.2 저서·교재 (Books and textbooks) — 8건
+
+#### 1. 초국적 관점에서 본 유학생의 경험과 유학정책
+
+- English: International Students’ Experiences and Study-Abroad Policy from a Transnational Perspective
+- 中文: 跨国视角下的留学生经验与留学政策
+- 저자: 대구대학교 다문화사회정책연구소, 김명광, 김연희, 이용승 외
+- 서지: 2023. 5 · 푸른길 · 대구대학교 다문화사회정책연구소 총서 06 · 360쪽 · ISBN 9788962910209 · 저서(공저)
+- 언어: KO
+- 상세 페이지: https://yslee.pe.kr/p/book-2023-transnational-students.html
+- 초록: 제8장 「유학생 관련 명칭의 현황과 명칭 사용의 문제」(이화숙·이용승), 제9장 「유학생의 학업 수행과 관련한 정의적 요인 연구의 동향 분석」(이윤주·이화숙·이용승) 집필.
+
+#### 2. 지구화와 이주 그리고 생명평화
+
+- English: Globalization, Migration and Life Peace
+- 中文: 全球化、移民与生命和平
+- 저자: 김수진, 이용승, 오현선 외
+- 서지: 2019 · 도서출판 참 · 310쪽 · 저서(공저)
+- 언어: KO
+- 상세 페이지: https://yslee.pe.kr/p/book-2019-life-peace.html
+
+#### 3. 지구화시대 다문화와 시민윤리
+
+- English: Multiculturalism and Civic Ethics in the Age of Globalization
+- 中文: 全球化时代的多元文化与公民伦理
+- 저자: 최병두, 이용승, 이민경
+- 서지: 2018. 2 · 열린길 · 대안문화총서 27 · 344쪽 · 저서(공저)
+- 언어: KO
+- 상세 페이지: https://yslee.pe.kr/p/book-2018-civic-ethics.html
+
+#### 4. 다문화사회의 이해: 10가지 접근
+
+- English: Understanding Multicultural Society: Ten Approaches
+- 中文: 理解多元文化社会：十种进路
+- 저자: 이광규, 선우현, 김성일, 조광제, 성용구, 차성란, 권금상, 엄수영, 이용승
+- 서지: 2017. 3 · 태영출판사 · 351쪽 · ISBN 9788963022116 · 교재(공저)
+- 언어: KO
+- 상세 페이지: https://yslee.pe.kr/p/book-2017-understanding-multicultural.html
+
+#### 5. 한국 다문화주의 비판
+
+- English: A Critique of Korean Multiculturalism
+- 中文: 韩国多元文化主义批判
+- 저자: 오문석, 김주영, 박휴용, 김현미, 박종명, 이진형, 김희강, 주재원, 이용승 외
+- 서지: 2016. 6 · 앨피 · 디아스포라 휴머니티즈 총서 2 · 459쪽 · ISBN 9791187430032 · 저서(공저)
+- 언어: KO
+- 상세 페이지: https://yslee.pe.kr/p/book-2016-critique.html
+- 초록: 제2장 「다문화 시대의 시민권 아포리아: 누가 시민이며, 시민권 향유의 주체는 누구인가?」 집필.
+
+#### 6. 사회과학명저와 창의적 글쓰기
+
+- English: Classics in Social Science and Creative Writing
+- 中文: 社会科学名著与创造性写作
+- 저자: 변상출, 이용승 외
+- 서지: 2016 · 대구대학교출판부 · 201쪽 · 교재(공저)
+- 언어: KO
+- 상세 페이지: https://yslee.pe.kr/p/book-2016-writing.html
+
+#### 7. 결혼이주여성의 생활세계
+
+- English: The Lifeworld of Marriage Migrant Women
+- 中文: 婚姻移民女性的生活世界
+- 저자: 김명현, 이용승, 이화숙, 임보름, 손영기
+- 서지: 2013. 12 · 경인문화사 · 대구가톨릭대학교 다문화연구소 다문화연구총서 2 · 273쪽 · ISBN 9788949909400 · 저서(공저)
+- 언어: KO
+- 상세 페이지: https://yslee.pe.kr/p/book-2013-marriage-migrants.html
+- 초록: 대구·경북 지역에 거주하는 결혼이주여성을 대상으로 한 설문조사를 바탕으로, 이들의 일상을 글로컬(global+local) 생활세계의 관점에서 종합적으로 탐색한 연구. 국적·연령·거주기간·소득·학력·체류자격 등 일반현황에서 출발해 결혼 과정과 부부 관계, 한국어 숙달도와 다문화가족의 호칭어 사용, 한국문화 수용 태도와 본국문화 전달 태도, 사회적 지지와 차별 경험, 사회복지 욕구, 발달권(자녀교육·취업·정서적 안정), 사회·정치적 참여와 참여 효능감을 차례로 살피고 한국 사회의 질적 향상을 위한 정책적 함의를 제시한다.
+- Abstract (English): A survey-based study of the lifeworld of marriage migrant women living in Daegu and North Gyeongsang Province, examined through the lens of the glocal lifeworld: national and demographic profile, the marriage process and couple relations, Korean proficiency and family address terms, attitudes toward Korean culture and toward transmitting their home culture, social support and experiences of discrimination, welfare needs, developmental rights (children's education, employment, emotional well-being), and social and political participation, closing with policy implications for Korean society.
+
+#### 8. 새로운 북한 정치의 이해
+
+- English: A New Understanding of North Korean Politics
+- 中文: 新编朝鲜政治的理解
+- 저자: 조경근, 이용승, 이윤식
+- 서지: 2007. 2 · 경성대학교출판부 · 517쪽 · ISBN 9788973141753 · 저서(공저)
+- 언어: KO
+- 상세 페이지: https://yslee.pe.kr/p/book-2007-nk-politics.html
+- 초록: 북한 정치를 새롭게 이해하기 위한 공저 개설서. 조선로동당의 규약과 당의 지위·역할, 국가기관과 보안·군사 조직, 대외관계와 대미 협상, 경제 특구와 시장 관련 조치 등 북한 정치의 제도와 작동 방식을 폭넓게 다룬다.
+- Abstract (English): A co-authored introduction to North Korean politics. It examines the rules and role of the Workers' Party of Korea, state organs and security and military bodies, foreign relations and negotiations with the United States, and special economic zones and market-related measures.
+
+### 5.3 이슈브리프 (Issue brief) — 1건
+
+#### 1. Local Integration Policies for Migrants in South Korea
+
+- English: Local Integration Policies for Migrants in South Korea
+- 中文: 韩国移住民的地域整合政策
+- 저자: 이용승
+- 서지: 2019. 11 · 이민정책연구원 Issue Brief · 2019-11 · 이슈브리프
+- 언어: KO · EN · ZH
+- 상세 페이지: https://yslee.pe.kr/p/brief-2019-local-integration.html
+- PDF: [한국어판 PDF](https://yslee.pe.kr/papers/local-integration-brief-ko.pdf) · [영문 원문 PDF](https://yslee.pe.kr/papers/local-integration-brief-en.pdf) · [중문판 PDF](https://yslee.pe.kr/papers/local-integration-brief-zh.pdf)
+
+### 5.4 박사학위논문 (Doctoral dissertation) — 1건
+
+#### 1. 다문화주의 정책유형 결정요인 분석: 미국과 캐나다를 중심으로
+
+- English: Determinants of Multicultural Policy Types: A Comparison of the United States and Canada
+- 中文: 多元主义政策类型决定因素分析：以美国与加拿大为中心
+- 저자: 이용승
+- 서지: 2010. 2 · 고려대학교 대학원 정치외교학과 · v, 220 p. · 박사학위논문
+- DOI: https://doi.org/10.23186/korea.000000021789.11009.0000569
+- 언어: KO · EN
+- 상세 페이지: https://yslee.pe.kr/p/2010-doctoral-dissertation.html
+- PDF: [원문 PDF](https://www.riss.kr/link?id=T11943503) · [영문판 PDF](https://yslee.pe.kr/papers/doctoral-dissertation-en.pdf)
+- 초록: 지구화의 진전으로 많은 국가들에서 다문화적 현실이 심화되고 있다. 여러 국가에서 다문화정책이 실천되고 있지만 그 유형과 수준은 실로 다양하다. 어떠한 요인이 이러한 유형의 차이를 가져오는가? 이 논문은 대표적인 이민국가이자 다문화정책을 채택하고 있는 미국과 캐나다를 통해 이를 분석하였다. 인종적 분할과 경제적 불평등의 일치 여부(인종적 불평등)와 통합이념의 강도가 각각 또는 동시적으로 다문화 정치과정에 작용하여, 미국은 자유주의적, 캐나다는 협의주의적 다문화정책 모형으로 귀결되었음을 논증한다. 지도교수 조정남.
+
+## 6. 해설 글
+
+- [다공존주의(Poly-convivialism)란 무엇인가 — ‘다문화’ 하나로 다 담기지 않는 우리의 이웃과 공존](https://yslee.pe.kr/guides/poly-convivialism.html): 검색·일반 독자를 위한 5분 해설. 다공존주의의 문제의식과 네 가지 판별 기준을 논문 밖에서 풀어 쓴 글
+- [가짜뉴스는 왜 팩트체크를 해도 사라지지 않을까? — ‘외국인 건보 먹튀’ 사례로 본 확산의 메커니즘](https://yslee.pe.kr/guides/fake-news.html): 건강보험 외국인 수지 흑자 통계와 행위자-네트워크 이론(ANT)으로 가짜뉴스 확산의 메커니즘을 5분으로 풀어 쓴 글
+
+## 7. 수업·연구 앱
+
+- [《빅컨셉》 진로·직업 나침반](https://yslee.pe.kr/apps/big-concept-compass.html): AI 시대 중범위 직업 영역 36개 가운데 나에게 가까운 3곳을 찾는 진로·직업 탐색 나침반
+- [《권력·의무·자유》 딜레마 나침반](https://yslee.pe.kr/apps/power-duty-freedom.html): 정치사상 12장면에 A·B·제3의 길로 답하며 권력·의무·자유의 무게를 확인하는 수업 앱
+- [《정의란 무엇인가》 딜레마 수업](https://yslee.pe.kr/apps/what-is-justice.html): 수단·자격·한계·주체·지원 5축 21장면의 정의론 수업 앱
+- [알고리즘 분석기](https://algorithmanalysis.lovable.app/): YouTube·Facebook URL의 참여율·댓글 감정·알고리즘 적합도를 분석
+- [한글 마스터](https://hangeulmaster.lovable.app/): TOPIK 1~6급·일상 상황에 맞춘 한국어 쓰기·어휘 트레이너
+- [Gnosis — 개념·인물 지식 구조화](https://conceptmaster.lovable.app/): 인물·개념을 지식 카드·계보학 지도·검증된 인용·퀴즈로 구조화
+- [(고민상담) 나를 읽는 세 개의 창](https://yslee.pe.kr/apps/eastern-classics-counsel.html): 동서양 고전 여섯 전통의 구절·사주·MBTI·서재 인용으로 고민을 풀어 주는 앱 (독립 주소 https://three-windows.surge.sh)
+- [LexScope — 글로벌 판례 리서치](https://lawjiwon.lovable.app/): 세계 유사 판례를 찾아 한국 법체계에 대응시키고 5단계 대응 방안을 제시
+
+## 8. 강의
+
+- 한국사회의 다문화현상 이해 (전공 · 다문화/이주)
+- 다문화사회교육론 (전공 · 다문화/교육)
+- 이민법제론 (전공 · 이민법제)
+- 정의란 무엇인가 (교양 · 정치사상)
+- 권력·의무·자유 (교양 · 비교정치 · 정치사상)
+- 과학기술사회 (교양 · 과학기술)
+- 빅컨셉 (교양 · 인문사회자연 융합)
+- 아시아 사회의 이해 (전공 · 지역연구)
+
+## 9. 인용 안내
+
+논문을 인용할 때는 저자·연도·제목·학술지·권·쪽수와 DOI 또는 개별 페이지 URL을 함께 적어 주세요. 사이트의 각 논문 카드에는 이 형식의 인용 문구를 복사하는 버튼이 있습니다.
+
+## Site
+
+- 홈(한국어): https://yslee.pe.kr/ · English: https://yslee.pe.kr/en.html · 中文: https://yslee.pe.kr/zh.html
+- 짧은 안내: https://yslee.pe.kr/llms.txt · 사이트맵: https://yslee.pe.kr/sitemap.xml

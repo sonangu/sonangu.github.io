@@ -1,0 +1,56 @@
+# Yongseung Lee (이용승) — Political Scientist & Migration Researcher
+
+> 이용승은 대구대학교 자유전공학부 교수(정치학 박사)로, 이주·다문화·이민정책·사회통합을 연구한다. 다공존주의(Poly-convivialism), 관계적 시민권(Relational Citizenship), 주민권·성원권, 유사규범과 포섭·배제의 이중성, 행위자 연결망 이론(ANT)을 축으로 한국 이민정책 20년과 이주민의 지역 정주를 분석한다.
+
+Yongseung Lee is a political scientist and professor at the College of Liberal Arts, Daegu University, South Korea. He researches migration, immigration policy, multiculturalism and social integration, and proposed the frameworks of Poly-convivialism (2026) and Relational Citizenship (2026). This site is the official archive of his publications, with Korean, English and Chinese PDF editions.
+
+이 문서는 https://yslee.pe.kr 의 AI용 안내입니다. 논문 39편, 저서·교재 8종, 이슈브리프 1편, 박사학위논문 1편의 서지와 초록, 한국어·영어·중국어 PDF, 해설 글, 수업·연구용 앱이 있습니다. 전체 서지·초록은 [llms-full.txt](https://yslee.pe.kr/llms-full.txt) 한 파일로 받을 수 있습니다.
+
+## 홈 (Home)
+
+- [이용승 | 대구대학교 자유전공학부 교수 (한국어)](https://yslee.pe.kr/): 소개·논문·강의·저서·연구 App·연락처
+- [Yongseung Lee — English](https://yslee.pe.kr/en.html): the same archive in English
+- [李容承 — 中文](https://yslee.pe.kr/zh.html): 中文版论文目录与简介
+- [추천 글 · 큐레이션](https://yslee.pe.kr/curation.html): 읽고 권하는 글과 한 줄 평
+
+## 핵심 개념 해설 (Key concept guides)
+
+- [다공존주의(Poly-convivialism)란 무엇인가 — ‘다문화’ 하나로 다 담기지 않는 우리의 이웃과 공존](https://yslee.pe.kr/guides/poly-convivialism.html): 검색·일반 독자를 위한 5분 해설. 다공존주의의 문제의식과 네 가지 판별 기준을 논문 밖에서 풀어 쓴 글
+- [가짜뉴스는 왜 팩트체크를 해도 사라지지 않을까? — ‘외국인 건보 먹튀’ 사례로 본 확산의 메커니즘](https://yslee.pe.kr/guides/fake-news.html): 건강보험 외국인 수지 흑자 통계와 행위자-네트워크 이론(ANT)으로 가짜뉴스 확산의 메커니즘을 5분으로 풀어 쓴 글
+
+## 대표 논문 (Selected papers)
+
+- [다공존주의(Poly-convivialism): 이주민 지역 정주를 위한 새로운 통합이념의 모색](https://yslee.pe.kr/p/2026-poly-convivialism.html) — 민족연구, 88, 2026 / Poly-Convivialism: Toward a New Integration Ideology for the Local Settlement of Migrants · DOI 10.35431/minjok.88.8
+- [이주민의 ‘관계적 시민권’과 지역적 삶](https://yslee.pe.kr/p/2026-relational-citizenship.html) — 시민과 세계, 48, 2026 / Migrants’ ‘Relational Citizenship’ and Local Life · DOI 10.35548/cw.2026.06.48.1
+- [가짜뉴스는 어떻게 확산되는가? : ‘외국인 건보 먹튀’ 사례에 대한 ANT 분석](https://yslee.pe.kr/p/2025-fake-news.html) — 다문화콘텐츠연구, 54, 2025 / How Does Fake News Spread? An ANT Analysis of the ‘Foreigners’ Health Insurance Free-Riding’ Case · DOI 10.15400/mccs.2025.12.54.09
+- [이주민의 주민권: 조선족 여성 이장 사례 연구](https://yslee.pe.kr/p/2018-denizenship-joseonjok.html) — 디아스포라연구, 12(1), 2018 / Denizenship of Migrants: A Case Study of a Korean-Chinese Female Village Head
+- [이주민 지역사회통합과 주민권의 기능](https://yslee.pe.kr/p/2016-local-integration.html) — 민족연구, 65, 2016 / Social Integration of Migrants in a Local Community and the Function of Denizenship
+- [다문화시대의 시민권 아포리아: 누가 시민이며, 시민권 향유의 주체는 누구인가?](https://yslee.pe.kr/p/2014-citizenship-aporia.html) — 한국정치학회보, 48(5), 2014 / Citizenship Aporia in the Age of Multiculturalism: Who Are Citizens and Who Has the Right to Enjoy Citizenship?
+- [미국 지방정부의 이민정책과 그 함의: 캘리포니아와 샌프란시스코를 중심으로](https://yslee.pe.kr/p/2024-us-local-immigration.html) — 민족연구, 84, 2024 / Immigration Policies and Implications of State and Local Government in the U.S.: Focusing on California and San Francisco · DOI 10.35431/minjok.84.2
+
+## 전체 목록 (Full bibliography)
+
+- [전체 논문·저서 목록](https://yslee.pe.kr/#pubs): 논문 39편·저서 8종·이슈브리프·박사학위논문, 검색·연도 필터
+- [llms-full.txt](https://yslee.pe.kr/llms-full.txt): 전체 서지·초록·PDF 링크·연구의 틀·경력 (마크다운 1파일)
+- [sitemap.xml](https://yslee.pe.kr/sitemap.xml): 사이트의 모든 페이지
+
+## 수업·연구 앱 (Course apps)
+
+- [《빅컨셉》 진로·직업 나침반](https://yslee.pe.kr/apps/big-concept-compass.html): AI 시대 중범위 직업 영역 36개 가운데 나에게 가까운 3곳을 찾는 진로·직업 탐색 나침반
+- [《권력·의무·자유》 딜레마 나침반](https://yslee.pe.kr/apps/power-duty-freedom.html): 정치사상 12장면에 A·B·제3의 길로 답하며 권력·의무·자유의 무게를 확인하는 수업 앱
+- [《정의란 무엇인가》 딜레마 수업](https://yslee.pe.kr/apps/what-is-justice.html): 수단·자격·한계·주체·지원 5축 21장면의 정의론 수업 앱
+- [알고리즘 분석기](https://algorithmanalysis.lovable.app/): YouTube·Facebook URL의 참여율·댓글 감정·알고리즘 적합도를 분석
+- [한글 마스터](https://hangeulmaster.lovable.app/): TOPIK 1~6급·일상 상황에 맞춘 한국어 쓰기·어휘 트레이너
+- [Gnosis — 개념·인물 지식 구조화](https://conceptmaster.lovable.app/): 인물·개념을 지식 카드·계보학 지도·검증된 인용·퀴즈로 구조화
+- [(고민상담) 나를 읽는 세 개의 창](https://yslee.pe.kr/apps/eastern-classics-counsel.html): 동서양 고전 여섯 전통의 구절·사주·MBTI·서재 인용으로 고민을 풀어 주는 앱 (독립 주소 https://three-windows.surge.sh)
+- [LexScope — 글로벌 판례 리서치](https://lawjiwon.lovable.app/): 세계 유사 판례를 찾아 한국 법체계에 대응시키고 5단계 대응 방안을 제시
+
+## 연락처 (Contact)
+
+- 이메일: leeyongseung@daegu.ac.kr · 전화: +82-53-850-4828
+- 대구대학교 자유전공학부, 경북 경산시 진량읍 대구대로 201, 인문대 3207
+
+## Optional
+
+- 관리자·비공개 페이지(admin.html 등)는 사이트 운영용이며 색인에서 제외되어 있다. AI 안내·인용에는 쓰지 않는다.
+- 사이트의 모든 문서는 한국어를 원본으로 하며 영어·중국어 페이지를 함께 제공한다. 인용할 때는 논문의 개별 페이지 URL과 DOI를 함께 적어 주면 좋다.
