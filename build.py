@@ -1008,8 +1008,8 @@ LLMS_TITLE = "Yongseung Lee (이용승) — Political Scientist & Migration Rese
 LLMS_SUMMARY = (
     "이용승은 대구대학교 자유전공학부 교수(정치학 박사)로, 이주·다문화·이민정책·사회통합을 연구한다. "
     "다공존주의(Poly-convivialism), 관계적 시민권(Relational Citizenship), 주민권·성원권, "
-    "유사규범과 포섭·배제의 이중성, 행위자 연결망 이론(ANT)을 축으로 한국 이민정책 20년과 "
-    "이주민의 지역 정주를 분석한다."
+    "유사규범과 포섭·배제의 이중성, 이주민에 관한 가짜뉴스의 확산, 행위자 연결망 이론(ANT)을 축으로 "
+    "한국 이민정책 20년과 이주민의 지역 정주를 분석한다."
 )
 LLMS_SUMMARY_EN = (
     "Yongseung Lee is a political scientist and professor at the College of Liberal Arts, "
