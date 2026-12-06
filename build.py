@@ -1364,7 +1364,7 @@ FAQ_LD = {
         ("대표 논문과 저서는 어디에서 볼 수 있나요?",
          "홈페이지 논문 섹션(https://yslee.pe.kr/#pubs)에 논문 39편과 저서·교재 8종, 이슈브리프와 "
          "박사학위논문의 서지·초록이 연도순으로 정리되어 있습니다. 논문마다 개별 페이지"
-         "(https://yslee.pe.kr/p/…html)에 한국어·영어·중국어 PDF가 연결되어 있고, 카드의 '인용 복사' "
+         "(https://yslee.pe.kr/p/{id}.html)에 한국어·영어·중국어 PDF가 연결되어 있고, 카드의 '인용 복사' "
          "버튼으로 인용 문구를 바로 복사할 수 있습니다. 전체 서지와 초록은 "
          "https://yslee.pe.kr/llms-full.txt 한 파일로도 받을 수 있습니다."),
     ],
@@ -1402,7 +1402,7 @@ FAQ_LD = {
         ("Where can I find his publications?",
          "The publications section of the website (https://yslee.pe.kr/en.html#pubs) lists 39 journal "
          "articles and 8 books, an issue brief and a doctoral dissertation with bibliographic details "
-         "and abstracts. Each article has its own page (https://yslee.pe.kr/p/...html); where the "
+         "and abstracts. Each article has its own page (https://yslee.pe.kr/p/{id}.html); where the "
          "full text is available it links Korean, English and Chinese PDF editions, and a "
          "'Copy citation' button is on every card. The full bibliography and "
          "abstracts are also available as a single file at https://yslee.pe.kr/llms-full.txt."),
