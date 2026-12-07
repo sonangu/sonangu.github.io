@@ -422,6 +422,62 @@ body.lb-open{overflow:hidden}
   .mml-actions .btn{flex:1; justify-content:center}
 }
 
+/* ---------- 화면(페이지) 전환 · 자동 넘김 (2026-12-07) ----------
+   한 HTML 안에서 6개 화면만 보여 준다. 숨긴 화면의 내용도 DOM에 그대로 남아
+   검색엔진·noscript에 모두 노출되고, 실제 문서 높이는 활성 화면만큼 줄어든다. */
+.page{display:none}
+.page.is-active{display:block; animation:pageIn .26s ease both}
+@keyframes pageIn{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+html[data-page="home"] .page[data-page="home"],
+html[data-page="pubs"] .page[data-page="pubs"],
+html[data-page="books"] .page[data-page="books"],
+html[data-page="curation"] .page[data-page="curation"],
+html[data-page="apps"] .page[data-page="apps"],
+html[data-page="contact"] .page[data-page="contact"]{display:block}
+footer{display:none}
+html[data-page="contact"] footer{display:block}
+
+.pager{max-width:var(--max); margin:0 auto; padding:14px 24px 0; display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12.5px; color:var(--muted)}
+.pager-pos{margin:0 auto 0 0; display:inline-flex; align-items:baseline; gap:4px; font-variant-numeric:tabular-nums; white-space:nowrap}
+.pager-pos b{font-family:"Noto Serif KR",serif; font-size:15px; color:var(--ink); font-weight:600; line-height:1}
+.pager-pos .sep{color:#CFC7B9}
+.pager-name{color:var(--ink-2); margin-left:2px}
+.pager-btn{flex:none; display:inline-flex; align-items:center; gap:5px; font:inherit; font-size:12.5px; line-height:1.3; color:var(--ink-2); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer; transition:background .16s ease,border-color .16s ease,color .16s ease}
+.pager-btn:hover,.pager-btn:focus-visible{border-color:var(--sage-2); background:var(--sage-soft); color:var(--sage)}
+.pager-btn:focus-visible{outline:none; box-shadow:0 0 0 3px rgba(124,148,132,.22)}
+.pager-btn[disabled]{opacity:.38; cursor:default; background:var(--bg); border-color:var(--line-soft); color:var(--muted)}
+.autonav-toggle{flex:none; display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:11.5px; line-height:1.3; color:var(--muted); background:transparent; border:1px solid var(--line); border-radius:999px; padding:5px 10px; cursor:pointer; transition:background .16s ease,border-color .16s ease,color .16s ease}
+.autonav-toggle:hover,.autonav-toggle:focus-visible{color:var(--ink-2); border-color:var(--sage-2)}
+.autonav-toggle:focus-visible{outline:none; box-shadow:0 0 0 3px rgba(124,148,132,.22)}
+.autonav-toggle .dot{width:7px; height:7px; border-radius:50%; background:#B9B3A8; flex:none; transition:background .16s ease}
+.autonav-toggle[aria-pressed="true"]{color:#48604F; border-color:#DCE5DC; background:var(--sage-soft)}
+.autonav-toggle[aria-pressed="true"] .dot{background:var(--sage)}
+[data-pager="bottom"] .pager{padding-top:12px; padding-bottom:30px; margin-top:10px; border-top:1px solid var(--line-soft); max-width:calc(var(--max) - 48px)}
+
+/* 다음 화면 자동 넘김 안내 */
+.nextbar{position:fixed; left:0; right:0; bottom:0; z-index:120; display:flex; justify-content:center; padding:0 14px calc(14px + env(safe-area-inset-bottom)); pointer-events:none}
+.nextbar[hidden]{display:none}
+.nextbar-in{pointer-events:auto; position:relative; overflow:hidden; display:flex; align-items:center; gap:8px 14px; flex-wrap:wrap; width:100%; max-width:560px; background:rgba(38,44,40,.96); color:#F4F1EA; border-radius:14px; padding:11px 14px 13px; box-shadow:0 14px 34px rgba(20,24,20,.28); animation:nextIn .18s ease both}
+.nextbar p{margin:0; font-size:13px; line-height:1.5; color:rgba(246,242,234,.92); min-width:0}
+.nextbar p b{color:#fff; font-weight:600}
+.nextbar-actions{display:flex; gap:6px; margin-left:auto}
+.nextbar-actions button{font:inherit; font-size:12px; line-height:1.3; padding:5px 11px; border-radius:999px; border:1px solid rgba(255,255,255,.28); background:transparent; color:#F4F1EA; cursor:pointer}
+.nextbar-actions button:hover,.nextbar-actions button:focus-visible{background:rgba(255,255,255,.14); outline:none}
+.nextbar-actions button[data-next-go]{background:#EDF1EC; color:#2B332E; border-color:#EDF1EC; font-weight:600}
+.nextbar-actions button[data-next-go]:hover,.nextbar-actions button[data-next-go]:focus-visible{background:#fff; color:#1F2622}
+.nextbar-bar{position:absolute; left:0; bottom:0; height:2px; width:100%; transform-origin:left center; transform:scaleX(0); background:var(--gold)}
+.nextbar.run .nextbar-bar{animation:nextBar 900ms linear forwards}
+@keyframes nextBar{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+@keyframes nextIn{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+@media (max-width:560px){
+  .pager{padding:10px 18px 0; gap:6px}
+  .pager-pos{font-size:12px}
+  .pager-btn{padding:6px 10px; font-size:12px}
+  .autonav-toggle{font-size:11px; padding:5px 9px}
+  [data-pager="bottom"] .pager{max-width:none; padding-bottom:24px}
+  .nextbar p{font-size:12.5px}
+}
+
 @media (max-width:900px){
   .hero{padding:44px 0 8px}
   .hero .grid,.contact-wrap{grid-template-columns:1fr; gap:34px}
@@ -455,11 +511,14 @@ body.lb-open{overflow:hidden}
   .dl div{grid-template-columns:1fr; gap:2px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important; scroll-behavior:auto !important}
+  .page.is-active{animation:none !important}
+  .nextbar-in{animation:none !important}
   .ql-viewport.is-flowing{overflow-x:auto; -webkit-mask-image:none; mask-image:none}
   .ql-viewport.is-flowing .ql-track{animation:none !important; width:auto}
 }
 @media print{
-  .topbar,.langnote,.toolbar,.toast,.actions,.mml,.sec-toggle{display:none !important}
+  .topbar,.langnote,.toolbar,.toast,.actions,.mml,.sec-toggle,.pager,.nextbar{display:none !important}
+  .page,.page.is-active,footer{display:block !important}
   .sec-body[hidden]{display:block !important}
   .book-list[hidden]{display:grid !important}
   body{background:#fff}
@@ -469,18 +528,35 @@ body.lb-open{overflow:hidden}
 <script type="application/ld+json">
 __PAGE_LD__
 </script>
+<noscript>
+<style>.page,footer{display:block !important}.pager,.nextbar{display:none !important}</style>
+</noscript>
+<script>
+/* 화면 전환: 첫 페인트 전에 해시에 맞는 화면을 정해 다른 화면이 번쩍이지 않게 한다.
+   자바스크립트가 없으면 위 noscript 스타일로 6개 화면의 모든 내용이 그대로 보인다. */
+(function(){
+  var P = ['home','pubs','books','curation','apps','contact'];
+  var h = (location.hash || '').replace(/^#/, ''), k = 'home';
+  if(P.indexOf(h) > -1){ k = h; }
+  else if(h){
+    var M = { about:'home', teaching:'home', hero:'home', top:'home', quicklinks:'contact' };
+    k = M[h] || (/^p-/.test(h) ? 'pubs' : 'home');
+  }
+  try{ document.documentElement.setAttribute('data-page', k); }catch(e){}
+})();
+</script>
 </head>
 <body>
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#top">이용승 <span>Lee, Yongseung</span></a>
+    <a class="brand" href="#home">이용승 <span>Lee, Yongseung</span></a>
     <nav class="quicknav" id="quicknav" aria-label="섹션 바로가기" data-i18n-aria="nav.label">
-      <a href="#about" data-i18n="nav.about">소개</a>
+      <a href="#home" data-i18n="nav.about">소개</a>
       <a href="#pubs" data-i18n="nav.pubs">논문</a>
       <a href="#teaching" data-i18n="nav.teaching">강의</a>
       <a href="#books" data-i18n="nav.books">저서</a>
-      <a href="curation.html" data-i18n="nav.curation">추천 글</a>
+      <a href="#curation" data-i18n="nav.curation">추천 글</a>
       <a href="#apps" data-i18n="nav.apps">연구 App</a>
       <a href="#contact" data-i18n="nav.contact">연락처</a>
     </nav>
@@ -500,6 +576,9 @@ __PAGE_LD__
 </div>
 
 <main id="top">
+
+<div class="page" data-page="home">
+<div data-pager="top"></div>
 
   <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
@@ -570,6 +649,24 @@ __PAGE_LD__
     </div>
   </section>
 
+  <!-- TEACHING (소개 화면에 함께 둔다) -->
+  <section id="teaching">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="teach.eyebrow">강의</p>
+        <h2 data-i18n="teach.h2">강의</h2>
+        <p data-i18n="teach.sub">대구대학교 자유전공학부를 비롯해 다문화·이주와 다문화교육, 이민법제, 정의론과 정치사상(《정의란 무엇인가》, 《권력·의무·자유》), 과학기술과 사회, 아시아의 사회와 역사를 주제로 강의합니다.</p>
+      </div>
+      <div class="teach-grid" id="teachGrid"></div>
+    </div>
+  </section>
+
+  <div data-pager="bottom"></div>
+</div><!-- /화면 1 소개 -->
+
+<div class="page" data-page="pubs">
+<div data-pager="top"></div>
+
   <!-- PUBLICATIONS -->
   <section id="pubs">
     <div class="wrap">
@@ -609,17 +706,11 @@ __PAGE_LD__
     </div>
   </section>
 
-  <!-- TEACHING -->
-  <section id="teaching">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow" data-i18n="teach.eyebrow">강의</p>
-        <h2 data-i18n="teach.h2">강의</h2>
-        <p data-i18n="teach.sub">대구대학교 자유전공학부를 비롯해 다문화·이주와 다문화교육, 이민법제, 정의론과 정치사상(《정의란 무엇인가》, 《권력·의무·자유》), 과학기술과 사회, 아시아의 사회와 역사를 주제로 강의합니다.</p>
-      </div>
-      <div class="teach-grid" id="teachGrid"></div>
-    </div>
-  </section>
+  <div data-pager="bottom"></div>
+</div><!-- /화면 2 논문 -->
+
+<div class="page" data-page="books">
+<div data-pager="top"></div>
 
   <!-- BOOKS -->
   <section id="books">
@@ -640,6 +731,12 @@ __PAGE_LD__
       <ul class="book-list" id="bookList"></ul>
     </div>
   </section>
+
+  <div data-pager="bottom"></div>
+</div><!-- /화면 3 저서 -->
+
+<div class="page" data-page="curation">
+<div data-pager="top"></div>
 
   <!-- CURATED READS -->
   <section id="curation" class="curation-band" aria-labelledby="curation-h">
@@ -670,6 +767,12 @@ __PAGE_LD__
       </a>
     </div>
   </section>
+
+  <div data-pager="bottom"></div>
+</div><!-- /화면 4 해설·추천 -->
+
+<div class="page" data-page="apps">
+<div data-pager="top"></div>
 
   <!-- RESEARCH APPS -->
   <section id="apps">
@@ -812,6 +915,12 @@ __PAGE_LD__
     </div>
   </section>
 
+  <div data-pager="bottom"></div>
+</div><!-- /화면 5 수업·연구 App -->
+
+<div class="page" data-page="contact">
+<div data-pager="top"></div>
+
   <!-- CONTACT -->
   <section id="contact">
     <div class="wrap">
@@ -853,6 +962,9 @@ __PAGE_LD__
       </div>
     </div>
   </section>
+
+  <div data-pager="bottom"></div>
+</div><!-- /화면 6 문의·바로가기 -->
 </main>
 
 <footer>
@@ -864,7 +976,7 @@ __PAGE_LD__
     <div class="fl">
       <span data-i18n="foot.copy">© 2026 이용승 · 대구대학교 자유전공학부</span>
       <span data-i18n="foot.src">서지 정보: KCI · DBpia, 교수님 제공 목록</span>
-      <a href="#top" data-i18n="foot.top">맨 위로</a>
+      <a href="#contact" data-i18n="foot.top">맨 위로</a>
       <a class="foot-admin" href="admin.html" data-i18n="foot.admin">관리자</a>
     </div>
   </div>
@@ -934,6 +1046,28 @@ __PAGE_LD__
       <p id="lbMeta"></p>
     </figcaption>
   </figure>
+</div>
+
+<!-- 화면 전환 바 템플릿 — 각 화면 위·아래에 JS가 복제해 넣는다 -->
+<template id="pagerTpl">
+  <nav class="pager" aria-label="화면 이동" data-i18n-aria="pager.label">
+    <button type="button" class="pager-btn pager-prev" data-pager-prev><span aria-hidden="true">←</span> <span data-i18n="pager.prev">이전</span></button>
+    <p class="pager-pos"><b data-pager-n>1</b>/<span data-pager-total>6</span><span class="sep" aria-hidden="true">·</span><span class="pager-name" data-pager-name>소개</span></p>
+    <button type="button" class="pager-btn pager-next" data-pager-next><span data-i18n="pager.next">다음</span> <span aria-hidden="true">→</span></button>
+    <button type="button" class="autonav-toggle" data-autonav-toggle aria-pressed="true" aria-label="다음 화면 자동 넘김" data-i18n-aria="autonav.label"><span class="dot" aria-hidden="true"></span><span data-autonav-label data-i18n="autonav.on">자동 넘김 ON</span></button>
+  </nav>
+</template>
+
+<!-- 맨 아래 도달 시 다음 화면 안내 -->
+<div class="nextbar" id="nextBar" hidden role="status" aria-live="polite">
+  <div class="nextbar-in">
+    <p><span id="nextBarMsg" data-i18n="autonav.msg">잠시 후 다음 화면으로 이동합니다…</span></p>
+    <div class="nextbar-actions">
+      <button type="button" data-next-cancel data-i18n="autonav.cancel">취소</button>
+      <button type="button" data-next-go data-i18n="autonav.now">지금 이동</button>
+    </div>
+    <span class="nextbar-bar" aria-hidden="true"></span>
+  </div>
 </div>
 
 <script id="pub-data" type="application/json">__DATA__</script>
@@ -1743,22 +1877,7 @@ __PAGE_LD__
   document.getElementById('typeSel').addEventListener('change', function(e){
     state.type = e.target.value; renderPubs();
   });
-  /* quicknav scrollspy */
-  var qnav = document.getElementById('quicknav');
-  if(qnav){
-    var qlinks = [].slice.call(qnav.querySelectorAll('a[href^="#"]'));
-    var qsecs = qlinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
-    var spy = function(){
-      var pos = window.scrollY + 150, best = -1;
-      qsecs.forEach(function(s,i){ if(s && (s.getBoundingClientRect().top + window.scrollY) <= pos) best = i; });
-      qlinks.forEach(function(a,i){
-        if(i === best) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
-      });
-    };
-    window.addEventListener('scroll', spy, {passive:true});
-    window.addEventListener('resize', spy);
-    spy();
-  }
+  /* 상단 메뉴의 현재 화면 표시는 화면 전환 모듈(updateNav)이 맡는다 */
 
   /* 하단 바로가기: 한 줄에 다 들어가면 정지 정렬, 넘치면 자동 가로 흐름(marquee) */
   var qlViewport = document.getElementById('qlViewport');
@@ -1804,6 +1923,323 @@ __PAGE_LD__
   }
 
   applyLang(['ko','en','zh'].indexOf(PAGE_LANG) > -1 ? PAGE_LANG : 'ko');
+
+  /* ---------- 화면(페이지) 전환 · 맨 아래에서 자동 넘김 (2026-12-07) ----------
+     6개 화면을 한 HTML 안에서 보여 준다. 숨긴 화면의 마크업도 DOM에 그대로 남아
+     검색엔진과 noscript에 모든 내용이 노출되고, 실제 문서 높이는 활성 화면만큼 줄어든다. */
+  var PAGES = ['home','pubs','books','curation','apps','contact'];
+  var PAGE_LABEL_KEY = { home:'page.home', pubs:'page.pubs', books:'page.books', curation:'page.curation', apps:'page.apps', contact:'page.contact' };
+  var pageState = { key:null, timer:null, cooldownUntil:0 };
+  var auto = { enabled:true, hold:false };
+  var lastY = window.scrollY, lastHash = location.hash;
+  try{ auto.enabled = localStorage.getItem('yslee.autonav') !== '0'; }catch(e){}
+
+  function pageEl(k){ return document.querySelector('.page[data-page="' + k + '"]'); }
+  function curIndex(){ return PAGES.indexOf(pageState.key); }
+  function hasNext(){ var i = curIndex(); return i > -1 && i < PAGES.length - 1; }
+  function docHeight(){ return Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0); }
+  function atBottom(){ return (window.scrollY + window.innerHeight) >= (docHeight() - 36); }
+  function isScrollable(){ return docHeight() - window.innerHeight > 80; }
+  function pageName(k){ return t(PAGE_LABEL_KEY[k] || 'page.home'); }
+  function isOverlayOpen(){
+    if(document.body.classList.contains('lb-open')) return true;
+    var mm = document.getElementById('mailModal');
+    return !!(mm && !mm.hidden);
+  }
+
+  /* 해시 → 화면과 위치. #pubs 같은 화면 키, #about·#teaching 같은 섹션,
+     #p-2013-... 같은 논문 카드, #quicklinks 같은 하단 바로가기까지 받는다. */
+  function resolveHash(hash){
+    var id = (hash == null ? location.hash : hash).replace(/^#/, '');
+    if(!id) return { key:'home', el:null, id:'' };
+    if(id === 'top') return { key:'home', el:null, id:id };
+    if(PAGES.indexOf(id) > -1) return { key:id, el:null, id:id };
+    var el = document.getElementById(id);
+    if(el){
+      var pg = el.closest ? el.closest('.page[data-page]') : null;
+      return { key: pg ? pg.getAttribute('data-page') : 'home', el:el, id:id };
+    }
+    if(/^p-/.test(id)) return { key:'pubs', el:null, id:id };
+    return { key:'home', el:null, id:id };
+  }
+
+  function scrollToSection(el){
+    if(!el) return;
+    var bar = document.querySelector('.topbar');
+    var off = (bar ? bar.offsetHeight : 66) + 14;
+    var top = el.getBoundingClientRect().top + window.scrollY - off;
+    if(top < 0) top = 0;
+    try{ window.scrollTo({ top: top, left: 0, behavior:'auto' }); }catch(e){ window.scrollTo(0, top); }
+    lastY = window.scrollY;
+  }
+
+  /* ---------- 페이지 전환 바 ---------- */
+  function buildPagers(){
+    var tpl = document.getElementById('pagerTpl');
+    if(!tpl) return;
+    [].forEach.call(document.querySelectorAll('[data-pager]'), function(slot){
+      if(!slot.querySelector('.pager')) slot.appendChild(tpl.content.cloneNode(true));
+    });
+    updatePager();
+  }
+  function updatePager(){
+    [].forEach.call(document.querySelectorAll('[data-pager]'), function(slot){
+      var page = slot.closest ? slot.closest('.page[data-page]') : null;
+      if(!page) return;
+      var key = page.getAttribute('data-page');
+      var i = PAGES.indexOf(key);
+      if(i < 0) return;
+      var nav = slot.querySelector('.pager');
+      if(!nav) return;
+      var n = nav.querySelector('[data-pager-n]'); if(n) n.textContent = String(i + 1);
+      var tot = nav.querySelector('[data-pager-total]'); if(tot) tot.textContent = String(PAGES.length);
+      var nm = nav.querySelector('[data-pager-name]'); if(nm) nm.textContent = pageName(key);
+      var prev = nav.querySelector('[data-pager-prev]');
+      var next = nav.querySelector('[data-pager-next]');
+      if(prev){
+        prev.disabled = (i <= 0);
+        prev.setAttribute('aria-label', (i > 0 ? pageName(PAGES[i-1]) + ' · ' : '') + t('pager.prev'));
+      }
+      if(next){
+        next.disabled = (i >= PAGES.length - 1);
+        next.setAttribute('aria-label', (i < PAGES.length - 1 ? pageName(PAGES[i+1]) + ' · ' : '') + t('pager.next'));
+      }
+      [].forEach.call(nav.querySelectorAll('[data-autonav-toggle]'), function(b){
+        b.setAttribute('aria-pressed', auto.enabled ? 'true' : 'false');
+        var lb = b.querySelector('[data-autonav-label]');
+        if(lb) lb.textContent = t(auto.enabled ? 'autonav.on' : 'autonav.off');
+      });
+    });
+  }
+
+  /* ---------- 자동 넘김 안내 ---------- */
+  function cancelNext(){
+    if(pageState.timer){ clearTimeout(pageState.timer); pageState.timer = null; }
+    var bar = document.getElementById('nextBar');
+    if(bar){ bar.classList.remove('run'); bar.hidden = true; }
+  }
+  function showNextBar(nextKey){
+    var bar = document.getElementById('nextBar');
+    var msg = document.getElementById('nextBarMsg');
+    if(!bar) return;
+    if(msg){
+      var parts = t('autonav.msg').split('{page}');
+      msg.innerHTML = esc(parts[0]) + '<b>' + esc(pageName(nextKey)) + '</b>' + esc(parts[1] || '');
+    }
+    bar.hidden = false;
+    bar.classList.remove('run');
+    void bar.offsetWidth;
+    bar.classList.add('run');
+  }
+  function advanceNow(){
+    cancelNext();
+    var i = curIndex();
+    if(i > -1 && i < PAGES.length - 1) gotoPage(PAGES[i + 1]);
+  }
+  function requestAdvance(){
+    if(pageState.timer || !auto.enabled || !hasNext()) return;
+    if(auto.hold) return;
+    if(Date.now() < pageState.cooldownUntil) return;
+    if(!atBottom()) return;
+    if(isOverlayOpen()) return;
+    var nextKey = PAGES[curIndex() + 1];
+    showNextBar(nextKey);
+    pageState.timer = setTimeout(function(){ pageState.timer = null; advanceNow(); }, 900);
+  }
+  function setAutoplay(on){
+    auto.enabled = !!on;
+    try{ localStorage.setItem('yslee.autonav', auto.enabled ? '1' : '0'); }catch(e){}
+    if(!auto.enabled) cancelNext();
+    updatePager();
+  }
+
+  /* ---------- 화면 바꾸기 ---------- */
+  function gotoPage(key, opts){
+    opts = opts || {};
+    if(PAGES.indexOf(key) < 0) key = 'home';
+    pageState.key = key;
+    document.documentElement.setAttribute('data-page', key);
+    PAGES.forEach(function(k){
+      var el = pageEl(k); if(!el) return;
+      var on = (k === key);
+      el.classList.toggle('is-active', on);
+      if(on) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true');
+    });
+    if(!opts.noHash){
+      var want = '#' + key;
+      if(location.hash !== want){
+        try{
+          if(opts.replace) history.replaceState(null, '', want);
+          else history.pushState(null, '', want);
+          lastHash = location.hash;
+        }catch(err){ location.hash = key; lastHash = location.hash; }
+      }
+    }
+    if(!opts.keepScroll){ try{ window.scrollTo(0, 0); }catch(err){} lastY = window.scrollY; }
+    /* 방금 넘어온 직후의 관성 스크롤로 두 화면이 한꺼번에 넘어가지 않도록 쿨다운 */
+    pageState.cooldownUntil = Date.now() + (opts.cooldown || 1000);
+    auto.hold = false;
+    cancelNext();
+    updatePager();
+    updateNav();
+  }
+
+  function updateNav(){
+    var qnav = document.getElementById('quicknav');
+    if(!qnav) return;
+    var links = [].slice.call(qnav.querySelectorAll('a[href^="#"]'));
+    var home = pageState.key === 'home';
+    var teach = document.getElementById('teaching');
+    var teachTop = (home && teach) ? (teach.getBoundingClientRect().top + window.scrollY - 140) : null;
+    links.forEach(function(a){
+      var id = (a.getAttribute('href') || '').slice(1);
+      var on = (resolveHash('#' + id).key === pageState.key);
+      if(on && home && teachTop !== null){
+        if(id === 'teaching') on = (window.scrollY >= teachTop);
+        else if(id === 'home') on = (window.scrollY < teachTop);
+      }
+      if(on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  /* ---------- 해시·뒤로가기 ---------- */
+  function onHistory(){
+    var h = location.hash;
+    if(h === lastHash) return;
+    lastHash = h;
+    var dest = resolveHash(h);
+    var changed = (dest.key !== pageState.key);
+    if(changed) gotoPage(dest.key, { noHash:true, keepScroll:true });
+    if(dest.el){
+      if(changed) requestAnimationFrame(function(){ scrollToSection(dest.el); });
+      else scrollToSection(dest.el);
+      updateNav();
+    } else if(dest.id === 'top'){
+      try{ window.scrollTo(0, 0); }catch(err){}
+    }
+  }
+  window.addEventListener('popstate', onHistory);
+  window.addEventListener('hashchange', onHistory);
+
+  /* 화면 안 링크·상단 메뉴·히어로 버튼을 모두 화면 전환으로 잇는다 */
+  document.addEventListener('click', function(e){
+    var el = e.target;
+    if(!el || !el.closest) return;
+    var a = el.closest('a[href^="#"]');
+    if(!a || a.closest('.mml') || a.closest('.lbb')) return;
+    var href = a.getAttribute('href') || '';
+    if(href.length < 2) return;
+    var id = href.slice(1);
+    var dest = resolveHash(href);
+    var known = (PAGES.indexOf(id) > -1) || id === 'top' || !!document.getElementById(id);
+    if(!known) return;
+    e.preventDefault();
+    var pageLevel = (PAGES.indexOf(id) > -1) || id === 'top' || !dest.el;
+    var changed = (dest.key !== pageState.key);
+    if(changed){
+      gotoPage(dest.key, { keepScroll: pageLevel ? false : true });
+    }else{
+      if(location.hash !== '#' + id){
+        try{ history.pushState(null, '', '#' + id); lastHash = location.hash; }catch(err){}
+      }
+      if(pageLevel){ try{ window.scrollTo(0, 0); }catch(err){} }
+    }
+    if(!pageLevel && dest.el){
+      requestAnimationFrame(function(){ scrollToSection(dest.el); updateNav(); });
+    }
+  });
+
+  /* 페이지 바 버튼·자동 넘김 토글 */
+  document.addEventListener('click', function(e){
+    var el = e.target;
+    if(!el || !el.closest) return;
+    var prev = el.closest('[data-pager-prev]');
+    if(prev && !prev.disabled){ e.preventDefault(); var i = curIndex(); if(i > 0) gotoPage(PAGES[i-1]); return; }
+    var next = el.closest('[data-pager-next]');
+    if(next && !next.disabled){ e.preventDefault(); var j = curIndex(); if(j > -1 && j < PAGES.length - 1) gotoPage(PAGES[j+1]); return; }
+    var tg = el.closest('[data-autonav-toggle]');
+    if(tg){ e.preventDefault(); setAutoplay(!auto.enabled); }
+  });
+
+  (function nextBarWire(){
+    var bar = document.getElementById('nextBar');
+    if(!bar) return;
+    var go = bar.querySelector('[data-next-go]');
+    var no = bar.querySelector('[data-next-cancel]');
+    if(go) go.addEventListener('click', function(){ advanceNow(); });
+    if(no) no.addEventListener('click', function(){ cancelNext(); auto.hold = true; });
+  })();
+
+  /* 맨 아래 도달 감지 — 실제 스크롤 이동이 있을 때만, 짧은 화면은 휠·터치·키로 */
+  var navTick = false;
+  function scheduleNav(){
+    if(navTick) return;
+    navTick = true;
+    requestAnimationFrame(function(){ navTick = false; updateNav(); });
+  }
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY;
+    var moved = Math.abs(y - lastY) > 1;
+    lastY = y;
+    if(atBottom()){
+      if(moved && isScrollable()) requestAdvance();
+    }else{
+      if(pageState.timer) cancelNext();
+      if(auto.hold && (docHeight() - window.innerHeight - y) > 160) auto.hold = false;
+    }
+    scheduleNav();
+  }, { passive:true });
+
+  window.addEventListener('wheel', function(e){
+    if(e.ctrlKey || e.metaKey) return;
+    if(e.deltaY > 0 && atBottom()) requestAdvance();
+  }, { passive:true });
+
+  var touchStartY = null;
+  window.addEventListener('touchstart', function(e){
+    if(e.touches && e.touches.length === 1) touchStartY = e.touches[0].clientY;
+  }, { passive:true });
+  window.addEventListener('touchmove', function(e){
+    if(touchStartY === null || !e.touches || !e.touches.length) return;
+    var dy = touchStartY - e.touches[0].clientY; /* 위로 밀면 > 0 = 아래로 스크롤 */
+    if(dy > 20 && atBottom()) requestAdvance();
+  }, { passive:true });
+  window.addEventListener('touchend', function(){ touchStartY = null; }, { passive:true });
+
+  document.addEventListener('keydown', function(e){
+    if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    var el = e.target;
+    if(el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return;
+    if((e.key === 'PageDown' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Spacebar') && atBottom()) requestAdvance();
+  });
+
+  function initPaging(){
+    buildPagers();
+    try{ if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }catch(e){}
+    var dest = resolveHash();
+    gotoPage(dest.key, { noHash:true, keepScroll:true, cooldown:1200 });
+    lastHash = location.hash;
+    if(dest.el){
+      /* 폰트·이미지가 늦게 도착해 위치가 밀리는 경우를 위해 몇 번 다시 맞춘다.
+         그 사이 사용자가 직접 스크롤했으면 건드리지 않는다. */
+      var baseY = null;
+      var jump = function(){
+        if(baseY !== null && Math.abs(window.scrollY - baseY) > 80) return;
+        scrollToSection(dest.el);
+        baseY = window.scrollY;
+        updateNav();
+      };
+      requestAnimationFrame(jump);
+      setTimeout(jump, 160);
+      setTimeout(jump, 650);
+      window.addEventListener('load', function(){ setTimeout(jump, 80); }, { once:true });
+      if(document.fonts && document.fonts.ready && document.fonts.ready.then){
+        document.fonts.ready.then(function(){ setTimeout(jump, 80); }).catch(function(){});
+      }
+    }
+    updateNav();
+  }
+  initPaging();
 
   /* 인용 복사·다운로드 집계는 목록을 다시 그려도 유지되도록 위임으로 받는다 */
   document.addEventListener('click', function(e){
