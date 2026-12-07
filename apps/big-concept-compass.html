@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>빅컨셉 진로·직업 나침반 | 이용승 교수 · 대구대학교 자유전공학부</title>
-<meta name="description" content="《빅컨셉》 수업의 3단계 — 내 안의 빅컨셉 10개 적기와 짧은 글쓰기 → AI 시대의 빅컨셉 → 나만의 빅컨셉 — 으로 AI 시대에 새로 생기거나 커지는 중범위 직업 영역을 탐색하는 진로 나침반.">
+<title>AI 시대의 빅컨셉 — 진로·직업 나침반 | 이용승 교수 · 대구대학교 자유전공학부</title>
+<meta name="description" content="《AI 시대의 빅컨셉》 수업의 3단계 — 놀이처럼 자발적으로 하는 것과 붙들고 있는 질문, 내 안의 빅컨셉 10개 → AI 시대의 노동과 직업·창의성·행복 9문항 → 나만의 빅컨셉 — 으로 HEART 핵심역량과 AI 시대 중범위 직업 영역 36개 가운데 나와 가까운 곳을 이유와 함께 보여 주는 진로 나침반.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://yslee.pe.kr/apps/big-concept-compass.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -360,6 +360,89 @@ footer.appfoot{border-top:1px solid var(--line); margin-top:34px; padding:20px 0
 footer.appfoot .in{max-width:var(--max); margin:0 auto; padding:0 20px; display:flex; gap:10px 24px; flex-wrap:wrap; justify-content:space-between}
 footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)}
 
+/* ---------- v2 : 놀이·질문, 역량 지도, 강의 페어링, 15주 여정 ---------- */
+.miniblk{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 15px 12px; box-shadow:var(--shadow); margin:0 0 14px}
+.miniblk .mh{display:flex; align-items:baseline; gap:8px; margin:0 0 3px; flex-wrap:wrap}
+.miniblk .mh b{font-family:"Noto Serif KR",serif; font-size:16.8px}
+.miniblk .mh span{font-size:14.4px; color:var(--muted)}
+.miniblk .md{font-size:14.8px; color:var(--muted); margin:0 0 10px; line-height:1.65; max-width:44em}
+.minislots{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; min-width:0}
+.minislots.two{grid-template-columns:1fr 1fr}
+@media(max-width:640px){ .minislots,.minislots.two{grid-template-columns:1fr} }
+.minislots .ms{display:flex; align-items:center; gap:7px; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:2px 8px 2px 6px; min-width:0}
+.minislots .ms .sn{font-family:"Noto Serif KR",serif; font-size:14px; color:var(--gold); width:16px; text-align:center; flex:none}
+.minislots input{flex:1 1 0; width:100%; min-width:0; border:0; background:none; font:inherit; font-size:16px; padding:9px 2px; outline:none; color:var(--ink)}
+.minislots input::placeholder{color:#B9B2A6; font-size:15.4px}
+.minislots .ms:focus-within{border-color:var(--sage-2); box-shadow:0 0 0 3px rgba(124,148,132,.13)}
+.minislots .ms .clr{border:0; background:none; color:#CFC7B9; font-size:14.6px; cursor:pointer; padding:4px; line-height:1; flex:none; border-radius:50%}
+.minislots .ms .clr:hover{color:var(--terra); background:var(--terra-soft)}
+.miniblk .mrow{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px}
+.miniblk .mrow .tip{font-size:14.2px; color:var(--muted)}
+.chip.mini{padding:4px 9px; font-size:14.6px}
+
+.ownblk{margin:0 0 2px}
+.ownchips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px}
+.ownchips span{font-size:15.2px; background:var(--gold-soft); border:1px solid #E8DCC2; color:#6B5836; border-radius:999px; padding:3px 10px}
+.ownchips span.empty{background:#FCFAF6; border-color:var(--line-soft); color:#B9B2A6}
+.qsmall{list-style:none; margin:0 0 12px; padding:0; display:grid; gap:6px}
+.qsmall li{font-size:15.8px; line-height:1.7; color:var(--ink); background:#FCFAF6; border-left:2px solid var(--gold); border-radius:0 9px 9px 0; padding:8px 12px; word-break:keep-all; overflow-wrap:break-word}
+.qsmall li.empty{color:#B9B2A6; border-left-color:var(--line)}
+
+.linkmap{display:grid; grid-template-columns:1fr 16px 1fr 16px 1fr 16px 1fr; gap:6px; align-items:stretch; margin:16px 0 14px}
+@media(max-width:780px){ .linkmap{grid-template-columns:1fr; gap:5px} .linkmap i{display:none} }
+.linkmap div{background:#FCFAF6; border:1px solid var(--line-soft); border-radius:11px; padding:10px 11px; min-width:0}
+.linkmap div span{display:block; font-size:13.8px; letter-spacing:.06em; color:var(--terra); margin-bottom:3px}
+.linkmap div b{font-size:15.2px; font-weight:500; line-height:1.5; display:block; word-break:keep-all; overflow-wrap:break-word}
+.linkmap i{display:grid; place-items:center; font-style:normal; color:#C9C0B0; font-size:15px}
+.exprow{display:flex; gap:8px; align-items:center; margin:4px 0 12px; flex-wrap:wrap}
+.exprow label{font-size:14.6px; color:var(--muted); flex:none}
+.exprow input{flex:1 1 220px; min-width:0; border:1px solid var(--line); background:#fff; border-radius:9px; padding:9px 11px; font:inherit; font-size:15.8px; color:var(--ink)}
+.exprow input:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 3px rgba(124,148,132,.13)}
+.exprow .tip{font-size:13.8px; color:var(--muted); flex:1 1 100%}
+
+.heartlist{display:grid; gap:10px; margin:6px 0 8px}
+.hb{display:grid; grid-template-columns:72px 1fr 52px; gap:10px; align-items:center}
+@media(max-width:480px){ .hb{grid-template-columns:62px 1fr 46px; gap:7px} }
+.hb .hn{font-size:15.2px; font-weight:600; color:var(--ink)}
+.hb .hn i{display:block; font-style:normal; font-size:12.8px; font-weight:400; color:var(--muted); letter-spacing:.01em; line-height:1.4}
+@media(max-width:480px){ .hb .hn i{display:none} }
+.hb .tr{position:relative; height:13px; background:#F1ECE2; border-radius:999px; overflow:hidden}
+.hb .tr .tgt{position:absolute; left:0; top:0; bottom:0; background:#E4DED2; border-radius:999px}
+.hb .tr .now{position:absolute; left:0; top:3px; bottom:3px; background:var(--sage); border-radius:999px; min-width:3px}
+.hb .pc{font-size:14px; color:var(--muted); text-align:right}
+.hb .pc b{color:var(--sage); font-weight:600}
+.legend{display:flex; gap:14px; align-items:center; font-size:13.6px; color:var(--muted); margin:0 0 12px; flex-wrap:wrap}
+.legend .lg{display:inline-block; width:14px; height:7px; border-radius:999px; margin-right:4px; vertical-align:1px}
+.legend .lg.w{background:#E4DED2}
+.legend .lg.s{background:var(--sage)}
+.readout{font-size:15.4px; line-height:1.8; color:var(--ink-2); background:#FCFAF6; border-left:3px solid var(--gold); border-radius:0 10px 10px 0; padding:11px 14px; margin:12px 0; word-break:keep-all}
+.readout b{color:var(--ink); font-weight:600}
+.subcomps{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:2px 0 4px}
+@media(max-width:720px){ .subcomps{grid-template-columns:1fr} }
+.subcomp{background:#FCFAF6; border:1px solid var(--line-soft); border-radius:11px; padding:11px 12px}
+.subcomp.on{background:linear-gradient(180deg,#F6FAF5,#FFF 80%); border-color:#D3DFD4; box-shadow:0 0 0 1px #DCE6DC inset}
+.subcomp b{display:block; font-size:15.2px; margin-bottom:2px}
+.subcomp .sv{font-size:13.4px; color:var(--terra); font-weight:600; letter-spacing:.03em; display:block; margin-bottom:4px}
+.subcomp span.dd{font-size:14.2px; color:var(--muted); line-height:1.6; display:block}
+.disclaim.small{margin:10px 0 0; padding-top:9px; font-size:13.6px}
+
+.pairgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:6px 0 10px; min-width:0}
+@media(max-width:640px){ .pairgrid{grid-template-columns:1fr} }
+.pairgrid label{display:grid; gap:5px; font-size:14.6px; color:var(--muted); min-width:0}
+.pairgrid input{border:1px solid var(--line); background:#fff; border-radius:10px; padding:10px 12px; font:inherit; font-size:16px; color:var(--ink); width:100%; min-width:0; max-width:100%}
+.pairgrid input:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 3px rgba(124,148,132,.13)}
+
+.unitrow{display:flex; align-items:center; gap:8px; margin:14px 0 2px}
+.unitrow span{font-size:13.6px; letter-spacing:.1em; color:var(--terra); font-weight:600; white-space:nowrap}
+.unitrow::after{content:""; flex:1; height:1px; background:var(--line-soft)}
+.wk{display:grid; grid-template-columns:52px 1fr; gap:10px; padding:9px 2px; border-bottom:1px solid var(--line-soft); align-items:baseline}
+.wk .no{font-family:"Noto Serif KR",serif; font-size:14.2px; color:var(--sage); letter-spacing:.03em; white-space:nowrap}
+.wk b{font-size:15.4px; display:block; line-height:1.5}
+.wk span.dd{font-size:14.2px; color:var(--muted); line-height:1.6; display:block; margin-top:1px}
+.wk .mt{font-size:13.2px; color:#7A4630; background:var(--terra-soft); border-radius:999px; padding:0 7px; display:inline-block; margin-top:4px}
+dialog#weeksDlg{border:0; border-radius:20px; padding:0; max-width:680px; width:calc(100% - 32px); max-height:86vh; background:var(--bg); color:var(--ink); box-shadow:0 30px 80px rgba(34,38,42,.3)}
+dialog#weeksDlg::backdrop{background:rgba(34,38,42,.42); backdrop-filter:blur(2px)}
+
 @media print{
   .appbar,.steps,.navbar,.actions,.mapbox,.edlink,footer.appfoot,.toast,dialog{display:none !important}
   body{background:#fff; background-image:none}
@@ -384,7 +467,7 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
 <header class="appbar">
   <div class="in">
     <a class="back" href="../index.html#apps"><span class="a">←</span> 이용승 교수 연구실 홈으로</a>
-    <span class="ttl">Big Concept Career Compass</span>
+    <span class="ttl">AI-Era Big Concept Compass</span>
   </div>
 </header>
 
@@ -393,67 +476,67 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
 <!-- ============ INTRO ============ -->
 <section class="screen on" id="s0" aria-labelledby="hIntro">
   <div class="hero">
-    <p class="eyebrow">대구대학교 자유전공학부 · 《빅컨셉》</p>
-    <h1 id="hIntro">무엇을 묻고<br><em>살 것인가</em></h1>
-    <p class="lead">정답을 찍어 주는 적성검사가 아닙니다. 《빅컨셉》 수업의 여정을 그대로 따라갑니다 — <b>내 안의 빅컨셉 열 개</b>를 적고 짧은 글을 쓴 뒤, <b>AI 시대의 빅컨셉</b>을 지나, <b>나만의 빅컨셉</b>으로 AI 시대에 내가 설 직업의 방향을 읽습니다.</p>
+    <p class="eyebrow">대구대학교 자유전공학부 · 《AI 시대의 빅컨셉》</p>
+    <h1 id="hIntro">AI 시대에<br><em>무엇을 묻고 살 것인가</em></h1>
+    <p class="lead">정답을 찍어 주는 적성검사가 아닙니다. 《AI 시대의 빅컨셉》 수업의 여정을 그대로 따라갑니다 — <b>내가 놀이처럼 즐기는 것</b>과 <b>요즘 붙들고 있는 질문</b>에서 출발해, <b>AI 시대의 노동·창의성·행복</b>을 지나, <b>나만의 빅컨셉</b>과 진로의 방향을 스스로 씁니다.</p>
 
     <div class="journey">
       <article class="jstage">
         <span class="n">1단계</span>
         <h3>내 안의 빅컨셉</h3>
-        <p>관심사·취미, 걱정·미래 불안, 가족·인간관계, 장래 고민에서 <b>열 개</b>를 적고, 그 단어가 들어간 <b>3~5문장</b>을 씁니다.</p>
-        <span class="tt">10개 적기 · 짧은 글쓰기</span>
+        <p>‘취업’이라는 목표를 잠시 내려놓고, <b>놀이처럼 자발적으로 하는 것</b>과 <b>붙들고 있는 질문</b>, 지금의 관심사 <b>열 개</b>를 적어 <b>3~5문장</b>으로 잇습니다.</p>
+        <span class="tt">즐거움 · 질문 · 열 개</span>
       </article>
       <span class="jarr" aria-hidden="true">→</span>
       <article class="jstage">
         <span class="n">2단계</span>
         <h3>AI 시대의 빅컨셉</h3>
-        <p>인간 · 노동과 창의성 · 행복. 여섯 개의 양자택일로 지금의 내가 어디에 서 있는지 비춥니다.</p>
-        <span class="tt">6문항</span>
+        <p>노동과 직업 · 창의성 · 행복. 세 축의 <b>아홉 문항</b>으로 AI 시대의 내 자리와 지금의 역량을 비춥니다.</p>
+        <span class="tt">3축 9문항</span>
       </article>
       <span class="jarr" aria-hidden="true">→</span>
       <article class="jstage end">
         <span class="n">3단계</span>
         <h3>나만의 빅컨셉</h3>
-        <p>오토포이에시스. 열 개의 생각과 여섯 개의 선택을 엮어 <b>나의 선언</b>, 스스로 던질 질문 3가지, 추천 직업 영역 Top 3를 만듭니다.</p>
-        <span class="tt">결과지 · 약 5분</span>
+        <p>오토포이에시스. 즐거움과 시대의 질문, 전공·교양 경험을 엮어 <b>나의 선언</b>·역량 지도·직업 영역 Top 3와 (선택) 강의 페어링 구상을 만듭니다.</p>
+        <span class="tt">결과지 · 약 8분</span>
       </article>
     </div>
 
     <p class="axescap">이 여정을 떠받치는 세 축</p>
     <div class="axes">
       <article class="axis">
-        <span class="gl" aria-hidden="true">問</span>
+        <span class="gl" aria-hidden="true">業</span>
         <span class="n">축 01</span>
-        <h3>질문하는 힘</h3>
-        <span class="en">The Power of Asking</span>
-        <p>AI가 1초 만에 답을 내놓는 시대에 비싸진 것은 답이 아니라 <b>질문</b>입니다. 무엇을 물을지 정하는 힘.</p>
+        <h3>AI 시대의 노동과 직업</h3>
+        <span class="en">Work &amp; Vocation</span>
+        <p>ILO가 짚은 <b>사무직 노출</b>, 그레이버의 <b>‘불쉿 잡’</b>. AI가 바꾸는 것은 직업의 목록만이 아니라 일의 의미입니다. 나는 무엇을 하며 살 것인가.</p>
       </article>
       <article class="axis">
-        <span class="gl" aria-hidden="true">融</span>
+        <span class="gl" aria-hidden="true">創</span>
         <span class="n">축 02</span>
-        <h3>융합 사유</h3>
-        <span class="en">Thinking Across</span>
-        <p>인간·노동과 창의성·행복은 한 분야의 언어로 다 답할 수 없습니다. 여러 학문의 시선을 <b>겹쳐 보는</b> 힘.</p>
+        <h3>AI 시대의 창의성</h3>
+        <span class="en">Creativity &amp; Play</span>
+        <p>AI가 요약하고 조합하는 시대에 남는 것은 <b>질문하고 고민하는 힘</b>, 놀이처럼 낯설게 보고 새로 연결하는 힘입니다.</p>
       </article>
       <article class="axis">
-        <span class="gl" aria-hidden="true">生</span>
+        <span class="gl" aria-hidden="true">樂</span>
         <span class="n">축 03</span>
-        <h3>오토포이에시스</h3>
-        <span class="en">Autopoiesis · Self-making</span>
-        <p>남이 정해 준 정답·진로를 받아 적는 대신, 스스로 묻고 검증하며 <b>자기 기준을 계속 다시 쓰는</b> 힘.</p>
+        <h3>AI 시대의 행복</h3>
+        <span class="en">Happiness &amp; Well-being</span>
+        <p>삶은 <b>비선형</b>이고, 행복은 쾌락이 아니라 <b>‘나다움’을 실현하는 활동</b>입니다. 오토포이에시스로 삶의 방향을 다시 씁니다.</p>
       </article>
     </div>
 
     <div class="startrow">
       <button class="btn btn-primary" type="button" data-start>나침반 열기 →</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-open-weeks>15주 수업 여정 보기</button>
       <button class="btn btn-ghost btn-sm" type="button" data-open-map>AI 시대 직업 영역 먼저 보기</button>
     </div>
 
     <p class="note"><b>이 나침반이 하지 않는 일</b> — 직업을 정해 주지 않습니다. 결과지는 진로 상담과 수업 전 대화의 출발점입니다. 입력한 내용은 서버로 전송되지 않고 이 브라우저 안에서만 계산됩니다.</p>
   </div>
 </section>
-
 <!-- ============ STEP 1 ============ -->
 <section class="screen" id="s1" aria-labelledby="hStep1">
   <nav class="steps" aria-label="진행 단계">
@@ -463,9 +546,9 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
   </nav>
 
   <div class="stephead">
-    <span class="k">1단계 · 질문하는 힘</span>
+    <span class="k">1단계 · 내 안의 빅컨셉</span>
     <h2 id="hStep1">내 안의 빅컨셉</h2>
-    <p>수업 첫 시간에 하는 일입니다. 거창한 개념이 아니라 <b>지금 내가 붙들고 있는 생각</b> — 관심사와 취미, 걱정과 미래 불안, 가족과 인간관계, 장래 고민, 사회와 가치관 — 을 열 개 적어 봅니다. 그 열 개가 《빅컨셉》 수업의 출발점입니다.</p>
+    <p>수업 첫 시간에 하는 일입니다. ‘취업’이라는 목표를 잠시 내려놓고, <b>내가 놀이처럼 즐기며 자발적으로 하는 것</b>과 <b>요즘 붙들고 있는 질문</b>에서 출발합니다. 빅컨셉은 발견하는 것이 아니라 창조하는 것이고, 그 씨앗은 내 안에 이미 있습니다.</p>
   </div>
 
   <h3 class="sub2"><span class="n">①</span>내 안의 빅컨셉 10개<span class="h">예시를 눌러 채우거나 직접 적기</span></h3>
@@ -478,11 +561,28 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     <span id="kwHint" style="margin-left:auto">세 개 이상 적으면 다음 단계로 갈 수 있습니다.</span>
   </div>
 
-  <h3 class="sub2"><span class="n">②</span>내 안의 빅컨셉이 들어간 간단한 글쓰기<span class="h">3~5문장</span></h3>
-  <p class="desc2">적은 열 개 가운데 두세 개를 골라, 지금의 생각과 고민을 이어 써 보세요. 수업에서는 이 글로 서로의 빅컨셉을 듣습니다. 결과지와 복사·인쇄본에 그대로 담깁니다.</p>
+  <div class="miniblk">
+    <div class="mh"><b>② 놀이처럼 즐기며 자발적으로 하는 것</b><span>누가 시키지 않아도 하는 일 · 세 개까지</span></div>
+    <p class="md">잘하지 않아도 됩니다. 시간 가는 줄 모르고 하는 일, 보상이 없어도 계속하게 되는 일이 자기생성(오토포이에시스)의 출발점입니다.</p>
+    <div class="minislots" id="playSlots"></div>
+    <div class="mrow" id="playChips"></div>
+  </div>
+
+  <div class="miniblk">
+    <div class="mh"><b>③ 요즘 붙들고 있는 질문</b><span>답이 잘 나오지 않는 질문일수록 좋습니다 · 두 개까지</span></div>
+    <p class="md">고민은 답을 찾지 못한 상태에 머물지 않고, 무엇이 문제인지 파악하게 하는 출발점입니다. 막연한 고민을 질문의 문장으로 바꿔 적어 보세요.</p>
+    <div class="minislots two" id="qSlots"></div>
+    <div class="mrow">
+      <button class="btn btn-ghost btn-sm" type="button" id="qMake">내 단어로 질문 만들기</button>
+      <span class="tip">놀이·키워드에서 질문 세 가지를 제안합니다</span>
+    </div>
+  </div>
+
+  <h3 class="sub2"><span class="n">④</span>내 안의 빅컨셉이 들어간 간단한 글쓰기<span class="h">3~5문장</span></h3>
+  <p class="desc2">놀이처럼 하는 것과 붙들고 있는 질문, 적은 열 개 가운데 두세 개를 골라 이어 써 보세요. 수업에서는 이 글로 서로의 빅컨셉을 듣습니다. 결과지와 복사·인쇄본에 그대로 담깁니다.</p>
   <div class="write">
     <label class="sr-only" for="essay">내 안의 빅컨셉이 들어간 간단한 글쓰기</label>
-    <textarea id="essay" rows="6" placeholder="예: 나는 요즘 취업 걱정과 가족에 대한 고마움이 함께 있다. AI가 내가 배우는 일을 대신할까 봐 불안하고, 그럴수록…"></textarea>
+    <textarea id="essay" rows="6" placeholder="예: 나는 사진 찍을 때 시간 가는 줄 모른다. 요즘은 ‘AI가 만든 이미지도 사진이라고 할 수 있나’라는 질문을 붙들고 있다. …"></textarea>
     <div class="arow">
       <button class="btn btn-ghost btn-sm" type="button" id="essaySample" aria-expanded="false" aria-controls="sampleBox">예시 글 보기</button>
       <button class="btn btn-ghost btn-sm" type="button" id="essaySeed">내 단어로 문장 틀 넣기</button>
@@ -490,12 +590,12 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     </div>
     <div class="sample" id="sampleBox" hidden>
       <b>예시 글</b>
-      나는 요즘 <u>취업</u> 걱정이 가장 크다. <u>AI</u>가 내가 배우는 일을 대신할까 봐 <u>불안</u>하고, 그럴수록 <u>가족</u>에게 짐이 될까 조심스럽다. 그래도 <u>친구</u>들과 이야기할 때는 내가 무엇을 좋아하는지 조금씩 선명해진다. 나는 <u>돈</u>과 불안 사이에서, 내가 오래 할 수 있는 일을 찾고 싶다.
+      나는 <u>사진 찍기</u>를 할 때 시간 가는 줄 모른다. 골목의 빛이나 사람의 표정처럼, 지나가면 사라지는 장면을 남기고 싶다. 요즘은 <u>AI가 만든 이미지도 사진이라고 할 수 있는가</u>라는 질문을 붙들고 있다. <u>영상 편집</u>을 배우면서 그 질문이 더 구체해졌다. 나는 <u>취업</u> 걱정보다, 이 질문을 오래 붙들 수 있는 일을 찾고 싶다.
     </div>
   </div>
 
   <div class="navbar">
-    <p class="hint" id="hint1">글쓰기는 선택 사항입니다. 적으면 결과지·복사본·인쇄본에 함께 담깁니다.</p>
+    <p class="hint" id="hint1">글쓰기는 선택 사항입니다. 놀이와 질문은 결과지의 선언문에 그대로 쓰입니다.</p>
     <button class="btn btn-ghost" type="button" data-go="0">← 처음</button>
     <span class="sp"></span>
     <button class="btn btn-primary" type="button" id="next1" data-go="2" disabled>2단계로 →</button>
@@ -511,9 +611,9 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
   </nav>
 
   <div class="stephead">
-    <span class="k">2단계 · 융합 사유</span>
+    <span class="k">2단계 · AI 시대의 빅컨셉</span>
     <h2 id="hStep2">AI 시대의 빅컨셉</h2>
-    <p>1단계에서 적은 내 안의 빅컨셉을 떠올리며, 정답 없이 <b>지금의 나</b>에 더 가까운 쪽을 고르세요. 이 여섯 개의 선택이 열 개의 생각과 만나, 어떤 직업 영역이 지금의 나와 가까운지를 가늠합니다.</p>
+    <p>1단계에서 꺼낸 내 관심을 떠올리며, 정답 없이 <b>지금의 나</b>에 더 가까운 쪽을 고르세요. <b>노동과 직업 · 창의성 · 행복</b>의 세 축에 아홉 문항입니다. 이 선택이 <b>HEART 핵심역량</b>의 지금 모습과, 어떤 직업 영역이 나와 가까운지를 가늠합니다.</p>
   </div>
 
   <div class="kwecho" id="kwecho" hidden></div>
@@ -521,7 +621,7 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
   <div id="axes-wrap"></div>
 
   <div class="navbar">
-    <p class="hint" id="hint2">여섯 문항에 모두 답하면 결과지가 열립니다.</p>
+    <p class="hint" id="hint2">아홉 문항에 모두 답하면 결과지가 열립니다.</p>
     <button class="btn btn-ghost" type="button" data-go="1">← 1단계</button>
     <span class="sp"></span>
     <button class="btn btn-primary" type="button" id="next2" disabled>결과지 보기 →</button>
@@ -546,11 +646,17 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
   <!-- 여정 요약 -->
   <div class="jsum" id="jsum"></div>
 
-  <!-- 내가 적은 열 개 -->
+  <!-- 내가 적은 것 -->
   <div class="sec">
-    <div class="sh"><span class="no">01</span><h3>내 안의 빅컨셉 — 내가 적은 열 개</h3><span class="sub">수업에서 낸 그대로</span></div>
-    <p class="desc">1단계에서 적은 열 개와 글쓰기입니다. 과제나 상담 자료로 낼 때 이 부분까지 함께 가져가세요.</p>
+    <div class="sh"><span class="no">01</span><h3>내 안의 빅컨셉 — 내가 적은 것</h3><span class="sub">수업에서 낸 그대로</span></div>
+    <p class="desc">1단계에서 적은 열 개, 놀이처럼 하는 것, 붙들고 있는 질문, 글쓰기입니다. 과제나 상담 자료로 낼 때 이 부분까지 함께 가져가세요.</p>
     <ol class="kwlist" id="kwOut"></ol>
+    <div class="ownblk">
+      <p class="eclab">놀이처럼 즐기며 자발적으로 하는 것</p>
+      <div class="ownchips" id="playOut"></div>
+      <p class="eclab">요즘 붙들고 있는 질문</p>
+      <ul class="qsmall" id="qOut"></ul>
+    </div>
     <p class="eclab">내 안의 빅컨셉이 들어간 글쓰기</p>
     <p class="essayOut" id="essayOut"></p>
     <div class="edlink"><button class="btn btn-ghost btn-sm" type="button" data-go="1">1단계로 돌아가 고치기</button></div>
@@ -558,16 +664,41 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
 
   <!-- 선언문 -->
   <div class="sec">
-    <div class="sh"><span class="no">02</span><h3>나의 빅컨셉 선언문</h3><span class="sub">열 개의 생각과 세 가지 시선을 한 문장으로</span></div>
+    <div class="sh"><span class="no">02</span><h3>나의 빅컨셉 선언문</h3><span class="sub">즐거움 × 시대의 질문 × 전공·교양 경험</span></div>
     <div class="decl">
       <p id="declText">—</p>
-      <p class="cap">이 문장은 정답이 아니라 출발점입니다. 학기마다 다시 읽어 보세요.</p>
+      <p class="cap">이 문장은 정답이 아니라 출발점입니다. 학기마다 다시 읽고 고쳐 쓰세요.</p>
     </div>
+    <div class="linkmap" id="linkmap">
+      <div><span>즐거움</span><b id="lmPlay">—</b></div>
+      <i aria-hidden="true">×</i>
+      <div><span>시대의 질문</span><b id="lmQ">—</b></div>
+      <i aria-hidden="true">×</i>
+      <div><span>전공·교양 경험</span><b id="lmExp">—</b></div>
+      <i aria-hidden="true">→</i>
+      <div><span>나만의 빅컨셉</span><b id="lmCareer">—</b></div>
+    </div>
+    <div class="exprow">
+      <label for="expInput">나의 전공·교양 경험</label>
+      <input id="expInput" type="text" maxlength="60" placeholder="예: 일본학 전공, 《과학기술사회》 교양" autocomplete="off">
+      <span class="tip">선언문에 엮여 들어갑니다. 비워 두어도 됩니다.</span>
+    </div>
+  </div>
+
+  <!-- 역량 지도 -->
+  <div class="sec">
+    <div class="sh"><span class="no">03</span><h3>AI 시대 역량 지도</h3><span class="sub">HEART 핵심역량 · 세 가지 세부 역량</span></div>
+    <p class="desc">《AI 시대의 빅컨셉》이 기르려는 다섯 역량에 비추어, 2단계에서 고른 아홉 개의 선택이 지금 어디에 기울어 있는지 봅니다. 수업 목표 비중(창의 30 · 소통 30 · 자율 20 · 봉사 10 · 협업 10)과 견주어 읽으세요.</p>
+    <div class="heartlist" id="heartBars"></div>
+    <div class="legend"><span><span class="lg w"></span>수업 목표 비중</span><span><span class="lg s"></span>지금의 선택</span></div>
+    <p class="readout" id="heartRead">—</p>
+    <div class="subcomps" id="subcomps"></div>
+    <p class="disclaim small">※ 이 지도는 진단검사가 아니라 수업 전 자기 점검입니다. 점수보다 ‘덜 고른 쪽’을 다시 생각해 보는 데 쓰세요. 세부 역량은 의사소통 능력 · 판단능력(비판적 사고) · 창의적 상상력입니다.</p>
   </div>
 
   <!-- 오토포이에시스 선언 -->
   <div class="sec">
-    <div class="sh"><span class="no">03</span><h3>나의 오토포이에시스 선언</h3><span class="sub">스스로를 갱신하는 한 줄 규칙</span></div>
+    <div class="sh"><span class="no">04</span><h3>나의 오토포이에시스 선언</h3><span class="sub">스스로를 갱신하는 한 줄 규칙</span></div>
     <p class="desc">세포는 재료가 거의 다 바뀌어도 자신을 만드는 규칙을 유지합니다. 대학 생활에서 남길 것은 지식의 양보다 <b>갱신의 규칙</b>입니다. 아래 문장을 나에게 맞게 고쳐 쓰세요.</p>
     <div class="autobox">
       <p class="rule"><span>제안 문장</span> <span style="color:#C9C0B0">|</span> <span>직접 고쳐 쓸 수 있습니다</span></p>
@@ -583,34 +714,54 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
 
   <!-- 질문하는 힘 3가지 -->
   <div class="sec">
-    <div class="sh"><span class="no">04</span><h3>AI 시대, 나의 질문하는 힘 3가지</h3><span class="sub">상담·수업 전에 내가 직접 던져 볼 질문</span></div>
+    <div class="sh"><span class="no">05</span><h3>AI 시대, 나의 질문하는 힘 3가지</h3><span class="sub">상담·수업 전에 내가 직접 던져 볼 질문</span></div>
     <p class="desc">AI에게 대신 답을 베끼는 대신, 교수님 상담이나 수업 전에 <b>내가 직접 검증하고 물어볼</b> 질문입니다. 답을 받기 전에 무엇을 확인할지 먼저 정해 두세요.</p>
     <ol class="qlist" id="q3list"></ol>
   </div>
 
   <!-- 추천 직업 영역 -->
   <div class="sec">
-    <div class="sh"><span class="no">05</span><h3>추천 직업 영역 Top 3</h3><span class="sub">AI 시대 신생 · AI 융합 확장 <span data-ncareer>36</span>개 중범위 영역</span></div>
-    <p class="desc">내가 적은 열 개의 단어와 성향이 만나는 자리입니다. 순위보다 <b>이유</b>를 읽고, 끌리는 영역은 그 일을 하는 사람을 찾아 직접 물어보세요.</p>
+    <div class="sh"><span class="no">06</span><h3>추천 직업 영역 Top 3</h3><span class="sub">AI 시대 신생 · AI 융합 확장 <span data-ncareer>36</span>개 중범위 영역</span></div>
+    <p class="desc">내가 적은 열 개의 단어, 놀이와 질문, 아홉 개의 선택이 만나는 자리입니다. 순위보다 <b>이유</b>를 읽고, 끌리는 영역은 그 일을 하는 사람을 찾아 직접 물어보세요.</p>
     <div id="majors"></div>
+  </div>
+
+  <!-- 강의 페어링 -->
+  <div class="sec">
+    <div class="sh"><span class="no">07</span><h3>강의 페어링 구상 도우미</h3><span class="sub">선택 · 개편안에서 필수에서 선택으로</span></div>
+    <p class="desc">서로 다른 두 강의(전공·교양)에서 배운 개념을 엮어 하나의 질문을 만드는 활동입니다. 《AI 시대의 빅컨셉》 개편안에서는 <b>필수가 아닌 선택</b>으로 바뀌었습니다. 두 강의를 적으면 구상 틀을 만들어 드립니다.</p>
+    <div class="pairgrid">
+      <label>강의 1 <input id="pairA" type="text" maxlength="40" placeholder="예: 《과학기술사회》" autocomplete="off"></label>
+      <label>강의 2 <input id="pairB" type="text" maxlength="40" placeholder="예: 《다문화사회교육론》" autocomplete="off"></label>
+    </div>
+    <div class="mapbox"><button class="btn btn-ghost btn-sm" type="button" id="pairMake">구상 틀 만들기</button></div>
+    <div class="autobox" id="pairBox" hidden style="margin-top:12px">
+      <p class="rule"><span>구상안</span> <span style="color:#C9C0B0">|</span> <span>빈칸을 채워 강의 페어링 글로 발전시키세요</span></p>
+      <label class="sr-only" for="pairOut">강의 페어링 구상안</label>
+      <textarea id="pairOut" rows="14" spellcheck="false"></textarea>
+      <div class="arow">
+        <button class="btn btn-ghost btn-sm" type="button" id="pairCopy">구상안 복사</button>
+        <span class="count" id="pairCount"></span>
+      </div>
+    </div>
   </div>
 
   <!-- 수업 -->
   <div class="sec">
-    <div class="sh"><span class="no">06</span><h3>함께 들으면 좋은 수업</h3><span class="sub">교양 · 전공 · 진로 탐색</span></div>
+    <div class="sh"><span class="no">08</span><h3>함께 들으면 좋은 수업</h3><span class="sub">교양 · 전공 · 진로 탐색</span></div>
     <p class="desc">직업의 문을 열기 전에, 그 문 앞에서 오래 생각하게 해 주는 수업들입니다.</p>
     <div class="courses" id="courses"></div>
   </div>
 
   <!-- 직업 영역 지도 -->
   <div class="sec mapsec">
-    <div class="sh"><span class="no">07</span><h3>AI 시대 직업 영역 지도</h3></div>
+    <div class="sh"><span class="no">09</span><h3>AI 시대 직업 영역 지도</h3></div>
     <p class="desc">이 나침반이 쓰는 중범위 직업 영역 <span data-ncareer>36</span>개 전체입니다. 추천 밖의 영역도 한 번씩 읽어 보세요. 세부 직무명은 산업마다 다르게 붙습니다.</p>
     <div class="mapbox"><button class="mapbtn" type="button" data-open-map><span>분류별 전체 직업 영역 보기 (<span data-ncareer>36</span>개 영역)</span><span class="ar">전체 보기</span></button></div>
     <details class="more">
       <summary>어떻게 추천이 계산되었나요? <span class="pm" aria-hidden="true"><span class="pl">+</span><span class="mi">–</span></span></summary>
       <div class="body">
-        1단계에서 적은 열 개의 단어와 글쓰기에서 주제어를 찾아 직업 영역의 주제 태그와 겹치는 만큼 점수를 냅니다(예: 불안·외로움·상담 → 마음과 돌봄, 돈·취업·창업 → 시장과 경영, AI·코딩·데이터 → 기술과 설계, 다문화·이주·영어 → 세계와 언어, 건강·운동·환경·동물 → 몸과 생명). 영역마다 앞에 적힌 태그를 그 영역의 중심 주제로 더 무겁게 봅니다. 여기에 2단계에서 고른 성향(탐구 방식·공동체관·창작/분석·돌봄/기술·일의 무대·지향하는 변화)을 더하고, 단어가 닿는 영역을 먼저 놓되 다른 분류의 영역이 거의 같은 점수면 그쪽을 골라 시야를 넓힙니다. 단어에서 주제를 찾지 못하면 성향만으로 계산합니다. 점수는 참고용이며, 직업의 우열을 뜻하지 않습니다.
+        1단계에서 적은 열 개의 단어와 글쓰기에서 주제어를 찾아 직업 영역의 주제 태그와 겹치는 만큼 점수를 냅니다(예: 불안·외로움·상담 → 마음과 돌봄, 돈·취업·창업 → 시장과 경영, AI·코딩·데이터 → 기술과 설계, 다문화·이주·영어 → 세계와 언어, 건강·운동·환경·동물 → 몸과 생명). 영역마다 앞에 적힌 태그를 그 영역의 중심 주제로 더 무겁게 봅니다(가중치 1 · 0.62 · 0.38 · 0.22). 여기에 2단계 아홉 문항에서 고른 성향이 그 영역의 성향과 겹치는 만큼, 그리고 2단계 선택으로 계산한 HEART 역량의 결이 그 영역 분류의 역량 배합과 닮은 만큼(코사인 유사도)을 더합니다. 단어가 닿는 영역을 먼저 놓되, 다른 분류의 영역이 거의 같은 점수면 그쪽을 골라 시야를 넓힙니다. 단어에서 주제를 찾지 못하면 성향과 역량만으로 계산합니다. 점수는 참고용이며, 직업의 우열을 뜻하지 않습니다.
       </div>
     </details>
   </div>
@@ -620,20 +771,22 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     <button class="btn btn-ghost" type="button" id="shareResult">결과 공유하기</button>
     <button class="btn btn-ghost" type="button" id="imgCard">이미지 카드 저장</button>
     <button class="btn btn-ghost" type="button" id="printBtn">인쇄 · PDF로 저장</button>
+    <button class="btn btn-ghost" type="button" data-open-weeks>15주 수업 여정</button>
     <button class="btn btn-ghost" type="button" id="restart">처음부터 다시 하기</button>
   </div>
 
   <p class="disclaim">
     ※ 직업 영역 <span data-ncareer>36</span>개는 AI 시대에 새로 생기거나 빠르게 커지는 <b>중범위 영역</b>입니다. 특정 학과의 진로를 뜻하지 않으며, 세부 직업명과 채용 조건은 산업과 기업에 따라 다릅니다. 실제 진로는 상담과 현장 경험으로 확인하세요.<br>
-    ※ 이 페이지는 《빅컨셉》 수업과 진로 상담을 돕기 위해 이용승 교수가 만든 도구입니다. 입력값은 저장·전송되지 않습니다.
+    ※ 이 페이지는 《AI 시대의 빅컨셉》 수업과 진로 상담을 돕기 위해 이용승 교수가 만든 도구입니다. 입력값은 저장·전송되지 않습니다.
   </p>
 </section>
+
 
 </main>
 
 <footer class="appfoot">
   <div class="in">
-    <span>《빅컨셉》 진로·직업 나침반 · 대구대학교 자유전공학부 이용승 교수</span>
+    <span>《AI 시대의 빅컨셉》 진로·직업 나침반 · 대구대학교 자유전공학부 이용승 교수</span>
     <span><a href="../index.html#apps">연구 App</a> · <a href="../index.html#contact">연락처</a></span>
   </div>
 </footer>
@@ -646,6 +799,14 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
   <div class="dlg-b" id="dlgBody"></div>
 </dialog>
 
+<dialog id="weeksDlg" aria-labelledby="weeksDlgT">
+  <div class="dlg-h">
+    <h3 id="weeksDlgT">《AI 시대의 빅컨셉》 15주 수업 여정</h3>
+    <button class="x" type="button" data-close-weeks aria-label="닫기">✕</button>
+  </div>
+  <div class="dlg-b" id="weeksBody"></div>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -653,62 +814,95 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
   "use strict";
 
   /* ================= 데이터 ================= */
-  var TOPICS = [
-    { id:'t1', t:'공동체와 정의',
-      q:'사람들이 함께 살아가는 규칙은 왜, 누구를 위해 존재하는가?',
-      tags:['public','law','policy','welfare'], words:['규칙','권리','제도','정의'] },
-    { id:'t2', t:'안전과 위험',
-      q:'재난과 위험 앞에서 사회는 누구를, 어떻게 지킬 수 있는가?',
-      tags:['safety','security','disaster','military'], words:['치안','재난','보호','질서'] },
-    { id:'t3', t:'마음과 돌봄',
-      q:'사람의 마음은 어떻게 아프고, 어떻게 회복되는가?',
-      tags:['care','psy','rehab','welfare'], words:['상담','회복','돌봄','관계'] },
-    { id:'t4', t:'배움과 성장',
-      q:'사람은 어떻게 배우고, 무엇이 사람을 성장시키는가?',
-      tags:['edu','youth','welfare','info'], words:['가르침','청소년','평생','지식'] },
-    { id:'t5', t:'몸과 생명',
-      q:'건강과 생명을 지키는 일은 어디까지 기술의 몫인가?',
-      tags:['health','bio','body','food'], words:['건강','생명','먹거리','재활'] },
-    { id:'t6', t:'기술과 설계',
-      q:'AI와 기계는 우리의 일과 생각을 어떻게 바꾸는가?',
-      tags:['tech','ai','engineering','built'], words:['AI','데이터','설계','자동화'] },
-    { id:'t7', t:'시장과 글로벌',
-      q:'돈과 사람과 물건은 국경을 어떻게 넘는가?',
-      tags:['business','global','tourism','language'], words:['시장','무역','여행','언어'] },
-    { id:'t8', t:'문화와 표현',
-      q:'우리는 무엇을, 어떻게 이야기하고 표현하는가?',
-      tags:['culture','media','design','art','space'], words:['이야기','이미지','디자인','공간'] }
-  ];
+  var IDENT = '대구대학교 자유전공학부 · 이용승 교수';
 
   var AXES = [
-    { g:'인간', gl:'인간을 어떻게 이해할 것인가',
+    { g:'AI 시대의 노동과 직업', gl:'직무는 바뀌고, 일의 의미를 다시 묻는다', heart:'소통 · 자율 · 협업',
       items:[
-        { id:'a1', q:'인간을 이해하는 길에 더 끌리는 쪽은?', o:[
-          { id:'theory', t:'원리와 구조를 끝까지 파고든다', d:'개념·이론·실험으로 왜 그런지 알고 싶다' },
-          { id:'field',  t:'현장에서 부딪혀 답을 찾는다', d:'사례와 사람을 만나며 몸으로 익히고 싶다' } ] },
-        { id:'a2', q:'사람을 볼 때 먼저 눈에 들어오는 것은?', o:[
-          { id:'liberty',    t:'저마다의 선택과 자유', d:'각자가 원하는 삶을 얼마나 누리는가' },
-          { id:'solidarity', t:'함께 묶여 있는 관계와 규칙', d:'우리가 어떤 약속으로 함께 사는가' } ] }
+        { id:'w1', q:'AI가 사무·정형 업무를 대신할 때, 내가 지키고 싶은 일은?', o:[
+          { id:'rel', t:'사람의 필요를 확인하고 관계를 잇는 일', d:'돌봄·상담·중재처럼 기계가 대신하기 어려운 자리',
+            lean:['careWork','field','solidarity'], heart:['comm','serve'], comp:'comm' },
+          { id:'sys', t:'일의 구조를 뜯어보고 다시 설계하는 일', d:'업무를 분해하고 흐름을 바꾸는 기획·검증의 자리',
+            lean:['analyze','techWork','change'], heart:['create','auto'], comp:'crit' } ] },
+        { id:'w2', q:'일의 의미가 흔들릴 때, 나를 움직이는 것은?', o:[
+          { id:'impact', t:'이 일이 누군가에게 실제로 닿는가', d:'쓸모를 확인하고, 필요 없는 일은 줄이고 싶다',
+            lean:['solidarity','welfare','public'], heart:['serve','comm'], comp:'crit' },
+          { id:'own', t:'이 일을 내 방식으로 만들 수 있는가', d:'주어진 일을 내 것으로 바꾸는 주체성',
+            lean:['create','liberty','change'], heart:['auto','create'], comp:'imag' } ] },
+        { id:'w3', q:'AI와 함께 일하는 방식으로 더 끌리는 쪽은?', o:[
+          { id:'judge', t:'AI가 초안을 만들고, 나는 판단과 책임을 진다', d:'최종 판단의 근거를 내가 세우는 방식',
+            lean:['analyze','theory','order'], heart:['auto','create'], comp:'crit' },
+          { id:'orbit', t:'AI를 포함한 팀의 역할을 나누고 흐름을 조율한다', d:'사람과 도구 사이를 잇는 조정의 자리',
+            lean:['solidarity','field','techWork'], heart:['collab','comm'], comp:'comm' } ] }
       ] },
-    { g:'노동과 창의성', gl:'AI가 일을 바꿀 때 무엇이 남는가',
+    { g:'AI 시대의 창의성', gl:'질문하고 고민하고, 놀이처럼 낯설게 본다', heart:'창의 · 소통',
       items:[
-        { id:'a3', q:'일에서 내가 더 좋아하는 순간은?', o:[
-          { id:'create',  t:'내 손으로 무언가를 만들어 낸다', d:'아이디어가 형태가 되어 눈앞에 남는다' },
-          { id:'analyze', t:'시스템을 뜯어보고 개선한다', d:'규칙과 구조를 찾아 더 낫게 바꾼다' } ] },
-        { id:'a4', q:'AI가 반복 노동을 대신한다면, 나는 어느 쪽에 서고 싶나?', o:[
-          { id:'careWork', t:'사람을 돌보고 곁에 있어 주는 일', d:'기계가 대신하기 어려운 자리' },
-          { id:'techWork', t:'기술을 만들고 다루는 일', d:'도구를 설계하고 작동시키는 자리' } ] }
+        { id:'c1', q:'AI가 그럴듯한 답을 내놓을 때, 나는?', o:[
+          { id:'crit', t:'답의 전제와 빠진 목소리를 찾는다', d:'무엇을 문제로 삼았고 무엇을 지웠는지 따진다',
+            lean:['theory','public','info'], heart:['create','auto'], comp:'crit' },
+          { id:'mix', t:'그 답을 내 경험과 섞어 다른 것으로 바꿔 본다', d:'낯설게 보고 새로 연결하는 쪽',
+            lean:['create','culture','media'], heart:['create'], comp:'imag' } ] },
+        { id:'c2', q:'내 창의성이 가장 잘 나오는 자리는?', o:[
+          { id:'play', t:'놀이처럼 몰입해 변형하고 실험하는 자리', d:'혼자 오래 붙들고 시도하는 시간',
+            lean:['create','art','design'], heart:['create','auto'], comp:'imag' },
+          { id:'co', t:'다른 사람과 표현을 구상하고 다듬는 자리', d:'서로의 아이디어를 엮어 하나의 표현으로',
+            lean:['culture','media','edu'], heart:['comm','collab'], comp:'comm' } ] },
+        { id:'c3', q:'AI가 대신할 수 없다고 생각하는 것은?', o:[
+          { id:'body', t:'몸과 현장에서 겪은 것, 관계 속에서 생긴 질문', d:'겪어야만 알 수 있는 것',
+            lean:['field','careWork','body'], heart:['serve','comm'], comp:'comm' },
+          { id:'newq', t:'아직 아무도 묻지 않은 질문을 세우는 일', d:'답보다 질문이 먼저인 자리',
+            lean:['theory','change','global'], heart:['create','auto'], comp:'imag' } ] }
       ] },
-    { g:'행복', gl:'어디에서, 무엇을 바꾸며 살 것인가',
+    { g:'AI 시대의 행복', gl:'비선형의 삶, 나다움을 실현하는 활동', heart:'자율 · 봉사 · 협업',
       items:[
-        { id:'a5', q:'내가 일하고 싶은 무대는?', o:[
-          { id:'local',  t:'이 지역, 이 사람들 곁', d:'가까운 곳의 변화가 내 일의 성과' },
-          { id:'global', t:'국경 밖, 낯선 세계', d:'비교하고 건너가며 더 넓게 보기' } ] },
-        { id:'a6', q:'내가 만들고 싶은 변화는?', o:[
-          { id:'order',  t:'지금의 안전과 질서를 지킨다', d:'무너지지 않게 받쳐 주는 일' },
-          { id:'change', t:'새로운 실험과 변화를 연다', d:'아직 없는 것을 먼저 시도하는 일' } ] }
+        { id:'h1', q:'계획대로 되지 않은 일은 나를 어디로 데려갔나?', o:[
+          { id:'serendip', t:'예상 밖의 만남과 실패가 새로운 관심을 열었다', d:'우연을 기회로 바꾼 경험',
+            lean:['change','liberty','create'], heart:['auto','create'], comp:'imag' },
+          { id:'shared', t:'그 경험을 사람들과 나누며 방향을 다시 잡았다', d:'관계 속에서 뜻이 만들어진 경험',
+            lean:['solidarity','careWork','local'], heart:['comm','collab'], comp:'comm' } ] },
+        { id:'h2', q:'나는 무엇을 할 때 ‘나’가 되는가?', o:[
+          { id:'flow', t:'시간 가는 줄 모르고 무언가에 몰입할 때', d:'잘하든 못하든 계속하게 되는 일',
+            lean:['create','art','techWork'], heart:['auto','create'], comp:'imag' },
+          { id:'help', t:'누군가에게 도움이 되었다고 느낄 때', d:'내 활동이 다른 사람의 하루를 바꿀 때',
+            lean:['careWork','welfare','edu'], heart:['serve','comm','collab'], comp:'comm' } ] },
+        { id:'h3', q:'행복을 위해 지금 포기하지 않으려는 것은?', o:[
+          { id:'time', t:'내가 좋아하는 일에 쓸 시간', d:'성과로 환산되지 않아도 지키고 싶은 시간',
+            lean:['liberty','create','local'], heart:['auto'], comp:'crit' },
+          { id:'people', t:'함께하는 사람들과의 관계', d:'혼자 잘되는 것보다 같이 오래 가는 것',
+            lean:['solidarity','careWork','public'], heart:['comm','collab','serve'], comp:'comm' } ] }
       ] }
   ];
+
+  /* HEART 핵심역량 — 《빅컨셉+》 연구보고서(2019)의 배점 비율 */
+  var HEART = [
+    { k:'create', n:'창의', d:'독창성 · 융합 · 문제해결', w:30 },
+    { k:'comm',   n:'소통', d:'의사소통 · 글로컬 · 대인관계', w:30 },
+    { k:'auto',   n:'자율', d:'자기관리 · 자기주도학습 · 진로개발', w:20 },
+    { k:'serve',  n:'봉사', d:'나눔 · 배려 · 이타', w:10 },
+    { k:'collab', n:'협업', d:'공동체의식 · 팀워크 · 조직헌신', w:10 }
+  ];
+  /* 연구보고서의 세부 역량 목표 */
+  var COMP = [
+    { k:'comm', n:'의사소통 능력', d:'협업 · 리더십과 팔로워십 · 창조적 문제 해결' },
+    { k:'crit', n:'판단능력(비판적 사고)', d:'시대 변화 인식 · 정보 판단과 습득 · 결단과 실행' },
+    { k:'imag', n:'창의적 상상력', d:'적응력과 구상력 · 실험 · 현실을 바꾸는 모험' }
+  ];
+  /* 직업 영역 분류별 역량 배합 — 이 앱의 참고 모형(합 100) */
+  var GROUP_HEART = {
+    '인문·사회·공공':      { create:15, comm:30, auto:25, serve:20, collab:10 },
+    '심리·돌봄·교육':      { create:15, comm:30, auto:20, serve:25, collab:10 },
+    '창작·미디어·콘텐츠':  { create:40, comm:25, auto:25, serve:5,  collab:5  },
+    '비즈니스·경영·경제':  { create:20, comm:30, auto:30, serve:5,  collab:15 },
+    '기술·데이터·바이오·환경': { create:40, comm:15, auto:30, serve:10, collab:5 }
+  };
+  /* 이미지 카드의 좁은 칩에 넣을 짧은 분류명 */
+  var GROUP_SHORT = {
+    '인문·사회·공공':'인문·사회', '심리·돌봄·교육':'심리·돌봄',
+    '창작·미디어·콘텐츠':'창작·미디어', '비즈니스·경영·경제':'비즈니스·경제',
+    '기술·데이터·바이오·환경':'기술·데이터'
+  };
+
+  var PLAY_WORDS = ['사진 찍기','게임','영상 편집','운동','요리','악기 연주','산책','독서','그림','여행 계획','수집','춤','글쓰기','친구와 수다','반려동물 돌보기','낯선 동네 걷기'];
 
   var LEAN_TEXT = {
     theory:'원리를 파고드는 편이라, 이 영역에서 개념과 기준을 세우는 일이 잘 맞습니다.',
@@ -954,7 +1148,7 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
   ];
 
   var COURSES = [
-    { n:'《빅컨셉》', d:'인문·사회·자연의 큰 개념을 가로지르며 스스로 질문을 세우는 법을 익히는 수업. 이 나침반이 속한 수업입니다.', k:'교양 · 인문사회자연 융합', tags:[], base:true },
+    { n:'《AI 시대의 빅컨셉》', d:'놀이처럼 하는 일과 붙들고 있는 질문에서 출발해 AI 시대의 노동·창의성·행복을 가로지르며 나만의 빅컨셉을 세우는 수업. 이 나침반이 속한 수업입니다.', k:'교양 · 인문사회자연 융합', tags:[], base:true },
     { n:'《권력·의무·자유》', d:'공동체의 삶에서 권력·의무·자유가 어떻게 얽히는지 함께 고민합니다.', k:'교양 · 비교정치 · 정치사상', tags:['public','law','policy','security','military','welfare','solidarity'] },
     { n:'《정의란 무엇인가》', d:'분배·인정·참여의 문제를 고전과 현대 논의로 질문합니다.', k:'교양 · 정치사상', tags:['public','law','policy','welfare','business','order'] },
     { n:'《다문화사회교육론》', d:'문화적 차이를 어떻게 가르칠 것인가를 묻는 수업입니다.', k:'전공 · 다문화/교육', tags:['edu','care','welfare','youth','global','language','culture','careWork'] },
@@ -962,44 +1156,6 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     { n:'《과학기술사회》', d:'과학기술이 개인과 사회를 어떻게 바꾸는지 일상의 사물로 읽습니다.', k:'교양 · 과학기술', tags:['tech','ai','engineering','env','bio','health','built'] },
     { n:'《한국사회의 다문화현상 이해》', d:'이주노동자·결혼이주민·유학생의 삶과 권리를 사례로 읽습니다.', k:'전공 · 다문화/이주', tags:['welfare','culture','global','media','policy','language'] },
     { n:'《이민법제론》', d:'이민·체류·국적·사회통합을 둘러싼 법과 제도의 구조를 검토합니다.', k:'법 · 이민법제', tags:['law','policy','global','welfare','public'] }
-  ];
-
-  var SELFQ = {
-    t1:[ { q:'우리 주변의 규칙 하나는 누구를 위해 존재하는가?', h:'학과·동아리·아르바이트의 규칙 하나를 골라, 그 규칙이 편하게 하는 사람과 불편하게 하는 사람을 각각 적어 보기.' },
-         { q:'정의롭다는 말이 사람마다 다르게 쓰이는 까닭은 무엇인가?', h:'같은 사안을 두고 다른 결론에 이른 두 사람의 논리를 나란히 놓고, 어느 지점에서 갈라지는지 표시해 보기.' } ],
-    t2:[ { q:'재난이 닥쳤을 때 가장 먼저 보호받아야 할 사람은 누구인가?', h:'우리 동네의 대피 계획이나 안전 안내를 찾아 읽고, 빠져 있는 사람이 누구인지 하나 찾아보기.' },
-         { q:'안전을 위해 우리가 포기하는 것은 무엇인가?', h:'감시·규제·검문 사례 하나를 골라 얻는 것과 잃는 것을 두 칸으로 나눠 적어 보기.' } ],
-    t3:[ { q:'돌봄은 사랑인가, 노동인가?', h:'주변의 돌봄 일 하나를 골라 누가 얼마만큼의 시간과 몸을 쓰는지 세어 보기. 그 일은 어디에 기록되어 있는가?' },
-         { q:'아픈 마음을 "치료"한다는 것은 무엇을 하는 일인가?', h:'상담·치료 사례 하나를 읽고, 그 안에서 무엇이 달라졌는지(증상·관계·해석) 표시해 보기.' } ],
-    t4:[ { q:'사람은 언제 가장 잘 배우는가?', h:'내가 최근에 뭔가를 진짜로 배운 순간을 하나 떠올려, 그때 무엇이 달라졌는지(질문·실패·관계) 적어 보기.' },
-         { q:'좋은 가르침은 좋은 설명인가, 좋은 질문인가?', h:'기억에 남는 수업 하나를 골라, 그 선생님이 무엇을 물었는지 중심으로 이유를 적어 보기.' } ],
-    t5:[ { q:'건강은 개인의 책임인가, 사회의 책임인가?', h:'우리 지역의 건강 격차를 보여 주는 자료(통계·기사·인터뷰) 하나를 찾아, 격차의 원인을 두 가지로 적어 보기.' },
-         { q:'생명을 다루는 기술은 어디까지 허용되어야 하는가?', h:'최근의 생명윤리 논쟁 하나를 골라 찬성과 반대의 근거를 각각 한 줄로 정리하고, 내가 더 무겁게 보는 가치를 적어 보기.' } ],
-    t6:[ { q:'AI가 대신해도 되는 일과 절대 맡기면 안 되는 일은 무엇인가?', h:'내 일상의 작업 세 개를 골라 직접 분류하고, 그렇게 나눈 기준을 한 문장으로 적어 보기.' },
-         { q:'기술은 문제를 풀까, 새로운 문제를 만들까?', h:'내가 매일 쓰는 앱 하나의 편리함과 부작용을 같은 개수만큼 적어 보기.' } ],
-    t7:[ { q:'값이 오르고 내리는 일은 누구의 선택인가?', h:'내가 자주 사는 물건 하나를 골라, 그 가격이 정해지는 과정(생산·유통·판매)을 단계로 적어 보기.' },
-         { q:'국경은 사람에게 무엇을 허락하고 무엇을 막는가?', h:'이주·여행·무역 기사 하나를 골라, 국경이 한 일을 표시해 보기. 누가 통과했고 누가 막혔는가?' } ],
-    t8:[ { q:'누가 이야기할 수 있고, 누구의 이야기는 잘 들리지 않는가?', h:'최근 본 콘텐츠 하나에서 목소리를 가진 사람과 빠진 사람을 적어 보기.' },
-         { q:'재미있다는 것은 무엇을 하는 힘인가?', h:'내가 끝까지 본 콘텐츠 하나를 골라, 왜 멈추지 못했는지(긴장·공감·호기심)를 구조로 분석해 보기.' } ]
-  };
-
-  var AIQ = { q:'AI가 내 관심 분야에 대해 그럴듯하게 답했을 때, 나는 무엇을 근거로 그것이 맞는지 확인할 것인가?',
-              h:'AI의 답에서 출처를 확인할 수 없는 주장 두 개를 표시하고, 원문·공식 통계·현장 인터뷰 가운데 무엇으로 검증할지 정해 보기. 검증한 결과는 한 줄로 남겨 두기.' };
-
-  var AUTO_VARIANTS = [
-    { kind:'topic', text:function(t){ return '나는 한 학기에 한 번, 「' + t + '」에 대해 내가 내린 답을 다시 읽고, 무엇이 달라졌는지 한 쪽으로 남긴다.'; } },
-    { kind:'ask',   text:function(){ return '나는 새 정보를 받아들일 때 "이것이 내 질문에 답하는가"를 먼저 묻고, 답하지 않으면 오늘은 접어 둔다.'; } },
-    { kind:'trace', text:function(){ return '나는 결과보다 과정을 남긴다. 무엇을 물었고, 무엇을 받아들이지 않았는지 한 줄씩 적는다.'; } },
-    { kind:'ground',text:function(){ return '나는 판단의 근거를 먼저 적고, 근거가 바뀌면 판단도 바꾼다. 근거 없는 확신은 내 것으로 치지 않는다.'; } }
-  ];
-
-  /* ================= 키워드 사전 (1단계 10개 → 주제 태그) ================= */
-  var KW_GROUPS = [
-    { g:'관심사 · 취미', words:['독서','여행','음악','게임','운동','그림','영상','요리','반려동물','카페'] },
-    { g:'걱정 · 미래 불안', words:['취업','돈','진로','AI','외로움','불안','건강','학점','인간관계','환경'] },
-    { g:'가족 · 인간관계', words:['가족','부모님','친구','연애','이별','돌봄','효도','형제','소통','신뢰'] },
-    { g:'장래 · 진로 고민', words:['창업','공무원','대학원','교사','개발자','디자이너','의료','공기업','유학','적성'] },
-    { g:'사회 · 가치관', words:['공정','정의','다문화','평등','자유','인권','정치','종교','행복','기후'] }
   ];
 
   var LEXICON = {
@@ -1040,8 +1196,59 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     rehab:['재활','치료','장애','회복','물리치료','작업치료','언어치료','보조기','요양','돌봄']
   };
 
+  var KW_GROUPS = [
+    { g:'관심사 · 취미', words:['독서','여행','음악','게임','운동','그림','영상','요리','반려동물','카페'] },
+    { g:'걱정 · 미래 불안', words:['취업','돈','진로','AI','외로움','불안','건강','학점','인간관계','환경'] },
+    { g:'가족 · 인간관계', words:['가족','부모님','친구','연애','이별','돌봄','효도','형제','소통','신뢰'] },
+    { g:'장래 · 진로 고민', words:['창업','공무원','대학원','교사','개발자','디자이너','의료','공기업','유학','적성'] },
+    { g:'사회 · 가치관', words:['공정','정의','다문화','평등','자유','인권','정치','종교','행복','기후'] }
+  ];
+
+  var AUTO_VARIANTS = [
+    { kind:'topic', text:function(t){ return '나는 한 학기에 한 번, 「' + t + '」에 대해 내가 내린 답을 다시 읽고, 무엇이 달라졌는지 한 쪽으로 남긴다.'; } },
+    { kind:'play',  text:function(t, p){ return '나는 「' + (p || t) + '」에 쓴 시간을 성과로 환산하지 않고, 그 안에서 생긴 질문을 수업 노트에 옮겨 둔다.'; } },
+    { kind:'ask',   text:function(){ return '나는 새 정보를 받아들일 때 "이것이 내 질문에 답하는가"를 먼저 묻고, 답하지 않으면 오늘은 접어 둔다.'; } },
+    { kind:'trace', text:function(){ return '나는 결과보다 과정을 남긴다. 무엇을 물었고, 무엇을 받아들이지 않았는지 한 줄씩 적는다.'; } }
+  ];
+
+  /* 개편안의 15주 수업 여정 */
+  var WEEKS = [
+    { u:'도입', w:1, t:'오리엔테이션', d:'변화만이 확실한 시대에 무엇을 배워야 하는가 — 정답이 아니라 나만의 개념을 찾는 여정, 오토포이에시스', m:'강의' },
+    { u:'도입', w:2, t:'내 안의 빅컨셉', d:'나를 이루는 키워드를 이야기로 엮기 — 팀 빌딩과 친밀감을 위한 창작 활동', m:'키워드 → 스토리 → 발표' },
+    { u:'AI 시대 · 노동과 직업', w:3, t:'AI 시대, 너는 살아남을 수 있니?', d:'AI란 무엇이고 무엇을 바꿀 것인가 · 일하지 않아도 되는 세상이 오면 나는 무엇을 할 것인가', m:'강의 · 토론' },
+    { u:'AI 시대 · 노동과 직업', w:4, t:'무엇을 할 것인가?', d:'우리는 왜 쓸모 있는 사람이 되어야 한다고 믿는가 — 그레이버의 ‘불쉿 잡’, 베버의 소명, 한병철의 피로사회', m:'읽기 → 조별 토론' },
+    { u:'AI 시대 · 노동과 직업', w:5, t:'사고와 표현 Ⅰ', d:'우리는 이대로 살아도 좋은가 — 조별 토론 주제를 만들고 발표', m:'발표 · 토론' },
+    { u:'AI 시대 · 창의성', w:6, t:'너는 어디까지 할 수 있니?', d:'AI와 직접 만들어 보고, 거기서 빠진 것(몸·현장·우연·관계·의도) 찾기', m:'AI 창작 실습 → 성찰 토론' },
+    { u:'AI 시대 · 창의성', w:7, t:'AI야, 이건 못 따라 하지? (사고와 표현 Ⅱ)', d:'개념 놀이 3단계 — 낙타처럼 짊어지고, 사자처럼 깨뜨리고, 어린아이처럼 가지고 놀기', m:'개념 놀이 → AI 표현과 비교 → 기획안' },
+    { u:'AI 시대 · 창의성', w:8, t:'중간고사', d:'사고와 표현 Ⅱ 점수로 대체. 팀별 표현 준비 주간', m:'모둠별 준비' },
+    { u:'AI 시대 · 창의성', w:9, t:'상호협력적 표현 구체화 Ⅰ', d:'우리가 발견한 의미와 가치 찾기 — 세상의 쓸모 기준이 아니라 우리의 기준으로', m:'모둠 협력 · 피드백' },
+    { u:'AI 시대 · 창의성', w:10, t:'상호협력적 표현 구체화 Ⅱ', d:'의미를 가장 잘 전할 표현 방식 완성', m:'모둠 협력 · 피드백' },
+    { u:'AI 시대 · 창의성', w:11, t:'창의적 발표', d:'영상·퍼포먼스·애니메이션 등 다양한 형식. 일반 PPT 발표는 대신 표현 자체로', m:'발표 · 전체 토론' },
+    { u:'AI 시대 · 행복', w:12, t:'삶은 비선형이다', d:'계획대로 되지 않은 일이 나를 어디로 데려갔는가 · 나는 무엇을 할 때 행복한가 — 행복은 ‘나다움’을 실현하는 활동', m:'읽기 → 나만의 빅컨셉 구상' },
+    { u:'AI 시대 · 행복', w:13, t:'AI 시대, 어떻게 살 것인가?', d:'학기 초 내 안의 빅컨셉과 AI 시대의 빅컨셉을 융합해 나만의 빅컨셉 설계, 비전과 진로로 잇기', m:'시 활용 패러디 · 개별지도' },
+    { u:'AI 시대 · 행복', w:14, t:'타인의 빅컨셉과 나의 빅컨셉', d:'서로의 빅컨셉을 듣고 미니 발표, 상호 피드백', m:'미니 발표 · 개별지도' },
+    { u:'AI 시대 · 행복', w:15, t:'기말 — 나만의 빅컨셉 글쓰기', d:'나만의 빅컨셉 글쓰기(A4 2~3쪽)로 평가. 강의 페어링은 선택', m:'과제 제출' }
+  ];
+
+  /* 축별 자기 질문 — 결과지의 ‘질문하는 힘’ */
+  var AXIS_Q = [
+    [ { q:'일하지 않아도 생계가 보장된다면 나는 무엇을 할 것인가?', h:'하루 일정을 그려 보고, 돈을 받지 않아도 계속할 일을 표시해 보기.' },
+      { q:'우리는 왜 쓸모 있는 사람이 되어야 한다고 믿는가?', h:'‘쓸모’의 기준을 만든 사람과 그 기준에서 빠진 사람을 각각 한 줄로 적어 보기.' },
+      { q:'내가 하는 일은 누구에게 어떤 가치를 주는가?', h:'내가 해 본 일 하나를 골라, 도움을 받은 사람이 누구였는지 구체적으로 적어 보기.' } ],
+    [ { q:'AI의 답에서 빠진 것은 무엇인가 — 몸, 현장, 우연, 관계, 의도 가운데?', h:'같은 질문을 AI에게 하고, 내가 직접 겪은 사례와 나란히 놓아 빠진 것을 표시해 보기.' },
+      { q:'지금 내가 부숴야 할 ‘알던 나’는 누구인가?', h:'내가 당연하게 여긴 생각 하나를 골라, 그것이 틀렸던 순간을 찾아 적어 보기.' },
+      { q:'내가 놀이처럼 하는 일에서 어떤 질문이 생기는가?', h:'그 일을 한 시간 동안 하면서 떠오른 생각을 세 줄로 적고, 그중 하나를 질문으로 바꿔 보기.' } ],
+    [ { q:'계획대로 되지 않은 일이 나를 어디로 데려갔는가?', h:'예상 밖의 일 세 가지를 적고, 그것이 지금의 관심과 어떻게 이어졌는지 한 줄씩 적어 보기.' },
+      { q:'나는 무엇을 할 때 시간 가는 줄 모르고 ‘나’가 되는가?', h:'최근 일주일에서 그런 순간을 찾아, 그때 무엇을 하고 있었는지 적어 보기.' },
+      { q:'지금 작게라도 시작할 수 있는 것은 무엇인가?', h:'나만의 빅컨셉을 향해 이번 주에 할 수 있는 일 하나를 정하고, 언제 할지 날짜를 적어 보기.' } ]
+  ];
+
+  var AIQ = { q:'AI가 내 관심 분야에 대해 그럴듯하게 답했을 때, 나는 무엇을 근거로 그것이 맞는지 확인할 것인가?',
+              h:'AI의 답에서 출처를 확인할 수 없는 주장 두 개를 표시하고, 원문·공식 통계·현장 인터뷰 가운데 무엇으로 검증할지 정해 보기. 검증한 결과는 한 줄로 남겨 두기.' };
+
   /* ================= 상태 ================= */
-  var S = { words:['','','','','','','','','',''], essay:'', answers:{}, step:0, propIdx:0 };
+  var S = { words:['','','','','','','','','',''], play:['','',''], questions:['',''],
+            essay:'', exp:'', answers:{}, step:0, propIdx:0, pair:{a:'',b:''} };
   var LAST = null;
   var SLOT_HINTS = ['예: 가족','예: 취업','예: 친구','예: 불안','예: AI','예: 돈','예: 진로','예: 여행','예: 건강','예: 공정'];
 
@@ -1050,8 +1257,10 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
   function esc(s){ return String(s==null?'':s).replace(/[&<>\"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]; }); }
   function trim(s){ return String(s==null?'':s).replace(/\s+$/,'').replace(/^\s+/,''); }
   function filledWords(){ return S.words.map(trim).filter(Boolean); }
+  function filledPlay(){ return S.play.map(trim).filter(Boolean); }
+  function filledQs(){ return S.questions.map(trim).filter(Boolean); }
 
-  /* ================= 1단계 ================= */
+  /* ================= 1단계 : 키워드 ================= */
   function renderChips(){
     var box = $('kwset'); box.innerHTML = '';
     KW_GROUPS.forEach(function(g){
@@ -1072,6 +1281,11 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     S.words.forEach(function(w){ var t = trim(w); if(t) on[t] = true; });
     Array.prototype.forEach.call(document.querySelectorAll('#kwset .chip'), function(b){
       b.setAttribute('aria-pressed', on[b.textContent] ? 'true' : 'false');
+    });
+    var pon = {};
+    S.play.forEach(function(w){ var t = trim(w); if(t) pon[t] = true; });
+    Array.prototype.forEach.call(document.querySelectorAll('#playChips .chip'), function(b){
+      b.setAttribute('aria-pressed', pon[b.textContent] ? 'true' : 'false');
     });
   }
 
@@ -1112,6 +1326,66 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     }
   }
 
+  /* ================= 1단계 : 놀이 · 질문 ================= */
+  function renderMiniSlots(boxId, key, hints, max){
+    var box = $(boxId); if(!box) return; box.innerHTML = '';
+    for(var i=0;i<max;i++){
+      (function(i){
+        var d = el('div','ms');
+        d.innerHTML = '<span class="sn">'+String(i+1)+'</span>' +
+          '<input type="text" maxlength="48" autocomplete="off" placeholder="'+esc(hints[i]||'')+'" aria-label="'+esc(hints[i]||('입력 '+(i+1)))+'">' +
+          '<button class="clr" type="button" aria-label="지우기">✕</button>';
+        box.appendChild(d);
+        var inp = d.querySelector('input');
+        inp.value = S[key][i] || '';
+        inp.addEventListener('input', function(){ S[key][i] = this.value; syncStep1(); });
+        d.querySelector('.clr').addEventListener('click', function(){
+          S[key][i] = ''; inp.value = ''; syncStep1(); inp.focus();
+        });
+      })(i);
+    }
+  }
+
+  function renderPlayChips(){
+    var box = $('playChips'); if(!box) return; box.innerHTML = '';
+    PLAY_WORDS.forEach(function(w){
+      var b = el('button','chip mini'); b.type = 'button'; b.textContent = w;
+      b.addEventListener('click', function(){ togglePlay(w); });
+      box.appendChild(b);
+    });
+    syncChips();
+  }
+
+  function togglePlay(w){
+    var at = -1;
+    for(var i=0;i<S.play.length;i++){ if(trim(S.play[i]) === w){ at = i; break; } }
+    var inputs = $('playSlots').querySelectorAll('input');
+    if(at >= 0){ S.play[at] = ''; if(inputs[at]) inputs[at].value = ''; }
+    else {
+      var empty = -1;
+      for(var j=0;j<S.play.length;j++){ if(!trim(S.play[j])){ empty = j; break; } }
+      if(empty < 0){ toast('세 칸이 모두 찼습니다. 한 칸을 지우거나 직접 고쳐 쓰세요.'); return; }
+      S.play[empty] = w; if(inputs[empty]) inputs[empty].value = w;
+    }
+    syncStep1();
+  }
+
+  function makeQs(){
+    var p = trim(S.play[0]) || trim(S.words[0]) || '내가 좋아하는 일';
+    var w = trim(S.words[0]) || trim(S.words[1]) || '내 관심';
+    var sug = [
+      '「'+p+'」에서 무엇이 좋아서 자꾸 하게 되는가?',
+      '「'+w+'」와 「'+p+'」는 어디에서 이어지는가?',
+      'AI 시대에 「'+p+'」 같은 일은 누가, 어떻게 하게 될까?'
+    ];
+    var inputs = $('qSlots').querySelectorAll('input'), put = 0;
+    for(var i=0;i<S.questions.length && put<2;i++){
+      if(!trim(S.questions[i])){ S.questions[i] = sug[put]; if(inputs[i]) inputs[i].value = sug[put]; put++; }
+    }
+    syncStep1();
+    toast(put ? '놀이와 키워드로 질문을 채웠습니다. 내 말로 다듬어 보세요.' : '질문 칸이 이미 찼습니다. 한 칸을 지우고 다시 눌러 보세요.');
+  }
+
   function syncStep1(){
     var n = filledWords().length;
     $('kwCount').textContent = n;
@@ -1128,39 +1402,36 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     var s2btn = document.querySelector('#s1 .steps button[data-go="2"]');
     if(s2btn) s2btn.disabled = !can;
     var s3btn = document.querySelector('#s1 .steps button[data-go="3"]');
-    if(s3btn) s3btn.disabled = !(can && answeredCount() === 6);
+    if(s3btn) s3btn.disabled = !(can && answeredCount() === 9);
     $('kwHint').textContent = n === 0
       ? '세 개 이상 적으면 다음 단계로 갈 수 있습니다.'
       : (n < 3 ? '좋습니다. ' + (3-n) + '개만 더 적으면 다음으로 갈 수 있습니다.'
-        : (n < 10 ? '지금 ' + n + '개. 열 개를 채우면 수업에서 하듯 완성됩니다. 아래 글쓰기로 이어가 보세요.'
-          : '열 개를 모두 채웠습니다. 이제 아래에 3~5문장 글쓰기를 해 보세요.'));
+        : (n < 10 ? '지금 ' + n + '개. 열 개를 채우면 수업에서 하듯 완성됩니다.' : '열 개를 모두 채웠습니다.'));
   }
 
   function seedEssay(){
     var ta = $('essay');
     if(trim(ta.value)){ toast('이미 쓰신 글이 있습니다. 지우고 나서 누르면 문장 틀을 넣어 드립니다.'); return; }
-    var ws = filledWords();
-    if(ws.length < 2){ toast('먼저 위 열 칸에 내 안의 빅컨셉을 두 개 이상 적어 주세요.'); return; }
-    var a = ws[0], b = ws[1], c = ws[2] || '';
-    var t = '나는 요즘 「' + a + '」' + josa(a,'과','와') + ' 「' + b + '」' + josa(b,'을','를') + ' 함께 생각한다. ' +
-      (c ? '「' + c + '」' + josa(c,'이라는','라는') + ' 말이 떠오를 때면, 그것이 내 삶의 어디에서 시작되었는지 적어 본다. ' : '그 두 가지가 서로 어떻게 얽혀 있는지 적어 본다. ') +
-      '아직 답은 모르지만, 이 단어들이 내가 붙들고 싶은 생각이라는 것은 알겠다. ' +
-      '나는 이것들을 내 것으로 만들기 위해 무엇을 더 물어야 할지 찾고 싶다.';
+    var p = trim(S.play[0]), q = trim(S.questions[0]), ws = filledWords();
+    if(!p && !q && ws.length < 2){ toast('먼저 위의 놀이·질문이나 열 칸에 한두 개를 적어 주세요.'); return; }
+    var t = '';
+    if(p) t += '나는 「' + p + '」' + josa(p,'을','를') + ' 하면서 시간 가는 줄 모른다. ';
+    if(q) t += '요즘은 ‘' + q.replace(/\?+$/,'') + '’라는 질문을 붙들고 있다. ';
+    if(ws.length) t += '「' + ws.slice(0,2).join('」·「') + '」라는 말도 그 질문과 이어져 있다. ';
+    t += '아직 답은 모르지만, 이 관심을 내 것으로 만들기 위해 무엇을 더 배우고 물어야 할지 찾고 싶다.';
     ta.value = t; S.essay = t; ta.dataset.seeded = '1';
     updateEssay(); ta.focus();
     toast('내 단어로 문장 틀을 넣었습니다. 자유롭게 고쳐 쓰세요.');
   }
 
-  function updateEssay(){
-    $('essayCount').textContent = trim(S.essay).length + '자';
-  }
+  function updateEssay(){ $('essayCount').textContent = trim(S.essay).length + '자'; }
 
   /* ================= 2단계 ================= */
   function renderAxes(){
     var wrap = $('axes-wrap'); wrap.innerHTML = ''; var n = 1;
     AXES.forEach(function(g){
       var sec = el('div','agroup');
-      sec.appendChild(el('div','gh','<b>'+esc(g.g)+'</b><span>'+esc(g.gl)+'</span>'));
+      sec.appendChild(el('div','gh','<b>'+esc(g.g)+'</b><span>'+esc(g.gl)+' · '+esc(g.heart)+' 역량</span>'));
       g.items.forEach(function(item){
         var q = el('div','aq');
         q.setAttribute('role','group');
@@ -1198,12 +1469,12 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
 
   function syncAnswers(){
     var c = answeredCount();
-    $('next2').disabled = c < 6;
-    $('hint2').textContent = c < 6
-      ? '여섯 문항 가운데 ' + (6-c) + '개가 남았습니다.'
+    $('next2').disabled = c < 9;
+    $('hint2').textContent = c < 9
+      ? '아홉 문항 가운데 ' + (9-c) + '개가 남았습니다.'
       : '답이 모였습니다. 결과지를 열어 보세요.';
     var s3btn = document.querySelector('#s2 .steps button[data-go="3"]');
-    if(s3btn) s3btn.disabled = !(filledWords().length >= 3 && c === 6);
+    if(s3btn) s3btn.disabled = !(filledWords().length >= 3 && c === 9);
   }
 
   function renderEcho(){
@@ -1240,7 +1511,7 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
       for(var j=0;j<btns.length;j++){
         var g = parseInt(btns[j].getAttribute('data-go'),10);
         btns[j].className = g===n ? 'on' : (g<n ? 'done':'');
-        btns[j].disabled = (g===2 && !ok1) || (g===3 && !(ok1 && answeredCount()===6));
+        btns[j].disabled = (g===2 && !ok1) || (g===3 && !(ok1 && answeredCount()===9));
       }
     }
     if(n === 2) renderEcho();
@@ -1282,54 +1553,96 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
       kwHits.push({ w:ww, tags:tg });
       for(var k in tg) tw[k] = (tw[k]||0) + 1;
     });
+    /* 놀이와 질문도 관심의 신호로 조금만 반영한다 */
+    filledPlay().concat(filledQs()).forEach(function(txt){
+      var tg = tagsFor(txt);
+      for(var k in tg) tw[k] = (tw[k]||0) + 0.75;
+    });
     var et = tagsFor(S.essay || '');
     for(var k2 in et) tw[k2] = (tw[k2]||0) + 0.5;
     return { tw:tw, kwHits:kwHits };
   }
 
-  function bestTheme(tw){
-    var best = null, bestS = 0;
-    TOPICS.forEach(function(tp){
-      var s = 0;
-      tp.tags.forEach(function(t){ s += tw[t] || 0; });
-      if(s > bestS){ bestS = s; best = tp; }
+  /* ================= 역량 계산 ================= */
+  function heartProfile(){
+    var hc = {}, cc = {};
+    HEART.forEach(function(h){ hc[h.k] = 0; });
+    COMP.forEach(function(c){ cc[c.k] = 0; });
+    var chosen = [];
+    AXES.forEach(function(g){
+      g.items.forEach(function(it){
+        var a = S.answers[it.id];
+        if(!a) return;
+        var op = null;
+        it.o.forEach(function(o){ if(o.id === a) op = o; });
+        if(!op) return;
+        chosen.push({ g:g, it:it, op:op });
+        (op.heart || []).forEach(function(k){ if(hc[k] != null) hc[k]++; });
+        if(op.comp && cc[op.comp] != null) cc[op.comp]++;
+      });
     });
-    return best;
+    var totalH = 0, maxH = 0;
+    for(var k in hc){ totalH += hc[k]; if(hc[k] > maxH) maxH = hc[k]; }
+    var hp = {}, hn = {};
+    HEART.forEach(function(h){
+      hp[h.k] = totalH ? hc[h.k] / totalH : 0;
+      hn[h.k] = maxH ? hc[h.k] / maxH : 0;
+    });
+    return { hc:hc, hp:hp, hn:hn, cc:cc, totalH:totalH, chosen:chosen };
+  }
+
+  function cosine(a, b, keys){
+    var dot = 0, na = 0, nb = 0;
+    keys.forEach(function(k){
+      var x = a[k] || 0, y = b[k] || 0;
+      dot += x*y; na += x*x; nb += y*y;
+    });
+    return (na && nb) ? dot / Math.sqrt(na*nb) : 0;
   }
 
   /* ================= 결과 계산 ================= */
   function compute(){
     var prof = keywordProfile();
     var tw = prof.tw, kwHits = prof.kwHits;
+    var HP = heartProfile();
 
-    var leanOrder = [];
-    AXES.forEach(function(g){ g.items.forEach(function(it){ if(S.answers[it.id]) leanOrder.push(S.answers[it.id]); }); });
+    var leanOrder = [], seenLean = {};
+    AXES.forEach(function(g){
+      g.items.forEach(function(it){
+        var a = S.answers[it.id]; if(!a) return;
+        it.o.forEach(function(o){
+          if(o.id !== a) return;
+          (o.lean || []).forEach(function(l){ if(!seenLean[l]){ seenLean[l] = 1; leanOrder.push(l); } });
+        });
+      });
+    });
 
     var maxKw = 0;
     for(var k in tw){ if(tw[k] > maxKw) maxKw = tw[k]; }
 
-    // 영역 태그는 앞에 올수록 그 영역의 중심 주제 — 가중치를 둔다
     var TAGW = [1, 0.62, 0.38, 0.22];
     var scored = CAREERS.map(function(d, idx){
       var kw = 0;
       d.tags.forEach(function(t, ti){ kw += (tw[t] || 0) * (TAGW[ti] || 0.15); });
       var leanScore = 0, leanHits = [];
       leanOrder.forEach(function(l){ if(d.lean.indexOf(l) >= 0){ leanScore += 2; leanHits.push(l); } });
+      var gh = GROUP_HEART[d.g] || { create:20, comm:20, auto:20, serve:20, collab:20 };
+      var fit = cosine(HP.hn, gh, ['create','comm','auto','serve','collab']);
       var hits = kwHits.filter(function(h){
         for(var t in h.tags){ if(d.tags.indexOf(t) >= 0) return true; }
         return false;
       }).map(function(h){ return h.w; });
-      return { d:d, idx:idx, kw:kw, leanScore:leanScore, hits:hits, leanHits:leanHits, s:0, kwNorm:0 };
+      return { d:d, idx:idx, kw:kw, leanScore:leanScore, leanHits:leanHits, fit:fit, hits:hits, s:0, kwNorm:0, score:0, gh:gh };
     });
     var maxDeptKw = 0;
     scored.forEach(function(x){ if(x.kw > maxDeptKw) maxDeptKw = x.kw; });
     scored.forEach(function(x){
       x.kwNorm = maxDeptKw > 0 ? x.kw / maxDeptKw : 0;
-      x.s = x.kwNorm * 12 + x.leanScore * 0.6;
+      x.s = x.kwNorm * 9 + Math.min(1, x.leanScore / 12) * 9 + x.fit * 3;
+      x.score = Math.max(1, Math.round(x.s / 21 * 100));
     });
     scored.sort(function(a,b){ return b.s - a.s || a.idx - b.idx; });
 
-    // 1단계 키워드가 닿는 영역을 먼저 쓰고, 다른 분류의 영역이 거의 같은 점수면 그쪽을 고른다
     var matched = scored.filter(function(x){ return x.kw > 0; });
     var pool = matched.length >= 3 ? matched : scored;
     var top = [];
@@ -1351,7 +1664,6 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
       if(top.indexOf(scored[m]) < 0) top.push(scored[m]);
     }
 
-    // 수업 — 1단계 키워드의 결 + 2단계 성향
     var courses = [COURSES.filter(function(c){ return c.base; })[0]];
     var rest = COURSES.filter(function(c){ return !c.base; }).map(function(c, i){
       var sc = 0;
@@ -1361,48 +1673,53 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     }).sort(function(a,b){ return b.s - a.s || a.i - b.i; });
     for(var q=0;q<rest.length && courses.length<3;q++) courses.push(rest[q].c);
 
-    // 질문 3가지
-    var theme = bestTheme(tw);
-    var qs = [];
-    if(theme){ qs.push(SELFQ[theme.id][0]); }
-    else if(kwHits.length){
-      var w0 = kwHits[0].w;
-      qs.push({ q:'「' + w0 + '」' + josa(w0,'이','가') + ' 내 삶의 어느 장면에서 시작되었는가?',
-                h:'그 단어가 떠오르는 장면 세 가지를 적고, 세 장면의 공통점을 한 줄로 적어 보기.' });
-    } else {
-      qs.push(SELFQ[TOPICS[0].id][0]);
-    }
-    qs.push(selfQForLean(leanOrder[0]));
-    qs.push(AIQ);
-    // 중복 질문 정리
-    var seen = {}, uniq = [];
-    qs.forEach(function(it){ if(!seen[it.q]){ seen[it.q] = 1; uniq.push(it); } });
-    while(uniq.length < 3) uniq.push(AIQ);
+    var questions = buildQuestions(HP, top);
 
-    return { kwHits:kwHits, tw:tw, maxKw:maxKw, leanOrder:leanOrder, top:top, courses:courses, questions:uniq, theme:theme };
+    return { kwHits:kwHits, tw:tw, maxKw:maxKw, leanOrder:leanOrder, top:top, courses:courses, questions:questions, HP:HP };
   }
 
-  function selfQForLean(l){
-    var m = {
-      theory:{ q:'내가 세운 이론적 설명이 현장에서 통하는지 어떻게 확인할 것인가?', h:'교과서의 개념 하나를 골라, 실제 사례에 적용해 보고 어긋나는 지점을 적어 보기.' },
-      field:{ q:'현장에서 통하던 방식이 원리로 설명되지 않는 까닭은 무엇인가?', h:'잘 작동하는 관행 하나를 골라, 그 이유를 설명해 줄 이론을 찾아보고 빈틈을 적어 보기.' },
-      liberty:{ q:'내가 원하는 것을 다른 사람도 원할 것이라고 가정해도 되는가?', h:'내가 당연하게 여긴 선택 하나를, 다른 처지의 사람 입장에서 다시 적어 보기.' },
-      solidarity:{ q:'공동체의 규칙이 개인을 너무 많이 요구하고 있지는 않은가?', h:'내가 따르는 규칙 하나를 골라, 그것이 요구하는 희생과 돌려주는 것을 저울질해 보기.' },
-      create:{ q:'내가 만든 것 없이도 할 수 있는 일은 무엇인가?', h:'최근 만든 결과물 하나를 골라, 그 안에서 내가 결정한 부분과 익힌 기술을 구분해 보기.' },
-      analyze:{ q:'분석이 끝났을 때 실제로 무엇이 달라지는가?', h:'분석한 사례 하나를 골라, 그 결과로 바꿀 수 있는 것과 바꿀 수 없는 것을 적어 보기.' },
-      careWork:{ q:'돌봄에서 \"내가 해결해 줄 수 없는 것\"은 무엇인가?', h:'도와준 경험 하나를 떠올려, 그 사람이 실제로 필요했던 것과 내가 제공한 것을 구분해 보기.' },
-      techWork:{ q:'이 기술이 없던 시절 사람들은 그 문제를 어떻게 풀었는가?', h:'내가 쓰는 기술 하나를 골라, 그 이전의 해결 방식을 찾아 비교해 보기.' },
-      local:{ q:'이 지역의 문제를 나보다 잘 아는 사람은 누구인가?', h:'내가 살아온 지역의 이슈 하나를 골라, 그 일을 오래 해 온 사람·단체를 찾아 적어 보기.' },
-      global:{ q:'다른 사회의 해법을 그대로 옮길 수 없는 이유는 무엇인가?', h:'다른 나라의 제도 하나를 골라, 한국에서 작동하지 않을 조건을 세 가지 적어 보기.' },
-      order:{ q:'지키려는 질서가 누군가에게 불편하다면 어떻게 할 것인가?', h:'내가 당연하게 여긴 규칙 하나를 골라, 그것 때문에 불편을 겪는 사람을 상상해 적어 보기.' },
-      change:{ q:'새로움을 위해 무엇을 먼저 잃어도 되는가?', h:'내가 바꾸고 싶은 것 하나를 골라, 바꾸는 과정에서 상처받을 수 있는 사람을 적어 보기.' }
-    };
-    return m[l] || { q:'내가 고른 쪽의 반대편이 옳을 수 있는 상황은 언제인가?', h:'내 선택과 반대되는 주장을 가장 강하게 펴는 글을 하나 찾아 읽고, 설득되는 지점을 한 줄로 적어 보기.' };
+  /* ================= 질문 3가지 ================= */
+  function axisIndexFor(HP){
+    var best = 0, bestScore = -1;
+    AXES.forEach(function(g, gi){
+      var sc = 0;
+      HP.chosen.forEach(function(x){
+        if(x.g !== g) return;
+        HEART.forEach(function(h){ sc += (x.op.heart || []).indexOf(h.k) >= 0 ? (HP.hp[h.k] || 0) : 0; });
+      });
+      if(sc > bestScore){ bestScore = sc; best = gi; }
+    });
+    return best;
+  }
+
+  function buildQuestions(HP, top){
+    var out = [];
+    var ai = axisIndexFor(HP);
+    var bank = AXIS_Q[ai].slice();
+    out.push(bank[0]);
+    if(bank[1] && out[0].q !== bank[1].q) out.push(bank[1]);
+
+    var p = trim(S.play[0]);
+    if(p){
+      out.push({ q:'「' + p + '」' + josa(p,'을','를') + ' 다른 배움과 어떻게 이어 갈 수 있는가?',
+                 h:'놀이·전공 수업·교양 수업·아르바이트를 한 줄씩 적고, 두 개를 골라 연결되는 지점을 적어 보기.' });
+    } else {
+      var w = filledWords()[0];
+      if(w) out.push({ q:'「' + w + '」' + josa(w,'이','가') + ' 내 삶의 어느 장면에서 시작되었는가?',
+                       h:'그 단어가 떠오르는 장면 세 가지를 적고, 세 장면의 공통점을 한 줄로 적어 보기.' });
+    }
+    out.push(AIQ);
+
+    var seen = {}, uniq = [];
+    out.forEach(function(it){ if(it && !seen[it.q]){ seen[it.q] = 1; uniq.push(it); } });
+    while(uniq.length < 3) uniq.push(AIQ);
+    return uniq.slice(0,3);
   }
 
   function autoDefault(word){
     var w = word || (LAST && LAST.kwHits.length ? LAST.kwHits[0].w : '내 안의 빅컨셉');
-    return AUTO_VARIANTS[S.propIdx % AUTO_VARIANTS.length].text(w);
+    var p = trim(S.play[0]);
+    return AUTO_VARIANTS[S.propIdx % AUTO_VARIANTS.length].text(w, p);
   }
 
   /* ================= 결과 렌더 ================= */
@@ -1421,21 +1738,29 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
 
   function renderJourney(R){
     var ws = R.kwHits.map(function(h){ return h.w; });
+    var ps = filledPlay();
     var ex = trim(S.essay);
-    var exShort = ex ? (ex.length > 72 ? ex.slice(0,72) + '…' : ex) : '글쓰기는 아직 적지 않았습니다.';
+    var exShort = ex ? (ex.length > 64 ? ex.slice(0,64) + '…' : ex) : '글쓰기는 아직 적지 않았습니다.';
     var names = R.top.map(function(x){ return x.d.n; });
-    var lines = axisChoiceLines();
+    var hp = R.HP.hp;
+    var topH = HEART.slice().sort(function(a,b){ return (hp[b.k]||0) - (hp[a.k]||0); }).slice(0,2).map(function(h){ return h.n; });
+    var counts = AXES.map(function(g){
+      var c = 0; g.items.forEach(function(it){ if(S.answers[it.id]) c++; });
+      return { n:g.g.replace('AI 시대의 ',''), c:c };
+    });
     var html = '';
     html += '<div class="jc"><div class="jh"><span class="jn">1</span><h4>내 안의 빅컨셉</h4></div>' +
-      '<div class="minichips">' + (ws.length ? ws.map(function(w){ return '<span>'+esc(w)+'</span>'; }).join('') : '<span>—</span>') + '</div>' +
+      '<div class="minichips">' + (ws.length ? ws.slice(0,6).map(function(w){ return '<span>'+esc(w)+'</span>'; }).join('') : '<span>—</span>') + '</div>' +
+      (ps.length ? '<p class="mini">놀이 · ' + esc(ps.join(' · ')) + '</p>' : '') +
       '<p>' + esc(exShort) + '</p></div>';
     html += '<div class="ja" aria-hidden="true">→</div>';
     html += '<div class="jc"><div class="jh"><span class="jn">2</span><h4>AI 시대의 시선</h4></div><div class="kline">' +
-      lines.map(function(l){ return '<span><i>'+esc(l.g)+'</i> '+esc(l.t)+'</span>'; }).join('') + '</div></div>';
+      counts.map(function(l){ return '<span><i>'+esc(l.n)+'</i> '+l.c+' / 3 선택</span>'; }).join('') +
+      '</div><p class="mini">강한 역량 · ' + esc(topH.join(' · ')) + '</p></div>';
     html += '<div class="ja" aria-hidden="true">→</div>';
     html += '<div class="jc"><div class="jh"><span class="jn">3</span><h4>나만의 빅컨셉</h4></div>' +
       '<p><b class="res">' + esc(names.join(' · ')) + '</b></p>' +
-      '<p class="mini">이 흐름이 아래 선언문 · 질문 3가지 · 추천 직업 영역으로 이어집니다.</p></div>';
+      '<p class="mini">이 흐름이 아래 선언문 · 역량 지도 · 질문 3가지로 이어집니다.</p></div>';
     $('jsum').innerHTML = html;
   }
 
@@ -1447,37 +1772,83 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
       li.textContent = w || '—';
       box.appendChild(li);
     }
+    var pb = $('playOut'); pb.innerHTML = '';
+    var ps = filledPlay();
+    if(ps.length){ ps.forEach(function(p){ pb.appendChild(el('span', null, esc(p))); }); }
+    else pb.appendChild(el('span','empty','아직 적지 않았습니다.'));
+    var qb = $('qOut'); qb.innerHTML = '';
+    var qs = filledQs();
+    if(qs.length){ qs.forEach(function(q){ var li=el('li'); li.textContent=q; qb.appendChild(li); }); }
+    else qb.appendChild(el('li','empty','아직 적지 않았습니다.'));
     var e = $('essayOut');
     var t = trim(S.essay);
-    e.textContent = t || '아직 글쓰기를 하지 않았습니다. 1단계로 돌아가 열 개의 단어를 이어 3~5문장을 적어 보세요.';
+    e.textContent = t || '아직 글쓰기를 하지 않았습니다. 1단계로 돌아가 놀이와 질문을 이어 3~5문장을 적어 보세요.';
     e.className = 'essayOut' + (t ? '' : ' empty');
   }
 
   function declarationHTML(R){
-    var kws = R.kwHits.slice(0,3).map(function(h){ return h.w; });
+    var p = filledPlay()[0] || '';
+    var q = filledQs()[0] || '';
+    var exp = trim(S.exp);
     var names = R.top.map(function(x){ return x.d.n; });
     var pairText = names.length >= 2
-      ? esc(names[0]) + josa(names[0],'과','와') + ' ' + esc(names[1])
-      : esc(names[0] || '두 영역');
-    if(kws.length >= 2){
-      var last = kws[kws.length-1];
-      return '나는 <em>' + kws.map(function(k){ return '「'+esc(k)+'」'; }).join(' · ') + '</em>' + josa(last,'이라는','라는') + ' 내 안의 빅컨셉에서 출발해, ' +
-        pairText + '의 현장에서 그 생각을 다시 묻고, 4년 동안 내 답을 고쳐 쓴다.';
-    }
-    if(kws.length === 1){
-      return '나는 <em>「' + esc(kws[0]) + '」</em>' + josa(kws[0],'이라는','라는') + ' 내 안의 빅컨셉에서 출발해, ' +
-        pairText + '의 현장에서 그 생각을 다시 묻고, 4년 동안 내 답을 고쳐 쓴다.';
-    }
-    var t0 = R.theme ? R.theme.t : TOPICS[0].t;
-    return '나는 <em>「' + esc(t0) + '」</em>' + josa(t0,'이라는','라는') + ' 물음에서 출발해, ' +
-      pairText + '의 언어로 그 질문을 다시 물으며, 4년 동안 내 답을 고쳐 쓴다.';
+      ? '<em>' + esc(names[0]) + '</em>' + josa(names[0],'과','와') + ' <em>' + esc(names[1]) + '</em>'
+      : '<em>' + esc(names[0] || '두 영역') + '</em>';
+    var head = '';
+    if(p) head += '나는 <em>「' + esc(p) + '」</em>' + josa(p,'을','를') + ' 놀이처럼 하면서, ';
+    if(q) head += '‘' + esc(q) + '’라는 질문을 붙들고, ';
+    else if(R.kwHits.length) head += '「' + R.kwHits.slice(0,2).map(function(h){ return esc(h.w); }).join('」·「') + '」의 관심을 붙들고, ';
+    if(exp) head += esc(exp) + '에서 배운 것을 엮어, ';
+    else if(p || q) head += '전공과 교양에서 배운 것을 엮어, ';
+    else head += '내가 겪은 배움과 관계를 엮어, ';
+    return head + pairText + ' 사이에서 AI 시대에 내가 할 일을 스스로 만들어 간다.';
+  }
+
+  function renderLinkmap(R){
+    $('lmPlay').textContent = filledPlay()[0] || '—';
+    $('lmQ').textContent = filledQs()[0] || '—';
+    $('lmExp').textContent = trim(S.exp) || '—';
+    $('lmCareer').textContent = R.top.length ? R.top[0].d.n : '—';
+  }
+
+  function maxComp(cc){
+    var best = null, v = -1;
+    COMP.forEach(function(c){ if((cc[c.k]||0) > v){ v = cc[c.k]||0; best = c.k; } });
+    return best;
+  }
+
+  function renderHeart(R){
+    var hp = R.HP.hp, cc = R.HP.cc;
+    var box = $('heartBars');
+    box.innerHTML = HEART.map(function(h){
+      var share = Math.round((hp[h.k] || 0) * 100);
+      return '<div class="hb"><span class="hn">' + esc(h.n) + '<i>' + esc(h.d) + '</i></span>' +
+        '<span class="tr"><span class="tgt" style="width:' + h.w + '%"></span><span class="now" style="width:' + share + '%"></span></span>' +
+        '<span class="pc"><b>' + share + '%</b></span></div>';
+    }).join('');
+    var sorted = HEART.slice().sort(function(a,b){ return (hp[b.k]||0) - (hp[a.k]||0); });
+    var hi = sorted[0], hi2 = sorted[1], lo = sorted[sorted.length-1];
+    $('heartRead').innerHTML = '지금의 선택은 <b>' + esc(hi.n) + '</b>' + josa(hi.n,'과','와') + ' <b>' + esc(hi2.n) + '</b>에 기울어 있습니다. ' +
+      '수업은 다섯 역량을 함께 기르도록 설계되어 있으니, 상대적으로 적게 나온 <b>' + esc(lo.n) + '</b>' + josa(lo.n,'을','를') + ' 요구하는 장면' +
+      '(발표·팀 활동·봉사)을 한 번 더 생각해 보세요.';
+    var best = maxComp(cc);
+    var bestName = '';
+    COMP.forEach(function(c){ if(c.k === best) bestName = c.n; });
+    $('heartRead').innerHTML += ' 세부 역량은 <b>' + esc(bestName) + '</b>에 가장 많이 기울어 있습니다. 나머지 둘도 수업의 발표·토론·글쓰기에서 함께 씁니다.';
+    $('subcomps').innerHTML = COMP.map(function(c){
+      var n = cc[c.k] || 0, p = Math.round(n / 9 * 100);
+      return '<div class="subcomp' + (c.k === best ? ' on' : '') + '"><b>' + esc(c.n) + '</b>' +
+        '<span class="sv">' + p + '% · 아홉 문항 중 ' + n + '</span>' +
+        '<span class="dd">' + esc(c.d) + '</span></div>';
+    }).join('');
   }
 
   function renderResult(){
     var R = compute(); LAST = R;
     var n = R.kwHits.length;
 
-    $('rSub').textContent = '내 안의 빅컨셉 ' + n + '개 · 짧은 글쓰기 · 성향 6문항을 엮어 만든 결과지입니다. AI 시대에 새로 생기거나 커지는 ' + CAREERS.length + '개 중범위 직업 영역 가운데 골랐습니다.';
+    $('rSub').textContent = '내 안의 빅컨셉 ' + n + '개 · 놀이 ' + filledPlay().length + '개 · 질문 ' + filledQs().length +
+      '개 · 아홉 문항을 엮어 만든 결과지입니다. AI 시대에 새로 생기거나 커지는 ' + CAREERS.length + '개 중범위 직업 영역 가운데 골랐습니다.';
     $('rAxes').innerHTML =
       '<span>질문하는 힘 — 내 안의 빅컨셉 ' + n + '개</span>' +
       '<span class="t">융합 사유 — ' + esc(leanLabel(R.leanOrder)) + '</span>' +
@@ -1485,7 +1856,9 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
 
     renderJourney(R);
     renderOwn(R);
+    renderLinkmap(R);
     $('declText').innerHTML = declarationHTML(R);
+    renderHeart(R);
 
     var ta = $('autoText');
     if(!ta.dataset.touched){ ta.value = autoDefault(R.kwHits.length ? R.kwHits[0].w : ''); }
@@ -1505,18 +1878,19 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
       var hits = item.hits.slice(0,3);
       if(hits.length){
         why += ' 내가 적은 「' + hits.join('」·「') + '」' + josa(hits[hits.length-1],'이','가') + ' 이 영역이 다루는 주제와 맞닿습니다.';
-      } else if(R.theme){
-        why += ' 「' + R.theme.t + '」' + josa(R.theme.t,'이라는','라는') + ' 물음과도 이어집니다.';
       }
       if(item.leanHits.length) why += ' ' + LEAN_TEXT[item.leanHits[0]];
+      var hNames = HEART.filter(function(h){ return (item.gh[h.k]||0) >= 20; }).map(function(h){ return h.n; });
       var card = el('article','major');
       card.innerHTML =
         '<div class="rk r' + (i+1) + '">' + (i+1) + '</div>' +
-        '<div><div class="top"><span class="col">' + esc(d.g) + '</span>' + badgeHTML(d.b) + '</div>' +
+        '<div><div class="top"><span class="col">' + esc(d.g) + '</span>' + badgeHTML(d.b) +
+        '<span class="bdg fuse">적합도 ' + item.score + '</span></div>' +
         '<h4>' + esc(d.n) + '</h4>' +
         '<p class="why">' + esc(why) + '</p>' +
         '<p class="era"><b>AI 시대</b> — ' + esc(d.era) + '</p>' +
         '<p class="sk"><b>필요한 역량</b> — ' + esc(d.skills.join(' · ')) + '</p>' +
+        '<p class="sn2"><b>이 영역이 많이 쓰는 역량</b> — ' + esc(hNames.join(' · ')) + '</p>' +
         '<p class="sn2"><b>함께 키우면 좋은 감각</b> — ' + esc(d.senses) + '</p></div>';
       box.appendChild(card);
     });
@@ -1538,11 +1912,13 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     var names = { theory:'원리 탐구', field:'현장 해결', liberty:'개인의 자유', solidarity:'공동체 연대',
       create:'직접 창작', analyze:'시스템 분석', careWork:'사람 돌봄', techWork:'기술 구현',
       local:'지역 곁', global:'국경 밖', order:'질서 유지', change:'변화 열기' };
-    return leanOrder.map(function(l){ return names[l] || l; }).join(' / ');
+    var out = [], seen = {};
+    leanOrder.forEach(function(l){ if(names[l] && !seen[l]){ seen[l] = 1; out.push(names[l]); } });
+    return out.slice(0,4).join(' / ') || '—';
   }
-  function shortName(n){ return String(n || ''); }
+
   function josa(word, withFinal, withoutFinal){
-    var s = String(word || '');
+    var s = String(word || '').replace(/[^0-9A-Za-z가-힣]+$/,'');
     var ch = s.charAt(s.length - 1);
     var code = ch.charCodeAt(0);
     if(code >= 0xAC00 && code <= 0xD7A3){
@@ -1557,14 +1933,18 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     var d = new Date();
     var date = d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
     var L = [];
-    L.push('《빅컨셉》 진로·직업 나침반 — 나의 결과지');
-    L.push('대구대학교 자유전공학부 · 이용승 교수 · ' + date);
+    L.push('《AI 시대의 빅컨셉》 진로·직업 나침반 — 나의 결과지');
+    L.push(IDENT + ' · ' + date);
     L.push('');
     L.push('■ 1단계 · 내 안의 빅컨셉 (열 개)');
     for(var i=0;i<10;i++){
       var w = trim(S.words[i]);
       L.push('  ' + (i+1 < 10 ? ' ' : '') + (i+1) + '. ' + (w || '—'));
     }
+    L.push('');
+    L.push('· 놀이처럼 즐기며 자발적으로 하는 것: ' + (filledPlay().join(' · ') || '(아직 적지 않음)'));
+    L.push('· 요즘 붙들고 있는 질문: ' + (filledQs().join(' / ') || '(아직 적지 않음)'));
+    L.push('· 전공·교양 경험: ' + (trim(S.exp) || '(아직 적지 않음)'));
     L.push('');
     L.push('■ 내 안의 빅컨셉이 들어간 글쓰기');
     L.push(trim(S.essay) || '(아직 쓰지 않음)');
@@ -1574,6 +1954,12 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     L.push('');
     L.push('■ 나의 빅컨셉 선언문');
     L.push(stripTags($('declText').innerHTML));
+    L.push('');
+    L.push('■ AI 시대 역량 지도 (HEART 핵심역량 · 수업 목표 비중)');
+    HEART.forEach(function(h){
+      L.push('  ' + h.n + ' ' + Math.round((R.HP.hp[h.k]||0)*100) + '% (목표 비중 ' + h.w + ') — ' + h.d);
+    });
+    L.push('  세부 역량: ' + COMP.map(function(c){ return c.n + ' ' + (R.HP.cc[c.k]||0) + '/9'; }).join(' · '));
     L.push('');
     L.push('■ 나의 오토포이에시스 선언');
     L.push(trim($('autoText').value));
@@ -1591,17 +1977,23 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
       var hits = item.hits.slice(0,3);
       if(hits.length) why += ' 내가 적은 「' + hits.join('」·「') + '」' + josa(hits[hits.length-1],'이','가') + ' 이 영역이 다루는 주제와 맞닿습니다.';
       if(item.leanHits.length) why += ' ' + LEAN_TEXT[item.leanHits[0]];
-      L.push((k+1) + '. [' + dd.g + '] ' + dd.n + ' — ' + dd.b);
+      L.push((k+1) + '. [' + dd.g + '] ' + dd.n + ' — ' + dd.b + ' (적합도 ' + item.score + ')');
       L.push('   왜: ' + why);
       L.push('   AI 시대: ' + dd.era);
       L.push('   필요한 역량: ' + dd.skills.join(' / '));
       L.push('   함께 키우면 좋은 감각: ' + dd.senses);
     });
+    var pair = trim($('pairOut') ? $('pairOut').value : '');
+    if(pair){
+      L.push('');
+      L.push('■ 강의 페어링 구상안');
+      L.push(pair);
+    }
     L.push('');
     L.push('■ 함께 들으면 좋은 수업');
     R.courses.forEach(function(c){ L.push('- ' + c.n + ' — ' + c.d); });
     L.push('');
-    L.push('※ 이 결과지는 질문하는 힘 · 융합 사유 · 오토포이에시스의 세 축으로 만들어졌습니다.');
+    L.push('※ 이 결과지는 질문하는 힘 · 융합 사유 · 오토포이에시스의 세 축과 HEART 핵심역량에 비추어 만들어졌습니다.');
     L.push('※ 직업을 정해 주지 않습니다. 진로 상담·수업 전 대화의 출발점으로 쓰세요.');
     L.push('※ 직업 영역 ' + CAREERS.length + '개는 AI 시대에 새로 생기거나 빠르게 커지는 중범위 영역입니다. 세부 직업명·채용 조건은 산업과 기업에 따라 다릅니다.');
     return L.join('\n');
@@ -1660,25 +2052,82 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     if(d.showModal) d.showModal(); else d.setAttribute('open','open');
   }
 
+  /* ================= 15주 여정 ================= */
+  function buildWeeks(){
+    var body = $('weeksBody'); if(!body) return;
+    var html = '<p class="desc" style="font-size:15.2px;color:var(--muted);line-height:1.7;margin:0 0 4px">개편안의 주차별 강의안입니다. 강의 페어링은 필수에서 선택으로 바뀌었고, 8강은 사고와 표현Ⅱ 점수로 대체합니다.</p>';
+    var cur = null;
+    WEEKS.forEach(function(w){
+      if(w.u !== cur){ html += '<div class="unitrow"><span>' + esc(w.u) + '</span></div>'; cur = w.u; }
+      html += '<div class="wk"><span class="no">' + w.w + '강</span><div><b>' + esc(w.t) + '</b>' +
+        '<span class="dd">' + esc(w.d) + '</span><span class="mt">' + esc(w.m) + '</span></div></div>';
+    });
+    body.innerHTML = html;
+  }
+  function openWeeks(){
+    buildWeeks();
+    var d = $('weeksDlg');
+    if(d.showModal) d.showModal(); else d.setAttribute('open','open');
+  }
+
+  /* ================= 강의 페어링 ================= */
+  function makePairing(){
+    var a = trim($('pairA').value), b = trim($('pairB').value);
+    var R = LAST;
+    if(!R){ toast('결과지가 열린 뒤에 만들 수 있습니다.'); return; }
+    if(!a || !b){ toast('두 강의(전공·교양)를 적어 주세요.'); return; }
+    var p = filledPlay()[0] || '내가 좋아하는 일';
+    var q = filledQs()[0] || 'AI 시대에 무엇을 하며 살 것인가';
+    var top = R.top.length ? R.top[0].d.n : '나만의 빅컨셉';
+    var decl = stripTags($('declText').innerHTML);
+    var txt =
+'「' + a + '」 × 「' + b + '」 — ' + top + '로 가는 강의 페어링\n\n' +
+'1. 강의 페어링의 목적과 필요성\n' +
+'   ' + decl + '\n' +
+'   (여기에 이 페어링이 왜 필요한지 두세 문장으로 적는다.)\n\n' +
+'2. 페어링 강의의 내용 분석\n' +
+'   2.1 [' + a + ']의 주제와 핵심 개념\n' +
+'       - 핵심 개념: (예: ...)\n' +
+'       - 이 강의가 나에게 남긴 질문: ...\n' +
+'   2.2 [' + b + ']의 주제와 핵심 개념\n' +
+'       - 핵심 개념: ...\n' +
+'       - 이 강의가 나에게 남긴 질문: ...\n\n' +
+'3. 두 강의의 주제와 관점 비교\n' +
+'   3.1 주제(개념) 비교 — 두 강의가 겹쳐 쓰는 개념은 무엇이고, 같은 것을 다른 이름으로 부르는 것은 무엇인가?\n' +
+'   3.2 관점 비교 — ' + a + '는 어떤 관점에서 세계를 보고, ' + b + '는 어디에서 다른가?\n\n' +
+'4. 결론\n' +
+'   두 강의를 엮어 「' + q + '」에 대한 내 답을 한 문단으로 쓴다. 그리고 그 답이 ' + top + '에서 어떤 일로 이어질 수 있는지 한 문장으로 적는다.\n\n' +
+'[참고자료]\n' +
+'  - ' + a + ' 수업 자료·필기\n' +
+'  - ' + b + ' 수업 자료·필기\n' +
+'  - 나의 빅컨셉 선언문과 「' + p + '」 경험\n';
+    $('pairOut').value = txt;
+    $('pairBox').hidden = false;
+    $('pairCount').textContent = txt.length + '자';
+    toast('구상 틀을 만들었습니다. 빈칸을 채워 보세요.');
+  }
+
   /* ================= 이벤트 ================= */
   document.addEventListener('click', function(e){
-    var t = e.target.closest ? e.target.closest('[data-go],[data-start],[data-open-map],[data-close-map]') : null;
+    var t = e.target.closest ? e.target.closest('[data-go],[data-start],[data-open-map],[data-close-map],[data-open-weeks],[data-close-weeks]') : null;
     if(!t) return;
     if(t.hasAttribute('data-start')){ show(1); return; }
     if(t.hasAttribute('data-open-map')){ openMap(); return; }
     if(t.hasAttribute('data-close-map')){ $('mapDlg').close(); return; }
+    if(t.hasAttribute('data-open-weeks')){ openWeeks(); return; }
+    if(t.hasAttribute('data-close-weeks')){ $('weeksDlg').close(); return; }
     var g = t.getAttribute('data-go');
     if(g !== null){
       var n = parseInt(g,10);
       if(n === 0){ show(0); return; }
       if(n === 2 && filledWords().length < 3){ toast('1단계에서 내 안의 빅컨셉을 세 개 이상 적어 주세요.'); return; }
-      if(n === 3 && (filledWords().length < 3 || answeredCount() < 6)){ toast('1단계 열 개(최소 세 개)와 2단계 여섯 문항을 먼저 채워 주세요.'); return; }
+      if(n === 3 && (filledWords().length < 3 || answeredCount() < 9)){ toast('1단계 열 개(최소 세 개)와 2단계 아홉 문항을 먼저 채워 주세요.'); return; }
       show(n);
     }
   });
 
   $('next1').addEventListener('click', function(){ if(filledWords().length >= 3) show(2); });
-  $('next2').addEventListener('click', function(){ if(answeredCount() === 6) show(3); });
+  $('next2').addEventListener('click', function(){ if(answeredCount() === 9) show(3); });
 
   $('essay').addEventListener('input', function(){
     S.essay = this.value; this.dataset.touched = '1'; updateEssay();
@@ -1691,6 +2140,12 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     this.textContent = open ? '예시 글 보기' : '예시 글 접기';
   });
   $('essaySeed').addEventListener('click', seedEssay);
+  $('qMake').addEventListener('click', makeQs);
+
+  $('expInput').addEventListener('input', function(){
+    S.exp = this.value;
+    if(LAST){ $('declText').innerHTML = declarationHTML(LAST); renderLinkmap(LAST); }
+  });
 
   $('autoText').addEventListener('input', function(){ this.dataset.touched = '1'; updateCount(); });
 
@@ -1708,10 +2163,18 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     toast('처음 문장으로 되돌렸습니다.');
   });
 
+  $('pairMake').addEventListener('click', makePairing);
+  $('pairOut').addEventListener('input', function(){ $('pairCount').textContent = this.value.length + '자'; });
+  $('pairCopy').addEventListener('click', function(){
+    copyText($('pairOut').value).then(function(ok){
+      toast(ok ? '구상안을 복사했습니다. 문서에 붙여 넣어 채우세요.' : '복사가 막혔습니다. 구상안을 길게 눌러 직접 선택해 주세요.');
+    });
+  });
+
   $('copyAll').addEventListener('click', function(){
     var txt = buildText();
     copyText(txt).then(function(ok){
-      toast(ok ? '결과 요약을 복사했습니다. 상세 내용을 1단계 기록까지 함께 담았습니다.' : '복사가 막혔습니다. 결과지를 길게 눌러 직접 선택해 주세요.');
+      toast(ok ? '결과 요약을 복사했습니다. 1단계 기록과 역량 지도까지 함께 담았습니다.' : '복사가 막혔습니다. 결과지를 길게 눌러 직접 선택해 주세요.');
     });
   });
 
@@ -1720,14 +2183,23 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     var d = new Date();
     return d.getFullYear() + sep + pad(d.getMonth()+1) + sep + pad(d.getDate());
   }
+  function shareUrl(){
+    var l = document.querySelector('link[rel=canonical]');
+    return l && l.href ? l.href : 'https://big-concept.surge.sh';
+  }
   function myWords(){ return S.words.map(trim).filter(Boolean); }
 
   function shareSummary(){
     var R = LAST; if(!R) return '';
-    var L = ['《빅컨셉》 진로·직업 나침반 — 나의 결과지',
-             '대구대학교 자유전공학부 · 이용승 교수 · ' + resultDate('-'),
+    var hp = R.HP.hp;
+    var hi = HEART.slice().sort(function(a,b){ return (hp[b.k]||0) - (hp[a.k]||0); }).slice(0,2).map(function(h){ return h.n; });
+    var L = ['《AI 시대의 빅컨셉》 진로·직업 나침반 — 나의 결과지',
+             IDENT + ' · ' + resultDate('-'),
              '', '■ 내 안의 빅컨셉: ' + myWords().join(' · '),
+             '■ 놀이처럼 하는 것: ' + (filledPlay().join(' · ') || '—'),
+             '■ 붙들고 있는 질문: ' + (filledQs().join(' / ') || '—'),
              '', '■ 나의 빅컨셉 선언문', stripTags($('declText').innerHTML),
+             '', '■ 강한 역량(HEART): ' + hi.join(' · '),
              '', '■ 추천 직업 영역 Top 3'];
     R.top.forEach(function(x, i){ L.push((i+1) + '. [' + x.d.g + '] ' + x.d.n + ' — ' + x.d.b); });
     var auto = trim($('autoText').value);
@@ -1741,9 +2213,9 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     if(!R){ toast('1단계와 2단계를 마치면 결과를 공유할 수 있습니다.'); return; }
     var first = R.top && R.top[0] ? R.top[0].d.n : '나의 빅컨셉';
     SHARECARD.share({
-      title: '《빅컨셉》 진로·직업 나침반 — ' + first + ' 쪽으로',
+      title: '《AI 시대의 빅컨셉》 진로·직업 나침반 — ' + first + ' 쪽으로',
       text: shareSummary(),
-      url: 'https://big-concept.surge.sh'
+      url: shareUrl()
     }, toast);
   });
 
@@ -1751,27 +2223,29 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
     var R = LAST;
     if(!R){ toast('1단계와 2단계를 마치면 이미지 카드를 만들 수 있습니다.'); return; }
     var words = myWords();
+    var ps = filledPlay(), qs = filledQs();
+    var hp = R.HP.hp;
+    var hi = HEART.slice().sort(function(a,b){ return (hp[b.k]||0) - (hp[a.k]||0); }).slice(0,2).map(function(h){ return h.n; });
     var items = R.top.slice(0, 3).map(function(x){
-      return { tag: x.d.g, text: x.d.n + ' — ' + x.d.b, src: x.d.era };
+      return { tag: (GROUP_SHORT[x.d.g] || x.d.g), text: x.d.n + ' — ' + x.d.b, src: x.d.era };
     });
     var auto = trim($('autoText').value);
     var duo = [];
     if(auto) duo.push({ h: '나의 오토포이에시스 선언', p: auto });
-    if(R.questions && R.questions[0]) duo.push({ h: 'AI 시대, 나의 질문', p: R.questions[0].q });
+    duo.push({ h: '붙들고 있는 질문', p: (qs[0] || '아직 질문을 적지 않았습니다.') });
     SHARECARD.save({
       seal: ['빅','컨'],
-      kicker: '《빅컨셉》 진로·직업 나침반 · 나의 결과지',
+      kicker: '《AI 시대의 빅컨셉》 진로·직업 나침반 · 나의 결과지',
       title: '나의 빅컨셉 선언',
-      meta: resultDate('. ') + ' · 내 안의 빅컨셉 ' + words.length + '개 · ' +
-            leanLabel(R.leanOrder).split(' / ').slice(0, 3).join(' · '),
-      worry: words.join(' · '),
-      worryLabel: '내 안의 빅컨셉',
+      meta: resultDate('. ') + ' · 내 안의 빅컨셉 ' + words.length + '개 · 강한 역량 ' + hi.join(' · '),
+      worry: (ps.length ? ps.join(' · ') + ' · ' : '') + words.slice(0,4).join(' · '),
+      worryLabel: '놀이처럼 하는 것 · 내 안의 빅컨셉',
       leadFirst: true,
       lead: [stripTags($('declText').innerHTML)],
       sectionLabel: '추천 직업 영역 Top 3 · AI 시대 중범위 영역 ' + CAREERS.length + '개 중',
       items: items,
       duo: duo,
-      footer: '《빅컨셉》 진로·직업 나침반 · 대구대학교 자유전공학부 이용승 교수',
+      footer: IDENT,
       url: 'big-concept.surge.sh',
       filename: 'big-concept-result-' + resultDate('') + '.png'
     }, toast);
@@ -1781,23 +2255,31 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
 
   $('restart').addEventListener('click', function(){
     S.words = ['','','','','','','','','',''];
+    S.play = ['','','']; S.questions = ['','']; S.exp = '';
     S.essay = ''; S.answers = {}; S.propIdx = 0; LAST = null;
     var ta = $('autoText'); ta.value = ''; delete ta.dataset.touched;
     var es = $('essay'); es.value = ''; delete es.dataset.touched;
+    if($('expInput')) $('expInput').value = '';
+    if($('pairA')) $('pairA').value = ''; if($('pairB')) $('pairB').value = '';
+    if($('pairBox')) $('pairBox').hidden = true; if($('pairOut')) $('pairOut').value = '';
     if($('sampleBox')) { $('sampleBox').hidden = true; }
     var sb = $('essaySample'); if(sb){ sb.textContent = '예시 글 보기'; sb.setAttribute('aria-expanded','false'); }
-    renderSlots(); syncStep1(); renderAxes(); updateEssay();
+    renderSlots(); renderMiniSlots('playSlots','play',['예: 사진 찍기','예: 게임','예: 영상 편집'],3);
+    renderMiniSlots('qSlots','questions',['예: AI가 만든 이미지도 사진일까?','예: 쓸모없는 일도 가치 있을까?'],2);
+    renderPlayChips(); syncStep1(); renderAxes(); updateEssay(); updateCount();
     show(0);
     toast('처음부터 다시 시작합니다.');
   });
 
-  // dialog: 바깥 클릭 닫기
-  $('mapDlg').addEventListener('click', function(e){
-    var r = this.getBoundingClientRect();
-    if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) this.close();
+  // dialog 바깥 클릭 닫기
+  ['mapDlg','weeksDlg'].forEach(function(id){
+    var d = $(id); if(!d) return;
+    d.addEventListener('click', function(e){
+      var r = this.getBoundingClientRect();
+      if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) this.close();
+    });
   });
 
-  // 직업 영역 지도 버튼 (결과지 안)
   Array.prototype.forEach.call(document.querySelectorAll('.mapbox [data-open-map]'), function(b){
     b.addEventListener('click', openMap);
   });
@@ -1806,6 +2288,9 @@ footer.appfoot a{color:var(--sage); border-bottom:1px solid rgba(95,119,103,.28)
   Array.prototype.forEach.call(document.querySelectorAll('[data-ncareer]'), function(n){ n.textContent = CAREERS.length; });
   renderChips();
   renderSlots();
+  renderMiniSlots('playSlots','play',['예: 사진 찍기','예: 게임','예: 영상 편집'],3);
+  renderPlayChips();
+  renderMiniSlots('qSlots','questions',['예: AI가 만든 이미지도 사진일까?','예: 쓸모없는 일도 가치 있을까?'],2);
   syncStep1();
   renderAxes();
   renderEcho();
