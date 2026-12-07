@@ -2072,14 +2072,24 @@ html[data-page="contact"] footer{display:block}
     return { key:'home', el:null, id:id };
   }
 
+  /* html{scroll-behavior:smooth} 때문에 화면을 바꿀 때 부드럽게 흘러가면 어색하다.
+     화면 전환·해시 이동은 즉시 움직이도록 잠깐 auto 로 바꿔 쓴다. */
+  function instantScroll(top){
+    var html = document.documentElement;
+    var prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    try{ window.scrollTo(0, top); }catch(e){}
+    html.style.scrollBehavior = prev;
+    lastY = window.scrollY;
+  }
+
   function scrollToSection(el){
     if(!el) return;
     var bar = document.querySelector('.topbar');
     var off = (bar ? bar.offsetHeight : 66) + 14;
     var top = el.getBoundingClientRect().top + window.scrollY - off;
     if(top < 0) top = 0;
-    try{ window.scrollTo({ top: top, left: 0, behavior:'auto' }); }catch(e){ window.scrollTo(0, top); }
-    lastY = window.scrollY;
+    instantScroll(top);
   }
 
   /* ---------- 페이지 전환 바 ---------- */
@@ -2184,7 +2194,7 @@ html[data-page="contact"] footer{display:block}
         }catch(err){ location.hash = key; lastHash = location.hash; }
       }
     }
-    if(!opts.keepScroll){ try{ window.scrollTo(0, 0); }catch(err){} lastY = window.scrollY; }
+    if(!opts.keepScroll){ instantScroll(0); }
     /* 방금 넘어온 직후의 관성 스크롤로 두 화면이 한꺼번에 넘어가지 않도록 쿨다운 */
     pageState.cooldownUntil = Date.now() + (opts.cooldown || 1000);
     auto.hold = false;
@@ -2223,8 +2233,13 @@ html[data-page="contact"] footer{display:block}
       if(changed) requestAnimationFrame(function(){ scrollToSection(dest.el); });
       else scrollToSection(dest.el);
       updateNav();
-    } else if(dest.id === 'top'){
-      try{ window.scrollTo(0, 0); }catch(err){}
+    } else if(changed || dest.id === 'top'){
+      /* 화면 키로 이동하면 화면 맨 위부터. 브라우저가 해시 섹션으로 끌어올리는 것을
+         몇 번 더 바로잡는다(사용자가 그사이 스크롤하면 그대로 둔다). */
+      instantScroll(0);
+      var fix = function(){ if(window.scrollY < 220) instantScroll(0); updateNav(); };
+      setTimeout(fix, 80);
+      setTimeout(fix, 320);
     }
   }
   window.addEventListener('popstate', onHistory);
@@ -2251,7 +2266,7 @@ html[data-page="contact"] footer{display:block}
       if(location.hash !== '#' + id){
         try{ history.pushState(null, '', '#' + id); lastHash = location.hash; }catch(err){}
       }
-      if(pageLevel){ try{ window.scrollTo(0, 0); }catch(err){} }
+      if(pageLevel){ instantScroll(0); }
     }
     if(!pageLevel && dest.el){
       requestAnimationFrame(function(){ scrollToSection(dest.el); updateNav(); });
@@ -2329,6 +2344,12 @@ html[data-page="contact"] footer{display:block}
     if((e.key === 'PageDown' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Spacebar') && atBottom()) requestAdvance();
   });
 
+  /* 사용자가 직접 건드렸는지 — 해시로 열 때 브라우저가 멋대로 스크롤한 것을 되돌릴 때 쓴다 */
+  var userInteracted = false;
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){
+    window.addEventListener(ev, function(){ userInteracted = true; }, { passive:true });
+  });
+
   function initPaging(){
     buildPagers();
     try{ if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }catch(e){}
@@ -2336,21 +2357,31 @@ html[data-page="contact"] footer{display:block}
     gotoPage(dest.key, { noHash:true, keepScroll:true, cooldown:1200 });
     lastHash = location.hash;
     if(dest.el){
-      /* 폰트·이미지가 늦게 도착해 위치가 밀리는 경우를 위해 몇 번 다시 맞춘다.
-         그 사이 사용자가 직접 스크롤했으면 건드리지 않는다. */
-      var baseY = null;
+      /* 폰트·이미지가 늦게 도착하거나 브라우저가 해시로 다시 스크롤해 위치가 밀리는 경우를
+         위해 잠깐 여러 번 다시 맞춘다. 사용자가 직접 스크롤하면 즉시 손을 뗀다. */
       var jump = function(){
-        if(baseY !== null && Math.abs(window.scrollY - baseY) > 80) return;
+        if(userInteracted) return;
         scrollToSection(dest.el);
-        baseY = window.scrollY;
         updateNav();
       };
       requestAnimationFrame(jump);
-      setTimeout(jump, 160);
-      setTimeout(jump, 650);
-      window.addEventListener('load', function(){ setTimeout(jump, 80); }, { once:true });
+      [120, 300, 600, 1000, 1500].forEach(function(ms){ setTimeout(jump, ms); });
+      window.addEventListener('load', function(){ jump(); setTimeout(jump, 120); }, { once:true });
       if(document.fonts && document.fonts.ready && document.fonts.ready.then){
-        document.fonts.ready.then(function(){ setTimeout(jump, 80); }).catch(function(){});
+        document.fonts.ready.then(function(){ jump(); setTimeout(jump, 120); }).catch(function(){});
+      }
+    }else if(location.hash && location.hash !== '#'){
+      /* #apps 처럼 화면 키로 바로 들어오면 브라우저가 그 섹션을 끌어올려
+         맨 위 화면 전환 바가 헤더 뒤로 숨을 수 있다. 사용자가 건드리기 전이라면 맨 위로 되돌린다. */
+      var topJump = function(){
+        if(userInteracted) return;
+        instantScroll(0);
+        updateNav();
+      };
+      [0, 120, 300, 600, 1000, 1500].forEach(function(ms){ setTimeout(topJump, ms); });
+      window.addEventListener('load', function(){ topJump(); setTimeout(topJump, 120); }, { once:true });
+      if(document.fonts && document.fonts.ready && document.fonts.ready.then){
+        document.fonts.ready.then(function(){ topJump(); setTimeout(topJump, 120); }).catch(function(){});
       }
     }
     updateNav();
