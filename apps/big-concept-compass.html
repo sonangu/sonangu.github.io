@@ -528,6 +528,19 @@ dialog#weeksDlg::backdrop{background:rgba(34,38,42,.42); backdrop-filter:blur(2p
   .kwlist li{background:#fff}
   .rhead{padding-top:0}
 }
+
+/* ---- 연구실 연결 배너 (2026-12-07) ---- */
+.labmore{width:100%; max-width:920px; margin:26px auto 6px; padding:0 2px}
+.labmore[hidden]{display:none !important}
+.labmore .lm-in{border:1px solid var(--line,#E3DCCB); border-radius:16px; background:linear-gradient(135deg,var(--surface,#FFFFFF),var(--sage-soft,#EDF1EC)); padding:15px 18px 16px; box-shadow:var(--shadow,0 8px 24px rgba(52,44,34,.05))}
+.labmore .lm-k{margin:0 0 5px; font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--sage-2,var(--green-2,#7C9484))}
+.labmore .lm-t{margin:0 0 11px; font-size:13px; line-height:1.65; color:var(--ink-2,#4A5057)}
+.labmore .lm-l{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0}
+.labmore .lm-l a{font-size:12.5px; line-height:1.35; color:var(--ink-2,#4A5057); text-decoration:none; border-bottom:1px solid transparent}
+.labmore .lm-l a:hover,.labmore .lm-l a:focus-visible{border-bottom-color:currentColor}
+.labmore .lm-go{padding:7px 13px; border:1px solid var(--sage,var(--green,#5F7767)); border-radius:999px; background:var(--surface,#fff); color:var(--sage,var(--green,#5F7767)) !important; font-weight:600}
+.labmore .lm-go:hover{background:var(--sage-soft,#EDF1EC)}
+@media print{.labmore{display:none !important}}
 </style>
 </head>
 <body>
@@ -872,6 +885,14 @@ dialog#weeksDlg::backdrop{background:rgba(34,38,42,.42); backdrop-filter:blur(2p
     ※ 직업 영역 <span data-ncareer>36</span>개는 AI 시대에 새로 생기거나 빠르게 커지는 <b>중범위 영역</b>입니다. 특정 학과의 진로를 뜻하지 않으며, 세부 직업명과 채용 조건은 산업과 기업에 따라 다릅니다. 실제 진로는 상담과 현장 경험으로 확인하세요.<br>
     ※ 이 페이지는 《AI 시대의 빅컨셉》 수업과 진로 상담을 돕기 위해 이용승 교수가 만든 도구입니다. 입력값은 저장·전송되지 않습니다.
   </p>
+
+<div class="labmore" id="labMore">
+  <div class="lm-in">
+    <p class="lm-k">이용승 교수 연구실 · yslee.pe.kr</p>
+    <p class="lm-t">이 앱을 만든 연구실에는 이주·다문화 연구 논문 39편(국·영·중 원문), 저서 8권, 5분 해설 글, 수업·연구 앱 8종이 함께 있습니다.</p>
+    <p class="lm-l"><a class="lm-go" href="https://yslee.pe.kr/#apps">다른 앱과 해설 글 더 보기 <span aria-hidden="true">→</span></a><a href="https://yslee.pe.kr/guides/poly-convivialism.html">해설 · 다공존주의란 무엇인가</a><a href="https://yslee.pe.kr/guides/fake-news.html">해설 · 가짜뉴스는 왜 사라지지 않을까</a></p>
+  </div>
+</div>
 </section>
 
 

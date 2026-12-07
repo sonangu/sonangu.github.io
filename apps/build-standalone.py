@@ -59,6 +59,11 @@ sub1('''    <span>《AI 시대의 빅컨셉》 진로·직업 나침반 · 대�
 sub1("var IDENT = '대구대학교 자유전공학부 · 이용승 교수';",
      "var IDENT = '《AI 시대의 빅컨셉》 진로·직업 나침반';")
 
+# 6-1) 결과 화면의 '연구실 연결 배너'(yslee.pe.kr 링크·이용승 이름) — 독립판에서는 통째로 걷어낸다.
+import re
+html, _n = re.subn(r'<div class="labmore"[^>]*>.*?</div>\s*</div>\s*', '', html, count=1, flags=re.S)
+assert _n == 1, '연구실 연결 배너를 찾지 못했습니다'
+
 # 7) 홈페이지 판 canonical 을 지운다 — 독립 주소는 아래에서 자기 주소로 넣는다.
 sub1('<link rel="canonical" href="https://yslee.pe.kr/apps/big-concept-compass.html">\n', '')
 

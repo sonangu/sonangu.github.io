@@ -165,7 +165,8 @@ def tr(lang, key):
 
 
 PAGER_KEYS = ("page.home", "page.pubs", "page.books", "page.curation", "page.apps", "page.contact",
-              "pager.prev", "pager.next", "autonav.on", "autonav.off", "autonav.msg")
+              "pager.prev", "pager.next", "autonav.on", "autonav.off", "autonav.msg",
+              "autonav.cancel", "autonav.now", "autonav.hint", "autonav.goto", "autonav.close")
 
 
 def pager_texts(lang):

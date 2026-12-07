@@ -240,7 +240,10 @@
   "autonav.label": "맨 아래에서 다음 화면으로 자동 이동",
   "autonav.msg": "잠시 후 다음 화면({page})으로 이동합니다…",
   "autonav.cancel": "취소",
-  "autonav.now": "지금 이동"
+  "autonav.now": "지금 이동",
+  "autonav.hint": "다음 화면",
+  "autonav.goto": "다음: {page} →",
+  "autonav.close": "닫기"
  },
  "en": {
   "nav.label": "Section shortcuts",
@@ -483,7 +486,10 @@
   "autonav.label": "Advance to the next page automatically at the bottom",
   "autonav.msg": "Moving to the next page ({page}) in a moment…",
   "autonav.cancel": "Cancel",
-  "autonav.now": "Go now"
+  "autonav.now": "Go now",
+  "autonav.hint": "Next page",
+  "autonav.goto": "Next: {page} →",
+  "autonav.close": "Close"
  },
  "zh": {
   "nav.label": "章节快捷链接",
@@ -726,6 +732,9 @@
   "autonav.label": "到达页面底部时自动翻到下一页",
   "autonav.msg": "即将前往下一页面（{page}）…",
   "autonav.cancel": "取消",
-  "autonav.now": "立即前往"
+  "autonav.now": "立即前往",
+  "autonav.hint": "下一页",
+  "autonav.goto": "下一页：{page} →",
+  "autonav.close": "关闭"
  }
 }

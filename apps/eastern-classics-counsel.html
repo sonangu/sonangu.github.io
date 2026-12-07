@@ -652,6 +652,19 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
 .comcard .clead p.pers{background:#FBF7EF; border-left:3px solid var(--terra); border-radius:0 10px 10px 0; padding:11px 14px; color:var(--ink)}
 @media(max-width:560px){ .obar{grid-template-columns:34px minmax(0,1fr) 88px; gap:7px} .obar .odesc{font-size:15px} .obar .onum{font-size:14px} }
 
+
+/* ---- 연구실 연결 배너 (2026-12-07) ---- */
+.labmore{width:100%; max-width:920px; margin:26px auto 6px; padding:0 2px}
+.labmore[hidden]{display:none !important}
+.labmore .lm-in{border:1px solid var(--line,#E3DCCB); border-radius:16px; background:linear-gradient(135deg,var(--surface,#FFFFFF),var(--sage-soft,#EDF1EC)); padding:15px 18px 16px; box-shadow:var(--shadow,0 8px 24px rgba(52,44,34,.05))}
+.labmore .lm-k{margin:0 0 5px; font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--sage-2,var(--green-2,#7C9484))}
+.labmore .lm-t{margin:0 0 11px; font-size:13px; line-height:1.65; color:var(--ink-2,#4A5057)}
+.labmore .lm-l{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0}
+.labmore .lm-l a{font-size:12.5px; line-height:1.35; color:var(--ink-2,#4A5057); text-decoration:none; border-bottom:1px solid transparent}
+.labmore .lm-l a:hover,.labmore .lm-l a:focus-visible{border-bottom-color:currentColor}
+.labmore .lm-go{padding:7px 13px; border:1px solid var(--sage,var(--green,#5F7767)); border-radius:999px; background:var(--surface,#fff); color:var(--sage,var(--green,#5F7767)) !important; font-weight:600}
+.labmore .lm-go:hover{background:var(--sage-soft,#EDF1EC)}
+@media print{.labmore{display:none !important}}
 </style>
 </head>
 <body>
@@ -739,6 +752,15 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
     <article class="comcard second" id="com2" hidden aria-live="polite"></article>
     <article class="comcard work" id="work" hidden aria-live="polite"></article>
   </section>
+
+<div class="labmore" id="labMore1" hidden>
+  <div class="lm-in">
+    <p class="lm-k">이용승 교수 연구실 · yslee.pe.kr</p>
+    <p class="lm-t">이 앱을 만든 연구실에는 이주·다문화 연구 논문 39편(국·영·중 원문), 저서 8권, 5분 해설 글, 수업·연구 앱 8종이 함께 있습니다.</p>
+    <p class="lm-l"><a class="lm-go" href="https://yslee.pe.kr/#apps">다른 앱과 해설 글 더 보기 <span aria-hidden="true">→</span></a><a href="https://yslee.pe.kr/guides/poly-convivialism.html">해설 · 다공존주의란 무엇인가</a><a href="https://yslee.pe.kr/guides/fake-news.html">해설 · 가짜뉴스는 왜 사라지지 않을까</a></p>
+  </div>
+</div>
+
 
   </div>
 
@@ -881,6 +903,15 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
     <section class="comwrap wrap" id="sajuCardWrap" hidden aria-live="polite">
       <article class="comcard" id="sajuCard"></article>
     </section>
+
+<div class="labmore" id="labMore2" hidden>
+  <div class="lm-in">
+    <p class="lm-k">이용승 교수 연구실 · yslee.pe.kr</p>
+    <p class="lm-t">이 앱을 만든 연구실에는 이주·다문화 연구 논문 39편(국·영·중 원문), 저서 8권, 5분 해설 글, 수업·연구 앱 8종이 함께 있습니다.</p>
+    <p class="lm-l"><a class="lm-go" href="https://yslee.pe.kr/#apps">다른 앱과 해설 글 더 보기 <span aria-hidden="true">→</span></a><a href="https://yslee.pe.kr/guides/poly-convivialism.html">해설 · 다공존주의란 무엇인가</a><a href="https://yslee.pe.kr/guides/fake-news.html">해설 · 가짜뉴스는 왜 사라지지 않을까</a></p>
+  </div>
+</div>
+
   </div>
 
   <div class="pane" id="pane3" role="tabpanel" aria-labelledby="tabbtn3" hidden>
@@ -926,6 +957,15 @@ textarea#worry:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 
     <section class="comwrap wrap" id="mbtiCardWrap" hidden aria-live="polite">
       <article class="comcard" id="mbtiCard"></article>
     </section>
+
+<div class="labmore" id="labMore3" hidden>
+  <div class="lm-in">
+    <p class="lm-k">이용승 교수 연구실 · yslee.pe.kr</p>
+    <p class="lm-t">이 앱을 만든 연구실에는 이주·다문화 연구 논문 39편(국·영·중 원문), 저서 8권, 5분 해설 글, 수업·연구 앱 8종이 함께 있습니다.</p>
+    <p class="lm-l"><a class="lm-go" href="https://yslee.pe.kr/#apps">다른 앱과 해설 글 더 보기 <span aria-hidden="true">→</span></a><a href="https://yslee.pe.kr/guides/poly-convivialism.html">해설 · 다공존주의란 무엇인가</a><a href="https://yslee.pe.kr/guides/fake-news.html">해설 · 가짜뉴스는 왜 사라지지 않을까</a></p>
+  </div>
+</div>
+
   </div>
 
   <footer class="foot wrap no-print">
@@ -2922,6 +2962,7 @@ var DEEP = (function(){
     renderLibrary(dom);
     renderRelate(a, dom);
     $('results').hidden = false;
+    try{ document.getElementById('labMore1').hidden = false; }catch(e){}
     renderCombined();
     var y = $('results').getBoundingClientRect().top + window.pageYOffset - 108;
     window.scrollTo({ top: y, behavior: 'smooth' });
@@ -3148,6 +3189,7 @@ var DEEP = (function(){
     $('comImgBtn').addEventListener('click', saveCombinedCard);
     $('comPrintBtn').addEventListener('click', function(){ window.print(); });
     $('comwrap').hidden = false;
+    try{ document.getElementById('labMore1').hidden = false; }catch(e){}
     renderFollow();
     renderWork();
   }
@@ -5810,6 +5852,7 @@ var TIMEAXIS = (function(){
 
     $('sajuOut').hidden = false;
     $('sajuCardWrap').hidden = false;
+    try{ document.getElementById('labMore2').hidden = false; }catch(e){}
   }
 
   function summarizeText(t){
@@ -6368,6 +6411,7 @@ var TIMEAXIS = (function(){
     });
     $('mbtiPrintBtn').addEventListener('click', function(){ window.print(); });
     $('mbtiCardWrap').hidden = false;
+    try{ document.getElementById('labMore3').hidden = false; }catch(e){}
   }
 
   function mbtiText(){

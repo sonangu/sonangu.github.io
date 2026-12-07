@@ -1059,7 +1059,7 @@ __PAGE_LD__
     <button type="button" class="pager-btn pager-prev" data-pager-prev><span aria-hidden="true">←</span> <span data-i18n="pager.prev">이전</span></button>
     <p class="pager-pos"><b data-pager-n>1</b>/<span data-pager-total>6</span><span class="sep" aria-hidden="true">·</span><span class="pager-name" data-pager-name>소개</span></p>
     <button type="button" class="pager-btn pager-next" data-pager-next><span data-i18n="pager.next">다음</span> <span aria-hidden="true">→</span></button>
-    <button type="button" class="autonav-toggle" data-autonav-toggle aria-pressed="true" aria-label="다음 화면 자동 넘김" data-i18n-aria="autonav.label"><span class="dot" aria-hidden="true"></span><span data-autonav-label data-i18n="autonav.on">자동 넘김 ON</span></button>
+    <button type="button" class="autonav-toggle" data-autonav-toggle aria-pressed="false" aria-label="다음 화면 자동 넘김" data-i18n-aria="autonav.label"><span class="dot" aria-hidden="true"></span><span data-autonav-label data-i18n="autonav.off">자동 넘김 OFF</span></button>
   </nav>
 </template>
 
@@ -1993,18 +1993,24 @@ __PAGE_LD__
   var L_ON   = txt('autonav.on', '자동 넘김 ON');
   var L_OFF  = txt('autonav.off', '자동 넘김 OFF');
   var L_MSG  = txt('autonav.msg', '잠시 후 다음 화면({page})으로 이동합니다…');
+  var L_CANCEL = txt('autonav.cancel', '취소');
+  var L_NOW    = txt('autonav.now', '지금 이동');
+  var L_HINT   = txt('autonav.hint', '다음 화면 · {page}');
+  var L_GOTO   = txt('autonav.goto', '다음: {page} →');
+  var L_CLOSE  = txt('autonav.close', '닫기');
 
   /* 접히는 목록 — 화면을 열 때는 항상 펼친 상태로 보여 준다 */
   var LISTS = { pubs: ['pubsToggle','pubsBody'], books: ['booksToggle','bookList'] };
 
-  var st = { key:'home', timer:null, cooldownUntil:0, ready:false };
-  var auto = { enabled:true, hold:false };
+  var st = { key:'home', timer:null, cooldownUntil:0, ready:false, hint:'' };
+  var auto = { enabled:false, hold:false };   /* 기본값 OFF — 사용자가 토글로 켜야 자동으로 넘어간다 */
   var lastHash = '';
   var userInteracted = false;
   var lastY = 0;
   try{ lastHash = location.hash || ''; }catch(e1){}
   try{ lastY = window.pageYOffset || 0; }catch(e2){}
-  try{ auto.enabled = window.localStorage.getItem('yslee.autonav') !== '0'; }catch(e3){}
+  /* 저장 키를 새로 쓴다(yslee.autonav2) — 예전에 ON으로 저장된 방문자도 이번 기본값(OFF)으로 시작한다 */
+  try{ auto.enabled = window.localStorage.getItem('yslee.autonav2') === '1'; }catch(e3){}
 
   function now(){ return (new Date()).getTime(); }
   function sY(){ return window.pageYOffset || ROOT.scrollTop || 0; }
@@ -2144,27 +2150,59 @@ __PAGE_LD__
     }
   }
 
-  /* ---------- 자동 넘김 안내 ---------- */
+  /* ---------- 자동 넘김 안내 ----------
+     자동 넘김이 OFF(기본값)일 때는 안내 바만 띄우고 넘기지 않는다.
+     사용자가 바의 [다음: … →]를 눌러야 다음 화면으로 간다. */
   function cancelNext(){
     if(st.timer){ clearTimeout(st.timer); st.timer = null; }
     var bar = D.getElementById('nextBar');
     if(bar){ bar.className = String(bar.className).replace(/\brun\b/g, ''); bar.hidden = true; }
+    st.hint = '';
   }
 
-  function showNextBar(nextKey){
+  function barParts(nextKey){
     var bar = D.getElementById('nextBar');
-    var msg = D.getElementById('nextBarMsg');
-    if(!bar) return;
-    if(msg){
-      var parts = L_MSG.split('{page}');
-      msg.innerHTML = escHtml(parts[0]) + '<b>' + escHtml(pageName(nextKey)) + '</b>' + escHtml(parts[1] || '');
-    }
-    bar.hidden = false;
+    return {
+      bar: bar,
+      msg: D.getElementById('nextBarMsg'),
+      go: bar ? bar.querySelector('[data-next-go]') : null,
+      no: bar ? bar.querySelector('[data-next-cancel]') : null
+    };
+  }
+
+  function fillBarMsg(msg, pattern, nextKey){
+    if(!msg) return;
+    var parts = pattern.split('{page}');
+    msg.innerHTML = escHtml(parts[0]) + '<b>' + escHtml(pageName(nextKey)) + '</b>' + escHtml(parts[1] || '');
+  }
+
+  /* 자동 넘김 ON — 잠시 뒤 넘어간다는 안내(진행 막대 + 취소) */
+  function showNextBar(nextKey){
+    var p = barParts(nextKey);
+    if(!p.bar) return;
+    st.hint = '';
+    fillBarMsg(p.msg, L_MSG, nextKey);
+    if(p.go) p.go.textContent = L_NOW;
+    if(p.no) p.no.textContent = L_CANCEL;
+    p.bar.hidden = false;
     try{
-      bar.className = String(bar.className).replace(/\brun\b/g, '');
-      void bar.offsetWidth;
-      bar.className += ' run';
+      p.bar.className = String(p.bar.className).replace(/\brun\b/g, '');
+      void p.bar.offsetWidth;
+      p.bar.className += ' run';
     }catch(e){}
+  }
+
+  /* 자동 넘김 OFF — 다음 화면으로 가는 버튼만, 넘어가지는 않는다 */
+  function showNextHint(nextKey){
+    var p = barParts(nextKey);
+    if(!p.bar) return;
+    if(!p.bar.hidden && st.hint === nextKey) return;   /* 같은 안내를 다시 그리지 않는다 */
+    fillBarMsg(p.msg, L_HINT, nextKey);
+    if(p.go) p.go.textContent = L_GOTO.replace('{page}', pageName(nextKey));
+    if(p.no) p.no.textContent = L_CLOSE;
+    p.bar.hidden = false;
+    try{ p.bar.className = String(p.bar.className).replace(/\brun\b/g, ''); }catch(e){}
+    st.hint = nextKey;
   }
 
   function gotoPage(key, opts){
@@ -2212,19 +2250,20 @@ __PAGE_LD__
   }
 
   function requestAdvance(){
-    if(!st.ready || st.timer || !auto.enabled || !hasNext()) return;
+    if(!st.ready || st.timer || !hasNext()) return;
     if(auto.hold) return;
     if(now() < st.cooldownUntil) return;
     if(!atBottom()) return;
     if(isOverlayOpen()) return;
     var nextKey = PAGES[curIndex() + 1];
+    if(!auto.enabled){ showNextHint(nextKey); return; }   /* OFF: 안내만 띄우고 넘기지 않는다 */
     showNextBar(nextKey);
     st.timer = setTimeout(function(){ st.timer = null; try{ advanceNow(); }catch(e){} }, 900);
   }
 
   function setAutoplay(on){
     auto.enabled = !!on;
-    try{ window.localStorage.setItem('yslee.autonav', auto.enabled ? '1' : '0'); }catch(e){}
+    try{ window.localStorage.setItem('yslee.autonav2', auto.enabled ? '1' : '0'); }catch(e){}
     if(!auto.enabled) cancelNext();
     updatePager();
   }
@@ -2358,7 +2397,7 @@ __PAGE_LD__
       if(atBottom()){
         if(moved && isScrollable()) requestAdvance();
       }else{
-        if(st.timer) cancelNext();
+        if(st.timer || st.hint) cancelNext();   /* 바닥을 벗어나면 안내 바를 닫는다 */
         if(auto.hold && (docHeight() - window.innerHeight - y) > 160) auto.hold = false;
       }
       scheduleNav();
