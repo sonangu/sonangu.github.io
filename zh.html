@@ -2299,9 +2299,16 @@ html[data-page="contact"] footer{display:block}
     scheduleNav();
   }, { passive:true });
 
+  /* 트랙패드 관성 스크롤이 화면을 넘긴 뒤 계속 굴러와도 두 화면을 연달아 넘기지 않도록
+     휠 이벤트가 350ms 쉬어야 다음 제스처로 센다 */
+  var wheelPaused = true, wheelTimer = null;
   window.addEventListener('wheel', function(e){
     if(e.ctrlKey || e.metaKey) return;
-    if(e.deltaY > 0 && atBottom()) requestAdvance();
+    var wasPaused = wheelPaused;
+    wheelPaused = false;
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(function(){ wheelPaused = true; }, 350);
+    if(wasPaused && e.deltaY > 0 && atBottom()) requestAdvance();
   }, { passive:true });
 
   var touchStartY = null;
@@ -2316,7 +2323,7 @@ html[data-page="contact"] footer{display:block}
   window.addEventListener('touchend', function(){ touchStartY = null; }, { passive:true });
 
   document.addEventListener('keydown', function(e){
-    if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
     var el = e.target;
     if(el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return;
     if((e.key === 'PageDown' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Spacebar') && atBottom()) requestAdvance();
