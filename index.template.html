@@ -424,18 +424,23 @@ body.lb-open{overflow:hidden}
 
 /* ---------- 화면(페이지) 전환 · 자동 넘김 (2026-12-07) ----------
    한 HTML 안에서 6개 화면만 보여 준다. 숨긴 화면의 내용도 DOM에 그대로 남아
-   검색엔진·noscript에 모두 노출되고, 실제 문서 높이는 활성 화면만큼 줄어든다. */
-.page{display:none}
-.page.is-active{display:block; animation:pageIn .26s ease both}
+   검색엔진·noscript에 모두 노출되고, 실제 문서 높이는 활성 화면만큼 줄어든다.
+
+   안전장치(2026-12-07 긴급 수정): 화면을 숨기는 규칙은 페이징 모듈이 초기화를
+   끝내고 <html>에 .paging-ready를 붙였을 때만 적용한다. 스크립트가 어떤 이유로든
+   (구형 WebView·인앱 브라우저·스크립트 오류) 멈추면 이 클래스가 없으므로
+   6개 화면의 내용이 전부 그대로 보인다 — 콘텐츠가 증발하는 사고를 막는다. */
+html.paging-ready .page{display:none}
+html.paging-ready .page.is-active{display:block; animation:pageIn .26s ease both}
 @keyframes pageIn{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
-html[data-page="home"] .page[data-page="home"],
-html[data-page="pubs"] .page[data-page="pubs"],
-html[data-page="books"] .page[data-page="books"],
-html[data-page="curation"] .page[data-page="curation"],
-html[data-page="apps"] .page[data-page="apps"],
-html[data-page="contact"] .page[data-page="contact"]{display:block}
-footer{display:none}
-html[data-page="contact"] footer{display:block}
+html.paging-ready[data-page="home"] .page[data-page="home"],
+html.paging-ready[data-page="pubs"] .page[data-page="pubs"],
+html.paging-ready[data-page="books"] .page[data-page="books"],
+html.paging-ready[data-page="curation"] .page[data-page="curation"],
+html.paging-ready[data-page="apps"] .page[data-page="apps"],
+html.paging-ready[data-page="contact"] .page[data-page="contact"]{display:block}
+html.paging-ready footer{display:none}
+html.paging-ready[data-page="contact"] footer{display:block}
 
 .pager{max-width:var(--max); margin:0 auto; padding:14px 24px 0; display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12.5px; color:var(--muted)}
 .pager-pos{margin:0 auto 0 0; display:inline-flex; align-items:baseline; gap:4px; font-variant-numeric:tabular-nums; white-space:nowrap}
@@ -1126,15 +1131,16 @@ __PAGE_LD__
     seg.innerHTML = decades().map(function(d){
       return '<button type="button" data-dec="'+d[0]+'" aria-pressed="'+(state.decade===d[0])+'">'+esc(t(d[1]))+'</button>';
     }).join('');
-    seg.querySelectorAll('button').forEach(function(b){
+    [].forEach.call(seg.querySelectorAll('button'), function(b){
       b.addEventListener('click', function(){ state.decade = b.dataset.dec; renderYearSeg(); renderPubs(); });
     });
   }
 
+  function pad2(n){ n = Number(n) || 0; return (n < 10 ? '0' : '') + n; }  /* String.padStart는 구형 WebView에 없다 */
   function norm(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
   function haystack(p){
     return [p.t, p.te, p.tz, (p.a||[]).join(' '), p.v, p.ve, p.vol, p.pages, p.grade, p.gradeEn,
-            p.year, (p.month ? p.year + '-' + String(p.month).padStart(2,'0') : ''),
+            p.year, (p.month ? p.year + '-' + pad2(p.month) : ''),
             p.isbn, p.abs, p.absEn].join(' ');
   }
   function matchesQ(p){
@@ -1270,7 +1276,7 @@ __PAGE_LD__
                + (p.vol ? ' <em>' + esc(p.vol) + '</em>' : '')
                + (p.pages ? ', ' + esc(pagesTxt(p)) : '') + '</p>';
       return '<li class="pub" id="p-'+esc(p.id)+'">'
-        + '<div class="yr">' + p.year + '<small>' + (p.month ? String(p.month).padStart(2,'0') + (state.lang==='ko'?'월':'') : '') + '</small></div>'
+        + '<div class="yr">' + p.year + '<small>' + (p.month ? pad2(p.month) + (state.lang==='ko'?'월':'') : '') + '</small></div>'
         + '<div>'
         +   '<h3>' + esc(titleOf(p)) + '</h3>'
         +   (subOf(p) ? '<p class="sub">' + esc(subOf(p)) + '</p>' : '')
@@ -1297,7 +1303,7 @@ __PAGE_LD__
       c.innerHTML = t('countAll').replace('{p}', arts).replace('{b}', books);
     }
 
-    list.querySelectorAll('[data-lang-badge]').forEach(function(b){
+    [].forEach.call(list.querySelectorAll('[data-lang-badge]'), function(b){
       b.addEventListener('click', function(){
         var id = b.dataset.id, code = b.dataset.langBadge;
         var p = PUBS.filter(function(x){return x.id===id;})[0];
@@ -1366,7 +1372,7 @@ __PAGE_LD__
   function renderStatCounts(){
     var v = document.getElementById('statVisits');
     if(v && typeof stats.visits === 'number') v.textContent = fmtNum(stats.visits);
-    document.querySelectorAll('[data-dlcount]').forEach(function(el){
+    [].forEach.call(document.querySelectorAll('[data-dlcount]'), function(el){
       var k = el.getAttribute('data-dlcount');
       if(!k) return;
       var n = stats.downloads[k];
@@ -1776,24 +1782,24 @@ __PAGE_LD__
   function applyLang(lang){
     state.lang = lang;
     document.documentElement.lang = (lang === 'zh' ? 'zh-Hans' : lang);
-    document.querySelectorAll('[data-i18n]').forEach(function(el){
+    [].forEach.call(document.querySelectorAll('[data-i18n]'), function(el){
       var v = t(el.getAttribute('data-i18n'));
       if(v) el.textContent = v;
     });
-    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+    [].forEach.call(document.querySelectorAll('[data-i18n-html]'), function(el){
       var v = t(el.getAttribute('data-i18n-html'));
       if(v) el.innerHTML = v;
     });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
+    [].forEach.call(document.querySelectorAll('[data-i18n-placeholder]'), function(el){
       el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
     });
-    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+    [].forEach.call(document.querySelectorAll('[data-i18n-aria]'), function(el){
       el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
     });
-    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
+    [].forEach.call(document.querySelectorAll('[data-i18n-alt]'), function(el){
       el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
     });
-    document.querySelectorAll('.lang [data-lang]').forEach(function(b){
+    [].forEach.call(document.querySelectorAll('.lang [data-lang]'), function(b){
       if(b.dataset.lang === lang){ b.setAttribute('aria-current', 'page'); }
       else{ b.removeAttribute('aria-current'); b.removeAttribute('aria-pressed'); }
     });
@@ -1922,362 +1928,11 @@ __PAGE_LD__
     document.fonts.ready.then(function(){ qlLayout(); }).catch(function(){});
   }
 
-  applyLang(['ko','en','zh'].indexOf(PAGE_LANG) > -1 ? PAGE_LANG : 'ko');
+  /* 구형 WebView에서 한 줄이 실패해도 나머지 기능이 살아 있도록 초기화는 감싼다 (2026-12-07) */
+  try{ applyLang(['ko','en','zh'].indexOf(PAGE_LANG) > -1 ? PAGE_LANG : 'ko'); }catch(e){}
 
-  /* ---------- 화면(페이지) 전환 · 맨 아래에서 자동 넘김 (2026-12-07) ----------
-     6개 화면을 한 HTML 안에서 보여 준다. 숨긴 화면의 마크업도 DOM에 그대로 남아
-     검색엔진과 noscript에 모든 내용이 노출되고, 실제 문서 높이는 활성 화면만큼 줄어든다. */
-  var PAGES = ['home','pubs','books','curation','apps','contact'];
-  var PAGE_LABEL_KEY = { home:'page.home', pubs:'page.pubs', books:'page.books', curation:'page.curation', apps:'page.apps', contact:'page.contact' };
-  var pageState = { key:null, timer:null, cooldownUntil:0 };
-  var auto = { enabled:true, hold:false };
-  var lastY = window.scrollY, lastHash = location.hash;
-  try{ auto.enabled = localStorage.getItem('yslee.autonav') !== '0'; }catch(e){}
-
-  function pageEl(k){ return document.querySelector('.page[data-page="' + k + '"]'); }
-  function curIndex(){ return PAGES.indexOf(pageState.key); }
-  function hasNext(){ var i = curIndex(); return i > -1 && i < PAGES.length - 1; }
-  function docHeight(){ return Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0); }
-  function atBottom(){ return (window.scrollY + window.innerHeight) >= (docHeight() - 36); }
-  function isScrollable(){ return docHeight() - window.innerHeight > 80; }
-  function pageName(k){ return t(PAGE_LABEL_KEY[k] || 'page.home'); }
-  function isOverlayOpen(){
-    if(document.body.classList.contains('lb-open')) return true;
-    var mm = document.getElementById('mailModal');
-    return !!(mm && !mm.hidden);
-  }
-
-  /* 해시 → 화면과 위치. #pubs 같은 화면 키, #about·#teaching 같은 섹션,
-     #p-2013-... 같은 논문 카드, #quicklinks 같은 하단 바로가기까지 받는다. */
-  function resolveHash(hash){
-    var id = (hash == null ? location.hash : hash).replace(/^#/, '');
-    if(!id) return { key:'home', el:null, id:'' };
-    if(id === 'top') return { key:'home', el:null, id:id };
-    if(PAGES.indexOf(id) > -1) return { key:id, el:null, id:id };
-    var el = document.getElementById(id);
-    if(el){
-      var pg = el.closest ? el.closest('.page[data-page]') : null;
-      return { key: pg ? pg.getAttribute('data-page') : 'home', el:el, id:id };
-    }
-    if(/^p-/.test(id)) return { key:'pubs', el:null, id:id };
-    return { key:'home', el:null, id:id };
-  }
-
-  /* html{scroll-behavior:smooth} 때문에 화면을 바꿀 때 부드럽게 흘러가면 어색하다.
-     화면 전환·해시 이동은 즉시 움직이도록 잠깐 auto 로 바꿔 쓴다. */
-  function instantScroll(top){
-    var html = document.documentElement;
-    var prev = html.style.scrollBehavior;
-    html.style.scrollBehavior = 'auto';
-    try{ window.scrollTo(0, top); }catch(e){}
-    html.style.scrollBehavior = prev;
-    lastY = window.scrollY;
-  }
-
-  function scrollToSection(el){
-    if(!el) return;
-    var bar = document.querySelector('.topbar');
-    var off = (bar ? bar.offsetHeight : 66) + 14;
-    var top = el.getBoundingClientRect().top + window.scrollY - off;
-    if(top < 0) top = 0;
-    instantScroll(top);
-  }
-
-  /* ---------- 페이지 전환 바 ---------- */
-  function buildPagers(){
-    var tpl = document.getElementById('pagerTpl');
-    if(!tpl) return;
-    [].forEach.call(document.querySelectorAll('[data-pager]'), function(slot){
-      if(!slot.querySelector('.pager')) slot.appendChild(tpl.content.cloneNode(true));
-    });
-    updatePager();
-  }
-  function updatePager(){
-    [].forEach.call(document.querySelectorAll('[data-pager]'), function(slot){
-      var page = slot.closest ? slot.closest('.page[data-page]') : null;
-      if(!page) return;
-      var key = page.getAttribute('data-page');
-      var i = PAGES.indexOf(key);
-      if(i < 0) return;
-      var nav = slot.querySelector('.pager');
-      if(!nav) return;
-      var n = nav.querySelector('[data-pager-n]'); if(n) n.textContent = String(i + 1);
-      var tot = nav.querySelector('[data-pager-total]'); if(tot) tot.textContent = String(PAGES.length);
-      var nm = nav.querySelector('[data-pager-name]'); if(nm) nm.textContent = pageName(key);
-      var prev = nav.querySelector('[data-pager-prev]');
-      var next = nav.querySelector('[data-pager-next]');
-      if(prev){
-        prev.disabled = (i <= 0);
-        prev.setAttribute('aria-label', (i > 0 ? pageName(PAGES[i-1]) + ' · ' : '') + t('pager.prev'));
-      }
-      if(next){
-        next.disabled = (i >= PAGES.length - 1);
-        next.setAttribute('aria-label', (i < PAGES.length - 1 ? pageName(PAGES[i+1]) + ' · ' : '') + t('pager.next'));
-      }
-      [].forEach.call(nav.querySelectorAll('[data-autonav-toggle]'), function(b){
-        b.setAttribute('aria-pressed', auto.enabled ? 'true' : 'false');
-        var lb = b.querySelector('[data-autonav-label]');
-        if(lb) lb.textContent = t(auto.enabled ? 'autonav.on' : 'autonav.off');
-      });
-    });
-  }
-
-  /* ---------- 자동 넘김 안내 ---------- */
-  function cancelNext(){
-    if(pageState.timer){ clearTimeout(pageState.timer); pageState.timer = null; }
-    var bar = document.getElementById('nextBar');
-    if(bar){ bar.classList.remove('run'); bar.hidden = true; }
-  }
-  function showNextBar(nextKey){
-    var bar = document.getElementById('nextBar');
-    var msg = document.getElementById('nextBarMsg');
-    if(!bar) return;
-    if(msg){
-      var parts = t('autonav.msg').split('{page}');
-      msg.innerHTML = esc(parts[0]) + '<b>' + esc(pageName(nextKey)) + '</b>' + esc(parts[1] || '');
-    }
-    bar.hidden = false;
-    bar.classList.remove('run');
-    void bar.offsetWidth;
-    bar.classList.add('run');
-  }
-  function advanceNow(){
-    cancelNext();
-    var i = curIndex();
-    if(i > -1 && i < PAGES.length - 1) gotoPage(PAGES[i + 1]);
-  }
-  function requestAdvance(){
-    if(pageState.timer || !auto.enabled || !hasNext()) return;
-    if(auto.hold) return;
-    if(Date.now() < pageState.cooldownUntil) return;
-    if(!atBottom()) return;
-    if(isOverlayOpen()) return;
-    var nextKey = PAGES[curIndex() + 1];
-    showNextBar(nextKey);
-    pageState.timer = setTimeout(function(){ pageState.timer = null; advanceNow(); }, 900);
-  }
-  function setAutoplay(on){
-    auto.enabled = !!on;
-    try{ localStorage.setItem('yslee.autonav', auto.enabled ? '1' : '0'); }catch(e){}
-    if(!auto.enabled) cancelNext();
-    updatePager();
-  }
-
-  /* ---------- 화면 바꾸기 ---------- */
-  function gotoPage(key, opts){
-    opts = opts || {};
-    if(PAGES.indexOf(key) < 0) key = 'home';
-    pageState.key = key;
-    document.documentElement.setAttribute('data-page', key);
-    PAGES.forEach(function(k){
-      var el = pageEl(k); if(!el) return;
-      var on = (k === key);
-      el.classList.toggle('is-active', on);
-      if(on) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true');
-    });
-    if(!opts.noHash){
-      var want = '#' + key;
-      if(location.hash !== want){
-        try{
-          if(opts.replace) history.replaceState(null, '', want);
-          else history.pushState(null, '', want);
-          lastHash = location.hash;
-        }catch(err){ location.hash = key; lastHash = location.hash; }
-      }
-    }
-    if(!opts.keepScroll){ instantScroll(0); }
-    /* 방금 넘어온 직후의 관성 스크롤로 두 화면이 한꺼번에 넘어가지 않도록 쿨다운 */
-    pageState.cooldownUntil = Date.now() + (opts.cooldown || 1000);
-    auto.hold = false;
-    cancelNext();
-    updatePager();
-    updateNav();
-  }
-
-  function updateNav(){
-    var qnav = document.getElementById('quicknav');
-    if(!qnav) return;
-    var links = [].slice.call(qnav.querySelectorAll('a[href^="#"]'));
-    var home = pageState.key === 'home';
-    var teach = document.getElementById('teaching');
-    var teachTop = (home && teach) ? (teach.getBoundingClientRect().top + window.scrollY - 140) : null;
-    links.forEach(function(a){
-      var id = (a.getAttribute('href') || '').slice(1);
-      var on = (resolveHash('#' + id).key === pageState.key);
-      if(on && home && teachTop !== null){
-        if(id === 'teaching') on = (window.scrollY >= teachTop);
-        else if(id === 'home') on = (window.scrollY < teachTop);
-      }
-      if(on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-    });
-  }
-
-  /* ---------- 해시·뒤로가기 ---------- */
-  function onHistory(){
-    var h = location.hash;
-    if(h === lastHash) return;
-    lastHash = h;
-    var dest = resolveHash(h);
-    var changed = (dest.key !== pageState.key);
-    if(changed) gotoPage(dest.key, { noHash:true, keepScroll:true });
-    if(dest.el){
-      if(changed) requestAnimationFrame(function(){ scrollToSection(dest.el); });
-      else scrollToSection(dest.el);
-      updateNav();
-    } else if(changed || dest.id === 'top'){
-      /* 화면 키로 이동하면 화면 맨 위부터. 브라우저가 해시 섹션으로 끌어올리는 것을
-         몇 번 더 바로잡는다(사용자가 그사이 스크롤하면 그대로 둔다). */
-      instantScroll(0);
-      var fix = function(){ if(window.scrollY < 220) instantScroll(0); updateNav(); };
-      setTimeout(fix, 80);
-      setTimeout(fix, 320);
-    }
-  }
-  window.addEventListener('popstate', onHistory);
-  window.addEventListener('hashchange', onHistory);
-
-  /* 화면 안 링크·상단 메뉴·히어로 버튼을 모두 화면 전환으로 잇는다 */
-  document.addEventListener('click', function(e){
-    var el = e.target;
-    if(!el || !el.closest) return;
-    var a = el.closest('a[href^="#"]');
-    if(!a || a.closest('.mml') || a.closest('.lbb')) return;
-    var href = a.getAttribute('href') || '';
-    if(href.length < 2) return;
-    var id = href.slice(1);
-    var dest = resolveHash(href);
-    var known = (PAGES.indexOf(id) > -1) || id === 'top' || !!document.getElementById(id);
-    if(!known) return;
-    e.preventDefault();
-    var pageLevel = (PAGES.indexOf(id) > -1) || id === 'top' || !dest.el;
-    var changed = (dest.key !== pageState.key);
-    if(changed){
-      gotoPage(dest.key, { keepScroll: pageLevel ? false : true });
-    }else{
-      if(location.hash !== '#' + id){
-        try{ history.pushState(null, '', '#' + id); lastHash = location.hash; }catch(err){}
-      }
-      if(pageLevel){ instantScroll(0); }
-    }
-    if(!pageLevel && dest.el){
-      requestAnimationFrame(function(){ scrollToSection(dest.el); updateNav(); });
-    }
-  });
-
-  /* 페이지 바 버튼·자동 넘김 토글 */
-  document.addEventListener('click', function(e){
-    var el = e.target;
-    if(!el || !el.closest) return;
-    var prev = el.closest('[data-pager-prev]');
-    if(prev && !prev.disabled){ e.preventDefault(); var i = curIndex(); if(i > 0) gotoPage(PAGES[i-1]); return; }
-    var next = el.closest('[data-pager-next]');
-    if(next && !next.disabled){ e.preventDefault(); var j = curIndex(); if(j > -1 && j < PAGES.length - 1) gotoPage(PAGES[j+1]); return; }
-    var tg = el.closest('[data-autonav-toggle]');
-    if(tg){ e.preventDefault(); setAutoplay(!auto.enabled); }
-  });
-
-  (function nextBarWire(){
-    var bar = document.getElementById('nextBar');
-    if(!bar) return;
-    var go = bar.querySelector('[data-next-go]');
-    var no = bar.querySelector('[data-next-cancel]');
-    if(go) go.addEventListener('click', function(){ advanceNow(); });
-    if(no) no.addEventListener('click', function(){ cancelNext(); auto.hold = true; });
-  })();
-
-  /* 맨 아래 도달 감지 — 실제 스크롤 이동이 있을 때만, 짧은 화면은 휠·터치·키로 */
-  var navTick = false;
-  function scheduleNav(){
-    if(navTick) return;
-    navTick = true;
-    requestAnimationFrame(function(){ navTick = false; updateNav(); });
-  }
-  window.addEventListener('scroll', function(){
-    var y = window.scrollY;
-    var moved = Math.abs(y - lastY) > 1;
-    lastY = y;
-    if(atBottom()){
-      if(moved && isScrollable()) requestAdvance();
-    }else{
-      if(pageState.timer) cancelNext();
-      if(auto.hold && (docHeight() - window.innerHeight - y) > 160) auto.hold = false;
-    }
-    scheduleNav();
-  }, { passive:true });
-
-  /* 트랙패드 관성 스크롤이 화면을 넘긴 뒤 계속 굴러와도 두 화면을 연달아 넘기지 않도록
-     휠 이벤트가 350ms 쉬어야 다음 제스처로 센다 */
-  var wheelPaused = true, wheelTimer = null;
-  window.addEventListener('wheel', function(e){
-    if(e.ctrlKey || e.metaKey) return;
-    var wasPaused = wheelPaused;
-    wheelPaused = false;
-    clearTimeout(wheelTimer);
-    wheelTimer = setTimeout(function(){ wheelPaused = true; }, 350);
-    if(wasPaused && e.deltaY > 0 && atBottom()) requestAdvance();
-  }, { passive:true });
-
-  var touchStartY = null;
-  window.addEventListener('touchstart', function(e){
-    if(e.touches && e.touches.length === 1) touchStartY = e.touches[0].clientY;
-  }, { passive:true });
-  window.addEventListener('touchmove', function(e){
-    if(touchStartY === null || !e.touches || !e.touches.length) return;
-    var dy = touchStartY - e.touches[0].clientY; /* 위로 밀면 > 0 = 아래로 스크롤 */
-    if(dy > 20 && atBottom()) requestAdvance();
-  }, { passive:true });
-  window.addEventListener('touchend', function(){ touchStartY = null; }, { passive:true });
-
-  document.addEventListener('keydown', function(e){
-    if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
-    var el = e.target;
-    if(el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return;
-    if((e.key === 'PageDown' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Spacebar') && atBottom()) requestAdvance();
-  });
-
-  /* 사용자가 직접 건드렸는지 — 해시로 열 때 브라우저가 멋대로 스크롤한 것을 되돌릴 때 쓴다 */
-  var userInteracted = false;
-  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){
-    window.addEventListener(ev, function(){ userInteracted = true; }, { passive:true });
-  });
-
-  function initPaging(){
-    buildPagers();
-    try{ if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }catch(e){}
-    var dest = resolveHash();
-    gotoPage(dest.key, { noHash:true, keepScroll:true, cooldown:1200 });
-    lastHash = location.hash;
-    if(dest.el){
-      /* 폰트·이미지가 늦게 도착하거나 브라우저가 해시로 다시 스크롤해 위치가 밀리는 경우를
-         위해 잠깐 여러 번 다시 맞춘다. 사용자가 직접 스크롤하면 즉시 손을 뗀다. */
-      var jump = function(){
-        if(userInteracted) return;
-        scrollToSection(dest.el);
-        updateNav();
-      };
-      requestAnimationFrame(jump);
-      [120, 300, 600, 1000, 1500].forEach(function(ms){ setTimeout(jump, ms); });
-      window.addEventListener('load', function(){ jump(); setTimeout(jump, 120); }, { once:true });
-      if(document.fonts && document.fonts.ready && document.fonts.ready.then){
-        document.fonts.ready.then(function(){ jump(); setTimeout(jump, 120); }).catch(function(){});
-      }
-    }else if(location.hash && location.hash !== '#'){
-      /* #apps 처럼 화면 키로 바로 들어오면 브라우저가 그 섹션을 끌어올려
-         맨 위 화면 전환 바가 헤더 뒤로 숨을 수 있다. 사용자가 건드리기 전이라면 맨 위로 되돌린다. */
-      var topJump = function(){
-        if(userInteracted) return;
-        instantScroll(0);
-        updateNav();
-      };
-      [0, 120, 300, 600, 1000, 1500].forEach(function(ms){ setTimeout(topJump, ms); });
-      window.addEventListener('load', function(){ topJump(); setTimeout(topJump, 120); }, { once:true });
-      if(document.fonts && document.fonts.ready && document.fonts.ready.then){
-        document.fonts.ready.then(function(){ topJump(); setTimeout(topJump, 120); }).catch(function(){});
-      }
-    }
-    updateNav();
-  }
-  initPaging();
+  /* 화면 전환(페이징)은 메인 스크립트와 분리된 독립 <script>(#pagingScript)로 옮겼다.
+     메인 스크립트가 어떤 이유로든 멈춰도 메뉴 이동은 계속 동작한다. (2026-12-07) */
 
   /* 인용 복사·다운로드 집계는 목록을 다시 그려도 유지되도록 위임으로 받는다 */
   document.addEventListener('click', function(e){
@@ -2301,8 +1956,520 @@ __PAGE_LD__
     }
   });
 
-  loadStats();
-  countVisit();
+  try{ loadStats(); }catch(e){}
+  try{ countVisit(); }catch(e){}
+})();
+</script>
+<!-- ============================================================
+     화면(페이지) 전환 모듈 — 메인 스크립트와 완전히 분리 (2026-12-07 긴급 수정)
+     - ES5 문법만 쓴다. 구형 Android WebView·인앱 브라우저에서도 그대로 돈다.
+     - 메인 스크립트(PUBS·통계·필터·마키)에서 예외가 나도 이 스크립트는 따로 실행된다.
+     - 초기화(이벤트 연결 + 첫 화면 지정)를 끝낸 뒤에만 <html>에 .paging-ready를 붙인다.
+       CSS는 .paging-ready가 있을 때만 화면을 숨기므로, 여기서도 실패하면
+       6개 화면의 내용이 전부 그대로 보인다(콘텐츠 증발 방지).
+     ============================================================ -->
+<script>window.__YS_PT__ = __PAGER_TEXTS__;</script>
+<script id="pagingScript">
+(function(){
+  var D = document;
+  var ROOT = D.documentElement;
+  var PAGES = ['home','pubs','books','curation','apps','contact'];
+
+  /* 화면 이름·페이저 문구 — build.py가 언어별 문구(__PAGER_TEXTS__)를 넣는다.
+     값이 없으면 한국어 기본값으로 동작한다. */
+  var TXT = {};
+  try{ if(window.__YS_PT__ && typeof window.__YS_PT__ === 'object') TXT = window.__YS_PT__; }catch(e0){}
+  function txt(k, fb){ var v = TXT[k]; return (typeof v === 'string' && v) ? v : fb; }
+  var NAME = {
+    home: txt('page.home', '소개'),
+    pubs: txt('page.pubs', '연구 논문'),
+    books: txt('page.books', '저서'),
+    curation: txt('page.curation', '해설·추천'),
+    apps: txt('page.apps', '수업·연구 App'),
+    contact: txt('page.contact', '문의·바로가기')
+  };
+  var L_PREV = txt('pager.prev', '이전');
+  var L_NEXT = txt('pager.next', '다음');
+  var L_ON   = txt('autonav.on', '자동 넘김 ON');
+  var L_OFF  = txt('autonav.off', '자동 넘김 OFF');
+  var L_MSG  = txt('autonav.msg', '잠시 후 다음 화면({page})으로 이동합니다…');
+
+  /* 접히는 목록 — 화면을 열 때는 항상 펼친 상태로 보여 준다 */
+  var LISTS = { pubs: ['pubsToggle','pubsBody'], books: ['booksToggle','bookList'] };
+
+  var st = { key:'home', timer:null, cooldownUntil:0, ready:false };
+  var auto = { enabled:true, hold:false };
+  var lastHash = '';
+  var userInteracted = false;
+  var lastY = 0;
+  try{ lastHash = location.hash || ''; }catch(e1){}
+  try{ lastY = window.pageYOffset || 0; }catch(e2){}
+  try{ auto.enabled = window.localStorage.getItem('yslee.autonav') !== '0'; }catch(e3){}
+
+  function now(){ return (new Date()).getTime(); }
+  function sY(){ return window.pageYOffset || ROOT.scrollTop || 0; }
+  function idx(k){ for(var i = 0; i < PAGES.length; i++){ if(PAGES[i] === k) return i; } return -1; }
+  function pageEl(k){ return D.querySelector('.page[data-page="' + k + '"]'); }
+  function curIndex(){ return idx(st.key); }
+  function hasNext(){ var i = curIndex(); return i > -1 && i < PAGES.length - 1; }
+  function pageName(k){ return NAME[k] || NAME.home; }
+  function docHeight(){
+    return Math.max(ROOT.scrollHeight || 0, (D.body && D.body.scrollHeight) || 0);
+  }
+  function atBottom(){ return (sY() + window.innerHeight) >= (docHeight() - 36); }
+  function isScrollable(){ return (docHeight() - window.innerHeight) > 80; }
+  function escHtml(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  /* Element.closest가 없는 구형 WebView에서도 부모를 거슬러 올라가 찾는다 */
+  function closestOf(el, sel){
+    try{ if(el && el.closest) return el.closest(sel); }catch(e){}
+    var n = el;
+    while(n && n.nodeType === 1){
+      var m = n.matches || n.msMatchesSelector || n.webkitMatchesSelector;
+      try{ if(m && m.call(n, sel)) return n; }catch(e2){}
+      n = n.parentNode;
+    }
+    return null;
+  }
+
+  function isOverlayOpen(){
+    try{
+      if(D.body && D.body.className && String(D.body.className).indexOf('lb-open') > -1) return true;
+      var mm = D.getElementById('mailModal');
+      return !!(mm && mm.hidden === false);
+    }catch(e){ return false; }
+  }
+
+  /* 해시 → 화면과 위치. #pubs 같은 화면 키, #about·#teaching 같은 섹션,
+     #p-2013-... 같은 논문 카드까지 받는다. */
+  function resolveHash(hash){
+    var id = (hash == null ? location.hash : hash) || '';
+    id = id.replace(/^#/, '');
+    if(!id) return { key:'home', el:null, id:'' };
+    if(id === 'top') return { key:'home', el:null, id:id };
+    if(idx(id) > -1) return { key:id, el:null, id:id };
+    var el = D.getElementById(id);
+    if(el){
+      var pg = closestOf(el, '.page[data-page]');
+      return { key: pg ? pg.getAttribute('data-page') : 'home', el:el, id:id };
+    }
+    if(/^p-/.test(id)) return { key:'pubs', el:null, id:id };
+    return { key:'home', el:null, id:id };
+  }
+
+  /* html{scroll-behavior:smooth} 때문에 화면을 바꿀 때 흘러가면 어색하다.
+     화면 전환·해시 이동은 즉시 움직이도록 잠깐 auto로 바꿔 쓴다. */
+  function instantScroll(top){
+    var prev = ROOT.style.scrollBehavior;
+    try{ ROOT.style.scrollBehavior = 'auto'; }catch(e){}
+    try{ window.scrollTo(0, top); }catch(e2){}
+    try{ ROOT.style.scrollBehavior = prev; }catch(e3){}
+    lastY = sY();
+  }
+
+  function scrollToSection(el){
+    if(!el || !el.getBoundingClientRect) return;
+    var bar = D.querySelector('.topbar');
+    var off = ((bar && bar.offsetHeight) ? bar.offsetHeight : 66) + 14;
+    var top = el.getBoundingClientRect().top + sY() - off;
+    if(top < 0) top = 0;
+    instantScroll(top);
+  }
+
+  /* 접힌 목록을 펼친다 — 화면을 열었는데 목록이 접혀 안 보이는 일을 막는다 */
+  function expandList(key){
+    var pair = LISTS[key];
+    if(!pair) return;
+    try{
+      var panel = D.getElementById(pair[1]);
+      var btn = D.getElementById(pair[0]);
+      if(panel) panel.hidden = false;
+      if(btn){
+        btn.setAttribute('aria-expanded', 'true');
+        var c = btn.querySelector('[data-i18n="toggle.collapse"]');
+        var x = btn.querySelector('[data-i18n="toggle.expand"]');
+        if(c) c.hidden = false;
+        if(x) x.hidden = true;
+      }
+    }catch(e){}
+  }
+
+  /* ---------- 페이지 전환 바 ---------- */
+  function buildPagers(){
+    var tpl = D.getElementById('pagerTpl');
+    if(!tpl || !tpl.content) return;
+    var slots = D.querySelectorAll('[data-pager]');
+    for(var i = 0; i < slots.length; i++){
+      if(!slots[i].querySelector('.pager')){
+        try{ slots[i].appendChild(D.importNode(tpl.content, true)); }
+        catch(e){ slots[i].appendChild(tpl.content.cloneNode(true)); }
+      }
+    }
+    updatePager();
+  }
+
+  function updatePager(){
+    var slots = D.querySelectorAll('[data-pager]');
+    for(var s = 0; s < slots.length; s++){
+      var slot = slots[s];
+      var page = slot.parentNode;
+      while(page && page !== ROOT && !(page.getAttribute && page.getAttribute('data-page'))) page = page.parentNode;
+      if(!page || page === ROOT) continue;
+      var key = page.getAttribute('data-page');
+      var i = idx(key);
+      if(i < 0) continue;
+      var nav = slot.querySelector('.pager');
+      if(!nav) continue;
+      var n = nav.querySelector('[data-pager-n]');     if(n) n.textContent = String(i + 1);
+      var tot = nav.querySelector('[data-pager-total]'); if(tot) tot.textContent = String(PAGES.length);
+      var nm = nav.querySelector('[data-pager-name]');   if(nm) nm.textContent = pageName(key);
+      var prev = nav.querySelector('[data-pager-prev]');
+      var next = nav.querySelector('[data-pager-next]');
+      if(prev){
+        prev.disabled = (i <= 0);
+        prev.setAttribute('aria-label', (i > 0 ? pageName(PAGES[i - 1]) + ' · ' : '') + L_PREV);
+      }
+      if(next){
+        next.disabled = (i >= PAGES.length - 1);
+        next.setAttribute('aria-label', (i < PAGES.length - 1 ? pageName(PAGES[i + 1]) + ' · ' : '') + L_NEXT);
+      }
+      var tgs = nav.querySelectorAll('[data-autonav-toggle]');
+      for(var g = 0; g < tgs.length; g++){
+        tgs[g].setAttribute('aria-pressed', auto.enabled ? 'true' : 'false');
+        var lb = tgs[g].querySelector('[data-autonav-label]');
+        if(lb) lb.textContent = auto.enabled ? L_ON : L_OFF;
+      }
+    }
+  }
+
+  /* ---------- 자동 넘김 안내 ---------- */
+  function cancelNext(){
+    if(st.timer){ clearTimeout(st.timer); st.timer = null; }
+    var bar = D.getElementById('nextBar');
+    if(bar){ bar.className = String(bar.className).replace(/\brun\b/g, ''); bar.hidden = true; }
+  }
+
+  function showNextBar(nextKey){
+    var bar = D.getElementById('nextBar');
+    var msg = D.getElementById('nextBarMsg');
+    if(!bar) return;
+    if(msg){
+      var parts = L_MSG.split('{page}');
+      msg.innerHTML = escHtml(parts[0]) + '<b>' + escHtml(pageName(nextKey)) + '</b>' + escHtml(parts[1] || '');
+    }
+    bar.hidden = false;
+    try{
+      bar.className = String(bar.className).replace(/\brun\b/g, '');
+      void bar.offsetWidth;
+      bar.className += ' run';
+    }catch(e){}
+  }
+
+  function gotoPage(key, opts){
+    opts = opts || {};
+    if(idx(key) < 0) key = 'home';
+    st.key = key;
+    try{ ROOT.setAttribute('data-page', key); }catch(e){}
+    for(var i = 0; i < PAGES.length; i++){
+      var el = pageEl(PAGES[i]);
+      if(!el) continue;
+      var on = (PAGES[i] === key);
+      if(el.classList){
+        if(on) el.classList.add('is-active'); else el.classList.remove('is-active');
+      }else{
+        el.className = String(el.className || '').replace(/\bis-active\b/g, '') + (on ? ' is-active' : '');
+      }
+      if(on) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true');
+    }
+    expandList(key);
+    if(!opts.noHash){
+      var want = '#' + key;
+      if(location.hash !== want){
+        try{
+          if(opts.replace) history.replaceState(null, '', want);
+          else history.pushState(null, '', want);
+          lastHash = location.hash;
+        }catch(err){
+          try{ location.hash = key; lastHash = location.hash; }catch(e2){}
+        }
+      }
+    }
+    if(!opts.keepScroll){ instantScroll(0); }
+    /* 방금 넘어온 직후의 관성 스크롤로 두 화면이 한꺼번에 넘어가지 않도록 쿨다운 */
+    st.cooldownUntil = now() + (opts.cooldown || 1000);
+    auto.hold = false;
+    cancelNext();
+    updatePager();
+    updateNav();
+  }
+
+  function advanceNow(){
+    cancelNext();
+    var i = curIndex();
+    if(i > -1 && i < PAGES.length - 1) gotoPage(PAGES[i + 1]);
+  }
+
+  function requestAdvance(){
+    if(!st.ready || st.timer || !auto.enabled || !hasNext()) return;
+    if(auto.hold) return;
+    if(now() < st.cooldownUntil) return;
+    if(!atBottom()) return;
+    if(isOverlayOpen()) return;
+    var nextKey = PAGES[curIndex() + 1];
+    showNextBar(nextKey);
+    st.timer = setTimeout(function(){ st.timer = null; try{ advanceNow(); }catch(e){} }, 900);
+  }
+
+  function setAutoplay(on){
+    auto.enabled = !!on;
+    try{ window.localStorage.setItem('yslee.autonav', auto.enabled ? '1' : '0'); }catch(e){}
+    if(!auto.enabled) cancelNext();
+    updatePager();
+  }
+
+  function updateNav(){
+    var qnav = D.getElementById('quicknav');
+    if(!qnav) return;
+    var all = qnav.querySelectorAll('a[href^="#"]');
+    var links = [];
+    for(var i = 0; i < all.length; i++) links.push(all[i]);
+    var home = (st.key === 'home');
+    var teach = D.getElementById('teaching');
+    var teachTop = (home && teach) ? (teach.getBoundingClientRect().top + sY() - 140) : null;
+    for(var j = 0; j < links.length; j++){
+      var a = links[j];
+      var id = (a.getAttribute('href') || '').slice(1);
+      var on = (resolveHash('#' + id).key === st.key);
+      if(on && home && teachTop !== null){
+        if(id === 'teaching') on = (sY() >= teachTop);
+        else if(id === 'home') on = (sY() < teachTop);
+      }
+      if(on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    }
+  }
+
+  /* ---------- 해시·뒤로가기 ---------- */
+  function onHistory(){
+    try{
+      var h = location.hash || '';
+      if(h === lastHash) return;
+      lastHash = h;
+      var dest = resolveHash(h);
+      var changed = (dest.key !== st.key);
+      if(changed) gotoPage(dest.key, { noHash:true, keepScroll:true });
+      if(dest.el){
+        if(changed) setTimeout(function(){ try{ scrollToSection(dest.el); }catch(e){} }, 0);
+        else scrollToSection(dest.el);
+        updateNav();
+      }else if(changed || dest.id === 'top'){
+        instantScroll(0);
+        var fix = function(){ try{ if(sY() < 220){ instantScroll(0); } updateNav(); }catch(e){} };
+        setTimeout(fix, 80);
+        setTimeout(fix, 320);
+      }
+    }catch(e){}
+  }
+
+  /* 화면 안 링크·상단 메뉴·히어로 버튼을 모두 화면 전환으로 잇는다 */
+  function onDocumentClick(e){
+    if(!st.ready) return;   /* 초기화 전·실패 — 브라우저 기본 앵커 이동에 맡긴다(모든 화면이 보이는 상태) */
+    try{
+      var el = e.target;
+      if(!el) return;
+      var a = closestOf(el, 'a[href^="#"]');
+      if(!a) return;
+      if(closestOf(a, '.mml') || closestOf(a, '.lbb')) return;
+      var href = a.getAttribute('href') || '';
+      if(href.length < 2) return;
+      var id = href.slice(1);
+      var dest = resolveHash(href);
+      var known = (idx(id) > -1) || id === 'top' || !!D.getElementById(id);
+      if(!known) return;
+      e.preventDefault();
+      var pageLevel = (idx(id) > -1) || id === 'top' || !dest.el;
+      var changed = (dest.key !== st.key);
+      if(changed){
+        gotoPage(dest.key, { keepScroll: pageLevel ? false : true });
+      }else{
+        if(location.hash !== '#' + id){
+          try{ history.pushState(null, '', '#' + id); lastHash = location.hash; }catch(err){}
+        }
+        if(pageLevel) instantScroll(0);
+      }
+      if(!pageLevel && dest.el){
+        setTimeout(function(){ try{ scrollToSection(dest.el); updateNav(); }catch(e2){} }, 0);
+      }
+    }catch(e3){}
+  }
+
+  /* 페이지 바 버튼·자동 넘김 토글 */
+  function onPagerClick(e){
+    if(!st.ready) return;
+    try{
+      var el = e.target;
+      if(!el) return;
+      var prev = closestOf(el, '[data-pager-prev]');
+      if(prev && !prev.disabled){
+        e.preventDefault();
+        var i = curIndex();
+        if(i > 0) gotoPage(PAGES[i - 1]);
+        return;
+      }
+      var next = closestOf(el, '[data-pager-next]');
+      if(next && !next.disabled){
+        e.preventDefault();
+        var j = curIndex();
+        if(j > -1 && j < PAGES.length - 1) gotoPage(PAGES[j + 1]);
+        return;
+      }
+      var tg = closestOf(el, '[data-autonav-toggle]');
+      if(tg){ e.preventDefault(); setAutoplay(!auto.enabled); }
+    }catch(e2){}
+  }
+
+  function wireNextBar(){
+    try{
+      var bar = D.getElementById('nextBar');
+      if(!bar) return;
+      var go = bar.querySelector('[data-next-go]');
+      var no = bar.querySelector('[data-next-cancel]');
+      if(go) go.addEventListener('click', function(){ try{ advanceNow(); }catch(e){} }, false);
+      if(no) no.addEventListener('click', function(){ try{ cancelNext(); auto.hold = true; }catch(e){} }, false);
+    }catch(e){}
+  }
+
+  /* 맨 아래 도달 감지 — 실제 스크롤 이동이 있을 때만 */
+  var navTick = false;
+  function scheduleNav(){
+    if(navTick) return;
+    navTick = true;
+    var raf = window.requestAnimationFrame || function(f){ return setTimeout(f, 16); };
+    raf(function(){ navTick = false; try{ updateNav(); }catch(e){} });
+  }
+
+  function onScroll(){
+    try{
+      if(!st.ready) return;
+      var y = sY();
+      var moved = Math.abs(y - lastY) > 1;
+      lastY = y;
+      if(atBottom()){
+        if(moved && isScrollable()) requestAdvance();
+      }else{
+        if(st.timer) cancelNext();
+        if(auto.hold && (docHeight() - window.innerHeight - y) > 160) auto.hold = false;
+      }
+      scheduleNav();
+    }catch(e){}
+  }
+
+  /* 트랙패드 관성 스크롤이 두 화면을 연달아 넘기지 않도록 휠 제스처를 구분한다 */
+  var wheelPaused = true, wheelTimer = null;
+  function onWheel(e){
+    try{
+      if(!st.ready) return;
+      if(e.ctrlKey || e.metaKey) return;
+      var wasPaused = wheelPaused;
+      wheelPaused = false;
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(function(){ wheelPaused = true; }, 350);
+      if(wasPaused && e.deltaY > 0 && atBottom()) requestAdvance();
+    }catch(err){}
+  }
+
+  var touchStartY = null;
+  function onTouchStart(e){
+    try{ if(e.touches && e.touches.length === 1) touchStartY = e.touches[0].clientY; }catch(err){}
+  }
+  function onTouchMove(e){
+    try{
+      if(touchStartY === null || !e.touches || !e.touches.length) return;
+      var dy = touchStartY - e.touches[0].clientY;   /* 위로 밀면 > 0 = 아래로 스크롤 */
+      if(dy > 20 && st.ready && atBottom()) requestAdvance();
+    }catch(err){}
+  }
+  function onTouchEnd(){ touchStartY = null; }
+
+  function onKeyDown(e){
+    try{
+      if(!st.ready) return;
+      if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+      var el = e.target;
+      if(el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return;
+      if((e.key === 'PageDown' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Spacebar') && atBottom()) requestAdvance();
+    }catch(err){}
+  }
+
+  /* 사용자가 직접 건드렸는지 — 해시로 열 때 브라우저가 멋대로 스크롤한 것을 되돌릴 때 쓴다 */
+  function markInteracted(){ userInteracted = true; }
+
+  function add(el, type, fn, capture){
+    if(!el || !el.addEventListener) return;
+    try{ el.addEventListener(type, fn, capture === true); }catch(e){}
+  }
+
+  /* ---------- 초기화 ---------- */
+  function init(){
+    var ok = false;
+    try{
+      buildPagers();
+      try{ if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }catch(e0){}
+      var dest = resolveHash();
+      gotoPage(dest.key, { noHash:true, keepScroll:true, cooldown:1200 });
+      lastHash = location.hash || '';
+      if(dest.el){
+        /* 폰트·이미지가 늦게 도착해 위치가 밀리는 경우를 위해 잠깐 여러 번 맞춘다.
+           사용자가 직접 스크롤하면 즉시 손을 뗀다. */
+        var jump = function(){
+          if(userInteracted) return;
+          try{ scrollToSection(dest.el); updateNav(); }catch(e){}
+        };
+        setTimeout(jump, 0);
+        var delays = [120, 300, 600, 1000, 1500];
+        for(var i = 0; i < delays.length; i++) setTimeout(jump, delays[i]);
+      }else if(location.hash && location.hash !== '#'){
+        /* #apps 처럼 화면 키로 바로 들어오면 브라우저가 그 섹션을 끌어올려
+           맨 위 화면 전환 바가 헤더 뒤로 숨을 수 있다. */
+        var topJump = function(){
+          if(userInteracted) return;
+          try{ instantScroll(0); updateNav(); }catch(e){}
+        };
+        var waits = [0, 120, 300, 600, 1000, 1500];
+        for(var j = 0; j < waits.length; j++) setTimeout(topJump, waits[j]);
+      }
+      updateNav();
+      ok = true;
+    }catch(e1){
+      ok = false;
+    }
+    /* 여기까지 왔을 때만 화면 숨김 규칙을 켠다 — 실패하면 모든 화면이 그대로 보인다 */
+    if(ok){
+      st.ready = true;
+      try{ ROOT.classList.add('paging-ready'); }
+      catch(e2){ ROOT.className = (ROOT.className ? ROOT.className + ' ' : '') + 'paging-ready'; }
+    }
+  }
+
+  /* 이벤트 연결 — init()보다 먼저 끝내 둔다 */
+  add(window, 'popstate', onHistory);
+  add(window, 'hashchange', onHistory);
+  add(D, 'click', onDocumentClick);
+  add(D, 'click', onPagerClick);
+  add(window, 'scroll', onScroll);
+  add(window, 'wheel', onWheel);
+  add(window, 'touchstart', onTouchStart);
+  add(window, 'touchmove', onTouchMove);
+  add(window, 'touchend', onTouchEnd);
+  add(D, 'keydown', onKeyDown);
+  add(window, 'wheel', markInteracted);
+  add(window, 'touchstart', markInteracted);
+  add(D, 'keydown', markInteracted);
+  add(D, 'mousedown', markInteracted);
+  wireNextBar();
+
+  try{ init(); }catch(e){}
 })();
 </script>
 </body>

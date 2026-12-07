@@ -164,6 +164,16 @@ def tr(lang, key):
     return I18N["ko"].get(key, key) if v is None else v
 
 
+PAGER_KEYS = ("page.home", "page.pubs", "page.books", "page.curation", "page.apps", "page.contact",
+              "pager.prev", "pager.next", "autonav.on", "autonav.off", "autonav.msg")
+
+
+def pager_texts(lang):
+    """화면 전환 모듈(#pagingScript)에 넣는 언어별 문구 — 메인 스크립트와 분리되어 있다."""
+    d = {k: tr(lang, k) for k in PAGER_KEYS}
+    return json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
 def pages_txt(p, lang):
     """'360쪽' 같은 분량 표기를 영어 pp./중국어 页로."""
     s = p.get("pages") or ""
@@ -1809,6 +1819,7 @@ def main():
     for lang in LANGS:
         page = ssr(base, lang, items)
         page = (page
+                .replace("__PAGER_TEXTS__", pager_texts(lang))
                 .replace("__PAGE_LANG__", lang)
                 .replace("{{LANGNOTE}}", "" if lang == "ko" else " on")
                 .replace("__PAGE_LD__", page_ld(lang)))
