@@ -1042,7 +1042,7 @@ LLMS_APPS = [
      "YouTube·Facebook URL의 참여율·댓글 감정·알고리즘 적합도를 분석"),
     ("한글 마스터", "https://hangeulmaster.lovable.app/",
      "TOPIK 1~6급·일상 상황에 맞춘 한국어 쓰기·어휘 트레이너"),
-    ("Gnosis — 개념·인물 지식 구조화", "https://conceptmaster.lovable.app/",
+    ("개념학습 — 개념·인물 지식 구조화", "https://conceptmaster.lovable.app/",
      "인물·개념을 지식 카드·계보학 지도·검증된 인용·퀴즈로 구조화"),
     ("(고민상담) 나를 읽는 세 개의 창", SITE + "/apps/eastern-classics-counsel.html",
      "동서양 고전 여섯 전통의 구절·사주·MBTI·서재 인용으로 고민을 풀어 주는 앱 "
