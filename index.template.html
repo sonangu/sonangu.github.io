@@ -2172,6 +2172,7 @@ __PAGE_LD__
 
   function fillBarMsg(msg, pattern, nextKey){
     if(!msg) return;
+    if(pattern.indexOf('{page}') < 0){ msg.textContent = pattern; return; }   /* 화면 이름은 버튼에만 */
     var parts = pattern.split('{page}');
     msg.innerHTML = escHtml(parts[0]) + '<b>' + escHtml(pageName(nextKey)) + '</b>' + escHtml(parts[1] || '');
   }
