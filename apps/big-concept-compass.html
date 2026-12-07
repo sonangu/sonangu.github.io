@@ -1416,7 +1416,7 @@ dialog#weeksDlg::backdrop{background:rgba(34,38,42,.42); backdrop-filter:blur(2p
     if(!p && !q && ws.length < 2){ toast('먼저 위의 놀이·질문이나 열 칸에 한두 개를 적어 주세요.'); return; }
     var t = '';
     if(p) t += '나는 「' + p + '」' + josa(p,'을','를') + ' 하면서 시간 가는 줄 모른다. ';
-    if(q) t += '요즘은 ‘' + q.replace(/\?+$/,'') + '’라는 질문을 붙들고 있다. ';
+    if(q) t += '요즘은 ‘' + q.replace(/[「」?]+$/g,'').replace(/[「」]/g,'') + '’라는 질문을 붙들고 있다. ';
     if(ws.length) t += '「' + ws.slice(0,2).join('」·「') + '」라는 말도 그 질문과 이어져 있다. ';
     t += '아직 답은 모르지만, 이 관심을 내 것으로 만들기 위해 무엇을 더 배우고 물어야 할지 찾고 싶다.';
     ta.value = t; S.essay = t; ta.dataset.seeded = '1';
@@ -1657,7 +1657,7 @@ dialog#weeksDlg::backdrop{background:rgba(34,38,42,.42); backdrop-filter:blur(2p
         if(!usedCols[pool[i].d.g]){ altA = pool[i]; break; }
       }
       if(!altB) break;
-      var pick = (!altA || altB.s >= altA.s * 0.9) ? altB : altA;
+      var pick = (!altA || altA.s >= altB.s * 0.75) ? altA : altB;
       top.push(pick);
     }
     for(var m=0;m<scored.length && top.length<3;m++){
@@ -1796,7 +1796,7 @@ dialog#weeksDlg::backdrop{background:rgba(34,38,42,.42); backdrop-filter:blur(2p
       : '<em>' + esc(names[0] || '두 영역') + '</em>';
     var head = '';
     if(p) head += '나는 <em>「' + esc(p) + '」</em>' + josa(p,'을','를') + ' 놀이처럼 하면서, ';
-    if(q) head += '‘' + esc(q) + '’라는 질문을 붙들고, ';
+    if(q) head += '‘' + esc(q.replace(/[「」]/g,'')) + '’라는 질문을 붙들고, ';
     else if(R.kwHits.length) head += '「' + R.kwHits.slice(0,2).map(function(h){ return esc(h.w); }).join('」·「') + '」의 관심을 붙들고, ';
     if(exp) head += esc(exp) + '에서 배운 것을 엮어, ';
     else if(p || q) head += '전공과 교양에서 배운 것을 엮어, ';
