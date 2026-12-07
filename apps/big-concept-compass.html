@@ -1736,11 +1736,18 @@ dialog#weeksDlg::backdrop{background:rgba(34,38,42,.42); backdrop-filter:blur(2p
     return out;
   }
 
+  function shorten(s, n){
+    if(s.length <= n) return s;
+    var t = s.slice(0, n), i = t.lastIndexOf(' ');
+    if(i > n * 0.6) t = t.slice(0, i);
+    return t.replace(/[\s,·]+$/,'') + '…';
+  }
+
   function renderJourney(R){
     var ws = R.kwHits.map(function(h){ return h.w; });
     var ps = filledPlay();
     var ex = trim(S.essay);
-    var exShort = ex ? (ex.length > 64 ? ex.slice(0,64) + '…' : ex) : '글쓰기는 아직 적지 않았습니다.';
+    var exShort = ex ? shorten(ex, 64) : '글쓰기는 아직 적지 않았습니다.';
     var names = R.top.map(function(x){ return x.d.n; });
     var hp = R.HP.hp;
     var topH = HEART.slice().sort(function(a,b){ return (hp[b.k]||0) - (hp[a.k]||0); }).slice(0,2).map(function(h){ return h.n; });
