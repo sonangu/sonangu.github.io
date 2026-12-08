@@ -4,7 +4,7 @@
 
 Yongseung Lee is a political scientist and professor at the College of Liberal Arts, Daegu University, South Korea. He researches migration, immigration policy, multiculturalism and social integration, and proposed the frameworks of Poly-convivialism (2026) and Relational Citizenship (2026). This site is the official archive of his publications, with Korean, English and Chinese PDF editions.
 
-이 문서는 https://yslee.pe.kr 의 AI용 안내입니다. 논문 39편, 저서·교재 8종, 이슈브리프 1편, 박사학위논문 1편의 서지와 초록, 한국어·영어·중국어 PDF, 해설 글, 수업·연구용 앱이 있습니다. 전체 서지·초록은 [llms-full.txt](https://yslee.pe.kr/llms-full.txt) 한 파일로 받을 수 있습니다.
+이 문서는 https://yslee.pe.kr 의 AI용 안내입니다. 논문 39편, 저서·교재 8종, 이슈브리프 1편, 박사학위논문 1편, 서평 1편의 서지와 초록, 한국어·영어·중국어 PDF, 해설 글, 수업·연구용 앱이 있습니다. 전체 서지·초록은 [llms-full.txt](https://yslee.pe.kr/llms-full.txt) 한 파일로 받을 수 있습니다.
 
 ## 홈 (Home)
 
@@ -30,7 +30,7 @@ Yongseung Lee is a political scientist and professor at the College of Liberal A
 
 ## 전체 목록 (Full bibliography)
 
-- [전체 논문·저서 목록](https://yslee.pe.kr/#pubs): 논문 39편·저서 8종·이슈브리프·박사학위논문, 검색·연도 필터
+- [전체 논문·저서 목록](https://yslee.pe.kr/#pubs): 논문 39편·저서 8종·이슈브리프·박사학위논문·서평, 검색·연도 필터
 - [llms-full.txt](https://yslee.pe.kr/llms-full.txt): 전체 서지·초록·PDF 링크·연구의 틀·경력 (마크다운 1파일)
 - [sitemap.xml](https://yslee.pe.kr/sitemap.xml): 사이트의 모든 페이지
 

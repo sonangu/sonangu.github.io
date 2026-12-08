@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-08",
   "items": [
     {
       "id": "2026-poly-convivialism",
@@ -667,6 +667,28 @@
       "pdfEn": "papers/multiculturalism-omnes-en.pdf",
       "pdfEnOriginal": true,
       "pdfZh": "papers/multiculturalism-omnes-zh.pdf"
+    },
+    {
+      "id": "2015-book-review-compatriots",
+      "year": 2015,
+      "kind": "review",
+      "grade": "서평",
+      "t": "귀환 혹은 순환: 아주 특별하고 불평등한 동포들 (성공회대학교 동아시아연구소, 신현준 엮음, 그린비)",
+      "te": "Book Review: Return or Circulation — Very Special and Unequal Compatriots (East Asia Institute, Sungkonghoe University; Shin Hyunjoon, ed.; Greenbee, 2013)",
+      "tz": "书评：回归还是循环——非常特别而不平等的同胞（圣公会大学东亚研究所、申铉俊编，Greenbee，2013）",
+      "a": [
+        "이용승"
+      ],
+      "v": "현대사회와 다문화",
+      "ve": "Contemporary Society and Multiculture",
+      "vol": "5(1)",
+      "pages": "128–137",
+      "abs": "2013년 출간된 『아주 특별하고 불평등한 동포들』(성공회대학교 동아시아연구소 기획, 신현준 엮음, 그린비)에 대한 서평이다. 조선족·고려인·자이니치 등 국내에 체류하는 동포 집단의 역사적 연원과 이주의 성격을 검토하고, 이들의 입국과 체류가 ‘귀환’인지 아니면 또 다른 ‘순환’의 시작인지를 묻는다. 동포가 한국 사회에서 내부자도 외부자도 아닌 모호한 지위에 놓임으로써 민족·국적·장소적 성원권을 둘러싼 교섭과 투쟁이 이어지는 양상을 짚고, ‘귀환’·‘과이동’·‘과문화주의’ 등 핵심 개념어의 용법이 지닌 모호함을 비판적으로 검토한 뒤 다문화주의와 민족주의의 접점에서 소수자 연대의 토대를 찾을 것을 제안한다.",
+      "absEn": "A review of Return or Circulation: Very Special and Unequal Compatriots (East Asia Institute, Sungkonghoe University; edited by Shin Hyunjoon; Greenbee, 2013). It examines the historical origins of the compatriot groups staying in Korea — Joseonjok (Korean Chinese), Goryeoin (ethnic Koreans from Central Asia) and Zainichi Koreans — and their character as migrants, asking whether their entry and stay amount to a ‘return’ or the beginning of another ‘circulation’. It then shows how compatriots, placed in an ambiguous position neither insider nor outsider, remain the site of negotiation and struggle over ethnic, national and place-based membership, and critically reviews the imprecision of such key terms as ‘return’, ‘transmigration’ and ‘transculturalism’, proposing that the ground for solidarity with other minorities be sought at the intersection of multiculturalism and nationalism.",
+      "langs": [
+        "ko"
+      ],
+      "pdf": "papers/book-review-compatriots-ko.pdf"
     },
     {
       "id": "2014-citizenship-aporia",

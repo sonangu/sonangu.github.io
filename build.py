@@ -63,13 +63,14 @@ PDFS = [
     ("papers/poly-coexistence-ko.pdf", "0.8"),   # 2026-12-01 텍스트 복구판(다공존주의 국문)
     ("papers/poly-coexistence-en.pdf", "0.8"),
     ("papers/poly-coexistence-zh.pdf", "0.8"),
+    ("papers/book-review-compatriots-ko.pdf", "0.6"),   # 2026-12-08 서평(현대사회와 다문화 5(1))
 ]
 
 GRADE_EN = {
     "KCI 등재": "KCI-indexed", "KCI 등재후보": "KCI candidate", "일반논문": "Article",
     "국제학술지": "International journal", "저서(공저)": "Co-authored book",
     "교재(공저)": "Co-authored textbook", "이슈브리프": "Issue brief",
-    "박사학위논문": "Doctoral dissertation",
+    "박사학위논문": "Doctoral dissertation", "서평": "Book review",
 }
 
 # 개별 페이지 메타 키워드용 주제 사전 — 제목·초록에 실제로 나오는 말만 붙인다.
@@ -103,8 +104,12 @@ TOPIC_MAP = [
     ("공존", "공존"),
 ]
 
-KIND_KO = {"article": "논문", "brief": "이슈브리프", "book": "저서", "dissertation": "박사학위논문"}
-KIND_ZH = {"article": "论文", "brief": "议题简报", "book": "著作", "dissertation": "博士学位论文"}
+KIND_KO = {"article": "논문", "brief": "이슈브리프", "book": "저서", "dissertation": "박사학위논문",
+           "review": "서평"}
+KIND_EN = {"article": "Journal article", "brief": "Issue brief", "book": "Book",
+           "dissertation": "Doctoral dissertation", "review": "Book review"}
+KIND_ZH = {"article": "论文", "brief": "议题简报", "book": "著作", "dissertation": "博士学位论文",
+           "review": "书评"}
 
 # ── 언어별 페이지 (2026-12-01) ────────────────────────────────────────────────
 # index.html(ko)과 함께 en.html·zh.html을 정적 HTML로 만든다. 화면 문구는
@@ -788,7 +793,7 @@ def detail_page(p, items):
         subtitles += '<p class="t-sub zh" lang="zh-Hans">%s</p>\n        ' % esc(p["tz"])
 
     grade_pill = ""
-    if p.get("grade"):
+    if p.get("grade") and p.get("grade") != kind:
         grade_pill = '<span class="pill grade">%s</span>' % esc(p["grade"])
 
     # byline
@@ -1160,6 +1165,7 @@ def llms_txt(items):
     """llmstxt.org 규격의 짧은 안내 파일."""
     arts = [p for p in items if p.get("kind") == "article"]
     books = [p for p in items if p.get("kind") == "book"]
+    reviews = [p for p in items if p.get("kind") == "review"]
     by = {p["id"]: p for p in items}
     L = []
     a = L.append
@@ -1169,10 +1175,10 @@ def llms_txt(items):
     a("")
     a(LLMS_SUMMARY_EN)
     a("")
-    a("이 문서는 %s 의 AI용 안내입니다. 논문 %d편, 저서·교재 %d종, 이슈브리프 1편, 박사학위논문 1편의 "
-      "서지와 초록, 한국어·영어·중국어 PDF, 해설 글, 수업·연구용 앱이 있습니다. "
+    a("이 문서는 %s 의 AI용 안내입니다. 논문 %d편, 저서·교재 %d종, 이슈브리프 1편, 박사학위논문 1편, "
+      "서평 %d편의 서지와 초록, 한국어·영어·중국어 PDF, 해설 글, 수업·연구용 앱이 있습니다. "
       "전체 서지·초록은 [llms-full.txt](%s/llms-full.txt) 한 파일로 받을 수 있습니다."
-      % (SITE, len(arts), len(books), SITE))
+      % (SITE, len(arts), len(books), len(reviews), SITE))
     a("")
     a("## 홈 (Home)")
     a("")
@@ -1202,7 +1208,7 @@ def llms_txt(items):
     a("")
     a("## 전체 목록 (Full bibliography)")
     a("")
-    a("- [전체 논문·저서 목록](%s/#pubs): 논문 %d편·저서 %d종·이슈브리프·박사학위논문, 검색·연도 필터"
+    a("- [전체 논문·저서 목록](%s/#pubs): 논문 %d편·저서 %d종·이슈브리프·박사학위논문·서평, 검색·연도 필터"
       % (SITE, len(arts), len(books)))
     a("- [llms-full.txt](%s/llms-full.txt): 전체 서지·초록·PDF 링크·연구의 틀·경력 (마크다운 1파일)" % SITE)
     a("- [sitemap.xml](%s/sitemap.xml): 사이트의 모든 페이지" % SITE)
@@ -1234,6 +1240,7 @@ def llms_full_txt(items):
         ("저서·교재 (Books and textbooks)", [p for p in items if p.get("kind") == "book"]),
         ("이슈브리프 (Issue brief)", [p for p in items if p.get("kind") == "brief"]),
         ("박사학위논문 (Doctoral dissertation)", [p for p in items if p.get("kind") == "dissertation"]),
+        ("서평 (Book reviews)", [p for p in items if p.get("kind") == "review"]),
     ]
     total = sum(len(g[1]) for g in groups)
     L = []
@@ -1246,8 +1253,9 @@ def llms_full_txt(items):
     a("")
     a("이 문서는 %s 의 전체 내용을 AI가 파일 하나로 읽을 수 있도록 정리한 것입니다. "
       "생성일 %s. 서지·초록·PDF 주소는 모두 사이트의 data/ 와 개별 페이지에 있는 값 그대로이며, "
-      "없는 정보는 비워 두었습니다. 전체 %d건(논문 %d·저서 %d·이슈브리프 %d·박사학위논문 %d)."
-      % (SITE, TODAY, total, len(groups[0][1]), len(groups[1][1]), len(groups[2][1]), len(groups[3][1])))
+      "없는 정보는 비워 두었습니다. 전체 %d건(논문 %d·저서 %d·이슈브리프 %d·박사학위논문 %d·서평 %d)."
+      % (SITE, TODAY, total, len(groups[0][1]), len(groups[1][1]), len(groups[2][1]),
+         len(groups[3][1]), len(groups[4][1])))
     a("")
     a("## 1. 프로필")
     a("")
@@ -1374,7 +1382,7 @@ FAQ_LD = {
          "네트워크가 얽힌 결합망 속에서 이들이 이미 시민으로 행위하고 있음을 보였습니다."),
         ("대표 논문과 저서는 어디에서 볼 수 있나요?",
          "홈페이지 논문 섹션(https://yslee.pe.kr/#pubs)에 논문 39편과 저서·교재 8종, 이슈브리프와 "
-         "박사학위논문의 서지·초록이 연도순으로 정리되어 있습니다. 논문마다 개별 페이지"
+         "박사학위논문, 서평의 서지·초록이 연도순으로 정리되어 있습니다. 논문마다 개별 페이지"
          "(https://yslee.pe.kr/p/{id}.html)가 있고, 원문이 확보된 논문은 한국어·영어·중국어 PDF가 "
          "연결되어 있습니다. 카드의 '인용 복사' "
          "버튼으로 인용 문구를 바로 복사할 수 있습니다. 전체 서지와 초록은 "
@@ -1413,7 +1421,8 @@ FAQ_LD = {
          "interpretation, online communities and informal labour networks."),
         ("Where can I find his publications?",
          "The publications section of the website (https://yslee.pe.kr/en.html#pubs) lists 39 journal "
-         "articles and 8 books, an issue brief and a doctoral dissertation with bibliographic details "
+         "articles and 8 books, an issue brief, a doctoral dissertation and a book review with "
+         "bibliographic details "
          "and abstracts. Each article has its own page (https://yslee.pe.kr/p/{id}.html); where the "
          "full text is available it links Korean, English and Chinese PDF editions, and a "
          "'Copy citation' button is on every card. The full bibliography and "
@@ -1533,7 +1542,7 @@ def pub_authors(p, lang):
 
 GRADE_ZH = {"KCI 등재": "KCI 收录", "KCI 등재후보": "KCI 候补", "일반논문": "一般论文",
             "국제학술지": "国际学术期刊", "저서(공저)": "合著", "교재(공저)": "合编教材",
-            "이슈브리프": "议题简报", "박사학위논문": "博士学位论文"}
+            "이슈브리프": "议题简报", "박사학위논문": "博士学位论文", "서평": "书评"}
 
 
 def pub_grade(p, lang):
