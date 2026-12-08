@@ -1564,6 +1564,12 @@ def pub_badges(p, lang):
                 % ("on" if on else "plan", code, esc_js(p["id"]), label,
                    "" if on else " " + esc_js(tr(lang, "badge.planned"))))
 
+    # 서평(review)은 번역 계획 배지를 내세우지 않는다 — 이미 있는 판본만 배지로 낸다
+    if p.get("kind") == "review":
+        out = "".join(one(code, label) for code, label in (("ko", "KO"), ("en", "EN"), ("zh", "ZH"))
+                     if code in has)
+        return out or one("ko", "KO")
+
     if p.get("pdfEnOriginal") and not p.get("pdf") and not p.get("pdfZh"):
         return one("en", "EN")
     if p.get("noZh"):
