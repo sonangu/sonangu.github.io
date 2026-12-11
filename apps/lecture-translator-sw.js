@@ -90,7 +90,8 @@ self.addEventListener('fetch', function (event) {
   }
 
   if (req.mode === 'navigate') {
-    event.respondWith(networkFirst(req));
+    // 우리 앱 페이지만 다룬다(다른 /apps/ 페이지는 건드리지 않음)
+    if (isShell(url)) event.respondWith(networkFirst(req));
     return;
   }
 
