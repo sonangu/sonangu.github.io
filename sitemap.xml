@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://yslee.pe.kr/</loc>
     <lastmod>2026-12-11</lastmod>
@@ -26,36 +27,108 @@
   </url>
   <url>
     <loc>https://yslee.pe.kr/guides/fake-news.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/fake-news.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/fake-news-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/fake-news.html"/>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yslee.pe.kr/guides/poly-convivialism.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/poly-convivialism.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/poly-convivialism-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/poly-convivialism.html"/>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yslee.pe.kr/guides/relational-citizenship.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/relational-citizenship.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/relational-citizenship-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/relational-citizenship.html"/>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yslee.pe.kr/guides/us-local-immigration.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/us-local-immigration.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/us-local-immigration-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/us-local-immigration.html"/>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yslee.pe.kr/guides/migrant-suffrage.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/migrant-suffrage.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/migrant-suffrage-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/migrant-suffrage.html"/>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yslee.pe.kr/guides/multicultural-receptivity.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/multicultural-receptivity.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/multicultural-receptivity-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/multicultural-receptivity.html"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/guides/fake-news-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/fake-news.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/fake-news-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/fake-news.html"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/guides/poly-convivialism-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/poly-convivialism.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/poly-convivialism-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/poly-convivialism.html"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/guides/relational-citizenship-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/relational-citizenship.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/relational-citizenship-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/relational-citizenship.html"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/guides/us-local-immigration-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/us-local-immigration.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/us-local-immigration-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/us-local-immigration.html"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/guides/migrant-suffrage-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/migrant-suffrage.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/migrant-suffrage-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/migrant-suffrage.html"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/guides/multicultural-receptivity-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/multicultural-receptivity.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/multicultural-receptivity-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/multicultural-receptivity.html"/>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

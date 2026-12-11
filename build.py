@@ -51,6 +51,7 @@ APPS = [
 ]
 
 # 해설 글 — 손으로 쓴 정적 페이지(빌드 산출물 아님). 사이트맵에만 빌드가 싣는다.
+# 2026-12-11 영문판(guides/*-en.html) 6편 추가 — 한국어판과 hreflang 교차 링크.
 GUIDES = [
     ("guides/fake-news.html", "0.8"),
     ("guides/poly-convivialism.html", "0.8"),
@@ -58,7 +59,21 @@ GUIDES = [
     ("guides/us-local-immigration.html", "0.8"),     # 2026-12-11
     ("guides/migrant-suffrage.html", "0.8"),         # 2026-12-11
     ("guides/multicultural-receptivity.html", "0.8"),  # 2026-12-11
+    ("guides/fake-news-en.html", "0.8"),             # 2026-12-11 영문판
+    ("guides/poly-convivialism-en.html", "0.8"),
+    ("guides/relational-citizenship-en.html", "0.8"),
+    ("guides/us-local-immigration-en.html", "0.8"),
+    ("guides/migrant-suffrage-en.html", "0.8"),
+    ("guides/multicultural-receptivity-en.html", "0.8"),
 ]
+
+# 한국어판 ↔ 영문판 짝 — 사이트맵 xhtml:link(hreflang)과 영문 홈 카드 링크에 쓴다.
+GUIDE_SLUGS = ["fake-news", "poly-convivialism", "relational-citizenship",
+               "us-local-immigration", "migrant-suffrage", "multicultural-receptivity"]
+GUIDE_ALTERNATES = {}
+for _slug in GUIDE_SLUGS:
+    GUIDE_ALTERNATES["guides/%s.html" % _slug] = "guides/%s-en.html" % _slug
+    GUIDE_ALTERNATES["guides/%s-en.html" % _slug] = "guides/%s.html" % _slug
 
 # 대표 PDF — 논문 페이지(p/{id}.html)가 내부 링크로 걸고 있는 원문 PDF 가운데
 # 검색엔진이 직접 발견하도록 사이트맵에 함께 싣는 대표작 (2026-12-04 교수님 승인).
@@ -141,11 +156,14 @@ KNOWS = {
            "외국인노동자", "이주노동자", "결혼이주민", "북한이탈주민", "유학생", "난민", "주민권",
            "사회통합", "이주민 통합", "다문화 수용성", "성원권", "지역 정주형 이민정책",
            "관계적 시민권", "민족주의", "행위자 연결망 이론(ANT)", "다문화교육", "한국어교육"],
-    "en": ["migration studies", "immigration policy", "multiculturalism", "multicultural policy",
-           "multicultural receptivity", "migrant integration", "social integration", "citizenship",
-           "denizenship", "membership", "relational citizenship", "local immigration policy",
-           "marriage migrants", "migrant workers", "North Korean defectors", "refugees",
-           "international students", "nationalism", "actor-network theory", "ANT",
+    "en": ["migration studies", "immigration policy", "South Korea immigration policy",
+           "immigration policy in South Korea", "multiculturalism", "multiculturalism in South Korea",
+           "multicultural policy", "multicultural receptivity", "migrant integration",
+           "migrant integration in Korea", "social integration", "citizenship", "denizenship",
+           "membership", "relational citizenship", "local immigration policy",
+           "foreign residents in South Korea", "non-citizen voting rights", "migrant suffrage",
+           "poly-convivialism", "marriage migrants", "migrant workers", "North Korean defectors",
+           "refugees", "international students", "nationalism", "actor-network theory", "ANT",
            "ontological turn", "fake news", "Korean politics", "multicultural education"],
     "zh": ["移民研究", "移民政策", "多元文化主义", "多元文化政策", "多元文化接受性", "移民融合",
            "社会整合", "公民权", "居民权", "成员权", "关系性公民权", "地方移民政策",
@@ -1000,6 +1018,18 @@ def curation_ld(items, url):
     return json.dumps(out, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
+def _sitemap_alts(path):
+    """한국어판·영문판 짝이면 xhtml:link(hreflang) 세 줄을 돌려준다."""
+    other = GUIDE_ALTERNATES.get(path)
+    if not other:
+        return ""
+    ko, en = (other, path) if path.endswith("-en.html") else (path, other)
+    return ('    <xhtml:link rel="alternate" hreflang="ko" href="%s/%s"/>\n'
+            '    <xhtml:link rel="alternate" hreflang="en" href="%s/%s"/>\n'
+            '    <xhtml:link rel="alternate" hreflang="x-default" href="%s/%s"/>\n'
+            % (SITE, ko, SITE, en, SITE, ko))
+
+
 def sitemap_xml(items):
     urls = [(SITE + "/", "1.0", "weekly"),
             (SITE + "/en.html", "0.9", "weekly"),
@@ -1014,11 +1044,12 @@ def sitemap_xml(items):
     for p in items:
         urls.append(("%s/p/%s.html" % (SITE, p["id"]), "0.6", "yearly"))
     body = "".join(
-        "  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n"
+        "  <url>\n    <loc>%s</loc>\n%s    <lastmod>%s</lastmod>\n"
         "    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>\n"
-        % (esc(u), TODAY, freq, pri) for u, pri, freq in urls)
+        % (esc(u), _sitemap_alts(u[len(SITE) + 1:]), TODAY, freq, pri) for u, pri, freq in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+            '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + body + "</urlset>\n")
 
 
 # ── AI 크롤러·AI 비서용 텍스트 파일 — /llms.txt · /llms-full.txt (2026-12-06) ────
@@ -1153,6 +1184,28 @@ LLMS_GUIDES = [
      "건강보험 외국인 수지 흑자 통계와 행위자-네트워크 이론(ANT)으로 가짜뉴스 확산의 메커니즘을 5분으로 풀어 쓴 글"),
 ]
 
+# 영문 해설 글 — 영어권 검색 유입·AI 인용을 위한 같은 여섯 편의 영문판(2026-12-11).
+LLMS_GUIDES_EN = [
+    ("What Is Poly-convivialism? — Coexisting with Neighbours That Multiculturalism Alone Cannot Hold",
+     "/guides/poly-convivialism-en.html",
+     "Five-minute English explainer on poly-convivialism (Poly-Convivialism), the integration framework for migrants' local settlement in South Korea, with its four criteria"),
+    ("Why Does Fake News Survive Fact-Checking? — Korea's ‘Foreigners' Health Insurance’ Case",
+     "/guides/fake-news-en.html",
+     "How the ‘foreigners' health insurance free-riding’ story spread despite a 943.9 billion won surplus, read through actor-network theory (ANT) — health insurance figures and platform dynamics in five minutes"),
+    ("Migrants Are Already Citizens: On Relational Citizenship in South Korea",
+     "/guides/relational-citizenship-en.html",
+     "Six lenses on relational citizenship — action, mediation, arrangement, scale, justification rules, cut-off points — through interviews with nine migrants in Daegu, Gyeongsan, Gyeongju and Gimhae"),
+    ("How Do U.S. Local Governments Make Immigration Policy? — Five Lessons from California and San Francisco",
+     "/guides/us-local-immigration-en.html",
+     "California and San Francisco immigration policy — municipal IDs, sanctuary rules, non-citizen voting — and five lessons for local immigration policy in South Korea"),
+    ("Should Foreign Residents Be Allowed to Vote? — The Suffrage Debate and Multicultural Democracy",
+     "/guides/migrant-suffrage-en.html",
+     "Non-citizen voting rights in South Korea: the 1998–2005 history, the four arguments against and why they fail, and denizenship as a way forward"),
+    ("Why and How Should We Raise Multicultural Acceptance? — Starting from 53.95 Points",
+     "/guides/multicultural-receptivity-en.html",
+     "Multicultural receptivity in South Korea — fact, ought, interest and rightness as four justifications, plus discourse, education and policy alternatives"),
+]
+
 
 def _llms_venue(p):
     """학술지·출판사 + 권·총서 + 쪽수/ISBN을 한 줄로."""
@@ -1206,6 +1259,11 @@ def llms_txt(items):
     a("## 핵심 개념 해설 (Key concept guides)")
     a("")
     for title, path, note in LLMS_GUIDES:
+        a("- [%s](%s%s): %s" % (title, SITE, path, note))
+    a("")
+    a("### English explainers (same six guides, in English)")
+    a("")
+    for title, path, note in LLMS_GUIDES_EN:
         a("- [%s](%s%s): %s" % (title, SITE, path, note))
     a("")
     a("## 대표 논문 (Selected papers)")
@@ -1341,6 +1399,11 @@ def llms_full_txt(items):
     for title, path, note in LLMS_GUIDES:
         a("- [%s](%s%s): %s" % (title, SITE, path, note))
     a("")
+    a("### 6.1 English explainers")
+    a("")
+    for title, path, note in LLMS_GUIDES_EN:
+        a("- [%s](%s%s): %s" % (title, SITE, path, note))
+    a("")
     a("## 7. 수업·연구 앱")
     a("")
     for name, url, note in LLMS_APPS:
@@ -1443,6 +1506,43 @@ FAQ_LD = {
          "full text is available it links Korean, English and Chinese PDF editions, and a "
          "'Copy citation' button is on every card. The full bibliography and "
          "abstracts are also available as a single file at https://yslee.pe.kr/llms-full.txt."),
+        # ── 2026-12-11 영문 SEO 보강 — 영어권에서 많이 찾는 질문·검색어에 맞춘 문답.
+        # 답변은 모두 사이트에 실린 논문·해설 글의 문장과 수치에서만 가져온다.
+        ("How does migrant integration work in South Korea?",
+         "Yongseung Lee's research treats migrant integration in Korea as a local and relational "
+         "process rather than a national status. His 2026 article on relational citizenship, based "
+         "on interviews with nine migrants in Daegu, Gyeongsan, Gyeongju and Gimhae, shows that "
+         "people who are legally non-citizens already act as citizens through visas, alien "
+         "registration cards, mobile-phone identity verification, interpretation and informal labour "
+         "networks. His work on local immigration policy argues that of the three domains of "
+         "immigration policy - border control, stay management and integration - integration policy "
+         "is where local governments in South Korea can and should act."),
+        ("Do foreign residents in South Korea have the right to vote?",
+         "Yes, in local elections, but narrowly. Since the Public Official Election Act was revised "
+         "on 29 June 2005, foreign residents aged 18 or over who have held permanent residence status "
+         "for three years and are on the local alien registration register may vote for local "
+         "councils and local government heads. They cannot stand for office and are barred from party "
+         "membership and political donations. In the 2022 local elections about 126,000 foreign "
+         "permanent residents could vote - 0.4 per cent of the 44,303,449 eligible voters. Yongseung "
+         "Lee's 2023 article examines the four arguments against non-citizen voting rights and "
+         "proposes denizenship as a realistic alternative."),
+        ("What is local immigration policy in South Korea?",
+         "South Korea's immigration policy has three domains - border control, stay management and "
+         "integration - of which the first two are national authority while integration is largely "
+         "local. In 2024 Gyeongsangbuk-do became the first province to adopt its own immigration "
+         "policy master plan, Jeollanam-do created a population, youth and immigration bureau, and "
+         "smaller cities run settlement programmes. Yongseung Lee's 2024 article on California and "
+         "San Francisco derives five lessons for Korean local governments: make integration the "
+         "keynote, build local governance, issue municipal IDs, design a Korean-style sanctuary "
+         "policy, and recognise professional qualifications obtained abroad."),
+        ("What does Yongseung Lee write about multiculturalism in South Korea?",
+         "He analyses multiculturalism in South Korea as a 'quasi-norm' introduced through academic "
+         "research and government policy without a sustained public argument, and traces "
+         "anti-multiculturalism and the double movement of inclusion and exclusion. His 2016 article "
+         "on multicultural receptivity starts from a national acceptance score of 53.95 and justifies "
+         "raising acceptance from four viewpoints - fact, ought, interest and rightness - with "
+         "alternatives in discourse, education and policy. Six five-minute English explainers on "
+         "these themes are at https://yslee.pe.kr/guides/"),
     ],
 }
 
@@ -1826,6 +1926,13 @@ def ssr(html, lang, items):
         if old not in html:
             raise SystemExit("빌드 실패: 템플릿에서 찾을 수 없습니다 — %s" % old[:60])
         html = html.replace(old, new, 1)
+
+    # 영문 페이지(en.html)의 해설 글 카드는 영문판(guides/*-en.html)으로 보낸다(2026-12-11).
+    # 큐레이션(curation.html)은 영어 모드에서 data/curations.json의 urlEn을 쓴다.
+    if lang == "en":
+        for _slug in GUIDE_SLUGS:
+            html = html.replace('href="guides/%s.html"' % _slug,
+                                'href="guides/%s-en.html"' % _slug)
     return html
 
 

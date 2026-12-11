@@ -22,6 +22,15 @@ Yongseung Lee is a political scientist and professor at the College of Liberal A
 - [다공존주의(Poly-convivialism)란 무엇인가 — ‘다문화’ 하나로 다 담기지 않는 우리의 이웃과 공존](https://yslee.pe.kr/guides/poly-convivialism.html): 검색·일반 독자를 위한 5분 해설. 다공존주의의 문제의식과 네 가지 판별 기준을 논문 밖에서 풀어 쓴 글
 - [가짜뉴스는 왜 팩트체크를 해도 사라지지 않을까? — ‘외국인 건보 먹튀’ 사례로 본 확산의 메커니즘](https://yslee.pe.kr/guides/fake-news.html): 건강보험 외국인 수지 흑자 통계와 행위자-네트워크 이론(ANT)으로 가짜뉴스 확산의 메커니즘을 5분으로 풀어 쓴 글
 
+### English explainers (same six guides, in English)
+
+- [What Is Poly-convivialism? — Coexisting with Neighbours That Multiculturalism Alone Cannot Hold](https://yslee.pe.kr/guides/poly-convivialism-en.html): Five-minute English explainer on poly-convivialism (Poly-Convivialism), the integration framework for migrants' local settlement in South Korea, with its four criteria
+- [Why Does Fake News Survive Fact-Checking? — Korea's ‘Foreigners' Health Insurance’ Case](https://yslee.pe.kr/guides/fake-news-en.html): How the ‘foreigners' health insurance free-riding’ story spread despite a 943.9 billion won surplus, read through actor-network theory (ANT) — health insurance figures and platform dynamics in five minutes
+- [Migrants Are Already Citizens: On Relational Citizenship in South Korea](https://yslee.pe.kr/guides/relational-citizenship-en.html): Six lenses on relational citizenship — action, mediation, arrangement, scale, justification rules, cut-off points — through interviews with nine migrants in Daegu, Gyeongsan, Gyeongju and Gimhae
+- [How Do U.S. Local Governments Make Immigration Policy? — Five Lessons from California and San Francisco](https://yslee.pe.kr/guides/us-local-immigration-en.html): California and San Francisco immigration policy — municipal IDs, sanctuary rules, non-citizen voting — and five lessons for local immigration policy in South Korea
+- [Should Foreign Residents Be Allowed to Vote? — The Suffrage Debate and Multicultural Democracy](https://yslee.pe.kr/guides/migrant-suffrage-en.html): Non-citizen voting rights in South Korea: the 1998–2005 history, the four arguments against and why they fail, and denizenship as a way forward
+- [Why and How Should We Raise Multicultural Acceptance? — Starting from 53.95 Points](https://yslee.pe.kr/guides/multicultural-receptivity-en.html): Multicultural receptivity in South Korea — fact, ought, interest and rightness as four justifications, plus discourse, education and policy alternatives
+
 ## 대표 논문 (Selected papers)
 
 - [다공존주의(Poly-convivialism): 이주민 지역 정주를 위한 새로운 통합이념의 모색](https://yslee.pe.kr/p/2026-poly-convivialism.html) — 민족연구, 88, 2026 / Poly-Convivialism: Toward a New Integration Ideology for the Local Settlement of Migrants · DOI 10.35431/minjok.88.8

@@ -267,7 +267,8 @@ footer a:hover{color:var(--sage)}
 
   function cardHTML(it){
     var title = pick(it.title);
-    var url = safeUrl(it.url);
+    /* 영어 모드에서 영문판이 있으면 urlEn으로 보낸다 — 해설 글 6편(2026-12-11) */
+    var url = safeUrl((state.lang === 'en' && it.urlEn) ? it.urlEn : it.url);
     var ext = isExternal(url);
     var meta = [];
     var src = pick(it.source), author = pick(it.author);
