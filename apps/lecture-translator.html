@@ -110,6 +110,20 @@ a{color:var(--accent)}
 .insthint{margin-top:9px !important; font-size:12.4px; color:var(--muted)}
 .inst .in-short{display:none}
 
+/* ---------- 통역 모드 전환 ---------- */
+.modeswitch{display:inline-flex; align-items:center; gap:4px; padding:3px; border:1px solid var(--line); border-radius:12px; background:var(--card)}
+.mslabel{font-size:12px; color:var(--muted); padding:0 8px 0 6px; letter-spacing:.02em}
+.msbtn{border:0; background:transparent; color:var(--ink2); font-weight:700; font-size:13.5px; padding:7px 13px; border-radius:9px; line-height:1.2; white-space:nowrap}
+.msbtn em{font-style:normal; font-weight:500; font-size:11.5px; color:var(--muted); margin-left:5px}
+.msbtn:hover{color:var(--ink)}
+.msbtn[aria-checked="true"]{background:var(--accent); color:var(--accent-ink)}
+.msbtn[aria-checked="true"] em{color:var(--accent-ink); opacity:.75}
+.hero .modeswitch{margin-top:18px}
+.dmodes{display:flex; width:100%; margin-top:2px}
+.dmodes .msbtn{flex:1 1 50%; text-align:center; padding:9px 10px}
+body.mode-free .ai-only{display:none !important}
+body.mode-free .meter{display:none}
+
 /* ---------- layout ---------- */
 main{max-width:var(--maxw); margin:0 auto; padding:22px 18px 140px}
 .hero{max-width:760px; margin:34px auto 26px; text-align:center}
@@ -274,7 +288,7 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
     <h1>강의실 한·중 실시간 통역</h1>
     <p class="lead">교수님이 한국어로 길게 강의하시면, 말이 끊기는 지점에서 문단을 자동으로 나누어 <b>한국어 원문</b>과 <b>중국어 번역</b>을 화면에 차곡차곡 쌓아 줍니다. 프로젝터 뒷자리에서도 읽히도록 크게.</p>
     <div class="steps">
-      <div class="step"><b>1 · 준비</b><span>설정에서 OpenAI API 키와 강의 주제·용어집을 넣습니다.</span></div>
+      <div class="step"><b>1 · 준비</b><span id="step1">설정에서 OpenAI API 키와 강의 주제·용어집을 넣습니다.</span></div>
       <div class="step"><b>2 · 시작</b><span>‘시작’을 누르고 평소처럼 한국어로 강의하십니다.</span></div>
       <div class="step"><b>3 · 수업 후</b><span>한·중 대본을 파일로 내려받거나 복사해 갑니다.</span></div>
     </div>
@@ -283,7 +297,12 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
       <button type="button" class="btn" id="heroSetBtn">설정 열기</button>
       <button type="button" class="btn" id="heroMicBtn">마이크로 시작</button>
     </div>
-    <p class="fine">API 키는 이 브라우저에만 저장되고, 음성은 OpenAI로만 전송됩니다. 별도 서버를 거치지 않습니다.</p>
+    <div class="modeswitch" id="modeSwitch" role="radiogroup" aria-label="통역 모드">
+      <span class="mslabel">통역 모드</span>
+      <button type="button" class="msbtn" data-mode="free" role="radio" aria-checked="true">무료 기본<em>키 불필요</em></button>
+      <button type="button" class="msbtn" data-mode="ai" role="radio" aria-checked="false">AI 고정밀<em>OpenAI</em></button>
+    </div>
+    <p class="fine" id="heroFine">API 키는 이 브라우저에만 저장되고, 음성은 OpenAI로만 전송됩니다. 별도 서버를 거치지 않습니다.</p>
     <p class="fine insthint" id="instHint" hidden></p>
   </section>
 
@@ -304,7 +323,16 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
   <div class="dbody">
 
     <section class="sec">
+      <h3>통역 모드</h3>
+      <div class="modeswitch dmodes" id="modeSwitch2" role="radiogroup" aria-label="통역 모드">
+        <button type="button" class="msbtn" data-mode="free" role="radio" aria-checked="true">무료 기본</button>
+        <button type="button" class="msbtn" data-mode="ai" role="radio" aria-checked="false">AI 고정밀</button>
+      </div>
+      <p class="hint" style="margin-top:10px" id="modeHelp"></p>
+    </section>
+    <section class="sec">
       <h3>OpenAI API 키</h3>
+      <p class="hint" id="keyModeNote" hidden></p>
       <p class="hint">키는 이 브라우저의 localStorage에만 저장되고, OpenAI(<code>api.openai.com</code>)로 직접 전송됩니다. 이 페이지에는 키를 받아 두는 서버가 없습니다. 강의실 공용 PC라면 수업이 끝난 뒤 <b>삭제</b>를 눌러 지워 두세요.</p>
       <div class="field">
         <input type="password" id="keyInput" placeholder="sk-..." autocomplete="off" spellcheck="false" aria-label="OpenAI API 키">
@@ -335,12 +363,12 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
         <option value="vi">베트남어 (Tiếng Việt)</option>
         <option value="ru">러시아어 (Русский)</option>
       </select>
-      <p class="hint" style="margin-top:8px">번역은 gpt-4o-mini로 문맥·용어집을 함께 넣어 다듬습니다.</p>
+      <p class="hint" style="margin-top:8px" id="transHint">번역은 gpt-4o-mini로 문맥·용어집을 함께 넣어 다듬습니다.</p>
     </section>
 
     <section class="sec">
       <h3>강의 주제와 용어집</h3>
-      <label class="lab" for="topic">강의 주제 (음성 인식 힌트)</label>
+      <label class="lab" for="topic" id="topicLab">강의 주제 (음성 인식 힌트)</label>
       <input type="text" id="topic" placeholder="예: 다공존주의와 이주민의 관계적 시민권" autocomplete="off">
       <label class="lab" for="glossary">용어집 — 한 줄에 ‘한국어=번역’</label>
       <textarea id="glossary" rows="7" spellcheck="false" placeholder="다공존주의=多共存主义"></textarea>
@@ -348,24 +376,24 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
         <button type="button" class="btn small" id="presetBtn">기본 용어집 채우기</button>
         <span class="kstate none" id="glossCount"></span>
       </div>
-      <p class="hint" style="margin-top:8px">용어집의 한국어는 음성 인식 힌트로, 역어는 번역에 함께 쓰입니다. 대상 언어가 중국어가 아니면 역어 대신 정확한 학술 표현으로 옮기라고 지시합니다.</p>
+      <p class="hint" style="margin-top:8px" id="glossHint">용어집의 한국어는 음성 인식 힌트로, 역어는 번역에 함께 쓰입니다. 대상 언어가 중국어가 아니면 역어 대신 정확한 학술 표현으로 옮기라고 지시합니다.</p>
     </section>
 
     <section class="sec">
       <h3>음성 감도</h3>
-      <label class="lab" for="gain">마이크 증폭</label>
-      <div class="rangewrap"><input type="range" id="gain" min="1" max="3" step="0.1"><span class="outval" id="gainOut">1.8x</span></div>
-      <label class="lab" for="thr">무음 임계값 (이보다 조용하면 무음)</label>
-      <div class="rangewrap"><input type="range" id="thr" min="2" max="60" step="1"><span class="outval" id="thrOut">0.012</span></div>
-      <div class="row"><button type="button" class="btn small" id="calBtn">주변 소음 3초 측정</button><span class="kstate none" id="calState"></span></div>
+      <label class="lab ai-only" for="gain">마이크 증폭</label>
+      <div class="rangewrap ai-only"><input type="range" id="gain" min="1" max="3" step="0.1"><span class="outval" id="gainOut">1.8x</span></div>
+      <label class="lab ai-only" for="thr">무음 임계값 (이보다 조용하면 무음)</label>
+      <div class="rangewrap ai-only"><input type="range" id="thr" min="2" max="60" step="1"><span class="outval" id="thrOut">0.012</span></div>
+      <div class="row ai-only"><button type="button" class="btn small" id="calBtn">주변 소음 3초 측정</button><span class="kstate none" id="calState"></span></div>
       <label class="lab" for="sil">문단 나누기 — 정지 시간</label>
       <div class="rangewrap"><input type="range" id="sil" min="0.8" max="2.5" step="0.1"><span class="outval" id="silOut">1.2초</span></div>
       <label class="lab" for="maxlen">쉬지 않고 말할 때 최대 문단 길이</label>
       <div class="rangewrap"><input type="range" id="maxlen" min="8" max="30" step="1"><span class="outval" id="maxOut">18초</span></div>
-      <label class="chk"><input type="checkbox" id="autoNorm"> 조용한 목소리를 인식에 알맞게 자동 보정</label>
-      <label class="lab" for="deviceSel">마이크 선택</label>
-      <select id="deviceSel"><option value="">기본 마이크</option></select>
-      <p class="hint" style="margin-top:8px">마이크를 한 번 켜야 기기 이름이 나타납니다. 강의실 마이크·무선 핀 마이크를 고르세요.</p>
+      <label class="chk ai-only"><input type="checkbox" id="autoNorm"> 조용한 목소리를 인식에 알맞게 자동 보정</label>
+      <label class="lab ai-only" for="deviceSel">마이크 선택</label>
+      <select id="deviceSel" class="ai-only"><option value="">기본 마이크</option></select>
+      <p class="hint ai-only" style="margin-top:8px">마이크를 한 번 켜야 기기 이름이 나타납니다. 강의실 마이크·무선 핀 마이크를 고르세요.</p>
     </section>
 
     <section class="sec">
@@ -381,7 +409,7 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
 
     <section class="sec">
       <h3>수업 전 점검</h3>
-      <p class="hint">① 마이크를 켜고 음량 막대가 말할 때 60% 이상 차는지 봅니다. ② 조용히 3초 측정으로 무음 임계값을 맞춥니다. ③ 시연(샘플)으로 글자 크기와 테마를 확인합니다.</p>
+      <p class="hint" id="checkHint">① 마이크를 켜고 음량 막대가 말할 때 60% 이상 차는지 봅니다. ② 조용히 3초 측정으로 무음 임계값을 맞춥니다. ③ 시연(샘플)으로 글자 크기와 테마를 확인합니다.</p>
     </section>
 
     <section class="sec">
@@ -392,7 +420,7 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
     </section>
 
   </div>
-  <div class="dfoot">음성은 OpenAI API로만 전송되며, 이 페이지에 별도 서버는 없습니다. 강의실 통역 · 이용승 교수 수업 도구.</div>
+  <div class="dfoot" id="dfoot">음성은 OpenAI API로만 전송되며, 이 페이지에 별도 서버는 없습니다. 강의실 통역 · 이용승 교수 수업 도구.</div>
 </aside>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -409,7 +437,7 @@ var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySe
 var clamp = function(v, a, b){ return v < a ? a : (v > b ? b : v); };
 var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
 var nowTime = function(d){
-  d = d || new Date();
+  if (!(d instanceof Date)) d = (typeof d === 'number') ? new Date(d) : new Date();
   var h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
   return (h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
 };
@@ -447,7 +475,7 @@ var PRESET_GLOSSARY = [
 var PRESET_TEXT = PRESET_GLOSSARY.map(function(p){ return p[0]+'='+p[1]; }).join('\n');
 
 var DEFAULTS = {
-  fs: 2, theme: 'dark', asr: 'gpt-4o-transcribe', target: 'zh-Hans',
+  fs: 2, theme: 'dark', asr: 'gpt-4o-transcribe', target: 'zh-Hans', mode: '',
   topic: '', glossary: PRESET_TEXT,
   gain: 1.8, thr: 0.012, sil: 1.2, maxlen: 18, autoNorm: true, device: ''
 };
@@ -468,6 +496,8 @@ function loadCfg(){
   cfg.thr = clamp(+cfg.thr || 0.012, 0.002, 0.06);
   cfg.sil = clamp(+cfg.sil || 1.2, 0.8, 2.5);
   cfg.maxlen = clamp(+cfg.maxlen || 18, 8, 30);
+  // 모드를 고른 적이 없으면: 키가 있으면 AI, 없으면 무료 기본
+  if (cfg.mode !== 'ai' && cfg.mode !== 'free') cfg.mode = getKey() ? 'ai' : 'free';
 }
 function saveCfg(){
   try{ localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }catch(e){}
@@ -557,7 +587,7 @@ function openDrawer(){
   d.setAttribute('aria-hidden', 'false');
   syncDrawer();
   listDevices();
-  setTimeout(function(){ var k = $('#keyInput'); if (k) k.focus(); }, 220);
+  setTimeout(function(){ var k = $('#keyInput'); if (k && currentMode() === 'ai') k.focus(); }, 220);
 }
 function closeDrawer(){
   var d = $('#drawer'), sc = $('#scrim');
@@ -665,13 +695,13 @@ function makeCard(time, opts){
     + '<div class="cmeta">'
     +   '<span class="ct">' + nowTime(time) + '</span>'
     +   '<span class="cnum">#' + num + '</span>'
-    +   '<span class="cst">' + (opts.demo ? '시연' : '음성 인식 중…') + '</span>'
+    +   '<span class="cst">' + (opts.demo ? '시연' : (opts.live ? '듣는 중…' : '음성 인식 중…')) + '</span>'
     +   '<button type="button" class="ccopy" title="이 문단 복사" aria-label="이 문단 복사">⧉</button>'
     + '</div>'
     + '<p class="cko"></p>'
     + '<p class="czh" lang="' + (LANG_ATTR[cfg.target] || 'zh-Hans') + '"></p>';
   el.innerHTML = html;
-  if (!opts.demo) el.querySelector('.cko').textContent = '음성을 인식하고 있습니다…';
+  if (!opts.demo) el.querySelector('.cko').textContent = opts.live ? '듣는 중…' : '음성을 인식하고 있습니다…';
   $('#stream').appendChild(el);
   heroHide();
   bindCard(el);
@@ -1244,6 +1274,7 @@ function releaseWake(){
 
 async function startRecording(){
   if (state.recording) return;
+  if (currentMode() === 'free'){ return startFreeRecording(); }
   if (!getKey()){
     toast('먼저 설정에서 OpenAI API 키를 넣어 주세요. (시연으로 화면은 미리 볼 수 있습니다)');
     openDrawer();
@@ -1276,6 +1307,7 @@ async function startRecording(){
 }
 
 function stopRecording(){
+  if (currentMode() === 'free'){ stopFreeRecording(); return; }
   if (!state.recording) return;
   state.recording = false;
   clearInterval(state.timerId);
@@ -1536,7 +1568,8 @@ async function pump(){
 }
 
 function updateStatusFromQueue(){
-  if (!getKey()){ setStatus('키 필요'); return; }
+  if (currentMode() === 'ai' && !getKey()){ setStatus('키 필요'); return; }
+  if (FREE.pending > 0){ setStatus('번역 중 ' + FREE.pending + '문단', 'busy'); return; }
   if (!state.recording){
     if (Q.busy || Q.items.length) setStatus('마무리 중…', 'busy');
     else if (state.lastError) setStatus('오류', 'err');
@@ -1699,6 +1732,9 @@ function bind(){
   $('#heroSetBtn').addEventListener('click', function(){ openDrawer(); });
 
   $('#setBtn').addEventListener('click', function(){ openDrawer(); });
+  $$('.msbtn').forEach(function(b){
+    b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); });
+  });
   $('#instBtn').addEventListener('click', doInstall);
   $('#instBtn2').addEventListener('click', doInstall);
   $('#drawerClose').addEventListener('click', function(){ closeDrawer(); });
@@ -1962,17 +1998,420 @@ function registerSW(){
 }
 
 /* =========================================================
+   통역 모드 — 무료 기본 모드 / AI 고정밀 모드
+   ========================================================= */
+function currentMode(){ return cfg.mode === 'ai' ? 'ai' : 'free'; }
+function freeSR(){ return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
+function freeSupported(){ return !!freeSR(); }
+
+var MODE_TEXT = {
+  free: {
+    step1: '설정 없이 바로 시작할 수 있습니다. 강의 주제·용어집을 넣으면 인식이 조금 더 정확해집니다.',
+    fine: '무료 모드: 음성은 이 브라우저(Web Speech)가, 번역은 무료 공개 번역 서비스(MyMemory)가 처리합니다. API 키도 사용료도 들지 않습니다.',
+    help: '브라우저 음성 인식(Web Speech)과 무료 공개 번역(MyMemory)을 씁니다. 키도 결제도 필요 없습니다. 다만 정확도는 AI 모드보다 낮고, 무료 번역 한도를 넘기면 원문만 표시됩니다.',
+    check: '① 마이크를 켜고 상태표시가 ‘듣는 중’으로 바뀌는지 봅니다. ② 시연(샘플)으로 글자 크기와 테마를 확인합니다. ③ 문단 나누기 정지 시간은 말이 멈춘 뒤 번역으로 넘어가는 시간입니다.'
+  },
+  ai: {
+    step1: '설정에서 OpenAI API 키와 강의 주제·용어집을 넣습니다.',
+    fine: 'API 키는 이 브라우저에만 저장되고, 음성은 OpenAI로만 전송됩니다. 별도 서버를 거치지 않습니다.',
+    help: 'OpenAI의 음성 인식과 번역을 씁니다(정확도 높음). OpenAI API 키와 사용료가 필요합니다.',
+    check: '① 마이크를 켜고 음량 막대가 말할 때 60% 이상 차는지 봅니다. ② 조용히 3초 측정으로 무음 임계값을 맞춥니다. ③ 시연(샘플)으로 글자 크기와 테마를 확인합니다.'
+  }
+};
+
+function applyMode(){
+  var m = currentMode();
+  document.body.classList.toggle('mode-free', m === 'free');
+  document.body.classList.toggle('mode-ai', m === 'ai');
+  $$('.msbtn').forEach(function(b){
+    b.setAttribute('aria-checked', b.getAttribute('data-mode') === m ? 'true' : 'false');
+  });
+  var t = MODE_TEXT[m];
+  var noSR = (m === 'free' && !freeSupported());
+  if ($('#step1')) $('#step1').textContent = t.step1;
+  if ($('#heroFine')){
+    $('#heroFine').textContent = t.fine + (noSR ? ' 이 브라우저는 무료 모드의 음성 인식을 지원하지 않아 AI 모드가 필요합니다.' : '');
+  }
+  if ($('#modeHelp')){
+    $('#modeHelp').textContent = noSR
+      ? '이 브라우저는 무료 모드의 음성 인식(Web Speech)을 지원하지 않습니다. Chrome·Edge 최신 버전에서 동작하며, 지원되지 않으면 AI 고정밀 모드를 쓰세요.'
+      : t.help;
+  }
+  if ($('#checkHint')) $('#checkHint').textContent = t.check;
+  var dp = $('#demoBtn'), mp = $('#heroMicBtn');
+  if (dp && mp){                       // 무료 모드에서는 ‘바로 시작’이 기본 동작
+    dp.classList.toggle('primary', m === 'ai');
+    mp.classList.toggle('primary', m === 'free');
+  }
+  if ($('#transHint')) $('#transHint').textContent = (m === 'free')
+    ? '무료 모드에서는 문맥·용어집 없이 무료 공개 번역(MyMemory)으로 문단을 바로 옮깁니다.'
+    : '번역은 gpt-4o-mini로 문맥·용어집을 함께 넣어 다듬습니다.';
+  if ($('#glossHint')) $('#glossHint').textContent = (m === 'free')
+    ? '무료 모드에서는 용어집이 음성 인식·번역에 반영되지 않습니다(AI 모드에서 반영). 대본에는 한국어 원문이 그대로 남습니다.'
+    : '용어집의 한국어는 음성 인식 힌트로, 역어는 번역에 함께 쓰입니다. 대상 언어가 중국어가 아니면 역어 대신 정확한 학술 표현으로 옮기라고 지시합니다.';
+  if ($('#topicLab')) $('#topicLab').textContent = (m === 'free') ? '강의 주제 (대본 머리말에 기록)' : '강의 주제 (음성 인식 힌트)';
+  if ($('#dfoot')) $('#dfoot').textContent = (m === 'free')
+    ? '무료 모드: 음성은 이 브라우저(Web Speech), 번역은 무료 공개 번역 서비스가 처리합니다. 이 페이지에 별도 서버는 없습니다. 강의실 통역 · 이용승 교수 수업 도구.'
+    : '음성은 OpenAI API로만 전송되며, 이 페이지에 별도 서버는 없습니다. 강의실 통역 · 이용승 교수 수업 도구.';
+  var kn = $('#keyModeNote');
+  if (kn){
+    kn.hidden = (m !== 'free');
+    kn.textContent = '무료 기본 모드에서는 키 없이 쓸 수 있습니다. AI 고정밀 모드로 바꿈 때만 필요합니다.';
+  }
+  if (!state.recording) updateStatusFromQueue();
+}
+
+function setMode(m){
+  if (m !== 'free' && m !== 'ai') return;
+  if (m === currentMode()) return;
+  if (state.recording){
+    toast('모드를 바꾸기 전에 먼저 정지합니다.');
+    stopRecording();
+  }
+  cfg.mode = m; saveCfg(); applyMode();
+  if (m === 'ai' && !getKey()){
+    toast('AI 고정밀 모드에는 OpenAI API 키가 필요합니다. 설정에서 키를 넣어 주세요.', 5200);
+    setTimeout(function(){
+      var k = $('#keyInput');
+      if (!k) return;
+      k.classList.add('flash');
+      setTimeout(function(){ k.classList.remove('flash'); }, 3200);
+    }, 240);
+  }else if (m === 'free'){
+    toast(freeSupported()
+      ? '무료 기본 모드 — 키 없이 바로 시작할 수 있습니다.'
+      : '이 브라우저는 무료 모드 음성 인식을 지원하지 않습니다. AI 모드로 바꿔 주세요.', 5200);
+  }else{
+    toast('AI 고정밀 모드로 바꿨습니다.');
+  }
+}
+
+/* =========================================================
+   무료 기본 모드 — Web Speech 인식 + 무료 공개 번역
+   ========================================================= */
+var FREE = {
+  rec: null, running: false,
+  finalText: '', interim: '',
+  liveCard: null, liveAt: 0,
+  flushTimer: 0, restartTimer: 0,
+  pending: 0,
+  chain: Promise.resolve()
+};
+
+function freeLangPair(){
+  var map = { 'zh-Hans': 'zh-CN', 'en': 'en', 'ja': 'ja', 'vi': 'vi', 'ru': 'ru' };
+  return 'ko|' + (map[cfg.target] || 'zh-CN');
+}
+function decodeEnt(s){
+  return String(s || '')
+    .replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+}
+
+/* 번역 요청 길이 제한(약 450자)에 맞춰 문장 단위로 나눍다 */
+function splitForTranslation(text, max){
+  var t = String(text).replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return [t];
+  var parts = t.match(/[^.!?。？！]+[.!?。？！]?/g) || [t];
+  var out = [], buf = '';
+  parts.forEach(function(p){
+    p = p.trim();
+    if (!p) return;
+    if ((buf ? buf + ' ' + p : p).length > max){
+      if (buf) out.push(buf);
+      buf = p;
+      while (buf.length > max){ out.push(buf.slice(0, max)); buf = buf.slice(max); }
+    }else{
+      buf = buf ? buf + ' ' + p : p;
+    }
+  });
+  if (buf) out.push(buf);
+  return out.length ? out : [t];
+}
+
+/* MyMemory — 무료 공개 번역 API (CORS 허용, 키 불필요) */
+function mymemory(q, pair){
+  var url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q) +
+            '&langpair=' + encodeURIComponent(pair);
+  return fetch(url, { cache: 'no-store', referrerPolicy: 'no-referrer' }).then(function(res){
+    if (!res.ok){ var e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
+    return res.json();
+  }).then(function(j){
+    var st = j && j.responseStatus;
+    var txt = (j && j.responseData && j.responseData.translatedText) || '';
+    if (st !== 200 || !txt || /MYMEMORY WARNING|QUOTA|INVALID LANGUAGE/i.test(txt)){
+      var e2 = new Error(String((j && j.responseDetails) || 'free-translate-limit'));
+      e2.status = st;
+      throw e2;
+    }
+    return decodeEnt(txt);
+  });
+}
+
+/* 대체 무료 엔드포인트 (MyMemory가 한도·오류일 때만) */
+function gtxTranslate(q, pair){
+  var tl = pair.split('|')[1];
+  var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=ko&tl=' +
+            encodeURIComponent(tl) + '&dt=t&q=' + encodeURIComponent(q);
+  return fetch(url, { cache: 'no-store' }).then(function(res){
+    if (!res.ok){ var e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
+    return res.json();
+  }).then(function(j){
+    if (!Array.isArray(j) || !Array.isArray(j[0])) throw new Error('bad free translation response');
+    return j[0].map(function(seg){ return (seg && seg[0]) || ''; }).join('');
+  });
+}
+
+async function translateChunkFree(q, pair){
+  var err = null;
+  for (var i = 0; i < 2; i++){                 // 1회 재시도
+    try{ return await mymemory(q, pair); }
+    catch(e){ err = e; if (i === 0) await sleep(700); }
+  }
+  try{ return await gtxTranslate(q, pair); }     // 대체 무료 엔드포인트
+  catch(e2){ throw err || e2; }
+}
+
+async function translateFree(text, pair){
+  var chunks = splitForTranslation(text, 450);
+  var out = [];
+  for (var i = 0; i < chunks.length; i++){
+    out.push(await translateChunkFree(chunks[i], pair));
+    if (i < chunks.length - 1) await sleep(180);
+  }
+  return out.join(' ');
+}
+
+function freeErrorText(e){
+  var msg = (e && e.message) || '';
+  if (!navigator.onLine) return '인터넷이 끊겼습니다. 무료 번역은 인터넷이 필요합니다(원문 유지).';
+  if (e && e.status === 429) return '무료 번역 요청이 잠시 제한되었습니다. 원문만 표시합니다.';
+  if (/quota|limit|WARNING/i.test(msg)) return '오늘의 무료 번역 한도를 넘었습니다. 원문만 표시합니다. (AI 모드로 바뀌면 계속 번역됩니다)';
+  if (/Failed to fetch|NetworkError|Load failed|HTTP 5/i.test(msg)) return '무료 번역 서버에 연결하지 못했습니다. 원문만 표시합니다.';
+  return '번역하지 못했습니다. 원문을 그대로 남겼습니다.';
+}
+
+/* --- 무료 모드: 듣기 시작 --- */
+function startFreeRecording(){
+  var SR = freeSR();
+  if (!SR){
+    toast('이 브라우저는 무료 모드의 음성 인식을 지원하지 않습니다. Chrome·Edge 최신 버전을 쓰시거나 AI 고정밀 모드로 바꿔 주세요.', 8000);
+    openDrawer();
+    return;
+  }
+  if (state.recording) return;
+  stopDemo(); clearDemo();
+  setStatus('마이크 허용 대기…', 'busy');
+
+  var rec = new SR();
+  rec.lang = 'ko-KR';
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
+  FREE.rec = rec;
+  FREE.finalText = ''; FREE.interim = '';
+  FREE.liveCard = null; FREE.liveAt = 0;
+
+  rec.onstart = function(){
+    FREE.running = true;
+    state.recording = true;
+    state.startedAt = Date.now();
+    var btn = $('#micBtn');
+    if (btn) btn.setAttribute('aria-pressed', 'true');
+    if ($('#micLab')) $('#micLab').textContent = '정지';
+    if ($('#micIco')) $('#micIco').textContent = '■';
+    $('#bar').classList.add('rec');
+    setStatus('듣는 중', 'busy');
+    keepAwake();
+    clearInterval(state.timerId);
+    state.timerId = setInterval(updateTimer, 500);
+    updateTimer();
+    toast('듣고 있습니다. 말이 잠깐 멈추면 문단마다 번역해 화면에 쌓습니다.');
+  };
+
+  rec.onresult = function(ev){
+    var fin = '', itr = '';
+    for (var i = ev.resultIndex; i < ev.results.length; i++){
+      var r = ev.results[i];
+      var txt = (r[0] && r[0].transcript) || '';
+      if (r.isFinal) fin += txt; else itr += txt;
+    }
+    if (fin) FREE.finalText = (FREE.finalText + ' ' + fin).replace(/\s+/g, ' ').trim();
+    FREE.interim = itr.replace(/\s+/g, ' ').trim();
+    renderFreeLive();
+    armFreeFlush();
+    var cap = Math.max(120, (+cfg.maxlen || 18) * 14);
+    if (FREE.finalText.length >= cap) flushFree(false);
+  };
+
+  rec.onerror = function(ev){
+    var code = ev && ev.error;
+    if (code === 'no-speech' || code === 'aborted') return;
+    if (code === 'not-allowed' || code === 'service-not-allowed'){
+      FREE.running = false;
+      stopFreeRecording(true);
+      setStatus('대기');
+      toast('마이크 사용이 허용되지 않았습니다. 주소창의 마이크 권한을 허용한 뒤 다시 시작해 주세요.', 8000);
+      return;
+    }
+    if (code === 'network'){
+      toast('음성 인식 서버에 연결하지 못했습니다. 네트워크를 확인해 주세요.', 6000);
+      return;
+    }
+    toast('음성 인식 오류: ' + (code || '알 수 없음'), 5000);
+  };
+
+  rec.onend = function(){
+    if (!FREE.running) return;
+    clearTimeout(FREE.restartTimer);
+    FREE.restartTimer = setTimeout(function(){
+      if (!FREE.running) return;
+      try{ rec.start(); }catch(e){ /* 이미 시작됨 */ }
+    }, 260);
+  };
+
+  try{ rec.start(); }
+  catch(e){
+    FREE.running = false;
+    setStatus('대기');
+    toast('음성 인식을 시작하지 못했습니다. 잠시 뒤 다시 눌러 주세요.', 6000);
+    return;
+  }
+  // 시작 신호도 오류도 없이 멈춰 있는 경우(브라우저·권한 문제)를 대비한 안전장치
+  setTimeout(function(){
+    if (FREE.rec !== rec || FREE.running || state.recording) return;
+    setStatus('대기');
+    toast('음성 인식이 시작되지 않았습니다. 마이크 권한을 허용했는지, Chrome·Edge 최신 버전인지 확인해 주세요.', 8000);
+  }, 6000);
+}
+
+function stopFreeRecording(silent){
+  FREE.running = false;
+  clearTimeout(FREE.restartTimer);
+  clearTimeout(FREE.flushTimer);
+  if (FREE.rec){ try{ FREE.rec.stop(); }catch(e){} }
+  FREE.rec = null;
+  state.recording = false;
+  clearInterval(state.timerId);
+  var btn = $('#micBtn');
+  if (btn) btn.setAttribute('aria-pressed', 'false');
+  if ($('#micLab')) $('#micLab').textContent = '시작';
+  if ($('#micIco')) $('#micIco').textContent = '🎙';
+  $('#bar').classList.remove('rec');
+  releaseWake();
+  if (FREE.finalText.trim() || FREE.interim.trim()) flushFree(true);
+  if (!silent){
+    setStatus('대기');
+    updateTimer();
+    if (state.history.length) showEndnote();
+  }
+}
+
+/* --- 무료 모드: 실시간 표시 · 문단 끊기 --- */
+function renderFreeLive(){
+  var text = (FREE.finalText + ' ' + FREE.interim).replace(/\s+/g, ' ').trim();
+  if (!text) return;
+  if (!FREE.liveCard || !document.body.contains(FREE.liveCard)){
+    FREE.liveCard = makeCard(new Date(), { live: true });
+    FREE.liveAt = Date.now();
+  }
+  var el = FREE.liveCard.querySelector('.cko');
+  if (el) el.textContent = text;
+  setCardState(FREE.liveCard, '듣는 중…');
+  if (state.follow) scrollBottom();
+}
+
+function armFreeFlush(){
+  clearTimeout(FREE.flushTimer);
+  FREE.flushTimer = setTimeout(function(){
+    if (!FREE.running) return;
+    if (FREE.interim){ armFreeFlush(); return; }   // 아직 말하는 중
+    flushFree(false);
+  }, Math.round((+cfg.sil || 1.2) * 1000));
+}
+
+function flushFree(force){
+  var text = (FREE.finalText || '').trim();
+  if (!text && force) text = (FREE.interim || '').trim();
+  if (!text){
+    if (FREE.liveCard){ FREE.liveCard.remove(); FREE.liveCard = null; }
+    FREE.finalText = ''; FREE.interim = '';
+    return;
+  }
+  var card = FREE.liveCard;
+  var at = FREE.liveAt || Date.now();
+  FREE.liveCard = null; FREE.liveAt = 0;
+  FREE.finalText = ''; FREE.interim = '';
+  if (!card || !document.body.contains(card)) card = makeCard(new Date(at), { live: true });
+  var koEl = card.querySelector('.cko');
+  if (koEl) koEl.textContent = text;
+  card.classList.add('pending');
+  setCardState(card, '번역 중…');
+  freeTranslateInto(card, text, at);
+}
+
+function freeTranslateInto(card, text, at){
+  var pair = freeLangPair();
+  FREE.pending++;
+  updateStatusFromQueue();
+  FREE.chain = FREE.chain.then(function(){
+    return translateFree(text, pair).then(function(tr){
+      fillCard(card, text, tr || '', cfg.target);
+      state.history.push({ time: nowTime(at), ko: text, tr: tr || '', lang: cfg.target, demo: false });
+      state.lastError = '';
+      updateCountInfo(); showEndnote();
+    }).catch(function(e){
+      var msg = freeErrorText(e);
+      card.classList.remove('pending');
+      var koEl = card.querySelector('.cko');
+      if (koEl) koEl.textContent = text;      // 원문은 반드시 남긴다
+      setCardState(card, msg, true);
+      state.lastError = msg;
+      toast(msg, 6500);
+      state.history.push({ time: nowTime(at), ko: text, tr: '', lang: cfg.target, demo: false });
+      updateCountInfo(); showEndnote();
+      freeAddRetry(card, text, at);
+    }).then(function(){
+      FREE.pending = Math.max(0, FREE.pending - 1);
+      if (state.recording) setStatus('듣는 중', 'busy');
+      else updateStatusFromQueue();
+    });
+  });
+}
+
+function freeAddRetry(card, text, at){
+  if (card.querySelector('.cretry')) return;
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'cretry';
+  b.textContent = '↻ 다시 번역';
+  b.addEventListener('click', function(){
+    b.remove();
+    card.classList.add('pending');
+    setCardState(card, '번역 중…');
+    var i = -1;
+    state.history.forEach(function(h, k){ if (i < 0 && h.ko === text && !h.tr) i = k; });
+    if (i >= 0) state.history.splice(i, 1);
+    updateCountInfo();
+    freeTranslateInto(card, text, at);
+  });
+  card.appendChild(b);
+}
+
+/* =========================================================
    시작
    ========================================================= */
 function init(){
   loadCfg();
   applyTheme();
   applyFont();
+  applyMode();
   syncDrawer();
   bind();
   updateKeyState();
   updateCountInfo();
-  if (!getKey()) setStatus('키 필요');
+  if (currentMode() === 'ai' && !getKey()) setStatus('키 필요');
   setInstallUI();
   setTimeout(setInstallUI, 1600);   // 설치 안내는 잠시 뒤에(설치 가능 이벤트가 늦게 오는 경우가 있다)
   if (location.search.indexOf('setup=1') !== -1) setTimeout(openDrawer, 60);  // 매니페스트 바로가기
