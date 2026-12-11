@@ -4,7 +4,7 @@
 
 Yongseung Lee is a political scientist and professor at the College of Liberal Arts, Daegu University, South Korea. He researches migration, immigration policy, multiculturalism and social integration, and proposed the frameworks of Poly-convivialism (2026) and Relational Citizenship (2026). This site is the official archive of his publications, with Korean, English and Chinese PDF editions.
 
-이 문서는 https://yslee.pe.kr 의 전체 내용을 AI가 파일 하나로 읽을 수 있도록 정리한 것입니다. 생성일 2026-12-08. 서지·초록·PDF 주소는 모두 사이트의 data/ 와 개별 페이지에 있는 값 그대로이며, 없는 정보는 비워 두었습니다. 전체 50건(논문 39·저서 8·이슈브리프 1·박사학위논문 1·서평 1).
+이 문서는 https://yslee.pe.kr 의 전체 내용을 AI가 파일 하나로 읽을 수 있도록 정리한 것입니다. 생성일 2026-12-11. 서지·초록·PDF 주소는 모두 사이트의 data/ 와 개별 페이지에 있는 값 그대로이며, 없는 정보는 비워 두었습니다. 전체 50건(논문 39·저서 8·이슈브리프 1·박사학위논문 1·서평 1).
 
 ## 1. 프로필
 
@@ -650,6 +650,8 @@ Yongseung Lee is a political scientist and professor at the College of Liberal A
 
 ## 6. 해설 글
 
+- [관계적 시민권(Relational Citizenship)이란 무엇인가 — 국적이 없어도 이미 시민으로 살아가는 사람들](https://yslee.pe.kr/guides/relational-citizenship.html): 검색·일반 독자를 위한 5분 해설. 시민권을 관계와 배치로 읽는 여섯 가지 렌즈와 지역 정책의 질문을 논문 밖에서 풀어 쓴 글
+- [미국 지방정부는 어떻게 이민정책을 만들까 — 캘리포니아와 샌프란시스코에서 배우는 다섯 가지](https://yslee.pe.kr/guides/us-local-immigration.html): 캘리포니아 주와 샌프란시스코 시의 이민정책 사례와 한국 지방정부에 주는 다섯 가지 함의를 5분으로 풀어 쓴 글
 - [다공존주의(Poly-convivialism)란 무엇인가 — ‘다문화’ 하나로 다 담기지 않는 우리의 이웃과 공존](https://yslee.pe.kr/guides/poly-convivialism.html): 검색·일반 독자를 위한 5분 해설. 다공존주의의 문제의식과 네 가지 판별 기준을 논문 밖에서 풀어 쓴 글
 - [가짜뉴스는 왜 팩트체크를 해도 사라지지 않을까? — ‘외국인 건보 먹튀’ 사례로 본 확산의 메커니즘](https://yslee.pe.kr/guides/fake-news.html): 건강보험 외국인 수지 흑자 통계와 행위자-네트워크 이론(ANT)으로 가짜뉴스 확산의 메커니즘을 5분으로 풀어 쓴 글
 

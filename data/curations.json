@@ -1,7 +1,93 @@
 {
   "schema": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-11",
   "items": [
+    {
+      "id": "2026-12-11-relational-citizenship-guide",
+      "date": "2026-12-11",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "관계적 시민권(Relational Citizenship)이란 무엇인가 — 국적이 없어도 이미 시민으로 살아가는 사람들",
+        "en": "What Is Relational Citizenship? — People Already Living as Citizens Without a Passport",
+        "zh": "何谓关系性公民权（Relational Citizenship）——没有国籍却已作为公民生活的人们"
+      },
+      "url": "guides/relational-citizenship.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "‘관계적 시민권’은 시민권을 고정된 법적 지위가 아니라 사람·문서·플랫폼이 얽혀 만들어지는 과정으로 봅니다. 대구·경산·경주·김해에서 만난 아홉 명의 이야기로 여섯 가지 렌즈와 지역 정책의 질문을 5분으로 풀었습니다.",
+        "en": "Citizenship as something made between people, documents and platforms rather than a fixed legal status — six lenses drawn from nine lives in Daegu, Gyeongsan, Gyeongju and Gimhae, in a five-minute read.",
+        "zh": "公民权并非固定的法律身份，而是在人与文件、平台的交织中生成的过程。以在大邱、庆山、庆州、金海相遇的九个人的故事，用五分钟梳理六种视角与地方政策的提问。"
+      },
+      "tags": [
+        {
+          "ko": "관계적 시민권",
+          "en": "Relational Citizenship",
+          "zh": "关系性公民权"
+        },
+        {
+          "ko": "이주민",
+          "en": "Migrants",
+          "zh": "移民"
+        },
+        {
+          "ko": "시민권",
+          "en": "Citizenship",
+          "zh": "公民权"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-us-local-immigration-guide",
+      "date": "2026-12-11",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "미국 지방정부는 어떻게 이민정책을 만들까 — 캘리포니아와 샌프란시스코에서 배우는 다섯 가지",
+        "en": "How Do U.S. Local Governments Make Immigration Policy? — Five Lessons from California and San Francisco",
+        "zh": "美国地方政府如何制定移民政策？——从加利福尼亚与旧金山学到的五点"
+      },
+      "url": "guides/us-local-immigration.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "경북도가 전국 처음으로 이민정책 기본계획을 세운 2024년. 시민증, 비시민 투표권, 피난처 정책까지 연방정부와 다른 길을 걸은 두 지역 정부와, 그것이 한국 지방정부에 주는 다섯 가지 함의를 5분으로 풀었습니다.",
+        "en": "The year Gyeongbuk wrote Korea's first provincial immigration plan. A five-minute look at two local governments that went their own way — municipal IDs, noncitizen voting, sanctuary policy — and five things they suggest for Korea's localities.",
+        "zh": "庆尚北道首次制定移民政策基本计划的2024年。五分钟梳理旧金山与加州这两个走在对邦政府之外的地方政府——市民证、非公民投票权、庇护政策——及其对韩国地方政府的五点启示。"
+      },
+      "tags": [
+        {
+          "ko": "미국 이민정책",
+          "en": "US Immigration Policy",
+          "zh": "美国移民政策"
+        },
+        {
+          "ko": "지방정부",
+          "en": "Local Government",
+          "zh": "地方政府"
+        },
+        {
+          "ko": "시민증",
+          "en": "Municipal ID",
+          "zh": "市民证"
+        }
+      ]
+    },
     {
       "id": "2026-12-02-fake-news-guide",
       "date": "2026-12-02",

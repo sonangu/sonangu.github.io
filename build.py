@@ -54,6 +54,8 @@ APPS = [
 GUIDES = [
     ("guides/fake-news.html", "0.8"),
     ("guides/poly-convivialism.html", "0.8"),
+    ("guides/relational-citizenship.html", "0.8"),   # 2026-12-11
+    ("guides/us-local-immigration.html", "0.8"),     # 2026-12-11
 ]
 
 # 대표 PDF — 논문 페이지(p/{id}.html)가 내부 링크로 걸고 있는 원문 PDF 가운데
@@ -1129,6 +1131,12 @@ LLMS_CONCEPTS = [
 ]
 
 LLMS_GUIDES = [
+    ("관계적 시민권(Relational Citizenship)이란 무엇인가 — 국적이 없어도 이미 시민으로 살아가는 사람들",
+     "/guides/relational-citizenship.html",
+     "검색·일반 독자를 위한 5분 해설. 시민권을 관계와 배치로 읽는 여섯 가지 렌즈와 지역 정책의 질문을 논문 밖에서 풀어 쓴 글"),
+    ("미국 지방정부는 어떻게 이민정책을 만들까 — 캘리포니아와 샌프란시스코에서 배우는 다섯 가지",
+     "/guides/us-local-immigration.html",
+     "캘리포니아 주와 샌프란시스코 시의 이민정책 사례와 한국 지방정부에 주는 다섯 가지 함의를 5분으로 풀어 쓴 글"),
     ("다공존주의(Poly-convivialism)란 무엇인가 — ‘다문화’ 하나로 다 담기지 않는 우리의 이웃과 공존",
      "/guides/poly-convivialism.html",
      "검색·일반 독자를 위한 5분 해설. 다공존주의의 문제의식과 네 가지 판별 기준을 논문 밖에서 풀어 쓴 글"),
