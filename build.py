@@ -56,6 +56,8 @@ GUIDES = [
     ("guides/poly-convivialism.html", "0.8"),
     ("guides/relational-citizenship.html", "0.8"),   # 2026-12-11
     ("guides/us-local-immigration.html", "0.8"),     # 2026-12-11
+    ("guides/migrant-suffrage.html", "0.8"),         # 2026-12-11
+    ("guides/multicultural-receptivity.html", "0.8"),  # 2026-12-11
 ]
 
 # 대표 PDF — 논문 페이지(p/{id}.html)가 내부 링크로 걸고 있는 원문 PDF 가운데
@@ -1131,6 +1133,12 @@ LLMS_CONCEPTS = [
 ]
 
 LLMS_GUIDES = [
+    ("외국인에게 투표권을 주어도 될까 — 참정권 논쟁과 다문화 민주주의",
+     "/guides/migrant-suffrage.html",
+     "2022년 지방선거의 외국인 참정권 논쟁에서 출발해 제도의 연혁, 반대 논리 네 가지와 비판, 주민권과 다문화 민주주의를 5분으로 풀어 쓴 글"),
+    ("다문화 수용성은 왜, 어떻게 높여야 할까 — 53.95점이라는 숫자에서 출발하는 이야기",
+     "/guides/multicultural-receptivity.html",
+     "다문화수용성 정체의 지표와 사실·당위·이익·옳음 네 가지 정당화, 담론·교육·정책의 대안을 5분으로 풀어 쓴 글"),
     ("관계적 시민권(Relational Citizenship)이란 무엇인가 — 국적이 없어도 이미 시민으로 살아가는 사람들",
      "/guides/relational-citizenship.html",
      "검색·일반 독자를 위한 5분 해설. 시민권을 관계와 배치로 읽는 여섯 가지 렌즈와 지역 정책의 질문을 논문 밖에서 풀어 쓴 글"),

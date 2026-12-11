@@ -3,6 +3,92 @@
   "updated": "2026-12-11",
   "items": [
     {
+      "id": "2026-12-11-migrant-suffrage-guide",
+      "date": "2026-12-11",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "외국인에게 투표권을 주어도 될까 — 참정권 논쟁과 다문화 민주주의",
+        "en": "Should Foreign Residents Be Allowed to Vote? — The Suffrage Debate and Multicultural Democracy",
+        "zh": "外国人是否应享有投票权——参政权争论与多元文化民主主义"
+      },
+      "url": "guides/migrant-suffrage.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "2022년 지방선거에서 투표한 외국 국적 영주권자는 전체 유권자의 0.4%. 1998년 한일 정상회담에서 2005년 공직선거법 개정까지의 경로, 반대 논리 네 가지와 그에 대한 비판, 주민권과 다문화 민주주의를 5분으로 풀었습니다.",
+        "en": "Foreign permanent residents who could vote in the 2022 local elections were 0.4% of all voters — the road from the 1998 Korea–Japan summit to the 2005 election law, the four objections and their rebuttals, denizenship and multicultural democracy in five minutes.",
+        "zh": "2022年地方选举中拥有投票权的外国籍永久居民仅占全体选民的0.4%。用五分钟梳理从1998年韩日首脑会谈到2005年《公职选举法》修订的历程、四种反对论及其批评、居民权与多元文化民主主义。"
+      },
+      "tags": [
+        {
+          "ko": "외국인 참정권",
+          "en": "Immigrant suffrage",
+          "zh": "外国人参政权"
+        },
+        {
+          "ko": "주민권",
+          "en": "Denizenship",
+          "zh": "居民权"
+        },
+        {
+          "ko": "다문화 민주주의",
+          "en": "Multicultural democracy",
+          "zh": "多元文化民主主义"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-multicultural-receptivity-guide",
+      "date": "2026-12-11",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "다문화 수용성은 왜, 어떻게 높여야 할까 — 53.95점이라는 숫자에서 출발하는 이야기",
+        "en": "Why and How Should We Raise Multicultural Acceptance? — Starting from 53.95 Points",
+        "zh": "多元文化接受性为何、如何提升——从53.95分说起"
+      },
+      "url": "guides/multicultural-receptivity.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "2015년 국민 다문화수용성 조사 53.95점, 결혼이주민의 사회적 관계는 오히려 악화. 수용성을 높여야 하는 이유를 사실·당위·이익·옳음 네 관점에서 정리하고 담론·교육·정책의 방법을 5분으로 풀었습니다.",
+        "en": "The 2015 national survey put multicultural acceptance at 53.95 points while marriage migrants' social ties worsened. Four grounds — fact, duty, interest, rightness — and the levers of discourse, education and policy in five minutes.",
+        "zh": "2015年国民多元文化接受性调查为53.95分，婚姻移民的社会关系反而恶化。用五分钟梳理应从事实、当为、利益、正当四种视角提出的理由，以及话语、教育、政策的路径。"
+      },
+      "tags": [
+        {
+          "ko": "다문화 수용성",
+          "en": "Multicultural acceptance",
+          "zh": "多元文化接受性"
+        },
+        {
+          "ko": "반다문화주의",
+          "en": "Anti-multiculturalism",
+          "zh": "反多元文化主义"
+        },
+        {
+          "ko": "차별금지법",
+          "en": "Anti-discrimination law",
+          "zh": "禁止歧视法"
+        }
+      ]
+    },
+    {
       "id": "2026-12-11-relational-citizenship-guide",
       "date": "2026-12-11",
       "lang": "ko",

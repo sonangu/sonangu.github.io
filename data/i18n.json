@@ -251,7 +251,15 @@
   "curation.g4.k": "새 해설 글 · 5분 읽기",
   "curation.g4.t": "미국 지방정부는 어떻게 이민정책을 만들까",
   "curation.g4.d": "캘리포니아와 샌프란시스코에서 배우는 다섯 가지 — 논문을 쉽게 풀어쓴 5분 해설입니다.",
-  "curation.g4.btn": "해설 읽기 →"
+  "curation.g4.btn": "해설 읽기 →",
+  "curation.g5.k": "새 해설 글 · 5분 읽기",
+  "curation.g5.t": "외국인에게 투표권을 주어도 될까",
+  "curation.g5.d": "참정권 논쟁과 다문화 민주주의 — 논문을 쉽게 풀어쓴 5분 해설입니다.",
+  "curation.g5.btn": "해설 읽기 →",
+  "curation.g6.k": "새 해설 글 · 5분 읽기",
+  "curation.g6.t": "다문화 수용성은 왜, 어떻게 높여야 할까",
+  "curation.g6.d": "53.95점이라는 숫자에서 출발하는 이야기 — 논문을 쉽게 풀어쓴 5분 해설입니다.",
+  "curation.g6.btn": "해설 읽기 →"
  },
  "en": {
   "nav.label": "Section shortcuts",
@@ -505,7 +513,15 @@
   "curation.g4.k": "New guide · 5 min read",
   "curation.g4.t": "How Do U.S. Local Governments Make Immigration Policy?",
   "curation.g4.d": "A plain-language guide (in Korean): five lessons from California and San Francisco.",
-  "curation.g4.btn": "Read the guide →"
+  "curation.g4.btn": "Read the guide →",
+  "curation.g5.k": "New guide · 5 min read",
+  "curation.g5.t": "Should Foreign Residents Be Allowed to Vote?",
+  "curation.g5.d": "A plain-language guide (in Korean): the suffrage debate and multicultural democracy.",
+  "curation.g5.btn": "Read the guide →",
+  "curation.g6.k": "New guide · 5 min read",
+  "curation.g6.t": "Why and How Should We Raise Multicultural Acceptance?",
+  "curation.g6.d": "A plain-language guide (in Korean): starting from 53.95 points.",
+  "curation.g6.btn": "Read the guide →"
  },
  "zh": {
   "nav.label": "章节快捷链接",
@@ -759,6 +775,14 @@
   "curation.g4.k": "新解说 · 5分钟阅读",
   "curation.g4.t": "美国地方政府如何制定移民政策？",
   "curation.g4.d": "以浅白语言解说（韩文）：从加利福尼亚与旧金山学到的五点。",
-  "curation.g4.btn": "阅读解说 →"
+  "curation.g4.btn": "阅读解说 →",
+  "curation.g5.k": "新解说 · 5分钟阅读",
+  "curation.g5.t": "外国人是否应享有投票权",
+  "curation.g5.d": "以浅白语言解说（韩文）：参政权争论与多元文化民主主义。",
+  "curation.g5.btn": "阅读解说 →",
+  "curation.g6.k": "新解说 · 5分钟阅读",
+  "curation.g6.t": "多元文化接受性为何、如何提升",
+  "curation.g6.d": "以浅白语言解说（韩文）：从53.95分说起。",
+  "curation.g6.btn": "阅读解说 →"
  }
 }
