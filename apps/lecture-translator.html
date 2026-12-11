@@ -304,7 +304,8 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
       <h3>음성 인식 · 번역</h3>
       <label class="lab" for="asrModel">음성 인식 모델</label>
       <select id="asrModel">
-        <option value="gpt-4o-transcribe">gpt-4o-transcribe (고정밀 · 권장)</option>
+        <option value="gpt-4o-transcribe">gpt-4o-transcribe (고정밀 · 기본)</option>
+        <option value="gpt-transcribe">gpt-transcribe (최신 모델)</option>
         <option value="whisper-1">whisper-1 (저렴 · 안정)</option>
       </select>
       <label class="lab" for="targetLang">번역 언어</label>
@@ -1288,7 +1289,8 @@ function asrPrompt(){
   parts.push('한국 대학 강의실 강의입니다. 아래 고유명사와 학술용어를 정확히 표기하세요.');
   var g = parseGlossary();
   if (g.length) parts.push('용어: ' + g.map(function(x){ return x.ko; }).join(', '));
-  return parts.join(' ');
+  var out = parts.join(' ');
+  return out.length > 500 ? out.slice(0, 500) : out;
 }
 
 function sysPrompt(){
@@ -1345,8 +1347,13 @@ async function transcribe(blob){
   if (!key){ var e0 = new Error('no-key'); e0.code = 'nokey'; throw e0; }
   var fd = new FormData();
   fd.append('file', blob, 'chunk.wav');
-  fd.append('model', cfg.asr || 'gpt-4o-transcribe');
-  fd.append('language', 'ko');
+  var model = cfg.asr || 'gpt-4o-transcribe';
+  fd.append('model', model);
+  if (model === 'gpt-transcribe'){
+    fd.append('languages[]', 'ko');   // gpt-transcribe는 language 대신 languages[]를 받는다
+  }else{
+    fd.append('language', 'ko');
+  }
   var p = asrPrompt();
   if (p) fd.append('prompt', p);
   var res = await fetch(API + '/audio/transcriptions', {
