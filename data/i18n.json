@@ -222,7 +222,7 @@
   "filter.year": "연도 필터",
   "filter.type": "유형",
   "profile.label": "프로필",
-  "curation.g2.k": "새 해설 글 · 5분 읽기",
+  "curation.g2.k": "해설 글 · 5분 읽기",
   "curation.g2.t": "가짜뉴스는 왜 팩트체크를 해도 사라지지 않을까?",
   "curation.g2.d": "‘외국인 건보 먹튀’는 왜 여러 차례 팩트체크에도 사라지지 않았을까 — 논문을 쉽게 풀어쓴 5분 해설입니다.",
   "curation.g2.btn": "해설 읽기 →",
@@ -243,7 +243,15 @@
   "autonav.now": "지금 이동",
   "autonav.hint": "다음 화면",
   "autonav.goto": "다음: {page} →",
-  "autonav.close": "닫기"
+  "autonav.close": "닫기",
+  "curation.g3.k": "새 해설 글 · 5분 읽기",
+  "curation.g3.t": "관계적 시민권이란 무엇인가",
+  "curation.g3.d": "국적이 없어도 이미 시민으로 살아가는 사람들 — 논문을 쉽게 풀어쓴 5분 해설입니다.",
+  "curation.g3.btn": "해설 읽기 →",
+  "curation.g4.k": "새 해설 글 · 5분 읽기",
+  "curation.g4.t": "미국 지방정부는 어떻게 이민정책을 만들까",
+  "curation.g4.d": "캘리포니아와 샌프란시스코에서 배우는 다섯 가지 — 논문을 쉽게 풀어쓴 5분 해설입니다.",
+  "curation.g4.btn": "해설 읽기 →"
  },
  "en": {
   "nav.label": "Section shortcuts",
@@ -468,7 +476,7 @@
   "filter.year": "Year filter",
   "filter.type": "Type",
   "profile.label": "Profile",
-  "curation.g2.k": "New guide · 5 min read",
+  "curation.g2.k": "Guide · 5 min read",
   "curation.g2.t": "Why Does Fake News Survive Fact-Checking?",
   "curation.g2.d": "A plain-language guide (in Korean): why the “foreigners’ health insurance free-riding” story outlived every fact-check.",
   "curation.g2.btn": "Read the guide →",
@@ -489,7 +497,15 @@
   "autonav.now": "Go now",
   "autonav.hint": "Next page",
   "autonav.goto": "Next: {page} →",
-  "autonav.close": "Close"
+  "autonav.close": "Close",
+  "curation.g3.k": "New guide · 5 min read",
+  "curation.g3.t": "What Is Relational Citizenship?",
+  "curation.g3.d": "A plain-language guide (in Korean): people already living as citizens without a passport.",
+  "curation.g3.btn": "Read the guide →",
+  "curation.g4.k": "New guide · 5 min read",
+  "curation.g4.t": "How Do U.S. Local Governments Make Immigration Policy?",
+  "curation.g4.d": "A plain-language guide (in Korean): five lessons from California and San Francisco.",
+  "curation.g4.btn": "Read the guide →"
  },
  "zh": {
   "nav.label": "章节快捷链接",
@@ -714,7 +730,7 @@
   "filter.year": "年份筛选",
   "filter.type": "类型",
   "profile.label": "简介",
-  "curation.g2.k": "新解说 · 5分钟阅读",
+  "curation.g2.k": "解说 · 5分钟阅读",
   "curation.g2.t": "假新闻为何历经事实核查仍不消失？",
   "curation.g2.d": "以浅白语言解说（韩文）：“外国人健康保险白吃”之说为何在多次事实核查后仍不消散。",
   "curation.g2.btn": "阅读解说 →",
@@ -735,6 +751,14 @@
   "autonav.now": "立即前往",
   "autonav.hint": "下一页",
   "autonav.goto": "下一页：{page} →",
-  "autonav.close": "关闭"
+  "autonav.close": "关闭",
+  "curation.g3.k": "新解说 · 5分钟阅读",
+  "curation.g3.t": "何谓关系性公民权",
+  "curation.g3.d": "以浅白语言解说（韩文）：没有国籍却已作为公民生活的人们。",
+  "curation.g3.btn": "阅读解说 →",
+  "curation.g4.k": "新解说 · 5分钟阅读",
+  "curation.g4.t": "美国地方政府如何制定移民政策？",
+  "curation.g4.d": "以浅白语言解说（韩文）：从加利福尼亚与旧金山学到的五点。",
+  "curation.g4.btn": "阅读解说 →"
  }
 }
