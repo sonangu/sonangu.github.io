@@ -341,7 +341,7 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
       <div class="row">
         <button type="button" class="btn small primary" id="keySave">저장</button>
         <button type="button" class="btn small" id="keyClear">삭제</button>
-        <button type="button" class="btn small" id="pingBtn">연결 확인</button>
+        <button type="button" class="btn small ai-only" id="pingBtn">연결 확인</button>
         <span class="kstate none" id="keyState">저장된 키 없음</span>
       </div>
       <p class="hint" id="pingState" hidden></p>
@@ -349,8 +349,8 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
 
     <section class="sec">
       <h3>음성 인식 · 번역</h3>
-      <label class="lab" for="asrModel">음성 인식 모델</label>
-      <select id="asrModel">
+      <label class="lab ai-only" for="asrModel">음성 인식 모델</label>
+      <select id="asrModel" class="ai-only">
         <option value="gpt-4o-transcribe">gpt-4o-transcribe (고정밀 · 기본)</option>
         <option value="gpt-transcribe">gpt-transcribe (최신 모델)</option>
         <option value="whisper-1">whisper-1 (저렴 · 안정)</option>
