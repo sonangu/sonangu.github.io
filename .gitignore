@@ -7,3 +7,5 @@ tmp/
 TRANSLATION-GUIDELINES.md
 data/curations.backup-*.json
 data/i18n.backup-*.json
+__pycache__/
+*.pyc

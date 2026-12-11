@@ -14,7 +14,13 @@
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/apps/lecture-translator-manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/apps/icons/apple-touch-icon-180.png">
+<meta name="theme-color" content="#070C18" id="metaTheme">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="강의통역기">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -96,6 +102,13 @@ a{color:var(--accent)}
 .menu button{display:block; width:100%; text-align:left; border:0; background:transparent; padding:9px 10px; border-radius:8px; font-size:14px; color:var(--ink)}
 .menu button:hover{background:var(--card2)}
 .menu button.danger{color:var(--err)}
+
+/* ---------- 홈 화면 설치(PWA) ---------- */
+.inst{display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px; border:1px solid var(--accent); background:transparent; color:var(--accent); font-weight:700; font-size:13px; line-height:1.2; white-space:nowrap; transition:background .15s, color .15s, transform .1s}
+.inst:hover{background:var(--accent); color:var(--accent-ink)}
+.inst:active{transform:scale(.97)}
+.insthint{margin-top:9px !important; font-size:12.4px; color:var(--muted)}
+.inst .in-short{display:none}
 
 /* ---------- layout ---------- */
 main{max-width:var(--maxw); margin:0 auto; padding:22px 18px 140px}
@@ -180,6 +193,7 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
 
 /* ---------- responsive ---------- */
 @media (max-width:760px){
+  .inst{padding:6px 10px; font-size:12.5px}
   main{padding:16px 13px 120px}
   .bar-in{padding:8px 12px; flex-wrap:wrap; row-gap:7px; gap:8px}
   .brand{flex:1 1 auto; order:1}
@@ -198,6 +212,9 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
   .endnote{font-size:12.4px}
 }
 @media (max-width:400px){
+  .inst{padding:6px 10px}
+  .inst .in-full{display:none}
+  .inst .in-short{display:inline}
   .timer{display:none}
   .fsgroup button{width:27px}
   .ib{width:30px; height:30px}
@@ -229,6 +246,7 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
       <span class="timer" id="timer">00:00</span>
     </div>
     <div class="tools">
+      <button type="button" class="inst" id="instBtn" title="휴대폰·PC 홈 화면에 앱으로 설치" hidden>📱 <span class="in-full">앱으로 설치</span><span class="in-short">설치</span></button>
       <div class="fsgroup" role="group" aria-label="글자 크기">
         <button type="button" data-fs="1" title="보통 크기" aria-label="보통 크기">가</button>
         <button type="button" data-fs="2" title="크게" aria-label="크게">가</button>
@@ -266,6 +284,7 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
       <button type="button" class="btn" id="heroMicBtn">마이크로 시작</button>
     </div>
     <p class="fine">API 키는 이 브라우저에만 저장되고, 음성은 OpenAI로만 전송됩니다. 별도 서버를 거치지 않습니다.</p>
+    <p class="fine insthint" id="instHint" hidden></p>
   </section>
 
   <div class="stream" id="stream"></div>
@@ -363,6 +382,13 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
     <section class="sec">
       <h3>수업 전 점검</h3>
       <p class="hint">① 마이크를 켜고 음량 막대가 말할 때 60% 이상 차는지 봅니다. ② 조용히 3초 측정으로 무음 임계값을 맞춥니다. ③ 시연(샘플)으로 글자 크기와 테마를 확인합니다.</p>
+    </section>
+
+    <section class="sec">
+      <h3>앱으로 설치</h3>
+      <p class="hint" id="instState">홈 화면에 설치하면 주소창 없이 앱처럼 열립니다.</p>
+      <div class="row"><button type="button" class="btn small primary" id="instBtn2" hidden>📱 앱으로 설치</button></div>
+      <p class="hint" style="margin-top:8px">설치해도 API 키·설정은 이 기기의 브라우저에 그대로 남고, 음성은 종전처럼 OpenAI로만 전송됩니다.</p>
     </section>
 
   </div>
@@ -489,6 +515,8 @@ function applyFont(){
 }
 function applyTheme(){
   document.documentElement.setAttribute('data-theme', cfg.theme);
+  var mt = document.getElementById('metaTheme');
+  if (mt) mt.setAttribute('content', cfg.theme === 'dark' ? '#070C18' : '#F4F2EA');
   var b = $('#themeBtn');
   b.textContent = cfg.theme === 'dark' ? '☀' : '☾';
   b.title = cfg.theme === 'dark' ? '밝은 테마로 바꾸기' : '어두운 테마로 바꾸기';
@@ -1671,6 +1699,8 @@ function bind(){
   $('#heroSetBtn').addEventListener('click', function(){ openDrawer(); });
 
   $('#setBtn').addEventListener('click', function(){ openDrawer(); });
+  $('#instBtn').addEventListener('click', doInstall);
+  $('#instBtn2').addEventListener('click', doInstall);
   $('#drawerClose').addEventListener('click', function(){ closeDrawer(); });
   $('#scrim').addEventListener('click', function(){ closeDrawer(); });
 
@@ -1845,6 +1875,93 @@ async function calibrate(){
 }
 
 /* =========================================================
+   홈 화면 설치(PWA)
+   ========================================================= */
+var installEvt = null;
+var installedFlag = false;   // 이번 탭에서 방금 설치를 마쳤는가(appinstalled)
+var INSTALL_TITLE = "브라우저 메뉴(⋮) → '앱 설치' 또는 '홈 화면에 추가'로 설치합니다.";
+var INSTALL_TITLE_IOS = "아이폰·아이패드는 공유 버튼 → '홈 화면에 추가'로 설치합니다.";
+
+function isStandalone(){
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+         window.navigator.standalone === true;
+}
+function isIOS(){
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+function setInstallUI(){
+  var pill = $('#instBtn'), btn2 = $('#instBtn2'), hint = $('#instHint'), st = $('#instState');
+  if (!pill) return;
+  if (isStandalone()){
+    pill.hidden = true;
+    if (btn2) btn2.hidden = true;
+    if (hint) hint.hidden = true;
+    if (st) st.textContent = '이미 홈 화면에 설치되어 앱처럼 실행 중입니다.';
+    return;
+  }
+  if (installedFlag){
+    pill.hidden = true;
+    if (btn2) btn2.hidden = true;
+    if (st) st.textContent = '홈 화면에 설치되었습니다. 아이콘을 눌러 앱처럼 열 수 있습니다.';
+    if (hint){ hint.textContent = '홈 화면에 설치되었습니다 — 아이콘을 눌러 앱처럼 열 수 있습니다.'; hint.hidden = false; }
+    return;
+  }
+  if (installEvt){
+    pill.hidden = false;
+    if (btn2) btn2.hidden = false;
+    if (hint) hint.hidden = true;
+    if (st) st.textContent = '아래 버튼을 누르면 휴대폰·PC 홈 화면에 앱으로 설치됩니다.';
+    return;
+  }
+  pill.hidden = true;
+  if (btn2) btn2.hidden = true;
+  var line = isIOS() ? INSTALL_TITLE_IOS : INSTALL_TITLE;
+  if (hint){ hint.textContent = line; hint.hidden = false; }
+  if (st) st.textContent = line;
+}
+
+function doInstall(){
+  if (isStandalone()){ toast('이미 앱으로 설치되어 있습니다.'); return; }
+  if (!installEvt){
+    toast(isIOS() ? INSTALL_TITLE_IOS : INSTALL_TITLE);
+    openDrawer();
+    return;
+  }
+  var evt = installEvt;
+  installEvt = null;
+  try { evt.prompt(); } catch(e){ toast(INSTALL_TITLE); return; }
+  evt.userChoice.then(function(choice){
+    if (choice && choice.outcome === 'accepted'){
+      toast('설치를 시작했습니다. 홈 화면의 아이콘으로 열 수 있습니다.');
+    } else {
+      toast('설치를 취소했습니다. 나중에 브라우저 메뉴에서 다시 설치할 수 있습니다.');
+    }
+    setInstallUI();
+  }).catch(function(){ setInstallUI(); });
+}
+
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault();
+  installEvt = e;
+  setInstallUI();
+});
+window.addEventListener('appinstalled', function(){
+  installEvt = null;
+  installedFlag = true;
+  setInstallUI();
+  toast('홈 화면에 설치했습니다. 이제 주소창 없이 앱처럼 열립니다.');
+});
+
+/* 서비스 워커: 앱 셸 캐시(오프라인·빠른 실행). 실패해도 앱 기능은 그대로. */
+function registerSW(){
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('/apps/lecture-translator-sw.js', { scope: '/apps/' })
+    .catch(function(){ /* 등록 실패는 조용히 무시 */ });
+}
+
+/* =========================================================
    시작
    ========================================================= */
 function init(){
@@ -1856,6 +1973,11 @@ function init(){
   updateKeyState();
   updateCountInfo();
   if (!getKey()) setStatus('키 필요');
+  setInstallUI();
+  setTimeout(setInstallUI, 1600);   // 설치 안내는 잠시 뒤에(설치 가능 이벤트가 늦게 오는 경우가 있다)
+  if (location.search.indexOf('setup=1') !== -1) setTimeout(openDrawer, 60);  // 매니페스트 바로가기
+  if (document.readyState === 'complete') registerSW();
+  else window.addEventListener('load', registerSW);
   // 첫 화면: 폰트 크기 버튼 상태 반영
   $$('.fsgroup button').forEach(function(b){
     b.setAttribute('aria-pressed', (+b.getAttribute('data-fs') === cfg.fs) ? 'true' : 'false');
