@@ -1186,10 +1186,10 @@ LLMS_GUIDES = [
 
 # 영문 해설 글 — 영어권 검색 유입·AI 인용을 위한 같은 여섯 편의 영문판(2026-12-11).
 LLMS_GUIDES_EN = [
-    ("What Is Poly-convivialism? — Coexisting with Neighbours That Multiculturalism Alone Cannot Hold",
+    ("What Is Poly-convivialism? — Coexisting with Neighbours That ‘Multiculturalism’ Alone Cannot Hold",
      "/guides/poly-convivialism-en.html",
      "Five-minute English explainer on poly-convivialism (Poly-Convivialism), the integration framework for migrants' local settlement in South Korea, with its four criteria"),
-    ("Why Does Fake News Survive Fact-Checking? — Korea's ‘Foreigners' Health Insurance’ Case",
+    ("Why Does Fake News Survive Fact-Checking? — Korea’s ‘Foreigners’ Health Insurance’ Case",
      "/guides/fake-news-en.html",
      "How the ‘foreigners' health insurance free-riding’ story spread despite a 943.9 billion won surplus, read through actor-network theory (ANT) — health insurance figures and platform dynamics in five minutes"),
     ("Migrants Are Already Citizens: On Relational Citizenship in South Korea",
