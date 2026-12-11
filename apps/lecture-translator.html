@@ -61,8 +61,7 @@ p{margin:0}
 a{color:var(--accent)}
 
 /* ---------- top bar ---------- */
-.bar{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 95%, transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
-@supports not (background:color-mix(in srgb, red 50%, blue)){.bar{background:var(--bg)}}
+.bar{position:sticky; top:0; z-index:50; background:var(--bg); border-bottom:1px solid var(--line)}
 .bar-in{max-width:var(--maxw); margin:0 auto; padding:9px 18px; display:flex; align-items:center; gap:12px; flex-wrap:nowrap}
 .brand{display:flex; align-items:center; gap:9px; min-width:0; flex:1 1 auto}
 .dot{width:9px; height:9px; border-radius:50%; background:var(--muted); flex:0 0 auto; transition:background .2s}
@@ -295,8 +294,10 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
       <div class="row">
         <button type="button" class="btn small primary" id="keySave">저장</button>
         <button type="button" class="btn small" id="keyClear">삭제</button>
+        <button type="button" class="btn small" id="pingBtn">연결 확인</button>
         <span class="kstate none" id="keyState">저장된 키 없음</span>
       </div>
+      <p class="hint" id="pingState" hidden></p>
     </section>
 
     <section class="sec">
@@ -1201,6 +1202,17 @@ function clearDemo(){
   if (!state.history.length) $('#endnote').hidden = true;
 }
 
+var wakeLock = null;
+async function keepAwake(){
+  try{
+    if (navigator.wakeLock && !wakeLock) wakeLock = await navigator.wakeLock.request('screen');
+  }catch(e){}
+}
+function releaseWake(){
+  try{ if (wakeLock) wakeLock.release(); }catch(e){}
+  wakeLock = null;
+}
+
 async function startRecording(){
   if (state.recording) return;
   if (!getKey()){
@@ -1226,6 +1238,7 @@ async function startRecording(){
   $('#micIco').textContent = '■';
   $('#bar').classList.add('rec');
   setStatus('듣는 중', 'busy');
+  keepAwake();
   clearInterval(state.timerId);
   state.timerId = setInterval(updateTimer, 500);
   updateTimer();
@@ -1249,6 +1262,7 @@ function stopRecording(){
     }
   }catch(e){}
   stopAudio();
+  releaseWake();
   setStatus('대기');
   updateTimer();
   if (state.history.length) showEndnote();
@@ -1399,6 +1413,7 @@ function humanError(e){
   if (st === 429) return '요청 한도에 걸렸습니다. 잠시 뒤 다시 시도됩니다. (OpenAI 결제·한도 확인)';
   if (st === 402 || /quota|billing|insufficient/i.test(msg)) return 'OpenAI 사용 한도나 결제 정보에 문제가 있습니다.';
   if (st >= 500) return 'OpenAI 서버가 잠시 응답하지 않습니다. 다시 시도합니다.';
+  if (/Failed to fetch|NetworkError|Load failed|fetch/i.test(msg)) return 'OpenAI에 연결하지 못했습니다. 네트워크나 학교 방화벽이 api.openai.com을 막고 있을 수 있습니다. 설정의 [연결 확인]으로 점검해 주세요.';
   return '통역 중 오류: ' + (msg || '알 수 없는 오류');
 }
 
@@ -1743,18 +1758,50 @@ function bind(){
     }
   });
   $('#calBtn').addEventListener('click', calibrate);
+  $('#pingBtn').addEventListener('click', pingOpenAI);
   $('#dlMd').addEventListener('click', function(){ doSave('md'); });
   $('#dlTxt').addEventListener('click', function(){ doSave('txt'); });
   $('#copyAll').addEventListener('click', function(){ doSave('copy'); });
   $('#clearAll').addEventListener('click', function(){ doSave('clear'); });
 
   window.addEventListener('resize', applyFont);
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'visible' && state.recording) keepAwake();
+  });
   window.addEventListener('beforeunload', function(e){
     if (state.recording){
       e.preventDefault();
       e.returnValue = '';
     }
   });
+}
+
+/* 연결 확인 — 키·네트워크·방화벽 점검 */
+async function pingOpenAI(){
+  var st = $('#pingState'), btn = $('#pingBtn'), key = getKey();
+  st.hidden = false;
+  if (!key){ st.textContent = '키를 먼저 저장해 주세요.'; return; }
+  st.textContent = '확인 중…';
+  btn.disabled = true;
+  try{
+    var r = await fetch(API + '/models', { headers: { 'Authorization': 'Bearer ' + key } });
+    if (r.ok){
+      var j = await r.json();
+      var ids = (j && j.data ? j.data : []).map(function(m){ return m.id; });
+      var hasAsr = ids.some(function(id){ return /transcribe|whisper/.test(id); });
+      st.textContent = '연결 정상 · 키 확인됨' + (hasAsr ? ' · 음성 인식 모델 사용 가능' : ' · 음성 인식 모델이 목록에 보이지 않습니다(권한·결제 확인)');
+    }else if (r.status === 401){
+      st.textContent = '키가 올바르지 않습니다 (401). 키를 다시 확인해 주세요.';
+    }else if (r.status === 429){
+      st.textContent = '연결은 되었지만 요청 한도에 걸렸습니다 (429).';
+    }else{
+      st.textContent = '응답 ' + r.status + ' — OpenAI 상태를 확인해 주세요.';
+    }
+  }catch(e){
+    st.textContent = '연결 실패 — 이 네트워크에서 api.openai.com을 막고 있을 수 있습니다. 휴대폰 핫스팟으로 바꿔 보세요.';
+  }finally{
+    btn.disabled = false;
+  }
 }
 
 /* 주변 소음 측정 → 무음 임계값 자동 설정 */
