@@ -57,6 +57,7 @@ Yongseung Lee is a political scientist and professor at the College of Liberal A
 - [개념학습 — 개념·인물 지식 구조화](https://conceptmaster.lovable.app/): 인물·개념을 지식 카드·계보학 지도·검증된 인용·퀴즈로 구조화
 - [(고민상담) 나를 읽는 세 개의 창](https://yslee.pe.kr/apps/eastern-classics-counsel.html): 동서양 고전 여섯 전통의 구절·사주·MBTI·서재 인용으로 고민을 풀어 주는 앱 (독립 주소 https://three-windows.surge.sh)
 - [LexScope — 글로벌 판례 리서치](https://lawjiwon.lovable.app/): 세계 유사 판례를 찾아 한국 법체계에 대응시키고 5단계 대응 방안을 제시
+- [강의실 양방향 실시간 통역기](https://yslee.pe.kr/apps/lecture-translator.html): 한국어 강의와 중국어·영어·베트남어 질문을 문단 단위 큰 글씨로 실시간 양방향 통역하고 대본으로 저장(무료 기본 모드·OpenAI 고정밀 모드)
 
 ## 연락처 (Contact)
 

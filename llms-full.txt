@@ -4,7 +4,7 @@
 
 Yongseung Lee is a political scientist and professor at the College of Liberal Arts, Daegu University, South Korea. He researches migration, immigration policy, multiculturalism and social integration, and proposed the frameworks of Poly-convivialism (2026) and Relational Citizenship (2026). This site is the official archive of his publications, with Korean, English and Chinese PDF editions.
 
-이 문서는 https://yslee.pe.kr 의 전체 내용을 AI가 파일 하나로 읽을 수 있도록 정리한 것입니다. 생성일 2026-12-11. 서지·초록·PDF 주소는 모두 사이트의 data/ 와 개별 페이지에 있는 값 그대로이며, 없는 정보는 비워 두었습니다. 전체 50건(논문 39·저서 8·이슈브리프 1·박사학위논문 1·서평 1).
+이 문서는 https://yslee.pe.kr 의 전체 내용을 AI가 파일 하나로 읽을 수 있도록 정리한 것입니다. 생성일 2026-12-12. 서지·초록·PDF 주소는 모두 사이트의 data/ 와 개별 페이지에 있는 값 그대로이며, 없는 정보는 비워 두었습니다. 전체 50건(논문 39·저서 8·이슈브리프 1·박사학위논문 1·서평 1).
 
 ## 1. 프로필
 
@@ -676,6 +676,7 @@ Yongseung Lee is a political scientist and professor at the College of Liberal A
 - [개념학습 — 개념·인물 지식 구조화](https://conceptmaster.lovable.app/): 인물·개념을 지식 카드·계보학 지도·검증된 인용·퀴즈로 구조화
 - [(고민상담) 나를 읽는 세 개의 창](https://yslee.pe.kr/apps/eastern-classics-counsel.html): 동서양 고전 여섯 전통의 구절·사주·MBTI·서재 인용으로 고민을 풀어 주는 앱 (독립 주소 https://three-windows.surge.sh)
 - [LexScope — 글로벌 판례 리서치](https://lawjiwon.lovable.app/): 세계 유사 판례를 찾아 한국 법체계에 대응시키고 5단계 대응 방안을 제시
+- [강의실 양방향 실시간 통역기](https://yslee.pe.kr/apps/lecture-translator.html): 한국어 강의와 중국어·영어·베트남어 질문을 문단 단위 큰 글씨로 실시간 양방향 통역하고 대본으로 저장(무료 기본 모드·OpenAI 고정밀 모드)
 
 ## 8. 강의
 
