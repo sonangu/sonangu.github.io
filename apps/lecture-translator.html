@@ -492,7 +492,7 @@ body.fs-mode .bar,body.fs-mode #qbar,body.fs-mode main,body.fs-mode .jump,body.f
       </div>
       <span class="qsep qmode-sep" aria-hidden="true"></span>
       <span class="qlabel" aria-hidden="true" data-i18n="q.modeLabel">모드</span>
-      <div class="qseg qmodes" id="modeSeg" role="radiogroup" aria-label="통역 모드 빠른 전환">
+      <div class="qseg qmodes" id="modeSeg" role="radiogroup" data-i18n-aria="ms.label" aria-label="통역 모드 빠른 전환">
         <button type="button" class="qmodebtn" data-qmode="free" role="radio" aria-checked="true" data-i18n-title="q.freeTitle" data-i18n="q.free" title="무료 기본 — 키 없이 음성 인식·번역">무료</button>
         <button type="button" class="qmodebtn" data-qmode="ai" role="radio" aria-checked="false" data-i18n-title="q.aiTitle" title="AI 고정밀 — Gemini·OpenAI로 문맥·용어집 반영">AI</button>
       </div>
@@ -515,7 +515,7 @@ body.fs-mode .bar,body.fs-mode #qbar,body.fs-mode main,body.fs-mode .jump,body.f
       <button type="button" class="btn primary" id="demoBtn" data-i18n="hero.demo">시연(샘플) 보기</button>
       <button type="button" class="btn" id="heroSetBtn" data-i18n="hero.settings">설정 열기</button>
     </div>
-    <div class="modeswitch" id="modeSwitch" role="radiogroup" aria-label="통역 모드">
+    <div class="modeswitch" id="modeSwitch" role="radiogroup" data-i18n-aria="ms.label" aria-label="통역 모드">
       <span class="mslabel" data-i18n="ms.label">통역 모드</span>
       <button type="button" class="msbtn" data-mode="free" role="radio" aria-checked="true"><span data-i18n="ms.free">무료 기본</span><em data-i18n="ms.freeEm">키 불필요</em></button>
       <button type="button" class="msbtn" data-mode="ai" role="radio" aria-checked="false"><span data-i18n="ms.ai">AI 고정밀</span><em id="aiModeEm">Gemini 무료</em></button>
@@ -564,7 +564,7 @@ body.fs-mode .bar,body.fs-mode #qbar,body.fs-mode main,body.fs-mode .jump,body.f
 
     <section class="sec">
       <h3 data-i18n="dr.mode">통역 모드</h3>
-      <div class="modeswitch dmodes" id="modeSwitch2" role="radiogroup" aria-label="통역 모드">
+      <div class="modeswitch dmodes" id="modeSwitch2" role="radiogroup" data-i18n-aria="ms.label" aria-label="통역 모드">
         <button type="button" class="msbtn" data-mode="free" role="radio" aria-checked="true" data-i18n="ms.free">무료 기본</button>
         <button type="button" class="msbtn" data-mode="ai" role="radio" aria-checked="false" data-i18n="ms.ai">AI 고정밀</button>
       </div>
@@ -573,7 +573,7 @@ body.fs-mode .bar,body.fs-mode #qbar,body.fs-mode main,body.fs-mode .jump,body.f
     <section class="sec">
       <h3 data-i18n="dr.keys">AI 키 · 제공자</h3>
       <p class="hint" id="keyModeNote" hidden></p>
-      <div class="provswitch" id="provSwitch" role="radiogroup" aria-label="AI 제공자">
+      <div class="provswitch" id="provSwitch" role="radiogroup" data-i18n-aria="dr.keys" aria-label="AI 제공자">
         <button type="button" class="provbtn" data-prov="gemini" role="radio" aria-checked="true"><span data-i18n="prov.gemini">Google Gemini</span><em data-i18n="prov.geminiEm">무료 키 · 카드 불필요</em></button>
         <button type="button" class="provbtn" data-prov="openai" role="radio" aria-checked="false"><span data-i18n="prov.openai">OpenAI</span><em data-i18n="prov.openaiEm">유료 · 사용료 발생</em></button>
       </div>
@@ -581,8 +581,8 @@ body.fs-mode .bar,body.fs-mode #qbar,body.fs-mode main,body.fs-mode .jump,body.f
       <div id="geminiBox">
         <label class="lab" for="gKeyInput" data-i18n="key.geminiLabel">Gemini API 키</label>
         <div class="field">
-          <input type="password" id="gKeyInput" placeholder="AIza..." autocomplete="off" spellcheck="false" aria-label="Gemini API 키">
-          <button type="button" class="btn small" id="gKeyEye" data-i18n-aria="key.showAria" aria-label="키 보기/가리기">보기</button>
+          <input type="password" id="gKeyInput" placeholder="AIza..." autocomplete="off" spellcheck="false" data-i18n-aria="key.geminiLabel" aria-label="Gemini API 키">
+          <button type="button" class="btn small" id="gKeyEye" data-i18n="key.show" data-i18n-aria="key.showAria" aria-label="키 보기/가리기">보기</button>
         </div>
         <div class="row">
           <button type="button" class="btn small primary" id="gKeySave" data-i18n="key.save">저장</button>
@@ -599,8 +599,8 @@ body.fs-mode .bar,body.fs-mode #qbar,body.fs-mode main,body.fs-mode .jump,body.f
       <div id="openaiBox" class="keybox" hidden>
         <label class="lab" for="keyInput" data-i18n="key.openaiLabel">OpenAI API 키</label>
         <div class="field">
-          <input type="password" id="keyInput" placeholder="sk-..." autocomplete="off" spellcheck="false" aria-label="OpenAI API 키">
-          <button type="button" class="btn small" id="keyEye" data-i18n-aria="key.showAria" aria-label="키 보기/가리기">보기</button>
+          <input type="password" id="keyInput" placeholder="sk-..." autocomplete="off" spellcheck="false" data-i18n-aria="key.openaiLabel" aria-label="OpenAI API 키">
+          <button type="button" class="btn small" id="keyEye" data-i18n="key.show" data-i18n-aria="key.showAria" aria-label="키 보기/가리기">보기</button>
         </div>
         <div class="row">
           <button type="button" class="btn small primary" id="keySave" data-i18n="key.save">저장</button>
@@ -1271,6 +1271,8 @@ function applyUiStrings(){
   document.documentElement.lang = (uiLang === 'zh') ? 'zh-Hans' : uiLang;
   var dr = $('#drawer');
   if (dr) dr.setAttribute('aria-label', t('dr.title'));
+  var ml = $('#micLab');
+  if (ml) ml.textContent = t(state && state.recording ? 'nav.micStop' : 'nav.micStart');
   var dsel = $('#uiLangSel');
   if (dsel) dsel.value = uiLang;
   var dh = $('#dirHint');
