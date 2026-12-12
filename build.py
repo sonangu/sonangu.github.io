@@ -1101,7 +1101,7 @@ LLMS_APPS = [
      "(독립 주소 https://three-windows.surge.sh)"),
     ("LexScope — 글로벌 판례 리서치", "https://lawjiwon.lovable.app/",
      "세계 유사 판례를 찾아 한국 법체계에 대응시키고 5단계 대응 방안을 제시"),
-    ("강의실 양방향 실시간 통역기", SITE + "/apps/lecture-translator.html",
+    ("양방향 실시간 통역기", SITE + "/apps/lecture-translator.html",
      "한국어 강의와 중국어·영어·베트남어 질문을 문단 단위 큰 글씨로 실시간 양방향 통역하고 "
      "대본으로 저장(무료 기본 모드·OpenAI 고정밀 모드)"),
 ]

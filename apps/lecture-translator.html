@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>강의실 양방향 실시간 통역기(한·중·영·베·일) | 이용승 교수 수업 도구</title>
+<title>양방향 실시간 통역기(한·중·영·베·일) | 이용승 교수 수업 도구</title>
 <meta name="description" content="교수님이 한국어로 강의하시면 문단마다 자동으로 끊어 한국어 원문과 학생 언어(중국어·영어·베트남어·일본어) 번역을 강의실 화면에 쌓고, 학생이 그 언어로 질문하면 한국어로 되돌려 주는 양방향 AI 실시간 통역기. 마이크 음량·무음 감도 조절, 강의 용어집, 글자 크기·테마 전환, 대본 저장을 지원합니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://yslee.pe.kr/apps/lecture-translator.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="강의실 양방향 실시간 통역기(한·중·영·베·일)">
+<meta property="og:title" content="양방향 실시간 통역기(한·중·영·베·일)">
 <meta property="og:description" content="한국어 강의를 학생 언어(중국어·영어·베트남어·일본어)로, 학생의 질문을 한국어로 — 양방향으로 통역해 강의실 화면에 쌓아 주는 AI 통역기.">
 <meta property="og:url" content="https://yslee.pe.kr/apps/lecture-translator.html">
 <meta property="og:locale" content="ko_KR">
@@ -430,7 +430,7 @@ body.fs-mode .bar,body.fs-mode #qbar,body.fs-mode main,body.fs-mode .jump,body.f
     <button type="button" class="heroback" id="heroBackBtn" hidden data-i18n-title="nav.heroBackTitle" data-i18n-aria="nav.heroBackAria" title="통역기 첫 화면(안내·시연)으로 돌아가기" aria-label="통역기 첫 화면으로 돌아가기"><span class="hb-full" aria-hidden="true" data-i18n="nav.heroBack">첫 화면</span><span class="hb-short" aria-hidden="true" data-i18n="nav.heroBackShort">처음</span></button>
     <div class="brand">
       <span class="dot" id="dot" aria-hidden="true"></span>
-      <span class="bt" data-i18n="nav.brand">강의실 양방향 통역</span>
+      <span class="bt" data-i18n="nav.brand">양방향 통역</span>
       <span class="bs" id="status">대기</span>
     </div>
     <div class="livegroup">
@@ -503,8 +503,7 @@ body.fs-mode .bar,body.fs-mode #qbar,body.fs-mode main,body.fs-mode .jump,body.f
 <main>
   <section class="hero" id="hero">
     <span class="k">LECTURE INTERPRETER</span>
-    <h1 id="heroH1" data-i18n="hero.h1">강의실 양방향 실시간 통역</h1>
-    <p class="lead" id="heroLead" data-i18n-html="hero.lead">교수님이 한국어로 길게 강의하시면 <b>세 문장마다</b>(또는 말이 멈추는 지점에서) 문단을 나누어 <b>한국어 원문</b>과 <b>학생 언어(中文·English·Tiếng Việt·日本語)</b> 번역을 나란히 쌓습니다. 학생이 그 언어로 말하면 거꾸로 <b>한국어</b>로 통역합니다. 프로젝터 뒷자리에서도 읽히도록 크게.</p>
+    <h1 id="heroH1" data-i18n="hero.h1">양방향 실시간 통역</h1>
     <div class="steps">
       <div class="step"><b data-i18n="hero.step1">1 · 준비</b><span id="step1">설정에서 AI 키(Google Gemini 무료 키)와 강의 주제·용어집을 넣습니다.</span></div>
       <div class="step"><b data-i18n="hero.step2">2 · 시작</b><span id="step2">‘시작’을 누르고 평소처럼 한국어로 강의하십니다.</span></div>
@@ -520,7 +519,6 @@ body.fs-mode .bar,body.fs-mode #qbar,body.fs-mode main,body.fs-mode .jump,body.f
       <button type="button" class="msbtn" data-mode="free" role="radio" aria-checked="true"><span data-i18n="ms.free">무료 기본</span><em data-i18n="ms.freeEm">키 불필요</em></button>
       <button type="button" class="msbtn" data-mode="ai" role="radio" aria-checked="false"><span data-i18n="ms.ai">AI 고정밀</span><em id="aiModeEm">Gemini 무료</em></button>
     </div>
-    <p class="fine" id="heroFine">키는 이 브라우저에만 저장되고, 음성은 설정에서 고른 AI 제공자(Google Gemini·OpenAI)에게만 전송됩니다. 별도 서버를 거치지 않습니다.</p>
     <p class="fine insthint" id="instHint" hidden></p>
   </section>
 
@@ -753,11 +751,11 @@ var uiLang = 'ko';
 
 var S = {
   /* --- 문서 --- */
-  'doc.title': ['강의실 양방향 실시간 통역기(한·중·영·베·일) | 이용승 교수 수업 도구',
-    '教室双向实时翻译器（韩·中·英·越·日）| 李容承教授课程工具',
-    'Classroom Two-way Live Interpreter (KO·ZH·EN·VI·JA) | Prof. Lee Yongseung class tool',
-    'Phiên dịch trực tiếp hai chiều lớp học (Hàn·Trung·Anh·Việt·Nhật) | Công cụ giảng dạy của GS. Lee Yongseung',
-    '教室 双方向リアルタイム通訳（韓・中・英・越・日）| 李容承教授の授業ツール'],
+  'doc.title': ['양방향 실시간 통역기(한·중·영·베·일) | 이용승 교수 수업 도구',
+    '双向实时翻译器（韩·中·英·越·日）| 李容承教授课程工具',
+    'Two-way Live Interpreter (KO·ZH·EN·VI·JA) | Prof. Lee Yongseung class tool',
+    'Phiên dịch trực tiếp hai chiều (Hàn·Trung·Anh·Việt·Nhật) | Công cụ giảng dạy của GS. Lee Yongseung',
+    '双方向リアルタイム通訳（韓・中・英・越・日）| 李容承教授の授業ツール'],
   'doc.desc': ['교수님이 한국어로 강의하시면 문단마다 자동으로 끊어 한국어 원문과 학생 언어(중국어·영어·베트남어·일본어) 번역을 강의실 화면에 쌓고, 학생이 그 언어로 질문하면 한국어로 되돌려 주는 양방향 AI 실시간 통역기. 마이크 음량·무음 감도 조절, 강의 용어집, 글자 크기·테마 전환, 대본 저장을 지원합니다.',
     '教授用韩语讲课时，自动按段落切分，把韩语原文与学生语言（中文、英语、越南语、日语）的译文并排显示在教室屏幕上；学生用该语言提问时再译回韩语的双向 AI 实时翻译器。支持麦克风音量·静音灵敏度调节、课程术语表、字号与主题切换、文稿保存。',
     'A two-way AI live interpreter: as the professor lectures in Korean, each paragraph is cut automatically and the Korean source is stacked beside a translation into the student language (Chinese, English, Vietnamese, Japanese); when a student asks in that language it is interpreted back into Korean. Includes mic level and silence sensitivity, a lecture glossary, font size and theme, and transcript saving.',
@@ -773,7 +771,7 @@ var S = {
   'nav.heroBackShort': ['처음', '开始', 'Top', 'Đầu', '最初'],
   'nav.heroBackTitle': ['통역기 첫 화면(안내·시연)으로 돌아가기', '返回翻译器开始页（说明·演示）', 'Back to the interpreter start screen (guide and demo)', 'Quay lại trang đầu của phiên dịch (hướng dẫn · demo)', '通訳機の最初の画面（案内・デモ）に戻る'],
   'nav.heroBackAria': ['통역기 첫 화면으로 돌아가기', '返回翻译器开始页', 'Back to the interpreter start screen', 'Quay lại trang đầu phiên dịch', '通訳機の最初の画面に戻る'],
-  'nav.brand': ['강의실 양방향 통역', '教室双向翻译', 'Classroom Two-way Interpreter', 'Phiên dịch hai chiều lớp học', '教室 双方向通訳'],
+  'nav.brand': ['양방향 통역', '双向翻译', 'Two-way Interpreter', 'Phiên dịch hai chiều', '双方向通訳'],
   'nav.micTitle': ['마이크 녹음 시작 / 정지', '开始 / 停止麦克风录音', 'Start / stop microphone recording', 'Bắt đầu / dừng ghi âm micrô', 'マイク録音を開始 / 停止'],
   'nav.micTitleDir': ['마이크 녹음 시작 / 정지 — 지금 방향: {dir}', '开始 / 停止麦克风录音 — 当前方向：{dir}', 'Start / stop microphone recording — direction: {dir}', 'Bắt đầu / dừng ghi âm micrô — hướng hiện tại: {dir}', 'マイク録音を開始 / 停止 — 現在の方向：{dir}'],
   'nav.micStart': ['시작', '开始', 'Start', 'Bắt đầu', '開始'],
@@ -835,12 +833,7 @@ var S = {
   'lang.short.ru': ['RU', 'RU', 'RU', 'RU', 'RU'],
 
   /* --- 첫 화면(Hero) --- */
-  'hero.h1': ['강의실 양방향 실시간 통역', '教室双向实时翻译', 'Classroom Two-way Live Interpreting', 'Phiên dịch trực tiếp hai chiều trong lớp học', '教室 双方向リアルタイム通訳'],
-  'hero.lead': ['교수님이 한국어로 길게 강의하시면 <b>세 문장마다</b>(또는 말이 멈추는 지점에서) 문단을 나누어 <b>한국어 원문</b>과 <b>학생 언어(中文·English·Tiếng Việt·日本語)</b> 번역을 나란히 쌓습니다. 학생이 그 언어로 말하면 거꾸로 <b>한국어</b>로 통역합니다. 프로젝터 뒷자리에서도 읽히도록 크게.',
-    '教授用韩语长时间讲课时，每<b>三句</b>（或话语停顿处）分为一段，把<b>韩语原文</b>与<b>学生语言（中文·English·Tiếng Việt·日本語）</b>的译文并排累积显示。学生用该语言发言时，再反向译成<b>韩语</b>。字号足以让坐在投影后排的人也看得清。',
-    'As the professor lectures at length in Korean, the page cuts a paragraph <b>every three sentences</b> (or where the speech pauses) and stacks the <b>Korean source</b> beside a translation into the <b>student language (中文·English·Tiếng Việt·日本語)</b>. When a student speaks that language, it is interpreted back into <b>Korean</b>. Large enough to read from the back row.',
-    'Khi giáo sư giảng dài bằng tiếng Hàn, cứ <b>ba câu</b> (hoặc chỗ ngừng nói) lại tách thành một đoạn và xếp <b>nguyên văn tiếng Hàn</b> cạnh bản dịch sang <b>ngôn ngữ của sinh viên (中文·English·Tiếng Việt·日本語)</b>. Khi sinh viên nói bằng ngôn ngữ đó, hệ thống dịch ngược lại <b>tiếng Hàn</b>. Chữ lớn để đọc được từ hàng ghế cuối.',
-    '教授が韓国語で長く講義すると、<b>三文ごと</b>（または話が止まる地点）に段落を区切り、<b>韓国語の原文</b>と<b>学生の言語（中文・English・Tiếng Việt・日本語）</b>の訳を並べて積み上げます。学生がその言語で話すと、逆に<b>韓国語</b>に通訳します。プロジェクターの後ろの席からも読める大きさです。'],
+  'hero.h1': ['양방향 실시간 통역', '双向实时翻译', 'Two-way Live Interpreting', 'Phiên dịch trực tiếp hai chiều', '双方向リアルタイム通訳'],
   'hero.step1': ['1 · 준비', '1 · 准备', '1 · Prepare', '1 · Chuẩn bị', '1 · 準備'],
   'hero.step2': ['2 · 시작', '2 · 开始', '2 · Start', '2 · Bắt đầu', '2 · 開始'],
   'hero.step3': ['3 · 수업 후', '3 · 课后', '3 · After class', '3 · Sau giờ học', '3 · 授業後'],
