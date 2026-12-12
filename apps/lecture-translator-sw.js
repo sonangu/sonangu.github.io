@@ -9,7 +9,7 @@
  */
 'use strict';
 
-var CACHE = 'lt-shell-v12';
+var CACHE = 'lt-shell-v13';
 var SHELL = [
   '/apps/lecture-translator.html',
   '/apps/lecture-translator-manifest.webmanifest',

@@ -36,6 +36,7 @@ html[data-theme="dark"]{
   --ink:#F4F7FD; --ink2:#CBD7EC; --muted:#8DA0C0;
   --ko:#FFFFFF; --zh:#FFD75E; --accent:#5FE3B8; --accent-ink:#062619;
   --rec:#F2555A; --warn:#FFB86B; --err:#FF7A7A; --rev:#7EA6FF;
+  --start:#2B7BFF; --start-shadow:rgba(43,123,255,.42);
   --meter-bg:#1B2740; --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.35);
   --scrim:rgba(3,6,14,.66);
 }
@@ -45,6 +46,7 @@ html[data-theme="light"]{
   --ink:#141F38; --ink2:#3A4766; --muted:#6C7488;
   --ko:#101A31; --zh:#0A6653; --accent:#0E7159; --accent-ink:#FFFFFF;
   --rec:#C8383E; --warn:#8A5A00; --err:#A32B2B; --rev:#2F55C9;
+  --start:#1A3FD1; --start-shadow:rgba(26,63,209,.32);
   --meter-bg:#E3DFD2; --shadow:0 1px 2px rgba(40,34,22,.05),0 14px 34px rgba(40,34,22,.08);
   --scrim:rgba(30,26,18,.42);
 }
@@ -87,11 +89,11 @@ a{color:var(--accent)}
 .bs.busy{color:var(--accent); border-color:var(--accent)}
 .bs.err{color:var(--err); border-color:var(--err)}
 .livegroup{display:flex; align-items:center; gap:9px; flex:0 0 auto}
-.mic{display:inline-flex; align-items:center; gap:7px; padding:8px 15px 8px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); font-weight:700; font-size:14px; white-space:nowrap; transition:transform .1s, background .15s, color .15s}
-.mic:hover{border-color:var(--accent)}
+.mic{display:inline-flex; align-items:center; gap:7px; padding:9px 18px 9px 14px; border-radius:999px; border:1px solid transparent; background:var(--start); color:#fff; font-weight:800; font-size:15.5px; letter-spacing:-.01em; white-space:nowrap; box-shadow:0 2px 12px var(--start-shadow); transition:transform .1s, background .15s, color .15s, box-shadow .15s}
+.mic:hover{background:var(--start); color:#fff; border-color:transparent; filter:brightness(1.08)}
 .mic:active{transform:scale(.97)}
-.mic[aria-pressed="true"]{background:var(--rec); border-color:transparent; color:#fff}
-.mic .mico{font-size:15px; line-height:1}
+.mic[aria-pressed="true"]{background:var(--rec); border-color:transparent; color:#fff; box-shadow:0 2px 12px rgba(242,85,90,.4)}
+.mic .mico{font-size:17px; line-height:1}
 .meter{position:relative; width:104px; height:9px; border-radius:6px; background:var(--meter-bg); overflow:hidden; flex:0 0 auto}
 .meter i{display:block; height:100%; width:0%; border-radius:6px; background:linear-gradient(90deg,#3DDC97,#FFD75E 72%,#FF6B6B)}
 .meter b{position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--muted); opacity:.85; left:24%}
@@ -170,6 +172,9 @@ main{max-width:var(--maxw); margin:0 auto; padding:22px 18px 140px}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent); color:var(--accent-ink); border-color:transparent}
 .btn.primary:hover{filter:brightness(1.05)}
+.btn.start{background:var(--start); color:#fff; border-color:transparent; font-weight:800; font-size:16.5px; padding:13px 26px; letter-spacing:-.01em; box-shadow:0 4px 18px var(--start-shadow)}
+.btn.start:hover{filter:brightness(1.08)}
+.btn.start .mico{font-size:17px; line-height:1}
 .btn.small{padding:8px 12px; font-size:13px; font-weight:600}
 .hero .fine{margin-top:16px; font-size:12.6px; color:var(--muted)}
 
@@ -271,10 +276,11 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
   .heroback{padding:6px 10px; font-size:12px}
   .bs{display:none}
   .meter{width:64px}
-  .mic{padding:7px 12px 7px 10px}
-  .hero{margin:20px auto 20px}
-  .hero .steps{grid-template-columns:1fr; gap:8px}
-  .hero .step{padding:11px 13px}
+  .mic{padding:8px 14px 8px 11px; font-size:15px}
+  .hero{margin:10px auto 18px}
+  .hero .steps{grid-template-columns:1fr; gap:6px}
+  .hero .step{padding:9px 12px}
+  .hero .acts{margin-top:16px}
   .hero .lead{font-size:14.6px}
   .card{padding:13px 14px 15px}
   .cmeta{font-size:11.4px; margin-bottom:6px}
@@ -315,6 +321,11 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
 .cpair .cp-eq{color:var(--muted); font-size:12px}
 .cpair label{display:inline-flex; align-items:center; gap:4px; font-size:11.5px; color:var(--muted)}
 .cpair input[type="checkbox"]{accent-color:var(--accent); width:15px; height:15px}
+.cpair .cp-del{border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:6px; width:24px; height:24px; line-height:1; font-size:14px; padding:0; flex:0 0 auto}
+.cpair .cp-del:hover{color:var(--ink); border-color:var(--accent)}
+.cedit-addpair{white-space:nowrap}
+.cedit-addhint{font-size:11.5px; color:var(--muted); margin:0; line-height:1.5}
+.czh.cwait{color:var(--muted); font-weight:500; font-size:calc(var(--zh-fs) * .72); opacity:.85}
 .cedit .row{margin-top:0}
 .cedit-hint{font-size:11.9px; color:var(--muted); margin:0 0 8px; line-height:1.55}
 
@@ -466,16 +477,16 @@ body.fs-mode .bar,body.fs-mode #qbar,body.fs-mode main,body.fs-mode .jump,body.f
   <section class="hero" id="hero">
     <span class="k">LECTURE INTERPRETER</span>
     <h1 id="heroH1">강의실 양방향 실시간 통역</h1>
-    <p class="lead" id="heroLead">교수님이 한국어로 길게 강의하시면, 말이 끊기는 지점에서 문단을 자동으로 나누어 <b>한국어 원문</b>과 <b>학생 언어(中文·English·Tiếng Việt)</b> 번역을 나란히 쌓습니다. 학생이 그 언어로 말하면 거꾸로 <b>한국어</b>로 통역합니다. 프로젝터 뒷자리에서도 읽히도록 크게.</p>
+    <p class="lead" id="heroLead">교수님이 한국어로 길게 강의하시면 <b>세 문장마다</b>(또는 말이 멈추는 지점에서) 문단을 나누어 <b>한국어 원문</b>과 <b>학생 언어(中文·English·Tiếng Việt)</b> 번역을 나란히 쌓습니다. 학생이 그 언어로 말하면 거꾸로 <b>한국어</b>로 통역합니다. 프로젝터 뒷자리에서도 읽히도록 크게.</p>
     <div class="steps">
       <div class="step"><b>1 · 준비</b><span id="step1">설정에서 AI 키(Google Gemini 무료 키)와 강의 주제·용어집을 넣습니다.</span></div>
       <div class="step"><b>2 · 시작</b><span id="step2">‘시작’을 누르고 평소처럼 한국어로 강의하십니다.</span></div>
       <div class="step"><b>3 · 수업 후</b><span>양방향 대본을 파일로 내려받거나 복사해 갑니다.</span></div>
     </div>
     <div class="acts">
+      <button type="button" class="btn start" id="heroMicBtn"><span class="mico" aria-hidden="true">🎙</span>시작</button>
       <button type="button" class="btn primary" id="demoBtn">시연(샘플) 보기</button>
       <button type="button" class="btn" id="heroSetBtn">설정 열기</button>
-      <button type="button" class="btn" id="heroMicBtn">마이크로 시작</button>
     </div>
     <div class="modeswitch" id="modeSwitch" role="radiogroup" aria-label="통역 모드">
       <span class="mslabel">통역 모드</span>
@@ -625,8 +636,9 @@ body.fs-mode .bar,body.fs-mode #qbar,body.fs-mode main,body.fs-mode .jump,body.f
       <div class="row ai-only"><button type="button" class="btn small" id="calBtn">주변 소음 3초 측정</button><span class="kstate none" id="calState"></span></div>
       <label class="lab" for="sil">문단 나누기 — 정지 시간</label>
       <div class="rangewrap"><input type="range" id="sil" min="0.8" max="2.5" step="0.1"><span class="outval" id="silOut">1.2초</span></div>
-      <label class="lab" for="maxlen">쉬지 않고 말할 때 최대 문단 길이</label>
+      <label class="lab" for="maxlen">쉬지 않고 길게 말할 때 끊는 길이</label>
       <div class="rangewrap"><input type="range" id="maxlen" min="8" max="30" step="1"><span class="outval" id="maxOut">18초</span></div>
+      <p class="hint" style="margin-top:6px">무료·AI 모드 모두 <b>세 문장</b>이 모이면 그때 끊어 번역합니다. 이 값은 세 문장이 모이기 전에 말이 이어질 때 오디오를 자르는 안전 한도입니다.</p>
       <label class="chk ai-only"><input type="checkbox" id="autoNorm"> 조용한 목소리를 인식에 알맞게 자동 보정</label>
       <label class="lab ai-only" for="deviceSel">마이크 선택</label>
       <select id="deviceSel" class="ai-only"><option value="">기본 마이크</option></select>
@@ -980,15 +992,36 @@ function parseKoFix(){
   out.sort(function(a, b){ return b[0].length - a[0].length; });   // 긴 표현 우선
   return out;
 }
+/* 한 쌍을 한 번만 바꿈 — ‘고칠말’이 ‘틀린말’을 품고 있을 때(예: 첫 번째→맨 첫 번째)
+   이미 고쳐진 표현 안의 글자를 다시 고쳐 ‘맨 맨 …’이 되는 일을 막는다. */
+function applyPairOnce(s, bad, good){
+  if (!bad) return s;
+  if (good.indexOf(bad) === -1) return s.split(bad).join(good);
+  var out = '', i = 0, pos;
+  while ((pos = s.indexOf(bad, i)) !== -1){
+    var gStart = s.lastIndexOf(good, pos);
+    var inside = gStart !== -1 && pos >= gStart && isFinite(gStart) && (gStart + good.length) >= (pos + bad.length);
+    out += s.slice(i, pos);
+    out += inside ? s.slice(pos, pos + bad.length) : good;
+    i = pos + bad.length;
+  }
+  return out + s.slice(i);
+}
+/* 교정 쌍 목록을 긴 표현부터 한 번씩 적용한다 */
+function applyFixList(s, list){
+  var out = String(s == null ? '' : s), hit = false;
+  (list || []).forEach(function(p){
+    if (out.indexOf(p[0]) === -1) return;
+    var next = applyPairOnce(out, p[0], p[1]);
+    if (next !== out){ out = next; hit = true; }
+  });
+  if (hit) out = out.replace(/\s+/g, ' ').trim();      // 중복 공백 정리
+  return out;
+}
 function applyKoFix(text){
   var s = String(text == null ? '' : text);
   if (!s) return s;
-  var list = parseKoFix(), hit = false;
-  list.forEach(function(p){
-    if (s.indexOf(p[0]) !== -1){ s = s.split(p[0]).join(p[1]); hit = true; }
-  });
-  if (hit) s = s.replace(/\s+/g, ' ').trim();      // 중복 공백 정리
-  return s;
+  return applyFixList(s, parseKoFix());
 }
 
 function parseGlossary(){
@@ -1232,6 +1265,7 @@ function fillCard(el, src, tr, lang, dir){
   }
   if (z){
     z.textContent = tr || '';
+    z.classList.remove('cwait');
     z.setAttribute('lang', rev ? 'ko' : (LANG_ATTR[lang] || ''));
   }
   var bd = el.querySelector('.cdir');
@@ -2472,8 +2506,27 @@ async function pump(){
     }
     var odir = out.dir || item.dir, olang = item.lang;
     var osrc = out.src || text, otr = out.tr || '';
-    fillCard(item.card, osrc, otr, olang, odir);
-    historyAdd(item.card, { time: nowTime(item.time), ko: osrc, tr: otr, lang: olang, dir: odir, demo: false });
+    var groups = groupSentences(osrc, 3);      // 한 문단이 세 문장을 넘으면 세 문장씩 나눠 카드로 만든다
+    if (groups.length > 1){
+      /* 첫 카드: 첫 세 문장 — 나머지는 앞 카드부터 차례로 번역해 채운다 */
+      setCardState(item.card, 'AI 번역 중…');
+      var firstOut = await translateTextAI(groups[0], odir, olang).catch(function(){ return null; });
+      var firstTr = firstOut && firstOut.tr ? firstOut.tr : '';
+      fillCard(item.card, groups[0], firstTr, olang, odir);
+      historyAdd(item.card, { time: nowTime(item.time), ko: groups[0], tr: firstTr, lang: olang, dir: odir, demo: false });
+      for (var gi = 1; gi < groups.length; gi++){
+        var g = groups[gi];
+        var c2 = makeCard(item.time, { dir: odir, lang: olang });
+        if (!firstTr) setCardState(c2, '번역 중…');
+        var o2 = await translateTextAI(g, odir, olang).catch(function(){ return null; });
+        var t2 = o2 && o2.tr ? o2.tr : '';
+        fillCard(c2, g, t2, olang, odir);
+        historyAdd(c2, { time: nowTime(item.time), ko: g, tr: t2, lang: olang, dir: odir, demo: false });
+      }
+    }else{
+      fillCard(item.card, osrc, otr, olang, odir);
+      historyAdd(item.card, { time: nowTime(item.time), ko: osrc, tr: otr, lang: olang, dir: odir, demo: false });
+    }
     state.lastError = '';
     updateCountInfo();
     showEndnote();
@@ -3088,8 +3141,8 @@ var MODE_TEXT = {
   free: {
     step1: '설정 없이 바로 시작할 수 있습니다. 강의 주제·용어집을 넣으면 번역이 조금 더 정확해집니다.',
     fine: '무료 모드: 음성은 이 브라우저(Web Speech)가, 번역은 무료 공개 번역 서비스(MyMemory)가 처리합니다. API 키도 사용료도 들지 않습니다.',
-    help: '브라우저 음성 인식(Web Speech)과 무료 공개 번역(MyMemory)을 씁니다. 키도 결제도 필요 없습니다. 한국어→상대 언어와 상대 언어→한국어 방향을 모두 쓸 수 있고, 방향을 바꾸면 듣는 언어도 바로 바뀝니다. 다만 정확도는 AI 모드보다 낮고, 무료 번역 한도를 넘기면 원문만 표시됩니다.',
-    check: '① 마이크를 켜고 상태표시가 ‘듣는 중’으로 바뀌는지 봅니다. ② 시연(샘플)으로 글자 크기와 테마를 확인합니다. ③ 문단 나누기 정지 시간은 말이 멈춘 뒤 번역으로 넘어가는 시간입니다.'
+    help: '브라우저 음성 인식(Web Speech)과 무료 공개 번역(MyMemory)을 씁니다. 키도 결제도 필요 없습니다. 길게 말하면 세 문장마다 끊어 번역하고, 말이 멈추면 남은 문장을 마저 번역합니다. 한국어→상대 언어와 상대 언어→한국어 방향을 모두 쓸 수 있고, 방향을 바꾸면 듣는 언어도 바로 바뀝니다. 다만 정확도는 AI 모드보다 낮고, 무료 번역 한도를 넘기면 원문만 표시됩니다.',
+    check: '① 마이크를 켜고 상태표시가 ‘듣는 중’으로 바뀌는지 봅니다. ② 시연(샘플)으로 글자 크기와 테마를 확인합니다. ③ 길게 말해도 세 문장마다 끊기는지, 말이 멈추면 남은 문장이 이어서 번역되는지 봅니다.'
   },
   ai: {
     step1: '설정에서 OpenAI API 키와 강의 주제·용어집을 넣습니다.',
@@ -3141,9 +3194,8 @@ function applyMode(){
   }
   if ($('#checkHint')) $('#checkHint').textContent = t.check;
   var dp = $('#demoBtn'), mp = $('#heroMicBtn');
-  if (dp && mp){                       // 무료 모드에서는 ‘바로 시작’이 기본 동작
+  if (dp && mp){                       // 무료 모드에서는 ‘시연’보다 ‘시작’을 앞세운다
     dp.classList.toggle('primary', m === 'ai');
-    mp.classList.toggle('primary', m === 'free');
   }
   if ($('#transHint')) $('#transHint').textContent = (m === 'free')
     ? '무료 모드에서는 문맥 없이 무료 공개 번역(MyMemory)으로 문단을 옮기고, 중국어 용어는 용어집을 우선 적용합니다. 방향을 中→한으로 바꾸면 듣는 언어도 중국어로 바뀝니다.'
@@ -3215,7 +3267,7 @@ var FREE = {
   rec: null, running: false,
   finalText: '', interim: '',
   liveCard: null, liveAt: 0,
-  flushTimer: 0, restartTimer: 0,
+  flushTimer: 0, restartTimer: 0, tailTimer: 0,
   pending: 0,
   chain: Promise.resolve(),
   /* --- 안드로이드 크롬 중복 방지용 상태 --- */
@@ -3349,6 +3401,51 @@ function decodeEnt(s){
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 }
 
+/* ---------- 문장 나누기 — 세 문장씩 끊어 번역에 쓴다 ----------
+   마침표·물음표·느낌표(한·중·영 공통)로 먼저 나누고, 마침표 없이 들어오는
+   한국어 음성 인식 결과는 ‘합니다 / 해요 / 한다 / 하죠 / 할까’ 같은 어미 뒤
+   공백에서 한 번 더 나눈다. */
+var KO_END_TAIL = /(?:습니다|ㅂ니다|입니다|니다|세요|네요|지요|까요|나요|는데요|군요|구나|잖아요|거든요|어요|아요|해요|ㅂ시다|ㅂ니까|습니까)$/;
+var KO_END_ONE = /(?:다|요|죠|까|네|냐)$/;      // ‘지·자·니·음·함·임’은 ‘까지·문자·하니·처음·포함·책임’처럼 문장 중간에도 흔해 넣지 않는다
+function isKoEndWord(w){
+  w = String(w || '').replace(/[^가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9]/g, '');
+  if (!w) return false;
+  if (KO_END_TAIL.test(w)) return true;
+  return w.length >= 2 && KO_END_ONE.test(w);
+}
+function sentSplit(text){
+  var t = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+  if (!t) return [];
+  var out = [], buf = '', i, ch, n = t.length;
+  function push(){ var s = buf.trim(); if (s) out.push(s); buf = ''; }
+  for (i = 0; i < n; i++){
+    ch = t.charAt(i);
+    buf += ch;
+    if ('.!?。！？…'.indexOf(ch) !== -1){
+      if (ch === '.' && i > 0 && i + 1 < n && /\d/.test(t.charAt(i - 1)) && /\d/.test(t.charAt(i + 1))) continue;   // 3.5 같은 소수점 보호
+      while (i + 1 < n && '"\'”’)\]」』'.indexOf(t.charAt(i + 1)) !== -1){ buf += t.charAt(i + 1); i++; }
+      push();
+      continue;
+    }
+    if (ch === ' '){
+      var words = buf.trim().split(' ');
+      if (words.length && isKoEndWord(words[words.length - 1])) push();
+    }
+  }
+  push();
+  return out;
+}
+/* 문장 배열을 max개씩 묶는다. 묶음이 하나뿐이면 원문 그대로 돌려준다 */
+function groupSentences(text, max){
+  max = max || 3;
+  var src = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+  var sents = sentSplit(src);
+  if (sents.length <= max) return [src];
+  var out = [];
+  for (var i = 0; i < sents.length; i += max) out.push(sents.slice(i, i + max).join(' '));
+  return out;
+}
+
 /* 번역 요청 길이 제한(약 450자)에 맞춰 문장 단위로 나눍다 */
 function splitForTranslation(text, max){
   var t = String(text).replace(/\s+/g, ' ').trim();
@@ -3415,7 +3512,33 @@ async function translateChunkFree(q, pair){
   catch(e2){ throw err || e2; }
 }
 
-async function translateFree(text, pair){
+/* 짧은 동안 같은 (언어쌍·원문) 번역을 다시 쓰지 않도록 기억한다.
+   카드를 고쳐 다시 번역할 때 이미 번역한 문장이면 즉시 돌려준다. */
+var FREE_CACHE = {}, FREE_CACHE_N = 0, FREE_INFLIGHT = {};
+function freeCacheGet(k){ return Object.prototype.hasOwnProperty.call(FREE_CACHE, k) ? FREE_CACHE[k] : null; }
+function freeCacheSet(k, v){
+  if (FREE_CACHE_N >= 300){ FREE_CACHE = {}; FREE_CACHE_N = 0; }
+  if (!Object.prototype.hasOwnProperty.call(FREE_CACHE, k)) FREE_CACHE_N++;
+  FREE_CACHE[k] = v;
+}
+function translateFree(text, pair){
+  var src = String(text == null ? '' : text);
+  var key = String(pair || '') + '\n' + src;
+  var hit = freeCacheGet(key);
+  if (hit != null) return Promise.resolve(hit);
+  if (FREE_INFLIGHT[key]) return FREE_INFLIGHT[key];     // 같은 요청이 이미 날아갔으면 같이 기다린다
+  var job = freeTranslateFetch(src, pair).then(function(tr){
+    delete FREE_INFLIGHT[key];
+    if (tr) freeCacheSet(key, tr);
+    return tr;
+  }).catch(function(e){
+    delete FREE_INFLIGHT[key];
+    throw e;
+  });
+  FREE_INFLIGHT[key] = job;
+  return job;
+}
+async function freeTranslateFetch(text, pair){
   var g = glossApply(text, pair);
   var chunks = splitForTranslation(g.text, 450);
   var out = [];
@@ -3505,6 +3628,7 @@ function startFreeRecording(quiet){
   FREE.liveCard = null; FREE.liveAt = 0;
   FREE.finals = {}; FREE.lastCommitted = ''; FREE.lastCommittedAt = 0;
   FREE.recent = []; FREE.sent = [];
+  clearTimeout(FREE.tailTimer);
 
   rec.onstart = function(){
     FREE.running = true;
@@ -3521,8 +3645,8 @@ function startFreeRecording(quiet){
     state.timerId = setInterval(updateTimer, 500);
     updateTimer();
     if (!quiet) toast((currentDir() === 'rev')
-      ? ('듣고 있습니다 — ' + langMeta(cfg.target).name + '로 들어오는 말을 한국어로 통역합니다. 말이 잠깐 멈추면 문단마다 화면에 쌓습니다.')
-      : '듣고 있습니다. 말이 잠깐 멈추면 문단마다 번역해 화면에 쌓습니다.');
+      ? ('듣고 있습니다 — ' + langMeta(cfg.target).name + '로 들어오는 말을 세 문장씩 끊어 한국어로 통역합니다.')
+      : '듣고 있습니다. 세 문장이 모이면 바로 끊어 번역하고, 말이 멈추면 남은 문장을 마저 번역해 화면에 쌓습니다.');
   };
 
   rec.onresult = function(ev){
@@ -3549,8 +3673,7 @@ function startFreeRecording(quiet){
     FREE.interim = freeCleanInterim(itrParts.join(' '));
     renderFreeLive();
     armFreeFlush();
-    var cap = Math.max(120, (+cfg.maxlen || 18) * 14);
-    if (FREE.finalText.length >= cap) flushFree(false);
+    freeSentenceFlush();
   };
 
   rec.onerror = function(ev){
@@ -3598,6 +3721,7 @@ function stopFreeRecording(silent){
   FREE.running = false;
   clearTimeout(FREE.restartTimer);
   clearTimeout(FREE.flushTimer);
+  clearTimeout(FREE.tailTimer);
   if (FREE.rec){ try{ FREE.rec.stop(); }catch(e){} }
   FREE.rec = null;
   state.recording = false;
@@ -3633,49 +3757,106 @@ function renderFreeLive(){
 
 function armFreeFlush(){
   clearTimeout(FREE.flushTimer);
+  clearTimeout(FREE.tailTimer);   // 새로 말이 들어오면 남은 문장 마무리 타이머는 물린다
   FREE.flushTimer = setTimeout(function(){
     if (!FREE.running) return;
     if (FREE.interim){ armFreeFlush(); return; }   // 아직 말하는 중
-    flushFree(false);
+    flushFree(false);                              // 세 문장 묶음부터 먼저 내보낸다
+    freeArmTail();                                 // 남은 1~2문장은 조금 더 기다렸다가
   }, Math.round((+cfg.sil || 1.2) * 1000));
 }
+/* 세 문장이 안 모인 채 말이 멈추면, 한 숨 더 기다렸다가 남은 문장을 번역한다 */
+function freeArmTail(){
+  clearTimeout(FREE.tailTimer);
+  FREE.tailTimer = setTimeout(function(){
+    if (!FREE.running) return;
+    if (FREE.interim){ freeArmTail(); return; }
+    flushFree(true);
+  }, Math.max(1700, Math.round((+cfg.sil || 1.2) * 1500)));
+}
+/* 세 문장이 모이는 순간, 시간을 기다리지 않고 끊어 번역한다 */
+function freeSentenceFlush(){
+  if (!FREE.finalText) return;
+  var sents = sentSplit(FREE.finalText);
+  if (sents.length >= 3){ clearTimeout(FREE.tailTimer); flushFree(false); return; }
+  /* 문장 부호 없이 아주 길게 이어지는 경우의 안전 조치 */
+  var hard = Math.max(420, (+cfg.maxlen || 18) * 24);
+  if (FREE.finalText.length >= hard){ clearTimeout(FREE.tailTimer); flushFree(true); }
+}
 
+/* 확정 원문을 3문장씩 끊어 번역 카드로 내보낸다.
+   force=true(정지·긴 침묵)면 남은 1~2문장까지 마저 내보낸다. */
 function flushFree(force){
-  var text = (FREE.finalText || '').trim();
-  if (!text && force) text = (FREE.interim || '').trim();
-  if (!text){
-    if (FREE.liveCard){ FREE.liveCard.remove(); FREE.liveCard = null; }
-    FREE.finalText = ''; FREE.interim = '';
+  var sents = sentSplit(FREE.finalText);
+  var groups = [], rest = '';
+  if (force){
+    if (sents.length) groups.push(sents.join(' '));
+    else if (FREE.interim) groups.push(freeNorm(FREE.interim));
+  }else{
+    var k = sents.length - (sents.length % 3);            // 3의 배수만큼만 먼저 내보낸다
+    for (var i = 0; i < k; i += 3) groups.push(sents.slice(i, i + 3).join(' '));
+    rest = sents.slice(k).join(' ');
+  }
+  if (!groups.length){
+    if (force){
+      if (FREE.liveCard){ FREE.liveCard.remove(); FREE.liveCard = null; }
+      FREE.finalText = ''; FREE.interim = '';
+    }
     return;
   }
   var card = FREE.liveCard;
   var at = FREE.liveAt || Date.now();
   var dir = currentDir(), lang = cfg.target;   // 이 문단을 들은 시점의 방향·언어
   FREE.liveCard = null; FREE.liveAt = 0;
-  FREE.finalText = ''; FREE.interim = '';
-  /* 번역으로 넘긴 문단을 기억해 둔다 — 재시작 직후 같은 문장이 다시 들어오면 건너뛴다 */
-  FREE.sent.push({ t: text, at: Date.now() });
-  if (FREE.sent.length > 6) FREE.sent.shift();
-  /* 한국어 오인식 교정 — 화면 원문과 번역 요청 양쪽에 적용 */
-  var fixed = applyKoFix(text);
-  if (fixed) text = fixed;
-  if (!card || !document.body.contains(card)) card = makeCard(new Date(at), { live: true, dir: dir, lang: lang });
-  var koEl = card.querySelector('.cko');
-  if (koEl) koEl.textContent = text;
-  card.classList.add('pending');
-  setCardState(card, '번역 중…');
-  freeTranslateInto(card, text, at, dir, lang);
+  FREE.finalText = rest;
+  if (force) FREE.interim = '';
+  groups.forEach(function(group, gi){
+    var text = group;
+    /* 번역으로 넘긴 문단을 기억해 둔다 — 재시작 직후 같은 문장이 다시 들어오면 건너뛴다 */
+    FREE.sent.push({ t: text, at: Date.now() });
+    if (FREE.sent.length > 6) FREE.sent.shift();
+    /* 한국어 오인식 교정 — 화면 원문과 번역 요청 양쪽에 적용 */
+    var fixed = applyKoFix(text);
+    if (fixed) text = fixed;
+    var c = (gi === 0 && card && document.body.contains(card))
+      ? card
+      : makeCard(new Date(at), { live: true, dir: dir, lang: lang });
+    var koEl = c.querySelector('.cko');
+    if (koEl) koEl.textContent = text;
+    c.classList.add('pending');
+    setCardState(c, '번역 중…');
+    freeTranslateInto(c, text, at, dir, lang);
+  });
+  /* 남은 문장이 있으면 라이브 카드에 이어서 보여 준다 */
+  if (FREE.finalText || FREE.interim){
+    if (!FREE.liveCard || !document.body.contains(FREE.liveCard)){
+      FREE.liveCard = makeCard(new Date(), { live: true, dir: dir, lang: lang });
+      FREE.liveAt = Date.now();
+    }
+    var le = FREE.liveCard.querySelector('.cko');
+    if (le) le.textContent = (FREE.finalText + ' ' + FREE.interim).replace(/\s+/g, ' ').trim();
+    setCardState(FREE.liveCard, '듣는 중…');
+  }
+  if (state.follow) scrollBottom();
+  if (fsModeOn()) fsRefresh(false);
 }
+
+/* 카드별 번역 세대 — 늦게 도착한 예전 응답이 새 번역을 덮어쓰지 않게 한다 */
+var CARD_SEQ = new WeakMap();
+function cardToken(el){ var n = (CARD_SEQ.get(el) || 0) + 1; CARD_SEQ.set(el, n); return n; }
+function cardIsLatest(el, n){ return (CARD_SEQ.get(el) || 0) === n; }
 
 function freeTranslateInto(card, text, at, dir, lang){
   dir = dir || 'fwd';
   lang = lang || cfg.target;
   text = applyKoFix(text) || text;      /* 번역 API 호출 직전 한 번 더 */
   var pair = freeLangPair(dir, lang);
+  var tok = cardToken(card);
   FREE.pending++;
   updateStatusFromQueue();
   FREE.chain = FREE.chain.then(function(){
     return translateFree(text, pair).then(function(tr){
+      if (!cardIsLatest(card, tok)) return;      // 그 사이 다시 번역됐으면 늦은 결과는 버린다
       fillCard(card, text, tr || '', lang, dir);
       var hh = CARD_H.get(card);
       if (hh){ hh.ko = text; hh.tr = tr || ''; hh.lang = lang; hh.dir = dir; }
@@ -3683,6 +3864,7 @@ function freeTranslateInto(card, text, at, dir, lang){
       state.lastError = '';
       updateCountInfo(); showEndnote();
     }).catch(function(e){
+      if (!cardIsLatest(card, tok)) return;
       var msg = freeErrorText(e);
       card.classList.remove('pending');
       var koEl = card.querySelector('.cko');
@@ -3943,9 +4125,13 @@ function openEditor(el){
   var box = document.createElement('div');
   box.className = 'cedit';
   box.innerHTML = ''
-    + '<p class="cedit-hint">원문을 고치고 <b>저장 및 재번역</b>을 누르면 번역문이 새로 만들어지고, 바뀐 부분은 <b>오인식 교정 사전</b>에 자동으로 등록됩니다.</p>'
+    + '<p class="cedit-hint">원문을 고치고 <b>저장 및 재번역</b>을 누르면 번역문이 새로 만들어지고, 바뀐 부분은 <b>오인식 교정 사전</b>에 자동으로 등록됩니다. 여러 곳을 고치면 <b>+ 교정 추가</b>로 계속 덧붙일 수 있습니다.</p>'
     + '<textarea class="cedit-ta" aria-label="원문 수정"></textarea>'
     + '<div class="cpairs"></div>'
+    + '<div class="row" style="margin-bottom:8px">'
+    +   '<button type="button" class="btn small cedit-addpair">+ 교정 추가</button>'
+    +   '<span class="cedit-addhint">틀린 말 → 고칠 말을 여러 개 한 번에 등록할 수 있습니다.</span>'
+    + '</div>'
     + '<div class="row">'
     +   '<label class="chk"><input type="checkbox" class="cedit-add" checked> 오인식 사전에 추가</label>'
     +   '<button type="button" class="btn small primary cedit-save">저장 및 재번역</button>'
@@ -3957,39 +4143,56 @@ function openEditor(el){
   var trNode = el.querySelector('.czh');
   if (trNode) trNode.style.display = 'none';   // 수정 중에는 원문과 입력창만 보이게
   var pairsBox = box.querySelector('.cpairs');
-  function pairRow(bad, good, use){
+  function pairRow(bad, good, use, manual){
     var r = document.createElement('div');
     r.className = 'cpair';
+    if (manual) r.setAttribute('data-manual', '1');
     r.innerHTML = '<input type="text" class="cp-bad" aria-label="틀린말" placeholder="틀린말">'
       + '<span class="cp-eq">=</span>'
       + '<input type="text" class="cp-good" aria-label="고칠말" placeholder="고칠말">'
-      + '<label><input type="checkbox" class="cp-use" checked> 등록</label>';
+      + '<label><input type="checkbox" class="cp-use" checked> 등록</label>'
+      + '<button type="button" class="cp-del" title="이 행 지우기" aria-label="이 행 지우기">×</button>';
     r.querySelector('.cp-bad').value = bad || '';
     r.querySelector('.cp-good').value = good || '';
     r.querySelector('.cp-use').checked = use !== false;
+    r.querySelector('.cp-del').addEventListener('click', function(){
+      r.remove();
+      if (!pairsBox.querySelector('.cpair')) addPair();
+    });
     return r;
+  }
+  /* 빈 입력 행을 하나 더 붙이고 그 자리로 초점을 옮긴다 */
+  function addPair(){
+    pairsBox.appendChild(pairRow('', '', true, true));
+    var bads = pairsBox.querySelectorAll('.cpair .cp-bad');
+    var last = bads[bads.length - 1];
+    if (last){ try{ last.focus(); }catch(e){} }
   }
   var lastAuto = '';
   function renderPairs(){
     var now = ta.value.replace(/\s+/g, ' ').trim();
-    if (now === lastAuto && pairsBox.children.length) return;
+    if (now === lastAuto) return;
     lastAuto = now;
+    /* 직접 적어 둔 행은 지우지 않고 그대로 남긴다 */
+    var manual = Array.prototype.slice.call(pairsBox.querySelectorAll('.cpair[data-manual="1"]'));
     var pairs = diffKoPairs(orig, now);
     pairsBox.innerHTML = '';
     if (!pairs.length){
       var hint = document.createElement('p');
       hint.className = 'cedit-hint';
-      hint.textContent = '바뀐 단어를 찾지 못했습니다. 사전에 넣을 말이 있으면 아래에 직접 적어 주세요.';
+      hint.textContent = '바뀐 단어를 찾지 못했습니다. 사전에 넣을 말이 있으면 [+ 교정 추가]로 직접 적어 주세요.';
       pairsBox.appendChild(hint);
-      pairsBox.appendChild(pairRow('', '', true));
-      return;
+      if (!manual.length) manual = [pairRow('', '', true, true)];
+    }else{
+      pairs.forEach(function(p){ pairsBox.appendChild(pairRow(p[0], p[1], true, false)); });
     }
-    pairs.forEach(function(p){ pairsBox.appendChild(pairRow(p[0], p[1], true)); });
+    manual.forEach(function(r){ pairsBox.appendChild(r); });
   }
   renderPairs();
   var tmr = 0;
-  ta.addEventListener('input', function(){ clearTimeout(tmr); tmr = setTimeout(renderPairs, 420); });
+  ta.addEventListener('input', function(){ clearTimeout(tmr); tmr = setTimeout(renderPairs, 380); });
   ta.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ e.stopPropagation(); closeEditor(el); } });
+  box.querySelector('.cedit-addpair').addEventListener('click', function(){ addPair(); });
   box.querySelector('.cedit-cancel').addEventListener('click', function(){ closeEditor(el); });
   box.querySelector('.cedit-save').addEventListener('click', function(){ saveEditor(el, box, orig); });
   try{ ta.focus(); ta.setSelectionRange(orig.length, orig.length); }catch(e){}
@@ -4001,19 +4204,25 @@ function saveEditor(el, box, orig){
   var useAdd = box.querySelector('.cedit-add').checked;
   var added = 0, updated = 0, skipped = 0;
   var directPairs = [];
-  if (useAdd){
+  /* 체크된 교정 쌍은 모두 모은다 — 사전 등록 여부와 상관없이 이 카드 원문에는 적용한다 */
+  var rows = [];
+  $$('.cpair', box).forEach(function(r){
+    if (!r.querySelector('.cp-use').checked) return;
+    var bad = (r.querySelector('.cp-bad').value || '').trim();
+    var good = (r.querySelector('.cp-good').value || '').trim();
+    if (!bad || !good || bad === good) return;
+    rows.push([bad, good]);
+  });
+  rows.forEach(function(p){ directPairs.push(p); });
+  if (useAdd && rows.length){
     var lines = String(cfg.koFix == null ? '' : cfg.koFix).split(/\r?\n/);
     var have = {};
     lines.forEach(function(l, idx){
       var i = l.indexOf('=');
       if (i > 0) have[l.slice(0, i).trim()] = { good: l.slice(i + 1).trim(), idx: idx };
     });
-    $$('.cpair', box).forEach(function(r){
-      if (!r.querySelector('.cp-use').checked) return;
-      var bad = (r.querySelector('.cp-bad').value || '').trim();
-      var good = (r.querySelector('.cp-good').value || '').trim();
-      if (!bad || !good || bad === good) return;
-      directPairs.push([bad, good]);
+    rows.forEach(function(p){
+      var bad = p[0], good = p[1];
       if (have[bad] !== undefined){
         if (have[bad].good === good){ skipped++; return; }
         lines[have[bad].idx] = bad + '=' + good;
@@ -4032,10 +4241,13 @@ function saveEditor(el, box, orig){
       if (kf) kf.value = cfg.koFix;
     }
   }
-  var newText = applyKoFix(raw);
-  directPairs.forEach(function(p){
-    if (newText.indexOf(p[0]) !== -1) newText = newText.split(p[0]).join(p[1]);
-  });
+  /* 교정은 한 번만 적용한다 — 사전과 직접 입력 쌍을 합쳐 긴 표현부터 한 번씩 치환
+     (사전 적용 뒤 직접 쌍을 또 적용하면 ‘첫 번째→맨 첫 번째’가 ‘맨 맨 …’이 되는 중복을 막는다) */
+  var fixList = [], seenBad = {};
+  (useAdd ? parseKoFix() : []).forEach(function(p){ if (!seenBad[p[0]]){ seenBad[p[0]] = 1; fixList.push(p); } });
+  directPairs.forEach(function(p){ if (!seenBad[p[0]]){ seenBad[p[0]] = 1; fixList.push(p); } });
+  fixList.sort(function(a, b){ return b[0].length - a[0].length; });
+  var newText = applyFixList(raw, fixList);
   closeEditor(el);
   var ko = el.querySelector('.cko');
   if (ko) ko.textContent = newText;
@@ -4051,24 +4263,36 @@ function retranslateCard(el, text){
   if (!h){ toast('이 문단의 기록을 찾지 못했습니다. 대본을 다시 저장해 주세요.'); return; }
   var dir = h.dir || 'fwd', lang = h.lang || cfg.target;
   h.ko = text;
-  el.classList.add('pending');
+  var tok = cardToken(el);                 // 이전에 처리 중이던 번역 결과를 무효로 만든다
   var useAI = (currentMode() === 'ai' && !!getKey());
+  el.classList.add('pending');
+  /* 즉시 피드백 — 예전 번역문이 그대로 남아 ‘안 바뀐 것처럼’ 보이지 않게 지우고 상태를 띄운다 */
+  var zNow = el.querySelector('.czh');
+  if (zNow){ zNow.textContent = '재번역 중…'; zNow.classList.add('cwait'); }
   setCardState(el, useAI ? 'AI 재번역 중…' : '재번역 중…');
   var done = function(src, tr){
+    if (!cardIsLatest(el, tok)) return;    // 더 새 번역이 이미 시작됐으면 늦은 결과는 버린다
     h.ko = src || text; h.tr = tr || '';
+    var z = el.querySelector('.czh');
+    if (z) z.classList.remove('cwait');
     fillCard(el, h.ko, h.tr, lang, dir);
     updateCountInfo();
     if (state.history.length) showEndnote();
     if (fsModeOn()) fsRefresh(true);
   };
+  var fail = function(m){
+    if (!cardIsLatest(el, tok)) return;
+    el.classList.remove('pending');
+    var z = el.querySelector('.czh');
+    if (z) z.classList.remove('cwait');
+    setCardState(el, m, true);
+    toast(m, 6500);
+  };
   if (useAI){
     translateTextAI(text, dir, lang).then(function(out){
       done(out.src || text, out.tr || '');
     }).catch(function(e){
-      el.classList.remove('pending');
-      var m = humanError(e);
-      setCardState(el, m, true);
-      toast(m, 6200);
+      fail(humanError(e));
     });
     return;
   }
@@ -4078,10 +4302,7 @@ function retranslateCard(el, text){
   translateFree(text, pair).then(function(tr){
     done(text, tr);
   }).catch(function(e){
-    el.classList.remove('pending');
-    var m = freeErrorText(e);
-    setCardState(el, m, true);
-    toast(m, 6500);
+    fail(freeErrorText(e));
   }).then(function(){
     FREE.pending = Math.max(0, FREE.pending - 1);
     if (state.recording) setStatus('듣는 중 · ' + dirLabel(currentDir()), 'busy');
@@ -4103,7 +4324,9 @@ function qiSetOpen(open, initial){
   if (!initial) saveCfg();
 }
 function aiTranslateInto(card, text, at, dir, lang){
+  var tok = cardToken(card);
   translateTextAI(text, dir, lang).then(function(out){
+    if (!cardIsLatest(card, tok)) return;
     var s = out.src || text, tr = out.tr || '';
     if (!tr) throw new Error('번역 결과가 비어 있습니다.');
     var odir = out.dir || dir;
@@ -4115,6 +4338,7 @@ function aiTranslateInto(card, text, at, dir, lang){
     updateCountInfo(); showEndnote();
     if (fsModeOn()) fsRefresh(true);
   }).catch(function(e){
+    if (!cardIsLatest(card, tok)) return;
     card.classList.remove('pending');
     setCardState(card, '오류', true);
     var m = humanError(e);
@@ -4151,14 +4375,17 @@ function qiSubmit(){
   var text = applyKoFix(raw);
   inp.value = '';
   var at = new Date();
-  var card = makeCard(at, { dir: dir, lang: lang, typed: true });
-  card.classList.remove('pending');
-  var koEl = card.querySelector('.cko');
-  if (koEl) koEl.textContent = text;
-  setCardState(card, '번역 중…');
-  card.classList.add('pending');
-  if (currentMode() === 'ai' && getKey()) aiTranslateInto(card, text, at, dir, lang);
-  else freeTranslateInto(card, text, at.getTime(), dir, lang);
+  var groups = groupSentences(text, 3);      // 길게 붙여 넣어도 세 문장씩 나눠 카드로 띄운다
+  groups.forEach(function(g){
+    var card = makeCard(at, { dir: dir, lang: lang, typed: true });
+    card.classList.remove('pending');
+    var koEl = card.querySelector('.cko');
+    if (koEl) koEl.textContent = g;
+    setCardState(card, '번역 중…');
+    card.classList.add('pending');
+    if (currentMode() === 'ai' && getKey()) aiTranslateInto(card, g, at, dir, lang);
+    else freeTranslateInto(card, g, at.getTime(), dir, lang);
+  });
   if (fsModeOn()) fsRefresh(true);
 }
 
@@ -4570,6 +4797,7 @@ window.LectureTranslator = {
   translate: translate, transcribe: transcribe,
   glossParse: parseGlossary, glossApply: glossApply, glossRestore: glossRestore,
   applyKoFix: applyKoFix, koFixParse: parseKoFix,
+  sentSplit: sentSplit, groupSentences: groupSentences,
   translateFree: translateFree, freeLangPair: freeLangPair,
   dir: currentDir, setDir: setDir, setTarget: setTarget, dirLabel: dirLabel,
   heroBack: showHero, syncHeroBack: syncHeroBack,
