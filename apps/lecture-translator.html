@@ -453,6 +453,9 @@ var CFG_KEY = 'lt.cfg.v1';
 var KEY_KEY = 'lt.key';
 
 var PRESET_GLOSSARY = [
+  ['이용승','李容承'],
+  ['대구대학교','大邱大学'],
+  ['대구대','大邱大学'],
   ['다공존주의','多共存主义'],
   ['관계적 시민권','关系性公民权'],
   ['비정년트랙','非终身轨'],
@@ -474,9 +477,16 @@ var PRESET_GLOSSARY = [
 ];
 var PRESET_TEXT = PRESET_GLOSSARY.map(function(p){ return p[0]+'='+p[1]; }).join('\n');
 
+/* 예전에 저장된 용어집(localStorage)에도 자동으로 앞에 보강하는 기본 용어 — 성함·학교명 */
+var PRESET_ENSURE = [
+  ['이용승','李容承'],
+  ['대구대학교','大邱大学'],
+  ['대구대','大邱大学']
+];
+
 var DEFAULTS = {
   fs: 2, theme: 'dark', asr: 'gpt-4o-transcribe', target: 'zh-Hans', mode: '',
-  topic: '', glossary: PRESET_TEXT,
+  topic: '', glossary: PRESET_TEXT, glossSeeded: [],
   gain: 1.8, thr: 0.012, sil: 1.2, maxlen: 18, autoNorm: true, device: ''
 };
 var cfg = Object.assign({}, DEFAULTS);
@@ -498,6 +508,31 @@ function loadCfg(){
   cfg.maxlen = clamp(+cfg.maxlen || 18, 8, 30);
   // 모드를 고른 적이 없으면: 키가 있으면 AI, 없으면 무료 기본
   if (cfg.mode !== 'ai' && cfg.mode !== 'free') cfg.mode = getKey() ? 'ai' : 'free';
+  ensurePresetGlossary();
+}
+
+/* 옛 저장본에도 성함·학교명 용어가 들어가게 한다.
+   사용자가 직접 지운 용어는 다시 넣지 않는다(glossSeeded에 보강 이력을 남겨 판단). */
+function ensurePresetGlossary(){
+  var cur = String(cfg.glossary == null ? '' : cfg.glossary);
+  var lines = cur ? cur.split(/\r?\n/) : [];
+  var have = {};
+  lines.forEach(function(l){
+    var i = l.indexOf('=');
+    if (i > 0) have[l.slice(0, i).trim()] = true;
+  });
+  var seeded = Array.isArray(cfg.glossSeeded) ? cfg.glossSeeded.slice() : [];
+  var add = [];
+  PRESET_ENSURE.forEach(function(p){
+    if (have[p[0]]){ if (seeded.indexOf(p[0]) === -1) seeded.push(p[0]); return; }
+    if (seeded.indexOf(p[0]) !== -1) return;      // 사용자가 지운 용어
+    add.push(p); seeded.push(p[0]);
+  });
+  cfg.glossSeeded = seeded;
+  if (!add.length) return;
+  var head = add.map(function(p){ return p[0] + '=' + p[1]; }).join('\n');
+  cfg.glossary = head + (cur ? '\n' + cur : '');
+  saveCfg();
 }
 function saveCfg(){
   try{ localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }catch(e){}
@@ -2006,7 +2041,7 @@ function freeSupported(){ return !!freeSR(); }
 
 var MODE_TEXT = {
   free: {
-    step1: '설정 없이 바로 시작할 수 있습니다. 강의 주제·용어집을 넣으면 인식이 조금 더 정확해집니다.',
+    step1: '설정 없이 바로 시작할 수 있습니다. 강의 주제·용어집을 넣으면 번역이 조금 더 정확해집니다.',
     fine: '무료 모드: 음성은 이 브라우저(Web Speech)가, 번역은 무료 공개 번역 서비스(MyMemory)가 처리합니다. API 키도 사용료도 들지 않습니다.',
     help: '브라우저 음성 인식(Web Speech)과 무료 공개 번역(MyMemory)을 씁니다. 키도 결제도 필요 없습니다. 다만 정확도는 AI 모드보다 낮고, 무료 번역 한도를 넘기면 원문만 표시됩니다.',
     check: '① 마이크를 켜고 상태표시가 ‘듣는 중’으로 바뀌는지 봅니다. ② 시연(샘플)으로 글자 크기와 테마를 확인합니다. ③ 문단 나누기 정지 시간은 말이 멈춘 뒤 번역으로 넘어가는 시간입니다.'
@@ -2044,10 +2079,10 @@ function applyMode(){
     mp.classList.toggle('primary', m === 'free');
   }
   if ($('#transHint')) $('#transHint').textContent = (m === 'free')
-    ? '무료 모드에서는 문맥·용어집 없이 무료 공개 번역(MyMemory)으로 문단을 바로 옮깁니다.'
+    ? '무료 모드에서는 문맥 없이 무료 공개 번역(MyMemory)으로 문단을 옮기되, 용어집의 단어는 우선 적용합니다.'
     : '번역은 gpt-4o-mini로 문맥·용어집을 함께 넣어 다듬습니다.';
   if ($('#glossHint')) $('#glossHint').textContent = (m === 'free')
-    ? '무료 모드에서는 용어집이 음성 인식·번역에 반영되지 않습니다(AI 모드에서 반영). 대본에는 한국어 원문이 그대로 남습니다.'
+    ? '무료 모드에서도 중국어 번역 시 용어집의 단어가 우선 적용됩니다. AI 모드에서는 음성 인식 힌트와 문맥 번역까지 함께 반영됩니다.'
     : '용어집의 한국어는 음성 인식 힌트로, 역어는 번역에 함께 쓰입니다. 대상 언어가 중국어가 아니면 역어 대신 정확한 학술 표현으로 옮기라고 지시합니다.';
   if ($('#topicLab')) $('#topicLab').textContent = (m === 'free') ? '강의 주제 (대본 머리말에 기록)' : '강의 주제 (음성 인식 힌트)';
   if ($('#dfoot')) $('#dfoot').textContent = (m === 'free')
@@ -2285,13 +2320,48 @@ async function translateChunkFree(q, pair){
 }
 
 async function translateFree(text, pair){
-  var chunks = splitForTranslation(text, 450);
+  var g = glossApply(text, pair);
+  var chunks = splitForTranslation(g.text, 450);
   var out = [];
   for (var i = 0; i < chunks.length; i++){
     out.push(await translateChunkFree(chunks[i], pair));
     if (i < chunks.length - 1) await sleep(180);
   }
-  return out.join(' ');
+  return glossRestore(out.join(' '), g.terms);
+}
+
+/* --- 무료 모드 용어집: 번역 전에 역어를 토큰으로 치환했다가 번역 뒤에 되돌린다 ---
+   MyMemory는 __LT0__ 형태의 토큰을 그대로 보존한다(2026-12-12 실제 호출로 확인).
+   조사가 붙어 있어도 단어 자체가 치환되도록 단순 부분 문자열 치환 + 긴 단어 우선. */
+var GLOSS_TOKEN = '__LT';
+function glossApply(text, pair){
+  var src = String(text == null ? '' : text);
+  var tl = String(pair || '').split('|')[1] || '';
+  if (tl.indexOf('zh') !== 0) return { text: src, terms: [] };   // 중국어 간체일 때만
+  var pairs = parseGlossary().filter(function(p){ return p.ko && p.tr; });
+  if (!pairs.length) return { text: src, terms: [] };
+  pairs.sort(function(a, b){ return b.ko.length - a.ko.length; });
+  var out = src, terms = [];
+  pairs.forEach(function(p){
+    if (out.indexOf(p.ko) === -1) return;
+    var token = GLOSS_TOKEN + terms.length + '__';
+    out = out.split(p.ko).join(token);
+    terms.push(p);
+  });
+  return { text: out, terms: terms };
+}
+function glossRestore(tr, terms){
+  var list = terms || [];
+  var out = String(tr == null ? '' : tr);
+  list.forEach(function(p, i){ out = out.split(GLOSS_TOKEN + i + '__').join(p.tr); });
+  // 번역기가 토큰의 밑줄을 줄이거나 붙여 쓴 경우까지 되돌린다
+  out = out.replace(/_{0,2}LT(\d+)_{0,2}/g, function(m, d){
+    var p = list[+d];
+    return p ? p.tr : m;
+  });
+  // 토큰 자리에 생긴 한자 사이 공백을 정리한다(중국어는 단어 사이를 띄우지 않음)
+  if (list.length) out = out.replace(/([\u3400-\u9FFF])[ \t]+([\u3400-\u9FFF])/g, '$1$2');
+  return out;
 }
 
 function freeErrorText(e){
@@ -2564,6 +2634,8 @@ window.LectureTranslator = {
   cut: cutSegment,
   transcript: buildTranscript,
   translate: translate, transcribe: transcribe,
+  glossParse: parseGlossary, glossApply: glossApply, glossRestore: glossRestore,
+  translateFree: translateFree, freeLangPair: freeLangPair,
   resetAudio: function(){ resetSegment(); segStartWall = Date.now(); AUDIO.mode = 'rec'; }
 };
 
