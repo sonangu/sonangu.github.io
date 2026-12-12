@@ -3998,38 +3998,50 @@ function saveEditor(el, box, orig){
   var ta = box.querySelector('.cedit-ta');
   var raw = (ta.value || '').replace(/\s+/g, ' ').trim();
   if (!raw){ toast('원문을 비울 수는 없습니다.'); return; }
-  var newText = applyKoFix(raw);
   var useAdd = box.querySelector('.cedit-add').checked;
-  var added = 0, skipped = 0;
+  var added = 0, updated = 0, skipped = 0;
+  var directPairs = [];
   if (useAdd){
     var lines = String(cfg.koFix == null ? '' : cfg.koFix).split(/\r?\n/);
     var have = {};
-    lines.forEach(function(l){
+    lines.forEach(function(l, idx){
       var i = l.indexOf('=');
-      if (i > 0) have[l.slice(0, i).trim()] = l.slice(i + 1).trim();
+      if (i > 0) have[l.slice(0, i).trim()] = { good: l.slice(i + 1).trim(), idx: idx };
     });
     $$('.cpair', box).forEach(function(r){
       if (!r.querySelector('.cp-use').checked) return;
       var bad = (r.querySelector('.cp-bad').value || '').trim();
       var good = (r.querySelector('.cp-good').value || '').trim();
       if (!bad || !good || bad === good) return;
-      if (have[bad] !== undefined){ skipped++; return; }
+      directPairs.push([bad, good]);
+      if (have[bad] !== undefined){
+        if (have[bad].good === good){ skipped++; return; }
+        lines[have[bad].idx] = bad + '=' + good;
+        have[bad].good = good;
+        updated++;
+        return;
+      }
       lines.push(bad + '=' + good);
-      have[bad] = good;
+      have[bad] = { good: good, idx: lines.length - 1 };
       added++;
     });
-    if (added){
+    if (added || updated){
       cfg.koFix = lines.filter(function(l){ return String(l).trim(); }).join('\n');
       saveCfg();
       var kf = $('#koFix');
       if (kf) kf.value = cfg.koFix;
     }
   }
+  var newText = applyKoFix(raw);
+  directPairs.forEach(function(p){
+    if (newText.indexOf(p[0]) !== -1) newText = newText.split(p[0]).join(p[1]);
+  });
   closeEditor(el);
   var ko = el.querySelector('.cko');
   if (ko) ko.textContent = newText;
-  retranslateCard(el, newText);  var msg = '원문을 고쳐 다시 번역합니다.';
-  if (added) msg = '오인식 사전에 ' + added + '개를 등록하고 ' + msg;
+  retranslateCard(el, newText);
+  var msg = '원문을 고쳐 다시 번역합니다.';
+  if (added || updated) msg = '오인식 사전에 ' + (added + updated) + '개를 반영하고 ' + msg;
   else if (skipped) msg = '이미 사전에 있는 ' + skipped + '개는 그대로 두고 ' + msg;
   toast(msg, 4600);
 }
