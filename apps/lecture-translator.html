@@ -3981,7 +3981,7 @@ function openEditor(el){
       hint.className = 'cedit-hint';
       hint.textContent = '바뀐 단어를 찾지 못했습니다. 사전에 넣을 말이 있으면 아래에 직접 적어 주세요.';
       pairsBox.appendChild(hint);
-      pairsBox.appendChild(pairRow('', '', false));
+      pairsBox.appendChild(pairRow('', '', true));
       return;
     }
     pairs.forEach(function(p){ pairsBox.appendChild(pairRow(p[0], p[1], true)); });
