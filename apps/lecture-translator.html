@@ -76,6 +76,11 @@ a{color:var(--accent)}
 .homelink{display:inline-flex; align-items:center; gap:5px; flex:0 0 auto; padding:6px 10px 6px 9px; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--ink2); font-size:12.5px; font-weight:600; line-height:1; white-space:nowrap; text-decoration:none; transition:border-color .15s, color .15s}
 .homelink:hover{border-color:var(--accent); color:var(--ink)}
 .homelink .hmini{display:none; font-size:14px; line-height:1}
+/* 통역 카드가 쌓여 첫 화면(#hero)이 숨겨졌을 때만 나타나는 ‘첫 화면’ 단추 — ← 홈 바로 옆 */
+.heroback{display:inline-flex; align-items:center; gap:5px; flex:0 0 auto; padding:7px 12px; border:1px solid var(--accent); border-radius:999px; background:transparent; color:var(--accent); font-size:12.5px; font-weight:700; line-height:1; white-space:nowrap; transition:background .15s, color .15s, transform .1s}
+.heroback:hover{background:var(--accent); color:var(--accent-ink)}
+.heroback:active{transform:scale(.97)}
+.heroback .hb-short{display:none}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(242,85,90,.55)}50%{box-shadow:0 0 0 6px rgba(242,85,90,0)}}
 .bt{font-weight:700; font-size:15px; letter-spacing:-.02em; white-space:nowrap}
 .bs{font-size:12px; color:var(--muted); padding:2px 8px; border:1px solid var(--line); border-radius:999px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:190px}
@@ -261,6 +266,7 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
   .homelink{width:32px; height:32px; padding:0; justify-content:center; border-radius:9px}
   .homelink .hfull{display:none}
   .homelink .hmini{display:inline}
+  .heroback{padding:6px 10px; font-size:12px}
   .bs{display:none}
   .meter{width:64px}
   .mic{padding:7px 12px 7px 10px}
@@ -284,6 +290,8 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
   .inst .in-full{display:none}
   .inst .in-short{display:inline}
   .timer{display:none}
+  .heroback .hb-full{display:none}
+  .heroback .hb-short{display:inline}
   .fsgroup button{width:27px}
   .ib{width:30px; height:30px}
 }
@@ -302,6 +310,7 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
 <header class="bar" id="bar">
   <div class="bar-in">
     <a class="homelink" href="/#apps" title="이용승 교수 연구 App 목록으로 돌아가기" aria-label="연구 App 목록으로 돌아가기"><span class="hfull" aria-hidden="true">← 홈</span><span class="hmini" aria-hidden="true">←</span></a>
+    <button type="button" class="heroback" id="heroBackBtn" hidden title="통역기 첫 화면(안내·시연)으로 돌아가기" aria-label="통역기 첫 화면으로 돌아가기"><span class="hb-full" aria-hidden="true">첫 화면</span><span class="hb-short" aria-hidden="true">처음</span></button>
     <div class="brand">
       <span class="dot" id="dot" aria-hidden="true"></span>
       <span class="bt">강의실 양방향 통역</span>
@@ -897,11 +906,35 @@ function levelPct(rms){
 function heroHide(){
   var h = $('#hero');
   if (h && !h.hidden) h.hidden = true;
+  syncHeroBack();
 }
 function heroShow(){
   var h = $('#hero');
   if (!h) return;
   h.hidden = state.history.length > 0 || state.seq > 0;
+  syncHeroBack();
+}
+/* 상단 ‘첫 화면’ 단추는 #hero가 숨겨져 있을 때만 보인다(첫 진입·기록 없음 → 숨김) */
+function syncHeroBack(){
+  var h = $('#hero'), b = $('#heroBackBtn');
+  if (!h || !b) return;
+  b.hidden = !h.hidden;
+}
+/* 안내·시연 첫 화면을 다시 펼친다 — 이미 쌓인 통역 카드·기록은 그대로 두고 위로만 올린다.
+   녹음 중이면 마이크를 켠 채 화면을 가리지 않도록 먼저 안전하게 멈춘다. */
+function showHero(){
+  var wasRec = state.recording;
+  if (wasRec) stopRecording();          // 무료·AI 모드 모두 남은 발화를 마무리하고 멈춘다
+  stopDemo();                           // 진행 중인 시연 애니메이션도 멈춘다
+  updateStatusFromQueue();              // 멈춘 시연·녹음이 남긴 ‘시연 중’ 상태를 정리
+  var h = $('#hero');
+  if (!h) return;
+  h.hidden = false;
+  syncHeroBack();
+  try{ window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  catch(e){ try{ window.scrollTo(0, 0); }catch(e2){} }
+  toast((wasRec ? '녹음을 멈추고 첫 화면으로 돌아왔습니다. ' : '첫 화면으로 돌아왔습니다. ')
+    + (state.history.length ? '기록은 그대로 남아 있습니다.' : ''));
 }
 
 var LANG_ATTR = { 'zh-Hans':'zh-Hans', 'en':'en', 'ja':'ja', 'vi':'vi', 'ru':'ru' };
@@ -2490,6 +2523,7 @@ function bind(){
     if (state.recording) stopRecording(); else startRecording();
   });
   $('#heroMicBtn').addEventListener('click', function(){ startRecording(); });
+  $('#heroBackBtn').addEventListener('click', function(){ showHero(); });
   $('#demoBtn').addEventListener('click', function(){ runDemo(); });
   $('#heroSetBtn').addEventListener('click', function(){ openDrawer(); });
 
@@ -3562,6 +3596,7 @@ function init(){
   bind();
   updateKeyState();
   updateCountInfo();
+  syncHeroBack();
   if (currentMode() === 'ai' && !getKey()) setStatus('키 필요');
   setInstallUI();
   setTimeout(setInstallUI, 1600);   // 설치 안내는 잠시 뒤에(설치 가능 이벤트가 늦게 오는 경우가 있다)
@@ -3591,6 +3626,7 @@ window.LectureTranslator = {
   applyKoFix: applyKoFix, koFixParse: parseKoFix,
   translateFree: translateFree, freeLangPair: freeLangPair,
   dir: currentDir, setDir: setDir, setTarget: setTarget, dirLabel: dirLabel,
+  heroBack: showHero, syncHeroBack: syncHeroBack,
   sysPrompt: sysPrompt, asrPrompt: asrPrompt, asrLangCode: asrLangCode, freeSrcLang: freeSrcLang,
   gemini: geminiInterpret, geminiResult: geminiResultOf, provider: aiProvider, setProvider: setProvider,
   geminiModels: discoverGeminiModels, geminiCandidates: geminiModelCandidates, geminiCall: geminiCallModel,
