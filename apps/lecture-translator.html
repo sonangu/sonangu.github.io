@@ -2095,8 +2095,119 @@ var FREE = {
   liveCard: null, liveAt: 0,
   flushTimer: 0, restartTimer: 0,
   pending: 0,
-  chain: Promise.resolve()
+  chain: Promise.resolve(),
+  /* --- 안드로이드 크롬 중복 방지용 상태 --- */
+  finals: {},          // resultIndex → 이미 처리한 확정 텍스트 (같은 인덱스 재전달 방지)
+  lastCommitted: '',   // 마지막으로 반영한 확정 조각(누적형 확장 판별)
+  lastCommittedAt: 0,
+  recent: [],          // 최근 확정 조각 [{t, at}] — 재시작 뒤 같은 문장 반복 방지
+  sent: []             // flushFree로 번역에 넘긴 문단 [{t, at}]
 };
+
+var FREE_DEDUPE_MS = 6000;   // 같은 확정 조각 재전달을 무시하는 시간
+var FREE_REPEAT_MS = 4000;   // 방금 번역으로 넘긴 문장의 재등장을 무시하는 시간
+
+function freeNorm(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+function freeEnds(s, suf){
+  s = String(s || ''); suf = String(suf || '');
+  if (!suf) return true;
+  return s.length >= suf.length && s.slice(s.length - suf.length) === suf;
+}
+function freeJoin(a, b){
+  a = freeNorm(a); b = freeNorm(b);
+  if (!a) return b;
+  if (!b) return a;
+  return a + ' ' + b;
+}
+/* 같은 말이 두 번 붙어 들어온 경우(안드로이드 누적형) 한 번만 남긴다 */
+function freeCollapseDup(s){
+  var w = freeNorm(s).split(' ');
+  if (w.length < 4) return freeNorm(s);
+  var half = Math.floor(w.length / 2);
+  for (var p = 1; p <= half; p++){
+    var same = true;
+    for (var k = 0; k < p; k++){
+      if (w[k] !== w[p + k]){ same = false; break; }
+    }
+    if (same) return freeNorm(w.slice(p).join(' '));
+  }
+  return freeNorm(s);
+}
+/* 이 조각이 이미 들어간 말인가? (① 같은 인덱스 재전달 ③ 연속 반복 · flush 직후 재등장) */
+function freeIsDuplicate(t, now){
+  t = freeNorm(t);
+  if (!t) return true;
+  var i, r;
+  if (t.length >= 2 && FREE.lastCommitted === t && (now - FREE.lastCommittedAt) <= FREE_DEDUPE_MS) return true;
+  for (i = FREE.recent.length - 1; i >= 0; i--){
+    r = FREE.recent[i];
+    if (now - r.at > FREE_DEDUPE_MS) break;
+    if (t.length >= 2 && r.t === t) return true;
+  }
+  if (t.length >= 2){
+    for (i = FREE.sent.length - 1; i >= 0; i--){
+      r = FREE.sent[i];
+      if (now - r.at > FREE_REPEAT_MS) break;
+      if (r.t === t) return true;                       // 방금 넘긴 문단과 같은 문장
+      if (freeEnds(r.t, t)) return true;                // 넘긴 문단의 끝부분이 다시 옴
+      if (r.t.indexOf(t) === 0) return true;            // 넘긴 문단의 앞부분이 다시 옴
+      if (t.indexOf(r.t) === 0) return true;            // 넘긴 문단 전체가 누적형으로 다시 옴
+    }
+  }
+  return false;
+}
+/* 확정(final) 조각을 FREE.finalText에 반영 — 안드로이드 크롬에서도 한 문장은 한 번만 */
+function freeAcceptFinal(raw){
+  var t = freeCollapseDup(raw);
+  if (!t) return;
+  var now = Date.now();
+  var last = FREE.lastCommitted;
+  /* ② 누적형: 직전 확정 조각을 앞부분으로 포함한 확장 문자열 → 중복 추가 대신 교체 */
+  if (last && last.length >= 2 && t !== last && t.indexOf(last) === 0){
+    var ext = freeNorm(t.slice(last.length));
+    if (!ext) return;
+    if (freeEnds(FREE.finalText, last)){
+      /* 아직 문단으로 넘기지 않았다 → 그 자리에서 확장된 문장으로 교체 */
+      FREE.finalText = freeJoin(FREE.finalText.slice(0, FREE.finalText.length - last.length), t);
+    }else{
+      /* 이미 넘겼다 → 새로 늘어난 부분만 반영 */
+      if (freeIsDuplicate(ext, now)) return;
+      FREE.finalText = freeJoin(FREE.finalText, ext);
+    }
+    FREE.lastCommitted = t; FREE.lastCommittedAt = now;
+    FREE.recent.push({ t: t, at: now });
+    if (FREE.recent.length > 8) FREE.recent.shift();
+    return;
+  }
+  if (last && last.length >= 2 && t !== last && last.indexOf(t) === 0) return;   // 축약된 재전달
+  if (freeIsDuplicate(t, now)) return;                        // 이미 들어간 조각
+  FREE.finalText = freeJoin(FREE.finalText, t);
+  FREE.lastCommitted = t; FREE.lastCommittedAt = now;
+  FREE.recent.push({ t: t, at: now });
+  if (FREE.recent.length > 8) FREE.recent.shift();
+}
+/* interim 표시 — 이미 확정된 문구가 그대로 중복 표시되지 않게 정리 */
+function freeCleanInterim(raw){
+  var itr = freeCollapseDup(raw);
+  if (!itr) return '';
+  var now = Date.now();
+  var base = freeNorm(FREE.finalText);
+  if (base){
+    var bw = base.split(' ');
+    var maxK = Math.min(bw.length, 16);
+    for (var k = maxK; k >= 1; k--){
+      var suf = bw.slice(bw.length - k).join(' ');
+      if (itr === suf) return '';
+      if (itr.indexOf(suf + ' ') === 0) return freeNorm(itr.slice(suf.length));
+    }
+    if (freeEnds(base, itr)) return '';
+  }else if (FREE.lastCommitted && (now - FREE.lastCommittedAt) <= FREE_REPEAT_MS){
+    if (itr === FREE.lastCommitted) return '';
+    if (freeEnds(FREE.lastCommitted, itr)) return '';
+    if (itr.indexOf(FREE.lastCommitted + ' ') === 0) return freeNorm(itr.slice(FREE.lastCommitted.length));
+  }
+  return itr;
+}
 
 function freeLangPair(){
   var map = { 'zh-Hans': 'zh-CN', 'en': 'en', 'ja': 'ja', 'vi': 'vi', 'ru': 'ru' };
@@ -2212,6 +2323,8 @@ function startFreeRecording(){
   FREE.rec = rec;
   FREE.finalText = ''; FREE.interim = '';
   FREE.liveCard = null; FREE.liveAt = 0;
+  FREE.finals = {}; FREE.lastCommitted = ''; FREE.lastCommittedAt = 0;
+  FREE.recent = []; FREE.sent = [];
 
   rec.onstart = function(){
     FREE.running = true;
@@ -2231,14 +2344,27 @@ function startFreeRecording(){
   };
 
   rec.onresult = function(ev){
-    var fin = '', itr = '';
-    for (var i = ev.resultIndex; i < ev.results.length; i++){
-      var r = ev.results[i];
-      var txt = (r[0] && r[0].transcript) || '';
-      if (r.isFinal) fin += txt; else itr += txt;
+    var res = (ev && ev.results) || [];
+    var from = ev && (ev.resultIndex || 0);
+    var itrParts = [];
+    for (var i = from; i < res.length; i++){
+      var r = res[i];
+      if (!r) continue;
+      var txt = freeNorm(r[0] && r[0].transcript);
+      if (r.isFinal){
+        if (!txt) continue;
+        var seen = Object.prototype.hasOwnProperty.call(FREE.finals, i) ? FREE.finals[i] : null;
+        FREE.finals[i] = txt;
+        if (seen === txt) continue;                                   // ① 같은 resultIndex 재전달
+        if (seen && (txt.indexOf(seen) === 0 || seen.indexOf(txt) === 0)) continue;  // 확장·축약 재전달
+        freeAcceptFinal(txt);
+      }else if (txt){
+        /* 이미 확정된 인덱스의 interim이 다시 오면 무시 */
+        if (Object.prototype.hasOwnProperty.call(FREE.finals, i)) continue;
+        itrParts.push(txt);
+      }
     }
-    if (fin) FREE.finalText = (FREE.finalText + ' ' + fin).replace(/\s+/g, ' ').trim();
-    FREE.interim = itr.replace(/\s+/g, ' ').trim();
+    FREE.interim = freeCleanInterim(itrParts.join(' '));
     renderFreeLive();
     armFreeFlush();
     var cap = Math.max(120, (+cfg.maxlen || 18) * 14);
@@ -2343,6 +2469,9 @@ function flushFree(force){
   var at = FREE.liveAt || Date.now();
   FREE.liveCard = null; FREE.liveAt = 0;
   FREE.finalText = ''; FREE.interim = '';
+  /* 번역으로 넘긴 문단을 기억해 둔다 — 재시작 직후 같은 문장이 다시 들어오면 건너뛴다 */
+  FREE.sent.push({ t: text, at: Date.now() });
+  if (FREE.sent.length > 6) FREE.sent.shift();
   if (!card || !document.body.contains(card)) card = makeCard(new Date(at), { live: true });
   var koEl = card.querySelector('.cko');
   if (koEl) koEl.textContent = text;
