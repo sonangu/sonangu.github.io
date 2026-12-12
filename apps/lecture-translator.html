@@ -217,6 +217,15 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
 .chk input{accent-color:var(--accent); width:16px; height:16px}
 .kstate{font-size:12.2px; color:var(--accent); font-weight:600}
 .kstate.none{color:var(--muted); font-weight:400}
+/* ---------- AI 제공자 선택 (Gemini 무료 / OpenAI) ---------- */
+.provswitch{display:flex; gap:4px; padding:3px; border:1px solid var(--line); border-radius:12px; background:var(--card); margin:9px 0 8px}
+.provbtn{flex:1 1 50%; border:0; background:transparent; color:var(--ink2); font-weight:700; font-size:13px; padding:8px 8px; border-radius:9px; line-height:1.25; white-space:nowrap; text-align:center}
+.provbtn em{display:block; font-style:normal; font-weight:500; font-size:11px; color:var(--muted); margin-top:2px}
+.provbtn:hover{color:var(--ink)}
+.provbtn[aria-checked="true"]{background:var(--accent); color:var(--accent-ink)}
+.provbtn[aria-checked="true"] em{color:var(--accent-ink); opacity:.75}
+.hint a{color:var(--accent); font-weight:700; text-decoration:underline; text-underline-offset:2px}
+.keybox{border-top:1px dashed var(--line); padding-top:4px}
 .flash{animation:flash 1.4s ease-out 2}
 @keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(255,215,94,0)}30%{box-shadow:0 0 0 3px rgba(255,215,94,.5)}}
 .dfoot{padding:14px 16px 20px; font-size:11.9px; color:var(--muted); line-height:1.7}
@@ -331,7 +340,7 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
     <h1 id="heroH1">강의실 양방향 실시간 통역</h1>
     <p class="lead" id="heroLead">교수님이 한국어로 길게 강의하시면, 말이 끊기는 지점에서 문단을 자동으로 나누어 <b>한국어 원문</b>과 <b>학생 언어(中文·English·Tiếng Việt)</b> 번역을 나란히 쌓습니다. 학생이 그 언어로 말하면 거꾸로 <b>한국어</b>로 통역합니다. 프로젝터 뒷자리에서도 읽히도록 크게.</p>
     <div class="steps">
-      <div class="step"><b>1 · 준비</b><span id="step1">설정에서 OpenAI API 키와 강의 주제·용어집을 넣습니다.</span></div>
+      <div class="step"><b>1 · 준비</b><span id="step1">설정에서 AI 키(Google Gemini 무료 키)와 강의 주제·용어집을 넣습니다.</span></div>
       <div class="step"><b>2 · 시작</b><span id="step2">‘시작’을 누르고 평소처럼 한국어로 강의하십니다.</span></div>
       <div class="step"><b>3 · 수업 후</b><span>양방향 대본을 파일로 내려받거나 복사해 갑니다.</span></div>
     </div>
@@ -343,9 +352,9 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
     <div class="modeswitch" id="modeSwitch" role="radiogroup" aria-label="통역 모드">
       <span class="mslabel">통역 모드</span>
       <button type="button" class="msbtn" data-mode="free" role="radio" aria-checked="true">무료 기본<em>키 불필요</em></button>
-      <button type="button" class="msbtn" data-mode="ai" role="radio" aria-checked="false">AI 고정밀<em>OpenAI</em></button>
+      <button type="button" class="msbtn" data-mode="ai" role="radio" aria-checked="false">AI 고정밀<em id="aiModeEm">Gemini 무료</em></button>
     </div>
-    <p class="fine" id="heroFine">API 키는 이 브라우저에만 저장되고, 음성은 OpenAI로만 전송됩니다. 별도 서버를 거치지 않습니다.</p>
+    <p class="fine" id="heroFine">키는 이 브라우저에만 저장되고, 음성은 설정에서 고른 AI 제공자(Google Gemini·OpenAI)에게만 전송됩니다. 별도 서버를 거치지 않습니다.</p>
     <p class="fine insthint" id="instHint" hidden></p>
   </section>
 
@@ -374,30 +383,56 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
       <p class="hint" style="margin-top:10px" id="modeHelp"></p>
     </section>
     <section class="sec">
-      <h3>OpenAI API 키</h3>
+      <h3>AI 키 · 제공자</h3>
       <p class="hint" id="keyModeNote" hidden></p>
-      <p class="hint">키는 이 브라우저의 localStorage에만 저장되고, OpenAI(<code>api.openai.com</code>)로 직접 전송됩니다. 이 페이지에는 키를 받아 두는 서버가 없습니다. 강의실 공용 PC라면 수업이 끝난 뒤 <b>삭제</b>를 눌러 지워 두세요.</p>
-      <div class="field">
-        <input type="password" id="keyInput" placeholder="sk-..." autocomplete="off" spellcheck="false" aria-label="OpenAI API 키">
-        <button type="button" class="btn small" id="keyEye" aria-label="키 보기/가리기">보기</button>
+      <div class="provswitch" id="provSwitch" role="radiogroup" aria-label="AI 제공자">
+        <button type="button" class="provbtn" data-prov="gemini" role="radio" aria-checked="true">Google Gemini<em>무료 키 · 카드 불필요</em></button>
+        <button type="button" class="provbtn" data-prov="openai" role="radio" aria-checked="false">OpenAI<em>유료 · 사용료 발생</em></button>
       </div>
-      <div class="row">
-        <button type="button" class="btn small primary" id="keySave">저장</button>
-        <button type="button" class="btn small" id="keyClear">삭제</button>
-        <button type="button" class="btn small ai-only" id="pingBtn">연결 확인</button>
-        <span class="kstate none" id="keyState">저장된 키 없음</span>
+
+      <div id="geminiBox">
+        <label class="lab" for="gKeyInput">Gemini API 키</label>
+        <div class="field">
+          <input type="password" id="gKeyInput" placeholder="AIza..." autocomplete="off" spellcheck="false" aria-label="Gemini API 키">
+          <button type="button" class="btn small" id="gKeyEye" aria-label="키 보기/가리기">보기</button>
+        </div>
+        <div class="row">
+          <button type="button" class="btn small primary" id="gKeySave">저장</button>
+          <button type="button" class="btn small" id="gKeyClear">삭제</button>
+          <button type="button" class="btn small" id="gPingBtn">연결 확인</button>
+          <span class="kstate none" id="gKeyState">저장된 키 없음</span>
+        </div>
+        <p class="hint" style="margin-top:9px">무료 키 발급 — <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> 에서 <b>구글 계정 로그인 후 Create API key 클릭</b> · 카드 등록 불필요</p>
+        <p class="hint">키는 이 브라우저의 localStorage에만 저장되고, 음성은 Google(<code>generativelanguage.googleapis.com</code>)로 직접 전송됩니다. 이 페이지에는 키를 받아 두는 서버가 없습니다. 강의실 공용 PC라면 수업이 끝난 뒤 <b>삭제</b>를 눌러 지워 두세요.</p>
+        <p class="hint" id="gPingState" hidden></p>
       </div>
-      <p class="hint" id="pingState" hidden></p>
+
+      <div id="openaiBox" class="keybox" hidden>
+        <label class="lab" for="keyInput">OpenAI API 키</label>
+        <div class="field">
+          <input type="password" id="keyInput" placeholder="sk-..." autocomplete="off" spellcheck="false" aria-label="OpenAI API 키">
+          <button type="button" class="btn small" id="keyEye" aria-label="키 보기/가리기">보기</button>
+        </div>
+        <div class="row">
+          <button type="button" class="btn small primary" id="keySave">저장</button>
+          <button type="button" class="btn small" id="keyClear">삭제</button>
+          <button type="button" class="btn small ai-only" id="pingBtn">연결 확인</button>
+          <span class="kstate none" id="keyState">저장된 키 없음</span>
+        </div>
+        <p class="hint">키는 이 브라우저의 localStorage에만 저장되고, OpenAI(<code>api.openai.com</code>)로 직접 전송됩니다. 이 페이지에는 키를 받아 두는 서버가 없습니다. 강의실 공용 PC라면 수업이 끝난 뒤 <b>삭제</b>를 눌러 지워 두세요.</p>
+        <p class="hint" id="pingState" hidden></p>
+      </div>
     </section>
 
     <section class="sec">
       <h3>음성 인식 · 번역</h3>
-      <label class="lab ai-only" for="asrModel">음성 인식 모델</label>
+      <label class="lab ai-only" for="asrModel" id="asrModelLab">음성 인식 모델</label>
       <select id="asrModel" class="ai-only">
         <option value="gpt-4o-transcribe">gpt-4o-transcribe (고정밀 · 기본)</option>
         <option value="gpt-transcribe">gpt-transcribe (최신 모델)</option>
         <option value="whisper-1">whisper-1 (저렴 · 안정)</option>
       </select>
+      <p class="hint ai-only" id="asrNote" hidden>Gemini 모드에서는 음성 인식과 통역을 Gemini가 한 번에 처리합니다. 위 음성 인식 모델 선택은 OpenAI 모드에서만 쓰입니다.</p>
       <label class="lab" for="targetLang">상대(학생) 언어</label>
       <select id="targetLang">
         <option value="zh-Hans">중국어 간체 (简体中文)</option>
@@ -460,11 +495,11 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
       <h3>앱으로 설치</h3>
       <p class="hint" id="instState">홈 화면에 설치하면 주소창 없이 앱처럼 열립니다.</p>
       <div class="row"><button type="button" class="btn small primary" id="instBtn2" hidden>📱 앱으로 설치</button></div>
-      <p class="hint" style="margin-top:8px">설치해도 API 키·설정은 이 기기의 브라우저에 그대로 남고, 음성은 종전처럼 OpenAI로만 전송됩니다.</p>
+      <p class="hint" style="margin-top:8px">설치해도 API 키·설정은 이 기기의 브라우저에 그대로 남고, 음성은 설정에서 고른 AI 제공자(Google Gemini 또는 OpenAI)에게만 전송됩니다.</p>
     </section>
 
   </div>
-  <div class="dfoot" id="dfoot">음성은 OpenAI API로만 전송되며, 이 페이지에 별도 서버는 없습니다. 강의실 통역 · 이용승 교수 수업 도구.</div>
+  <div class="dfoot" id="dfoot">음성은 설정에서 고른 AI 제공자(Google Gemini·OpenAI)에게만 전송되며, 이 페이지에 별도 서버는 없습니다. 강의실 통역 · 이용승 교수 수업 도구.</div>
 </aside>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -494,7 +529,8 @@ var fmtDate = function(d){
    설정 저장소
    ========================================================= */
 var CFG_KEY = 'lt.cfg.v1';
-var KEY_KEY = 'lt.key';
+var KEY_KEY = 'lt.key';            // OpenAI API 키 (기존 키 이름 그대로)
+var GKEY_KEY = 'lt.key.gemini';    // Gemini API 키 — 서로 덮어쓰지 않는다
 
 var PRESET_GLOSSARY = [
   ['이용승','李容承'],
@@ -530,6 +566,7 @@ var PRESET_ENSURE = [
 
 var DEFAULTS = {
   fs: 2, theme: 'dark', asr: 'gpt-4o-transcribe', target: 'zh-Hans', dir: 'fwd', mode: '',
+  aiProvider: '',   // 'gemini' | 'openai' — 비어 있으면 키 보유 상태로 정한다
   topic: '', glossary: PRESET_TEXT, glossSeeded: [],
   gain: 1.8, thr: 0.012, sil: 1.2, maxlen: 18, autoNorm: true, device: ''
 };
@@ -550,6 +587,10 @@ function loadCfg(){
   cfg.thr = clamp(+cfg.thr || 0.012, 0.002, 0.06);
   cfg.sil = clamp(+cfg.sil || 1.2, 0.8, 2.5);
   cfg.maxlen = clamp(+cfg.maxlen || 18, 8, 30);
+  // AI 제공자: 고른 적이 없으면 Gemini 키 → Gemini, OpenAI 키만 → OpenAI, 둘 다 없으면 Gemini(무료 키 권장)
+  if (cfg.aiProvider !== 'gemini' && cfg.aiProvider !== 'openai'){
+    cfg.aiProvider = getGeminiKey() ? 'gemini' : (getOpenAIKey() ? 'openai' : 'gemini');
+  }
   // 모드를 고른 적이 없으면: 키가 있으면 AI, 없으면 무료 기본
   if (cfg.mode !== 'ai' && cfg.mode !== 'free') cfg.mode = getKey() ? 'ai' : 'free';
   if (cfg.dir !== 'fwd' && cfg.dir !== 'rev' && cfg.dir !== 'auto') cfg.dir = 'fwd';
@@ -584,14 +625,21 @@ function ensurePresetGlossary(){
 function saveCfg(){
   try{ localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }catch(e){}
 }
-function getKey(){
-  try{ return (localStorage.getItem(KEY_KEY) || '').trim(); }catch(e){ return ''; }
+function readLS(k){
+  try{ return (localStorage.getItem(k) || '').trim(); }catch(e){ return ''; }
 }
-function setKey(v){
+function writeLS(k, v){
   try{
-    if (v) localStorage.setItem(KEY_KEY, v); else localStorage.removeItem(KEY_KEY);
+    if (v) localStorage.setItem(k, v); else localStorage.removeItem(k);
   }catch(e){}
 }
+function getOpenAIKey(){ return readLS(KEY_KEY); }
+function setOpenAIKey(v){ writeLS(KEY_KEY, v); }
+function getGeminiKey(){ return readLS(GKEY_KEY); }
+function setGeminiKey(v){ writeLS(GKEY_KEY, v); }
+/* 지금 고른 제공자의 키 — 화면·큐·모드 판단에 쓴다 */
+function providerKey(p){ return (p === 'openai') ? getOpenAIKey() : getGeminiKey(); }
+function getKey(){ return providerKey(aiProvider()); }
 
 /* =========================================================
    상태
@@ -669,7 +717,7 @@ function openDrawer(){
   d.setAttribute('aria-hidden', 'false');
   syncDrawer();
   listDevices();
-  setTimeout(function(){ var k = $('#keyInput'); if (k && currentMode() === 'ai') k.focus(); }, 220);
+  setTimeout(function(){ var k = $(keyInputSel()); if (k && currentMode() === 'ai') k.focus(); }, 220);
 }
 function closeDrawer(){
   var d = $('#drawer'), sc = $('#scrim');
@@ -700,19 +748,26 @@ function syncDrawer(){
   updateGlossCount();
   updateCountInfo();
   if (cfg.device) $('#deviceSel').value = cfg.device;
+  applyProvider();
 }
 function updateKeyState(){
-  var k = getKey();
-  var el = $('#keyState');
-  if (k){
-    el.textContent = '저장됨 · ' + k.slice(0, 6) + '…' + k.slice(-4);
-    el.classList.remove('none');
-    if (!$('#keyInput').value) $('#keyInput').placeholder = '저장된 키를 쓰고 있습니다 (새 키를 넣으면 교체)';
-  }else{
-    el.textContent = '저장된 키 없음';
-    el.classList.add('none');
-    $('#keyInput').placeholder = 'sk-...';
-  }
+  var rows = [
+    { st: '#gKeyState', inp: '#gKeyInput', key: getGeminiKey(), ph: 'AIza...' },
+    { st: '#keyState', inp: '#keyInput', key: getOpenAIKey(), ph: 'sk-...' }
+  ];
+  rows.forEach(function(r){
+    var el = $(r.st), inp = $(r.inp);
+    if (!el) return;
+    if (r.key){
+      el.textContent = '저장됨 · ' + r.key.slice(0, 6) + '…' + r.key.slice(-4);
+      el.classList.remove('none');
+      if (inp && !inp.value) inp.placeholder = '저장된 키를 쓰고 있습니다 (새 키를 넣으면 교체)';
+    }else{
+      el.textContent = '저장된 키 없음';
+      el.classList.add('none');
+      if (inp) inp.placeholder = r.ph;
+    }
+  });
 }
 function parseGlossary(){
   var out = [];
@@ -1507,10 +1562,10 @@ async function startRecording(){
   if (state.recording) return;
   if (currentMode() === 'free'){ return startFreeRecording(); }
   if (!getKey()){
-    toast('먼저 설정에서 OpenAI API 키를 넣어 주세요. (시연으로 화면은 미리 볼 수 있습니다)');
+    toast("먼저 설정에서 " + provLabel() + "를 넣어 주세요. (시연으로 화면은 미리 볼 수 있습니다)");
     openDrawer();
     setTimeout(function(){
-      var k = $('#keyInput');
+      var k = $(keyInputSel());
       if (k){ k.classList.add('flash'); k.focus(); setTimeout(function(){ k.classList.remove('flash'); }, 3200); }
     }, 260);
     return;
@@ -1699,7 +1754,7 @@ function asrLangCode(){
 }
 
 async function transcribe(blob){
-  var key = getKey();
+  var key = getOpenAIKey();
   if (!key){ var e0 = new Error('no-key'); e0.code = 'nokey'; throw e0; }
   var fd = new FormData();
   fd.append('file', blob, 'chunk.wav');
@@ -1749,7 +1804,7 @@ function srcLangOf(obj, text, langKey){
 }
 
 async function translate(text, dir, langKey){
-  var key = getKey();
+  var key = getOpenAIKey();
   if (!key){ var e0 = new Error('no-key'); e0.code = 'nokey'; throw e0; }
   dir = dir || currentDir();
   langKey = langKey || cfg.target;
@@ -1784,11 +1839,27 @@ async function translate(text, dir, langKey){
   return { src: src || text, tr: out, dir: d, lang: langKey };
 }
 
+function isGeminiError(e){
+  if (e && e.provider) return e.provider === 'gemini';
+  return aiProvider() === 'gemini';
+}
+
 function humanError(e){
-  if (e && e.code === 'nokey') return '설정에서 OpenAI API 키를 넣어 주세요.';
+  if (e && e.code === 'nokey') return '설정에서 ' + provLabel() + '를 넣어 주세요.';
+  if (e && e.code === 'audio') return '음성 데이터를 읽지 못했습니다. 다시 시도해 주세요.';
   if (!navigator.onLine) return '인터넷 연결이 끊겼습니다. Wi-Fi를 확인해 주세요.';
   var st = e && e.status;
   var msg = (e && e.message) || '';
+  if (isGeminiError(e)){
+    if (st === 429) return 'Gemini 무료 호출 한도에 잠시 도달했습니다. 잠시 후 다시 시도하거나 무료 기본 모드로 전환하세요.';
+    if (/api key not valid|api_key_invalid|invalid api key|api key expired/i.test(msg)) return 'Gemini API 키가 올바르지 않습니다. 설정에서 키를 다시 확인해 주세요.';
+    if (st === 401 || st === 403) return '이 Gemini 키로는 요청을 보낼 수 없습니다(키 상태·권한 확인). AI Studio에서 키를 다시 확인해 주세요.';
+    if (st === 404) return 'Gemini 모델을 찾지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+    if (st >= 500) return 'Gemini 서버가 잠시 응답하지 않습니다. 다시 시도합니다.';
+    if (/failed to fetch|networkerror|load failed|fetch/i.test(msg)) return 'Gemini(generativelanguage.googleapis.com)에 연결하지 못했습니다. 네트워크나 학교 방화벽을 확인하고, 설정의 [연결 확인]으로 점검해 주세요.';
+    if (e && e.code === 'badjson') return 'Gemini 응답을 해석하지 못했습니다. 다시 시도해 주세요.';
+    return 'Gemini 통역 중 오류: ' + (msg || '알 수 없는 오류');
+  }
   if (st === 401 || /invalid.*api.?key|incorrect api key/i.test(msg)) return 'API 키가 올바르지 않습니다. 설정에서 키를 다시 확인해 주세요.';
   if (st === 403) return '이 키로는 해당 모델을 쓸 수 없습니다. 모델을 whisper-1로 바꾸거나 계정 권한을 확인해 주세요.';
   if (st === 404) return '모델을 찾을 수 없습니다. 음성 인식 모델을 whisper-1로 바꿔 보세요.';
@@ -1797,6 +1868,115 @@ function humanError(e){
   if (st >= 500) return 'OpenAI 서버가 잠시 응답하지 않습니다. 다시 시도합니다.';
   if (/Failed to fetch|NetworkError|Load failed|fetch/i.test(msg)) return 'OpenAI에 연결하지 못했습니다. 네트워크나 학교 방화벽이 api.openai.com을 막고 있을 수 있습니다. 설정의 [연결 확인]으로 점검해 주세요.';
   return '통역 중 오류: ' + (msg || '알 수 없는 오류');
+}
+
+/* =========================================================
+   Google Gemini (무료 키) — 음성 + 문맥/용어집을 한 번에 통역
+   ========================================================= */
+var GEMINI_API = 'https://generativelanguage.googleapis.com/v1beta';
+var GEMINI_MODEL = 'gemini-2.5-flash';
+var GEMINI_FALLBACK = 'gemini-2.0-flash';
+
+/* WAV 바이트 → base64 (한 번에 넣으면 스택이 넘쳐 조각내어 붙인다) */
+function base64OfBuffer(buf){
+  var bytes = new Uint8Array(buf), out = '', step = 0x8000, i;
+  for (i = 0; i < bytes.length; i += step){
+    out += String.fromCharCode.apply(null, bytes.subarray(i, Math.min(i + step, bytes.length)));
+  }
+  return btoa(out);
+}
+
+var GEMINI_AUDIO_ASK = [
+  '[오디오]',
+  '위 지침의 통역 방향·강의 주제·용어집·직전 문맥을 그대로 지켜, 아래 오디오(강의실에서 방금 녹음한 한 문단)를 통역하세요.',
+  '- 정해진 형식의 JSON 하나만 출력하세요. 설명·머리말·코드블록 표시를 붙이지 마세요.',
+  '- 말소리가 없거나 잡음·숨소리뿐이면 {"source":"","translated":""} 만 출력하세요.',
+  '- 들리지 않은 내용을 지어내지 말고, 앞 문단을 반복하지 마세요.'
+].join('\n');
+
+function geminiUrl(model, key){
+  return GEMINI_API + '/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+}
+function geminiPost(model, key, body){
+  return fetch(geminiUrl(model, key), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+}
+function geminiResultOf(data, dir, langKey){
+  var cand = data && data.candidates && data.candidates[0];
+  var parts = (cand && cand.content && cand.content.parts) || [];
+  var text = '';
+  parts.forEach(function(p){ if (p && typeof p.text === 'string') text += p.text; });
+  text = text.trim();
+  if (!text) return { src: '', tr: '', dir: dir, lang: langKey, empty: true };   // 무음·잡음·차단
+  var obj = parseJSONLoose(text);
+  if (!obj){
+    var ej = new Error('Gemini 응답을 해석하지 못했습니다.');
+    ej.code = 'badjson'; ej.provider = 'gemini';
+    throw ej;
+  }
+  var src = String(obj.source || obj.src || obj.ko || '').trim();
+  var tr = String(obj.translated || obj.translation || obj.zh || obj.tr || '').trim();
+  var d = dir;
+  if (dir === 'auto') d = (srcLangOf(obj, src, langKey) === 'ko') ? 'fwd' : 'rev';
+  return { src: src, tr: tr, dir: d, lang: langKey, empty: (!src && !tr) };
+}
+
+/* 오디오 한 문단 → {src, tr, dir, lang}. 음성 인식과 통역을 한 번에 받는다. */
+async function geminiInterpret(blob, dir, langKey){
+  var key = getGeminiKey();
+  if (!key){ var e0 = new Error('no-key'); e0.code = 'nokey'; e0.provider = 'gemini'; throw e0; }
+  dir = dir || currentDir();
+  langKey = langKey || cfg.target;
+  var b64;
+  try{
+    b64 = base64OfBuffer(await blob.arrayBuffer());
+  }catch(e){
+    var ea = new Error('음성 데이터를 읽지 못했습니다.'); ea.code = 'audio'; ea.provider = 'gemini'; throw ea;
+  }
+  var body = {
+    systemInstruction: { parts: [{ text: sysPrompt(dir, langKey) }] },
+    contents: [{
+      role: 'user',
+      parts: [
+        { text: GEMINI_AUDIO_ASK },
+        { inline_data: { mime_type: 'audio/wav', data: b64 } }
+      ]
+    }],
+    generationConfig: { responseMimeType: 'application/json', temperature: 0.2 }
+  };
+  var models = [GEMINI_MODEL, GEMINI_FALLBACK];
+  var useThinking = true;      // 2.5 계열이 thinking 설정을 거부하면 끄고 한 번 더
+  var last = null;
+  for (var i = 0; i < models.length; i++){
+    var model = models[i];
+    /* 2.5 계열은 실시간성을 위해 thinking을 끈다(문단 통역에 긴 추론은 필요 없다) */
+    if (useThinking && /^gemini-2\.5/.test(model)) body.generationConfig.thinkingConfig = { thinkingBudget: 0 };
+    else delete body.generationConfig.thinkingConfig;
+    var res = await geminiPost(model, key, body);
+    if (res.ok){
+      var data = await res.json();
+      return geminiResultOf(data, dir, langKey);
+    }
+    var err = await apiErrorOf(res);
+    err.provider = 'gemini';
+    if (res.status === 429) err.noRetry = true;        // 무료 한도 — 자동 재시도 대신 바로 안내
+    last = err;
+    var msg = String(err.message || '');
+    /* thinking 설정을 받지 않는 모델이면 그 설정만 빼고 같은 모델로 한 번 더 */
+    if (res.status === 400 && /thinking/i.test(msg) && body.generationConfig.thinkingConfig){
+      useThinking = false;
+      delete body.generationConfig.thinkingConfig;
+      i--;
+      continue;
+    }
+    /* 모델이 없거나 지원하지 않으면 다음 모델로 */
+    if (res.status === 404 || (res.status === 400 && /not found|not supported|unsupported|not available/i.test(msg))) continue;
+    throw err;
+  }
+  throw (last || new Error('Gemini 호출에 실패했습니다.'));
 }
 
 /* =========================================================
@@ -1835,18 +2015,30 @@ async function pump(){
   Q.busy = true;
   updateStatusFromQueue();
   try{
-    setCardState(item.card, '음성 인식 중…');
-    var text = await transcribe(item.wav);
-    if (!text || text.replace(/\s/g, '').length < 1){
-      item.card.remove();
-      Q.pending--;
-      return;
+    var text = '', out = null;
+    if (aiProvider() === 'gemini'){
+      /* Gemini: 음성 인식 + 문맥/용어집 통역을 한 번에 */
+      setCardState(item.card, 'AI 통역 중…');
+      out = await geminiInterpret(item.wav, item.dir, item.lang);
+      if (!out || out.empty || (!out.src && !out.tr)){
+        item.card.remove();
+        Q.pending--;
+        return;
+      }
+    }else{
+      setCardState(item.card, '음성 인식 중…');
+      text = await transcribe(item.wav);
+      if (!text || text.replace(/\s/g, '').length < 1){
+        item.card.remove();
+        Q.pending--;
+        return;
+      }
+      var dark = item.card.querySelector('.cko');
+      if (dark) dark.textContent = text;
+      item.card.classList.remove('pending');
+      setCardState(item.card, '번역 중…');
+      out = await translate(text, item.dir, item.lang);
     }
-    var dark = item.card.querySelector('.cko');
-    if (dark) dark.textContent = text;
-    item.card.classList.remove('pending');
-    setCardState(item.card, '번역 중…');
-    var out = await translate(text, item.dir, item.lang);
     var odir = out.dir || item.dir, olang = item.lang;
     var osrc = out.src || text, otr = out.tr || '';
     fillCard(item.card, osrc, otr, olang, odir);
@@ -1856,7 +2048,7 @@ async function pump(){
     showEndnote();
     Q.pending--;
   }catch(e){
-    var retryable = (e && (e.status === 429 || e.status >= 500 || /network|fetch|Failed to fetch|timeout/i.test(e && e.message || ''))) && !item.tried;
+    var retryable = (e && (e.status === 429 || e.status >= 500 || /network|fetch|Failed to fetch|timeout/i.test(e && e.message || ''))) && !item.tried && !e.noRetry;
     if (retryable){
       item.tried = true;
       setCardState(item.card, '잠시 후 다시 시도합니다…');
@@ -2111,31 +2303,55 @@ function bind(){
     }
   });
 
-  /* --- 설정 입력 --- */
-  $('#keySave').addEventListener('click', function(){
-    var v = ($('#keyInput').value || '').trim();
+  /* --- AI 제공자 --- */
+  $$('#provSwitch .provbtn').forEach(function(b){
+    b.addEventListener('click', function(){ setProvider(b.getAttribute('data-prov')); });
+  });
+
+  /* --- 설정 입력: 키 (Gemini·OpenAI 각각 따로 저장) --- */
+  function saveKeyBox(prov){
+    var inp = (prov === 'gemini') ? $('#gKeyInput') : $('#keyInput');
+    var name = (prov === 'gemini') ? 'Gemini' : 'OpenAI';
+    var v = (inp.value || '').trim();
     if (!v){ toast('키를 입력해 주세요.'); return; }
-    if (!/^sk-[A-Za-z0-9_\-]{10,}$/.test(v)){ toast('OpenAI API 키는 보통 sk- 로 시작합니다. 다시 확인해 주세요.'); }
-    setKey(v);
-    $('#keyInput').value = '';
-    updateKeyState();
+    if (prov === 'gemini'){
+      if (!/^AIza[0-9A-Za-z_\-]{20,}$/.test(v)) toast('Gemini API 키는 보통 AIza 로 시작합니다. 다시 확인해 주세요.');
+      setGeminiKey(v);
+    }else{
+      if (!/^sk-[A-Za-z0-9_\-]{10,}$/.test(v)) toast('OpenAI API 키는 보통 sk- 로 시작합니다. 다시 확인해 주세요.');
+      setOpenAIKey(v);
+    }
+    inp.value = '';
+    cfg.aiProvider = prov; saveCfg();          // 키를 넣으면 그 제공자로 통역한다
     state.lastError = '';
+    applyMode();
     setStatus('대기');
-    toast('API 키를 이 브라우저에만 저장했습니다. 이제 시작을 눌러 주세요.');
-  });
-  $('#keyClear').addEventListener('click', function(){
-    setKey('');
-    $('#keyInput').value = '';
+    toast(name + ' 키를 이 브라우저에만 저장했습니다. 이제 시작을 눌러 주세요.');
+  }
+  function clearKeyBox(prov){
+    if (prov === 'gemini'){ setGeminiKey(''); $('#gKeyInput').value = ''; }
+    else { setOpenAIKey(''); $('#keyInput').value = ''; }
+    state.lastError = '';
     updateKeyState();
-    toast('저장된 API 키를 지웠습니다.');
-  });
-  $('#keyEye').addEventListener('click', function(){
-    var i = $('#keyInput');
-    var show = i.type === 'password';
-    i.type = show ? 'text' : 'password';
-    this.textContent = show ? '가리기' : '보기';
-    this.setAttribute('aria-label', show ? '키 가리기' : '키 보기');
-  });
+    updateStatusFromQueue();
+    toast((prov === 'gemini' ? 'Gemini' : 'OpenAI') + ' 키를 지웠습니다.');
+  }
+  $('#gKeySave').addEventListener('click', function(){ saveKeyBox('gemini'); });
+  $('#keySave').addEventListener('click', function(){ saveKeyBox('openai'); });
+  $('#gKeyClear').addEventListener('click', function(){ clearKeyBox('gemini'); });
+  $('#keyClear').addEventListener('click', function(){ clearKeyBox('openai'); });
+
+  function bindEye(btnSel, inpSel){
+    $(btnSel).addEventListener('click', function(){
+      var i = $(inpSel);
+      var show = i.type === 'password';
+      i.type = show ? 'text' : 'password';
+      this.textContent = show ? '가리기' : '보기';
+      this.setAttribute('aria-label', show ? '키 가리기' : '키 보기');
+    });
+  }
+  bindEye('#keyEye', '#keyInput');
+  bindEye('#gKeyEye', '#gKeyInput');
   $('#asrModel').addEventListener('change', function(){ cfg.asr = this.value; saveCfg(); });
   $('#targetLang').addEventListener('change', function(){ setTarget(this.value); });
   $('#topic').addEventListener('input', function(){ cfg.topic = this.value; saveCfg(); });
@@ -2172,6 +2388,7 @@ function bind(){
   });
   $('#calBtn').addEventListener('click', calibrate);
   $('#pingBtn').addEventListener('click', pingOpenAI);
+  $('#gPingBtn').addEventListener('click', pingGemini);
   $('#dlMd').addEventListener('click', function(){ doSave('md'); });
   $('#dlTxt').addEventListener('click', function(){ doSave('txt'); });
   $('#copyAll').addEventListener('click', function(){ doSave('copy'); });
@@ -2189,33 +2406,61 @@ function bind(){
   });
 }
 
-/* 연결 확인 — 키·네트워크·방화벽 점검 */
-async function pingOpenAI(){
-  var st = $('#pingState'), btn = $('#pingBtn'), key = getKey();
+/* 연결 확인 — 고른 제공자의 키·네트워크·방화벽 점검 */
+async function pingAI(prov){
+  var isG = (prov === 'gemini');
+  var st = $(isG ? '#gPingState' : '#pingState');
+  var btn = $(isG ? '#gPingBtn' : '#pingBtn');
+  var key = isG ? getGeminiKey() : getOpenAIKey();
+  if (!st) return;
   st.hidden = false;
   if (!key){ st.textContent = '키를 먼저 저장해 주세요.'; return; }
   st.textContent = '확인 중…';
   btn.disabled = true;
   try{
-    var r = await fetch(API + '/models', { headers: { 'Authorization': 'Bearer ' + key } });
-    if (r.ok){
-      var j = await r.json();
-      var ids = (j && j.data ? j.data : []).map(function(m){ return m.id; });
-      var hasAsr = ids.some(function(id){ return /transcribe|whisper/.test(id); });
+    if (isG){
+      var r = await fetch(GEMINI_API + '/models?key=' + encodeURIComponent(key));
+      if (r.ok){
+        var j = await r.json();
+        var ids = (j && j.models ? j.models : []).map(function(m){ return String(m.name || '').replace(/^models\//, ''); });
+        var has25 = ids.some(function(id){ return id.indexOf('gemini-2.5-flash') === 0; });
+        var has20 = ids.some(function(id){ return id.indexOf('gemini-2.0-flash') === 0; });
+        var use = has25 ? GEMINI_MODEL : (has20 ? GEMINI_FALLBACK : '');
+        st.textContent = '연결 정상 · 키 확인됨' + (use
+          ? (' · ' + use + ' 사용 가능')
+          : ' · 쓸 수 있는 flash 모델이 목록에 없습니다(키 권한 확인)');
+      }else if (r.status === 400 || r.status === 403){
+        st.textContent = '키가 올바르지 않거나 쓸 수 없습니다 (' + r.status + '). AI Studio에서 키를 다시 확인해 주세요.';
+      }else if (r.status === 429){
+        st.textContent = '연결은 되었지만 무료 호출 한도에 걸렸습니다 (429). 잠시 뒤 다시 확인해 주세요.';
+      }else{
+        st.textContent = '응답 ' + r.status + ' — Gemini 상태를 확인해 주세요.';
+      }
+      return;
+    }
+    var ro = await fetch(API + '/models', { headers: { 'Authorization': 'Bearer ' + key } });
+    if (ro.ok){
+      var jo = await ro.json();
+      var oids = (jo && jo.data ? jo.data : []).map(function(m){ return m.id; });
+      var hasAsr = oids.some(function(id){ return /transcribe|whisper/.test(id); });
       st.textContent = '연결 정상 · 키 확인됨' + (hasAsr ? ' · 음성 인식 모델 사용 가능' : ' · 음성 인식 모델이 목록에 보이지 않습니다(권한·결제 확인)');
-    }else if (r.status === 401){
+    }else if (ro.status === 401){
       st.textContent = '키가 올바르지 않습니다 (401). 키를 다시 확인해 주세요.';
-    }else if (r.status === 429){
+    }else if (ro.status === 429){
       st.textContent = '연결은 되었지만 요청 한도에 걸렸습니다 (429).';
     }else{
-      st.textContent = '응답 ' + r.status + ' — OpenAI 상태를 확인해 주세요.';
+      st.textContent = '응답 ' + ro.status + ' — OpenAI 상태를 확인해 주세요.';
     }
   }catch(e){
-    st.textContent = '연결 실패 — 이 네트워크에서 api.openai.com을 막고 있을 수 있습니다. 휴대폰 핫스팟으로 바꿔 보세요.';
+    st.textContent = isG
+      ? '연결 실패 — 이 네트워크에서 generativelanguage.googleapis.com을 막고 있을 수 있습니다. 휴대폰 핫스팟으로 바꿔 보세요.'
+      : '연결 실패 — 이 네트워크에서 api.openai.com을 막고 있을 수 있습니다. 휴대폰 핫스팟으로 바꿔 보세요.';
   }finally{
     btn.disabled = false;
   }
 }
+function pingOpenAI(){ return pingAI('openai'); }
+function pingGemini(){ return pingAI('gemini'); }
 
 /* 주변 소음 측정 → 무음 임계값 자동 설정 */
 async function calibrate(){
@@ -2337,6 +2582,44 @@ function registerSW(){
     .catch(function(){ /* 등록 실패는 조용히 무시 */ });
 }
 
+/* ========================================================
+   AI 제공자 — Google Gemini(무료 키) / OpenAI(유료)
+   ======================================================== */
+function aiProvider(){ return cfg.aiProvider === 'openai' ? 'openai' : 'gemini'; }
+function provLabel(){
+  return aiProvider() === 'gemini' ? 'Gemini 무료 API 키' : 'OpenAI API 키';
+}
+function keyInputSel(){ return aiProvider() === 'gemini' ? '#gKeyInput' : '#keyInput'; }
+function provHost(){
+  return aiProvider() === 'gemini' ? 'Google Gemini(generativelanguage.googleapis.com)' : 'OpenAI(api.openai.com)';
+}
+function applyProvider(){
+  var p = aiProvider();
+  $$('#provSwitch .provbtn').forEach(function(b){
+    b.setAttribute('aria-checked', b.getAttribute('data-prov') === p ? 'true' : 'false');
+  });
+  var gb = $('#geminiBox'), ob = $('#openaiBox');
+  if (gb) gb.hidden = (p !== 'gemini');
+  if (ob) ob.hidden = (p !== 'openai');
+  // 음성 인식 모델(OpenAI 전용)은 Gemini 모드에서 감춤
+  var lab = $('#asrModelLab'), sel = $('#asrModel'), note = $('#asrNote');
+  if (lab) lab.hidden = (p !== 'openai');
+  if (sel) sel.hidden = (p !== 'openai');
+  if (note) note.hidden = (p !== 'gemini');
+  if ($('#aiModeEm')) $('#aiModeEm').textContent = (p === 'gemini') ? 'Gemini 무료' : 'OpenAI';
+  updateKeyState();
+}
+function setProvider(p){
+  if (p !== 'gemini' && p !== 'openai') return;
+  if (p === aiProvider()) return;
+  cfg.aiProvider = p; saveCfg();
+  applyMode();                       // 안내문·상태를 새 제공자에 맞춥니다
+  var has = !!providerKey(p);
+  var name = (p === 'gemini') ? 'Google Gemini' : 'OpenAI';
+  toast('AI 제공자: ' + name + (has ? ' — 이제 이 키로 통역합니다.' : ' — 설정에서 키를 넣어 주세요.'), has ? 3200 : 5200);
+  if (!has && currentMode() === 'ai') updateStatusFromQueue();
+}
+
 /* =========================================================
    통역 모드 — 무료 기본 모드 / AI 고정밀 모드
    ========================================================= */
@@ -2359,6 +2642,22 @@ var MODE_TEXT = {
   }
 };
 
+function aiStep1(){
+  return aiProvider() === 'gemini'
+    ? '설정에서 Google Gemini 무료 API 키(또는 OpenAI 키)와 강의 주제·용어집을 넣습니다.'
+    : '설정에서 OpenAI API 키와 강의 주제·용어집을 넣습니다.';
+}
+function aiFine(){
+  return aiProvider() === 'gemini'
+    ? '키는 이 브라우저에만 저장되고, 음성은 Google Gemini로만 전송됩니다. 별도 서버를 거치지 않습니다.'
+    : '키는 이 브라우저에만 저장되고, 음성은 OpenAI로만 전송됩니다. 별도 서버를 거치지 않습니다.';
+}
+function aiHelp(){
+  return aiProvider() === 'gemini'
+    ? 'Gemini가 음성 인식과 통역을 한 번에 처리합니다(무료 API 키·카드 등록 불필요). ⇄ 양방향 자동을 고르면 말한 언어를 알아서 감지해 한국어↔상대 언어로 서로 통역합니다. AI Studio에서 무료 키를 발급받아 넣으세요.'
+    : 'OpenAI의 음성 인식과 번역을 씁니다(정확도 높음). ⇄ 양방향 자동을 고르면 말한 언어를 알아서 감지해 한국어↔상대 언어로 서로 통역합니다. OpenAI API 키와 사용료가 필요합니다.';
+}
+
 function applyMode(){
   var m = currentMode();
   if (m === 'free' && cfg.dir === 'auto'){ cfg.dir = 'fwd'; saveCfg(); }   // 양방향 자동은 AI 모드 전용
@@ -2368,6 +2667,8 @@ function applyMode(){
     b.setAttribute('aria-checked', b.getAttribute('data-mode') === m ? 'true' : 'false');
   });
   var t = MODE_TEXT[m];
+  if (m === 'ai') t = { step1: aiStep1(), fine: aiFine(), help: aiHelp(), check: MODE_TEXT.ai.check };
+  applyProvider();
   var noSR = (m === 'free' && !freeSupported());
   if ($('#step1')) $('#step1').textContent = t.step1;
   if ($('#heroFine')){
@@ -2386,14 +2687,22 @@ function applyMode(){
   }
   if ($('#transHint')) $('#transHint').textContent = (m === 'free')
     ? '무료 모드에서는 문맥 없이 무료 공개 번역(MyMemory)으로 문단을 옮기고, 중국어 용어는 용어집을 우선 적용합니다. 방향을 中→한으로 바꾸면 듣는 언어도 중국어로 바뀝니다.'
-    : '번역은 gpt-4o-mini로 문맥·용어집을 함께 넣어 다듬습니다. AI 모드에서는 ⇄ 양방향 자동으로 말한 언어를 알아서 구분하게 할 수 있습니다.';
+    : (aiProvider() === 'gemini'
+      ? 'Gemini가 음성 인식과 통역을 한 번에 하며, 강의 주제·용어집·직전 문맥을 함께 넣어 다듬습니다. AI 모드에서는 ⇄ 양방향 자동으로 말한 언어를 알아서 구분하게 할 수 있습니다.'
+      : '번역은 gpt-4o-mini로 문맥·용어집을 함께 넣어 다듬습니다. AI 모드에서는 ⇄ 양방향 자동으로 말한 언어를 알아서 구분하게 할 수 있습니다.');
   if ($('#glossHint')) $('#glossHint').textContent = (m === 'free')
     ? '무료 모드에서도 중국어 번역 시 용어집의 단어가 우선 적용되며, 中→한 방향에서는 중국어 역어를 한국어 용어로 되돌립니다. AI 모드에서는 음성 인식 힌트와 문맥 번역까지 함께 반영됩니다.'
-    : '용어집의 한국어는 음성 인식 힌트로, 역어는 번역에 함께 쓰입니다. 中→한 방향에서는 역어를 한국어 용어로 맞춰 옮깁니다.';
-  if ($('#topicLab')) $('#topicLab').textContent = (m === 'free') ? '강의 주제 (대본 머리말에 기록)' : '강의 주제 (음성 인식 힌트)';
+    : (aiProvider() === 'gemini'
+      ? '용어집의 한국어와 역어가 통역 지침에 함께 들어갑니다. 中→한 방향에서는 역어를 한국어 용어로 맞춰 옵니다. 강의 주제와 직전 세 문단의 문맥도 함께 반영됩니다.'
+      : '용어집의 한국어는 음성 인식 힌트로, 역어는 번역에 함께 쓰입니다. 中→한 방향에서는 역어를 한국어 용어로 맞춰 옮깁니다.');
+  if ($('#topicLab')) $('#topicLab').textContent = (m === 'free')
+    ? '강의 주제 (대본 머리말에 기록)'
+    : (aiProvider() === 'gemini' ? '강의 주제 (통역 지침에 반영)' : '강의 주제 (음성 인식 힌트)');
   if ($('#dfoot')) $('#dfoot').textContent = (m === 'free')
     ? '무료 모드: 음성은 이 브라우저(Web Speech), 번역은 무료 공개 번역 서비스가 처리합니다. 이 페이지에 별도 서버는 없습니다. 강의실 통역 · 이용승 교수 수업 도구.'
-    : '음성은 OpenAI API로만 전송되며, 이 페이지에 별도 서버는 없습니다. 강의실 통역 · 이용승 교수 수업 도구.';
+    : (aiProvider() === 'gemini'
+      ? '음성은 Google Gemini API로만 전송되며, 이 페이지에 별도 서버는 없습니다. 강의실 통역 · 이용승 교수 수업 도구.'
+      : '음성은 OpenAI API로만 전송되며, 이 페이지에 별도 서버는 없습니다. 강의실 통역 · 이용승 교수 수업 도구.');
   var kn = $('#keyModeNote');
   if (kn){
     kn.hidden = (m !== 'free');
@@ -2412,9 +2721,9 @@ function setMode(m){
   }
   cfg.mode = m; saveCfg(); applyMode();
   if (m === 'ai' && !getKey()){
-    toast('AI 고정밀 모드에는 OpenAI API 키가 필요합니다. 설정에서 키를 넣어 주세요.', 5200);
+    toast('AI 고정밀 모드에는 ' + provLabel() + '가 필요합니다. 설정에서 키를 넣어 주세요.', 5200);
     setTimeout(function(){
-      var k = $('#keyInput');
+      var k = $(keyInputSel());
       if (!k) return;
       k.classList.add('flash');
       setTimeout(function(){ k.classList.remove('flash'); }, 3200);
@@ -2991,6 +3300,7 @@ window.LectureTranslator = {
   demo: runDemo, stopDemo: stopDemo,
   feedBlock: onBlock,
   startAudio: startAudio, stopAudio: stopAudio,
+  enqueue: enqueue,
   encode: toWav16k,
   cut: cutSegment,
   transcript: buildTranscript,
@@ -2999,6 +3309,9 @@ window.LectureTranslator = {
   translateFree: translateFree, freeLangPair: freeLangPair,
   dir: currentDir, setDir: setDir, setTarget: setTarget, dirLabel: dirLabel,
   sysPrompt: sysPrompt, asrPrompt: asrPrompt, asrLangCode: asrLangCode, freeSrcLang: freeSrcLang,
+  gemini: geminiInterpret, geminiResult: geminiResultOf, provider: aiProvider, setProvider: setProvider,
+  applyMode: applyMode, applyProvider: applyProvider, humanError: humanError, ping: pingAI,
+  keys: { getGemini: getGeminiKey, setGemini: setGeminiKey, getOpenAI: getOpenAIKey, setOpenAI: setOpenAIKey },
   resetAudio: function(){ resetSegment(); segStartWall = Date.now(); AUDIO.mode = 'rec'; }
 };
 
