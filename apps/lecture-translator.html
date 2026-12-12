@@ -121,6 +121,11 @@ a{color:var(--accent)}
 .qchip:hover{color:var(--ink); border-color:var(--accent)}
 .qchip[aria-checked="true"]{border-color:var(--accent); color:var(--accent); background:transparent; box-shadow:inset 0 0 0 1px var(--accent)}
 .qlabel{font-size:12px; color:var(--muted); letter-spacing:.02em; flex:0 0 auto}
+/* 상단 바 모드 빠른 전환(무료 | AI) — 녹음·오류 중에도 홈·설정으로 가지 않고 바로 바꾼다.
+   넓은 화면에서는 오른쪽 끝에, 좁은 화면에서는 맨 앞에 둬서(아래 미디어 쿼리) 스크롤 없이 늘 보이게 한다. */
+.qmodes{position:sticky; right:0; margin-left:auto; z-index:2; background:var(--bg2); box-shadow:-10px 0 9px -8px rgba(0,0,0,.45)}
+.qmodes button{font-size:12.6px; padding:5px 11px}
+.qmodes button[aria-checked="true"]{background:var(--accent); color:var(--accent-ink)}
 
 /* ---------- 홈 화면 설치(PWA) ---------- */
 .inst{display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px; border:1px solid var(--accent); background:transparent; color:var(--accent); font-weight:700; font-size:13px; line-height:1.2; white-space:nowrap; transition:background .15s, color .15s, transform .1s}
@@ -187,6 +192,11 @@ main{max-width:var(--maxw); margin:0 auto; padding:22px 18px 140px}
 .cko.src-foreign{font-family:"Noto Sans SC","Noto Sans KR","PingFang SC","Microsoft YaHei",sans-serif; word-break:break-word; overflow-wrap:anywhere}
 .card.rev .czh{font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:700; word-break:keep-all; overflow-wrap:break-word}
 .cretry{margin-top:10px; display:inline-flex; gap:6px; align-items:center; padding:7px 12px; border-radius:8px; border:1px solid var(--err); background:transparent; color:var(--err); font-size:13px; font-weight:700}
+/* 오류 카드 버튼 줄 — [↻ 다시 시도] + [무료 기본으로 전환] */
+.cacts{margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.cacts .cretry{margin-top:0}
+.cswitchfree{display:inline-flex; gap:6px; align-items:center; padding:7px 12px; border-radius:8px; border:1px solid var(--accent); background:transparent; color:var(--accent); font-size:13px; font-weight:700; line-height:1.2}
+.cswitchfree:hover{background:var(--accent); color:var(--accent-ink)}
 .endnote{margin:26px auto 0; max-width:760px; text-align:center; color:var(--muted); font-size:13.4px; line-height:1.7; border-top:1px solid var(--line-soft); padding-top:18px}
 .jump{position:fixed; right:18px; bottom:20px; z-index:45; padding:11px 16px; border-radius:999px; background:var(--accent); color:var(--accent-ink); border:0; font-weight:800; font-size:13.6px; box-shadow:0 8px 24px rgba(0,0,0,.28)}
 
@@ -265,6 +275,9 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
   .qbar .qlabel{display:none}
   .qchip{padding:5px 10px; font-size:12px}
   .qseg button{padding:5px 8px; font-size:12.2px}
+  /* 좁은 화면: 모드 전환을 맨 앞에 두어 스크롤 없이 늘 보이게 한다 */
+  .qmode-sep{display:none}
+  .qmodes{order:-1; position:static; margin-left:0; box-shadow:none}
 }
 @media (max-width:400px){
   .inst{padding:6px 10px}
@@ -338,6 +351,12 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
         <button type="button" class="qchip" data-lang="vi" role="radio" aria-checked="false" title="베트남어">Tiếng Việt</button>
         <button type="button" class="qchip qextra" data-lang="ja" role="radio" aria-checked="false" hidden title="일본어">日本語</button>
         <button type="button" class="qchip qextra" data-lang="ru" role="radio" aria-checked="false" hidden title="러시아어">Русский</button>
+      </div>
+      <span class="qsep qmode-sep" aria-hidden="true"></span>
+      <span class="qlabel" aria-hidden="true">모드</span>
+      <div class="qseg qmodes" id="modeSeg" role="radiogroup" aria-label="통역 모드 빠른 전환">
+        <button type="button" class="qmodebtn" data-qmode="free" role="radio" aria-checked="true" title="무료 기본 — 키 없이 음성 인식·번역">무료</button>
+        <button type="button" class="qmodebtn" data-qmode="ai" role="radio" aria-checked="false" title="AI 고정밀 — Gemini·OpenAI로 문맥·용어집 반영">AI</button>
       </div>
     </div>
   </div>
@@ -462,9 +481,17 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
       <label class="lab" for="glossary">용어집 — 한 줄에 ‘한국어=번역’</label>
       <textarea id="glossary" rows="7" spellcheck="false" placeholder="다공존주의=多共存主义"></textarea>
       <div class="row">
-        <button type="button" class="btn small" id="presetBtn">기본 용어집 채우기</button>
+        <button type="button" class="btn small" id="presetBtn">기본 용어 덧붙이기</button>
+        <button type="button" class="btn small primary" id="glossSave">용어집 저장</button>
         <span class="kstate none" id="glossCount"></span>
       </div>
+      <h3 style="margin-top:20px">한국어 오인식 교정</h3>
+      <label class="lab" for="koFix">한국어 오인식 교정 — 한 줄에 ‘틀린말=고칠말’</label>
+      <textarea id="koFix" rows="4" spellcheck="false" placeholder="동아주의=동화주의"></textarea>
+      <div class="row">
+        <button type="button" class="btn small primary" id="koFixSave">오인식 교정 저장</button>
+      </div>
+      <p class="hint" style="margin-top:8px">음성 인식이 자주 틀리는 말을 적어 두면, 무료 모드에서는 번역하기 전에, AI 모드에서는 통역 지침에 넣어 바로잡습니다. 한 줄씩 직접 더하거나 고치시면 됩니다.</p>
       <p class="hint" style="margin-top:8px" id="glossHint">용어집의 한국어는 음성 인식 힌트로, 역어는 번역에 함께 쓰입니다. 대상 언어가 중국어가 아니면 역어 대신 정확한 학술 표현으로 옮기라고 지시합니다.</p>
     </section>
 
@@ -551,6 +578,8 @@ var PRESET_GLOSSARY = [
   ['비정년트랙','非终身轨'],
   ['이민정책','移民政策'],
   ['다문화주의','多元文化主义'],
+  ['동화주의','同化主义'],
+  ['상호문화주의','跨文化主义'],
   ['자유전공학부','自由专业学部'],
   ['빅컨셉','Big Concept'],
   ['주민권','居民权'],
@@ -571,13 +600,18 @@ var PRESET_TEXT = PRESET_GLOSSARY.map(function(p){ return p[0]+'='+p[1]; }).join
 var PRESET_ENSURE = [
   ['이용승','李容承'],
   ['대구대학교','大邱大学'],
-  ['대구대','大邱大学']
+  ['대구대','大邱大学'],
+  /* 2026-12-12 추가 — 이미 용어집을 저장해 둔 브라우저에도 들어가게 한다 */
+  ['동화주의','同化主义'],
+  ['상호문화주의','跨文化主义']
 ];
 
 var DEFAULTS = {
   fs: 2, theme: 'dark', asr: 'gpt-4o-transcribe', target: 'zh-Hans', dir: 'fwd', mode: '',
   aiProvider: '',   // 'gemini' | 'openai' — 비어 있으면 키 보유 상태로 정한다
   topic: '', glossary: PRESET_TEXT, glossSeeded: [],
+  /* 한국어 오인식 교정 사전 — ‘틀린말=고칠말’ (설정에서 직접 고친다) */
+  koFix: '동아주의=동화주의\n담라주의=다문화주의\n지분 개념=지붕 개념',
   gain: 1.8, thr: 0.012, sil: 1.2, maxlen: 18, autoNorm: true, device: ''
 };
 var cfg = Object.assign({}, DEFAULTS);
@@ -739,11 +773,22 @@ function closeDrawer(){
 }
 function drawerOpen(){ return $('#drawer').classList.contains('on'); }
 
+/* 용어집·오인식 교정 — 자동 저장되지만, 확실히 저장하는 버튼도 둔다 */
+function saveGlossUI(){
+  var g = $('#glossary'), k = $('#koFix');
+  if (g) cfg.glossary = g.value;
+  if (k) cfg.koFix = k.value;
+  saveCfg();
+  updateGlossCount();
+  toast('용어집과 오인식 교정을 저장했습니다.');
+}
+
 function syncDrawer(){
   $('#asrModel').value = cfg.asr;
   $('#targetLang').value = cfg.target;
   $('#topic').value = cfg.topic;
   $('#glossary').value = cfg.glossary;
+  if ($('#koFix')) $('#koFix').value = cfg.koFix;
   $('#gain').value = cfg.gain;
   $('#gainOut').textContent = (+cfg.gain).toFixed(1) + 'x';
   $('#thr').value = Math.round(cfg.thr * 1000);
@@ -779,6 +824,33 @@ function updateKeyState(){
     }
   });
 }
+/* ---------- 한국어 오인식 교정 사전 ----------
+   설정에서 ‘틀린말=고칠말’로 직접 적는다. 긴 표현을 먼저 바꾸고, 바뀐 게 있으면 중복 공백을 정리한다. */
+function parseKoFix(){
+  var out = [];
+  String(cfg.koFix == null ? '' : cfg.koFix).split(/\r?\n/).forEach(function(l){
+    l = l.trim();
+    if (!l || l.charAt(0) === '#') return;
+    var i = l.indexOf('=');
+    if (i < 1) return;
+    var bad = l.slice(0, i).trim(), good = l.slice(i + 1).trim();
+    if (!bad || !good || bad === good) return;
+    out.push([bad, good]);
+  });
+  out.sort(function(a, b){ return b[0].length - a[0].length; });   // 긴 표현 우선
+  return out;
+}
+function applyKoFix(text){
+  var s = String(text == null ? '' : text);
+  if (!s) return s;
+  var list = parseKoFix(), hit = false;
+  list.forEach(function(p){
+    if (s.indexOf(p[0]) !== -1){ s = s.split(p[0]).join(p[1]); hit = true; }
+  });
+  if (hit) s = s.replace(/\s+/g, ' ').trim();      // 중복 공백 정리
+  return s;
+}
+
 function parseGlossary(){
   var out = [];
   String(cfg.glossary || '').split(/\r?\n/).forEach(function(line){
@@ -1558,6 +1630,7 @@ function clearDemo(){
 }
 
 var wakeLock = null;
+var SKIP_TAIL = false;   /* 모드 전환으로 녹음을 멈출 때는 남은 오디오를 옛 모드로 처리하지 않는다 */
 async function keepAwake(){
   try{
     if (navigator.wakeLock && !wakeLock) wakeLock = await navigator.wakeLock.request('screen');
@@ -1568,9 +1641,9 @@ function releaseWake(){
   wakeLock = null;
 }
 
-async function startRecording(){
+async function startRecording(quiet){
   if (state.recording) return;
-  if (currentMode() === 'free'){ return startFreeRecording(); }
+  if (currentMode() === 'free'){ return startFreeRecording(quiet); }
   if (!getKey()){
     toast("먼저 설정에서 " + provLabel() + "를 넣어 주세요. (시연으로 화면은 미리 볼 수 있습니다)");
     openDrawer();
@@ -1598,7 +1671,7 @@ async function startRecording(){
   clearInterval(state.timerId);
   state.timerId = setInterval(updateTimer, 500);
   updateTimer();
-  toast((currentDir() === 'rev')
+  if (!quiet) toast((currentDir() === 'rev')
     ? ('듣고 있습니다 — ' + langMeta(cfg.target).name + '로 들어오는 말을 한국어로 통역합니다.')
     : (currentDir() === 'auto'
       ? '듣고 있습니다 — 말한 언어를 알아서 구분해 서로 통역합니다.'
@@ -1617,7 +1690,7 @@ function stopRecording(){
   $('#bar').classList.remove('rec');
   // 남은 발화 마무리
   try{
-    if (AUDIO.mode === 'rec' && AUDIO.firstVoice >= 0){
+    if (!SKIP_TAIL && AUDIO.mode === 'rec' && AUDIO.firstVoice >= 0){
       var tailMs = (AUDIO.segLen - AUDIO.firstVoice) / AUDIO.sr * 1000;
       if (tailMs >= 900) cutSegment('silence');
     }
@@ -1659,6 +1732,11 @@ function asrPrompt(){
   }else{
     parts.push('한국 대학 강의실 강의입니다. 아래 고유명사와 학술용어를 정확히 표기하세요.');
     if (g.length) parts.push('용어: ' + g.map(function(x){ return x.ko; }).join(', '));
+  }
+  /* 자주 틀리는 말은 ‘고칠 말’ 쪽으로 받아 적게 힌트를 준다(한국어가 원문인 방향) */
+  if (d !== 'rev'){
+    var kf = parseKoFix();
+    if (kf.length) parts.push('정확한 표기: ' + kf.map(function(x){ return x[1]; }).join(', '));
   }
   var out = parts.join(' ');
   return out.length > 500 ? out.slice(0, 500) : out;
@@ -1710,6 +1788,14 @@ function sysPrompt(dir, langKey){
     }
     lines.push('');
   }
+  var kf = parseKoFix();
+  if (kf.length){
+    lines.push('[음성 인식 교정 사전] (자주 틀리는 말 = 고칠 말)');
+    lines.push(kf.map(function(p){ return p[0] + ' = ' + p[1]; }).join('\n'));
+    lines.push('원문에 왼쪽 표현이 나오면 오른쪽 표현으로 바로잡아 원문(source)과 번역 모두에 반영하세요.');
+    lines.push('');
+  }
+
   var ctx = ctxLines();
   if (ctx.length){
     lines.push('[직전 문맥 — 앞 문단에서 이어진 말]');
@@ -1722,18 +1808,21 @@ function sysPrompt(dir, langKey){
   if (dir === 'rev'){
     lines.push('입력은 음성 인식(STT)된 ' + m.name + ' 원문입니다. (1) 문맥과 용어집에 맞게 음성 인식 오류만 고쳐 자연스러운 ' + m.name + ' 문단으로 다듬고, (2) 그것을 정확하고 자연스러운 한국어로 통역하세요.');
     lines.push('- 학생의 질문·발언이므로 한국어는 공손한 존댓말로 옮기세요. (예: “교수님, ~인가요?”)');
+    lines.push('- 화자가 앞선 음성 인식 오류나 말실수를 정정하려고 비슷한 발음의 단어를 바로 또는 문장 끝에서 다시 말한 경우(예: "동아주의 동화주의", "담라주의 다문화주의", "지분 개념 ... 지붕 개념"), 앞의 잘못된 표현은 지우고 화자가 정정한 정확한 표현 하나만 자연스럽게 남기세요.');
     lines.push('- 원문의 의미를 바꾸거나 요약하거나 덧붙이지 마세요. 문장 수를 크게 줄이지 마세요.');
     lines.push('- 숫자·연도·비율·인용·고유명사는 그대로 유지하세요.');
     lines.push('- 출력은 아래 형식의 JSON 하나만: {"source":"다듬은 ' + m.short + ' 문단","translated":"한국어 통역 문단"}');
   }else if (dir === 'auto'){
     lines.push('입력은 음성 인식(STT)된 한 문단입니다. (1) 문맥과 용어집에 맞게 음성 인식 오류만 고쳐 자연스러운 문단으로 다듬고, (2) 위 규칙대로 통역하세요.');
     lines.push('- 한국어 문단이면 ' + m.name + '로, 학생의 ' + m.name + ' 질문·발언이면 공손한 한국어 존댓말로 옮깁니다.');
+    lines.push('- 화자가 앞선 음성 인식 오류나 말실수를 정정하려고 비슷한 발음의 단어를 바로 또는 문장 끝에서 다시 말한 경우(예: "동아주의 동화주의", "담라주의 다문화주의", "지분 개념 ... 지붕 개념"), 앞의 잘못된 표현은 지우고 화자가 정정한 정확한 표현 하나만 자연스럽게 남기세요.');
     lines.push('- 원문의 의미를 바꾸거나 요약하거나 덧붙이지 마세요. 숫자·고유명사는 그대로 유지하세요.');
     lines.push('- 출력은 아래 형식의 JSON 하나만: {"source":"다듬은 원문","translated":"통역 문단","srcLang":"원문 언어 코드(ko 또는 ' + m.api + ')"}');
   }else{
     lines.push('입력은 음성 인식(STT)된 한국어 원문입니다. (1) 문맥과 용어집에 맞게 음성 인식 오류만 고쳐 자연스러운 한국어 문단으로 다듬고, (2) 그것을 ' + m.name + '로 정확하고 자연스러운 학술·강의체로 번역하세요.');
     lines.push('- 원문의 의미를 바꾸거나 요약하거나 덧붙이지 마세요. 문장 수를 크게 줄이지 마세요.');
     lines.push('- 명백한 음성 인식 오류(동음이의어·고유명사·조사·숫자)만 문맥에 맞게 바로잡으세요.');
+    lines.push('- 화자가 앞선 음성 인식 오류나 말실수를 정정하려고 비슷한 발음의 단어를 바로 또는 문장 끝에서 다시 말한 경우(예: "동아주의 동화주의", "담라주의 다문화주의", "지분 개념 ... 지붕 개념"), 앞의 잘못된 표현은 지우고 화자가 정정한 정확한 표현 하나만 자연스럽게 남기세요.');
     lines.push('- 숫자·연도·비율·인용·고유명사는 그대로 유지하세요.');
     lines.push('- 말투는 강의실에서 학생에게 설명하듯이 합니다.');
     lines.push('- 출력은 아래 형식의 JSON 하나만: {"source":"다듬은 한국어 문단","translated":"번역 문단"}');
@@ -1978,7 +2067,8 @@ var GEMINI_AUDIO_ASK = [
   '위 지침의 통역 방향·강의 주제·용어집·직전 문맥을 그대로 지켜, 아래 오디오(강의실에서 방금 녹음한 한 문단)를 통역하세요.',
   '- 정해진 형식의 JSON 하나만 출력하세요. 설명·머리말·코드블록 표시를 붙이지 마세요.',
   '- 말소리가 없거나 잡음·숨소리뿐이면 {"source":"","translated":""} 만 출력하세요.',
-  '- 들리지 않은 내용을 지어내지 말고, 앞 문단을 반복하지 마세요.'
+  '- 들리지 않은 내용을 지어내지 말고, 앞 문단을 반복하지 마세요.',
+  '- 화자가 앞선 음성 인식 오류를 정정하려고 비슷한 발음의 단어를 바로 또는 문장 끝에서 다시 말하면(예: "동아주의 동화주의", "지분 개념 ... 지붕 개념"), 앞의 잘못된 표현은 지우고 정정된 표현 하나만 남기세요.'
 ].join('\n');
 
 function geminiUrl(model, key){
@@ -2118,12 +2208,40 @@ function enqueue(wav, time){
 function retryItem(item){
   if (!item || !item.wav) return;
   item.tried = false;
+  var acts = item.card.querySelector('.cacts');
+  if (acts) acts.remove();
   var err = item.card.querySelector('.cretry');
   if (err) err.remove();
   item.card.classList.add('pending');
   setCardState(item.card, '음성 인식 중…');
   Q.items.unshift(item);
   pump();
+}
+
+/* 오류 카드 버튼 — [↻ 다시 시도] + (AI 모드일 때) [무료 기본으로 전환] */
+function addCardActions(card, item){
+  if (!card) return;
+  var row = card.querySelector('.cacts');
+  if (!row){
+    row = document.createElement('div');
+    row.className = 'cacts';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cretry';
+    b.textContent = '↻ 다시 시도';
+    b.addEventListener('click', function(){ retryItem(item); });
+    row.appendChild(b);
+    card.appendChild(row);
+  }
+  if (currentMode() === 'ai' && !row.querySelector('.cswitchfree')){
+    var s = document.createElement('button');
+    s.type = 'button';
+    s.className = 'cswitchfree';
+    s.textContent = '무료 기본으로 전환';
+    s.title = '키 없이 무료 모드로 바로 이어서 통역합니다';
+    s.addEventListener('click', function(){ setMode('free', { fromError: true }); });
+    row.appendChild(s);
+  }
 }
 
 async function pump(){
@@ -2147,6 +2265,7 @@ async function pump(){
         Q.pending--;
         return;
       }
+      if (out.src && (out.dir || item.dir) !== 'rev') out.src = applyKoFix(out.src);   /* 한국어 오인식 교정 */
     }else{
       setCardState(item.card, '음성 인식 중…');
       text = await transcribe(item.wav);
@@ -2155,6 +2274,7 @@ async function pump(){
         Q.pending--;
         return;
       }
+      text = applyKoFix(text);                 /* 한국어 오인식 교정 */
       var dark = item.card.querySelector('.cko');
       if (dark) dark.textContent = text;
       item.card.classList.remove('pending');
@@ -2183,12 +2303,7 @@ async function pump(){
       item.card.classList.add('pending');
       var koEl = item.card.querySelector('.cko');
       if (koEl) koEl.textContent = msg;
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'cretry';
-      b.textContent = '↻ 다시 시도';
-      b.addEventListener('click', function(){ retryItem(item); });
-      if (!item.card.querySelector('.cretry')) item.card.appendChild(b);
+      addCardActions(item.card, item);
       state.lastError = msg;
       toast(msg, 6000);
     }
@@ -2382,6 +2497,10 @@ function bind(){
   $$('.msbtn').forEach(function(b){
     b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); });
   });
+  /* 상단 바 모드 빠른 전환(무료 | AI) */
+  $$('#modeSeg .qmodebtn').forEach(function(b){
+    b.addEventListener('click', function(){ setMode(b.getAttribute('data-qmode')); });
+  });
   /* 통역 방향 · 상대 언어 빠른 선택(상단 바) */
   $$('#dirSeg button').forEach(function(b){
     b.addEventListener('click', function(){ setDir(b.getAttribute('data-dir')); });
@@ -2478,12 +2597,29 @@ function bind(){
   $('#targetLang').addEventListener('change', function(){ setTarget(this.value); });
   $('#topic').addEventListener('input', function(){ cfg.topic = this.value; saveCfg(); });
   $('#glossary').addEventListener('input', function(){ cfg.glossary = this.value; saveCfg(); updateGlossCount(); });
+  if ($('#koFix')) $('#koFix').addEventListener('input', function(){ cfg.koFix = this.value; saveCfg(); });
+  /* 기본 용어는 ‘덮어쓰기’가 아니라 ‘없는 것만 덧붙이기’ — 직접 넣은 줄을 지우지 않는다 */
   $('#presetBtn').addEventListener('click', function(){
-    cfg.glossary = PRESET_TEXT; saveCfg();
-    $('#glossary').value = PRESET_TEXT;
+    var cur = $('#glossary') ? $('#glossary').value : String(cfg.glossary || '');
+    var have = {};
+    cur.split(/\r?\n/).forEach(function(l){
+      var i = l.indexOf('=');
+      if (i > 0) have[l.slice(0, i).trim()] = true;
+    });
+    var add = PRESET_GLOSSARY.filter(function(pp){ return !have[pp[0]]; })
+                              .map(function(pp){ return pp[0] + '=' + pp[1]; });
+    if (!add.length){
+      toast('기본 용어 ' + PRESET_GLOSSARY.length + '개가 이미 다 들어 있습니다.');
+      return;
+    }
+    var head = cur.replace(/\s+$/, '');
+    cfg.glossary = (head ? head + '\n' : '') + add.join('\n');
+    saveCfg();
+    $('#glossary').value = cfg.glossary;
     updateGlossCount();
-    toast('기본 용어집(다공존주의·관계적 시민권 등 ' + PRESET_GLOSSARY.length + '개)을 채웠습니다.');
+    toast('기본 용어 ' + add.length + '개를 덧붙였습니다 — 넣어 두신 줄은 그대로입니다.');
   });
+  $$('#glossSave, #koFixSave').forEach(function(b){ b.addEventListener('click', saveGlossUI); });
   $('#gain').addEventListener('input', function(){
     cfg.gain = +this.value; saveCfg();
     $('#gainOut').textContent = (+cfg.gain).toFixed(1) + 'x';
@@ -2794,6 +2930,9 @@ function applyMode(){
   $$('.msbtn').forEach(function(b){
     b.setAttribute('aria-checked', b.getAttribute('data-mode') === m ? 'true' : 'false');
   });
+  $$('#modeSeg .qmodebtn').forEach(function(b){
+    b.setAttribute('aria-checked', b.getAttribute('data-qmode') === m ? 'true' : 'false');
+  });
   var t = MODE_TEXT[m];
   if (m === 'ai') t = { step1: aiStep1(), fine: aiFine(), help: aiHelp(), check: MODE_TEXT.ai.check };
   applyProvider();
@@ -2840,14 +2979,24 @@ function applyMode(){
   applyDir();
 }
 
-function setMode(m){
+function setMode(m, opts){
+  opts = opts || {};
   if (m !== 'free' && m !== 'ai') return;
   if (m === currentMode()) return;
-  if (state.recording){
-    toast('모드를 바꾸기 전에 먼저 정지합니다.');
+  var wasRec = state.recording;
+  if (wasRec){
+    /* 녹음 중이면 지금 녹음을 안전하게 멈추고, 새 모드로 곧바로 다시 듣는다 */
+    SKIP_TAIL = (currentMode() === 'ai');   /* 옛 모드의 미처리 오디오를 AI로 또 보내지 않는다 */
     stopRecording();
+    SKIP_TAIL = false;
   }
   cfg.mode = m; saveCfg(); applyMode();
+  if (m === 'free') $$('.cswitchfree').forEach(function(b){ b.remove(); });   /* 이제 무료 모드라 필요 없다 */
+  var restarted = false;
+  if (wasRec && (m === 'free' ? freeSupported() : !!getKey())){
+    restarted = true;
+    setTimeout(function(){ if (!state.recording) startRecording(true); }, 420);
+  }
   if (m === 'ai' && !getKey()){
     toast('AI 고정밀 모드에는 ' + provLabel() + '가 필요합니다. 설정에서 키를 넣어 주세요.', 5200);
     setTimeout(function(){
@@ -2857,11 +3006,12 @@ function setMode(m){
       setTimeout(function(){ k.classList.remove('flash'); }, 3200);
     }, 240);
   }else if (m === 'free'){
-    toast(freeSupported()
-      ? '무료 기본 모드 — 키 없이 바로 시작할 수 있습니다.'
-      : '이 브라우저는 무료 모드 음성 인식을 지원하지 않습니다. AI 모드로 바꿔 주세요.', 5200);
+    if (restarted) toast('무료 기본 모드로 바꿔 바로 다시 듣습니다 — 키 없이 계속 통역합니다.', 5600);
+    else if (!freeSupported()) toast('이 브라우저는 무료 모드 음성 인식을 지원하지 않습니다. AI 모드로 바꿔 주세요.', 5200);
+    else if (opts.fromError) toast('무료 기본 모드로 바꿨습니다 — 「시작」을 누르면 키 없이 이어서 통역합니다.', 6000);
+    else toast('무료 기본 모드 — 키 없이 바로 시작할 수 있습니다.');
   }else{
-    toast('AI 고정밀 모드로 바꿨습니다.');
+    toast(restarted ? 'AI 고정밀 모드로 바꿔 바로 다시 듣습니다.' : 'AI 고정밀 모드로 바꿨습니다.');
   }
 }
 
@@ -3141,7 +3291,7 @@ function freeErrorText(e){
 }
 
 /* --- 무료 모드: 듣기 시작 --- */
-function startFreeRecording(){
+function startFreeRecording(quiet){
   var SR = freeSR();
   if (!SR){
     toast('이 브라우저는 무료 모드의 음성 인식을 지원하지 않습니다. Chrome·Edge 최신 버전을 쓰시거나 AI 고정밀 모드로 바꿔 주세요.', 8000);
@@ -3177,7 +3327,7 @@ function startFreeRecording(){
     clearInterval(state.timerId);
     state.timerId = setInterval(updateTimer, 500);
     updateTimer();
-    toast((currentDir() === 'rev')
+    if (!quiet) toast((currentDir() === 'rev')
       ? ('듣고 있습니다 — ' + langMeta(cfg.target).name + '로 들어오는 말을 한국어로 통역합니다. 말이 잠깐 멈추면 문단마다 화면에 쌓습니다.')
       : '듣고 있습니다. 말이 잠깐 멈추면 문단마다 번역해 화면에 쌓습니다.');
   };
@@ -3312,6 +3462,9 @@ function flushFree(force){
   /* 번역으로 넘긴 문단을 기억해 둔다 — 재시작 직후 같은 문장이 다시 들어오면 건너뛴다 */
   FREE.sent.push({ t: text, at: Date.now() });
   if (FREE.sent.length > 6) FREE.sent.shift();
+  /* 한국어 오인식 교정 — 화면 원문과 번역 요청 양쪽에 적용 */
+  var fixed = applyKoFix(text);
+  if (fixed) text = fixed;
   if (!card || !document.body.contains(card)) card = makeCard(new Date(at), { live: true, dir: dir, lang: lang });
   var koEl = card.querySelector('.cko');
   if (koEl) koEl.textContent = text;
@@ -3323,6 +3476,7 @@ function flushFree(force){
 function freeTranslateInto(card, text, at, dir, lang){
   dir = dir || 'fwd';
   lang = lang || cfg.target;
+  text = applyKoFix(text) || text;      /* 번역 API 호출 직전 한 번 더 */
   var pair = freeLangPair(dir, lang);
   FREE.pending++;
   updateStatusFromQueue();
@@ -3434,13 +3588,14 @@ window.LectureTranslator = {
   transcript: buildTranscript,
   translate: translate, transcribe: transcribe,
   glossParse: parseGlossary, glossApply: glossApply, glossRestore: glossRestore,
+  applyKoFix: applyKoFix, koFixParse: parseKoFix,
   translateFree: translateFree, freeLangPair: freeLangPair,
   dir: currentDir, setDir: setDir, setTarget: setTarget, dirLabel: dirLabel,
   sysPrompt: sysPrompt, asrPrompt: asrPrompt, asrLangCode: asrLangCode, freeSrcLang: freeSrcLang,
   gemini: geminiInterpret, geminiResult: geminiResultOf, provider: aiProvider, setProvider: setProvider,
   geminiModels: discoverGeminiModels, geminiCandidates: geminiModelCandidates, geminiCall: geminiCallModel,
   geminiCache: function(){ return GMODELS.ids.slice(); }, geminiOrder: geminiSortModels,
-  applyMode: applyMode, applyProvider: applyProvider, humanError: humanError, ping: pingAI,
+  applyMode: applyMode, setMode: setMode, applyProvider: applyProvider, humanError: humanError, ping: pingAI,
   keys: { getGemini: getGeminiKey, setGemini: setGeminiKey, getOpenAI: getOpenAIKey, setOpenAI: setOpenAIKey },
   resetAudio: function(){ resetSegment(); segStartWall = Date.now(); AUDIO.mode = 'rec'; }
 };
