@@ -2510,16 +2510,20 @@ async function pump(){
     if (groups.length > 1){
       /* 첫 카드: 첫 세 문장 — 나머지는 앞 카드부터 차례로 번역해 채운다 */
       setCardState(item.card, 'AI 번역 중…');
-      var firstOut = await translateTextAI(groups[0], odir, olang).catch(function(){ return null; });
+      /* 첫 묶음 번역이 실패하면 아래 오류 처리로 넘겨 다시 시도할 수 있게 한다 */
+      var firstOut = await translateTextAI(groups[0], odir, olang);
       var firstTr = firstOut && firstOut.tr ? firstOut.tr : '';
       fillCard(item.card, groups[0], firstTr, olang, odir);
       historyAdd(item.card, { time: nowTime(item.time), ko: groups[0], tr: firstTr, lang: olang, dir: odir, demo: false });
       for (var gi = 1; gi < groups.length; gi++){
         var g = groups[gi];
         var c2 = makeCard(item.time, { dir: odir, lang: olang });
-        if (!firstTr) setCardState(c2, '번역 중…');
+        var gko = c2.querySelector('.cko');
+        if (gko) gko.textContent = g;
+        setCardState(c2, 'AI 번역 중…');
         var o2 = await translateTextAI(g, odir, olang).catch(function(){ return null; });
         var t2 = o2 && o2.tr ? o2.tr : '';
+        if (!t2) toast('이어지는 세 문장을 번역하지 못했습니다. 원문만 표시합니다.', 4200);
         fillCard(c2, g, t2, olang, odir);
         historyAdd(c2, { time: nowTime(item.time), ko: g, tr: t2, lang: olang, dir: odir, demo: false });
       }
