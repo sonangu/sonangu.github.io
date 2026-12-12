@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>강의실 한·중 실시간 통역기 | 이용승 교수 수업 도구</title>
-<meta name="description" content="교수님이 한국어로 강의하시면 문단마다 자동으로 끊어 한국어 원문과 중국어(간체) 번역을 강의실 화면에 쌓아 주는 AI 실시간 통역기. 마이크 음량·무음 감도 조절, 강의 용어집, 글자 크기·테마 전환, 대본 저장을 지원합니다.">
+<title>강의실 양방향 실시간 통역기(한·중·영·베) | 이용승 교수 수업 도구</title>
+<meta name="description" content="교수님이 한국어로 강의하시면 문단마다 자동으로 끊어 한국어 원문과 학생 언어(중국어·영어·베트남어) 번역을 강의실 화면에 쌓고, 학생이 그 언어로 질문하면 한국어로 되돌려 주는 양방향 AI 실시간 통역기. 마이크 음량·무음 감도 조절, 강의 용어집, 글자 크기·테마 전환, 대본 저장을 지원합니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://yslee.pe.kr/apps/lecture-translator.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="강의실 한·중 실시간 통역기">
-<meta property="og:description" content="한국어 강의를 문단마다 자동으로 끊어 한국어 원문과 중국어 번역을 강의실 화면에 쌓아 주는 AI 통역기.">
+<meta property="og:title" content="강의실 양방향 실시간 통역기(한·중·영·베)">
+<meta property="og:description" content="한국어 강의를 학생 언어(중국어·영어·베트남어)로, 학생의 질문을 한국어로 — 양방향으로 통역해 강의실 화면에 쌓아 주는 AI 통역기.">
 <meta property="og:url" content="https://yslee.pe.kr/apps/lecture-translator.html">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -35,7 +35,7 @@ html[data-theme="dark"]{
   --line:#233252; --line-soft:#1A2540;
   --ink:#F4F7FD; --ink2:#CBD7EC; --muted:#8DA0C0;
   --ko:#FFFFFF; --zh:#FFD75E; --accent:#5FE3B8; --accent-ink:#062619;
-  --rec:#F2555A; --warn:#FFB86B; --err:#FF7A7A;
+  --rec:#F2555A; --warn:#FFB86B; --err:#FF7A7A; --rev:#7EA6FF;
   --meter-bg:#1B2740; --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.35);
   --scrim:rgba(3,6,14,.66);
 }
@@ -44,7 +44,7 @@ html[data-theme="light"]{
   --line:#DFD9C9; --line-soft:#EBE6DA;
   --ink:#141F38; --ink2:#3A4766; --muted:#6C7488;
   --ko:#101A31; --zh:#0A6653; --accent:#0E7159; --accent-ink:#FFFFFF;
-  --rec:#C8383E; --warn:#8A5A00; --err:#A32B2B;
+  --rec:#C8383E; --warn:#8A5A00; --err:#A32B2B; --rev:#2F55C9;
   --meter-bg:#E3DFD2; --shadow:0 1px 2px rgba(40,34,22,.05),0 14px 34px rgba(40,34,22,.08);
   --scrim:rgba(30,26,18,.42);
 }
@@ -102,6 +102,21 @@ a{color:var(--accent)}
 .menu button{display:block; width:100%; text-align:left; border:0; background:transparent; padding:9px 10px; border-radius:8px; font-size:14px; color:var(--ink)}
 .menu button:hover{background:var(--card2)}
 .menu button.danger{color:var(--err)}
+
+/* ---------- 통역 방향 · 상대 언어 빠른 선택 ---------- */
+.qbar{border-top:1px solid var(--line-soft); background:var(--bg2)}
+.qbar-in{max-width:var(--maxw); margin:0 auto; padding:7px 18px; display:flex; align-items:center; gap:9px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.qbar-in::-webkit-scrollbar{display:none}
+.qseg{display:inline-flex; align-items:center; gap:3px; padding:3px; border:1px solid var(--line); border-radius:11px; background:var(--card); flex:0 0 auto}
+.qseg button{border:0; background:transparent; color:var(--ink2); font-weight:700; font-size:12.8px; padding:5px 10px; border-radius:8px; line-height:1.3; white-space:nowrap}
+.qseg button:hover{color:var(--ink)}
+.qseg button[aria-checked="true"]{background:var(--accent); color:var(--accent-ink)}
+.qsep{width:1px; height:18px; background:var(--line); flex:0 0 auto}
+.qlangs{display:inline-flex; align-items:center; gap:6px; flex:0 0 auto}
+.qchip{border:1px solid var(--line); background:var(--card); color:var(--ink2); border-radius:999px; padding:5px 12px; font-size:12.8px; font-weight:700; line-height:1.3; white-space:nowrap}
+.qchip:hover{color:var(--ink); border-color:var(--accent)}
+.qchip[aria-checked="true"]{border-color:var(--accent); color:var(--accent); background:transparent; box-shadow:inset 0 0 0 1px var(--accent)}
+.qlabel{font-size:12px; color:var(--muted); letter-spacing:.02em; flex:0 0 auto}
 
 /* ---------- 홈 화면 설치(PWA) ---------- */
 .inst{display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px; border:1px solid var(--accent); background:transparent; color:var(--accent); font-weight:700; font-size:13px; line-height:1.2; white-space:nowrap; transition:background .15s, color .15s, transform .1s}
@@ -162,6 +177,11 @@ main{max-width:var(--maxw); margin:0 auto; padding:22px 18px 140px}
 .card.pending .cko::after{content:""; display:inline-block; width:26px; height:2px; margin-left:10px; vertical-align:middle; background:linear-gradient(90deg,transparent,var(--accent),transparent); background-size:200% 100%; animation:slide 1.1s linear infinite}
 @keyframes slide{from{background-position:100% 0}to{background-position:-100% 0}}
 .card.demo{border-left-color:var(--warn)}
+.card.rev{border-left-color:var(--rev)}
+.cdir{font-size:11.4px; font-weight:800; letter-spacing:.02em; color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:0 5px; line-height:1.6; flex:0 0 auto; font-variant-numeric:tabular-nums}
+.card.rev .cdir{color:var(--rev); border-color:var(--rev)}
+.cko.src-foreign{font-family:"Noto Sans SC","Noto Sans KR","PingFang SC","Microsoft YaHei",sans-serif; word-break:break-word; overflow-wrap:anywhere}
+.card.rev .czh{font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:700; word-break:keep-all; overflow-wrap:break-word}
 .cretry{margin-top:10px; display:inline-flex; gap:6px; align-items:center; padding:7px 12px; border-radius:8px; border:1px solid var(--err); background:transparent; color:var(--err); font-size:13px; font-weight:700}
 .endnote{margin:26px auto 0; max-width:760px; text-align:center; color:var(--muted); font-size:13.4px; line-height:1.7; border-top:1px solid var(--line-soft); padding-top:18px}
 .jump{position:fixed; right:18px; bottom:20px; z-index:45; padding:11px 16px; border-radius:999px; background:var(--accent); color:var(--accent-ink); border:0; font-weight:800; font-size:13.6px; box-shadow:0 8px 24px rgba(0,0,0,.28)}
@@ -224,6 +244,10 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
   .card{padding:13px 14px 15px}
   .cmeta{font-size:11.4px; margin-bottom:6px}
   .endnote{font-size:12.4px}
+  .qbar-in{padding:6px 12px; gap:7px}
+  .qbar .qlabel{display:none}
+  .qchip{padding:5px 10px; font-size:12px}
+  .qseg button{padding:5px 8px; font-size:12.2px}
 }
 @media (max-width:400px){
   .inst{padding:6px 10px}
@@ -249,7 +273,7 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
   <div class="bar-in">
     <div class="brand">
       <span class="dot" id="dot" aria-hidden="true"></span>
-      <span class="bt">강의실 한·중 통역</span>
+      <span class="bt">강의실 양방향 통역</span>
       <span class="bs" id="status">대기</span>
     </div>
     <div class="livegroup">
@@ -280,17 +304,36 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
       <button type="button" class="ib" id="setBtn" title="설정" aria-label="설정">⚙</button>
     </div>
   </div>
+  <div class="qbar" id="qbar">
+    <div class="qbar-in">
+      <span class="qlabel" aria-hidden="true">방향</span>
+      <div class="qseg" id="dirSeg" role="radiogroup" aria-label="통역 방향">
+        <button type="button" data-dir="fwd" role="radio" aria-checked="true" id="dirFwd" title="한국어로 말하면 상대 언어로 통역">한→中</button>
+        <button type="button" data-dir="rev" role="radio" aria-checked="false" id="dirRev" title="상대 언어로 말하면 한국어로 통역">中→한</button>
+        <button type="button" data-dir="auto" role="radio" aria-checked="false" id="dirAuto" class="ai-only" title="말한 언어를 자동으로 알아 양방향으로 통역">⇄ 자동</button>
+      </div>
+      <span class="qsep" aria-hidden="true"></span>
+      <span class="qlabel" aria-hidden="true">상대 언어</span>
+      <div class="qlangs" id="langChips" role="radiogroup" aria-label="상대(학생) 언어">
+        <button type="button" class="qchip" data-lang="zh-Hans" role="radio" aria-checked="true" title="중국어 간체">中文 简体</button>
+        <button type="button" class="qchip" data-lang="en" role="radio" aria-checked="false" title="영어">English</button>
+        <button type="button" class="qchip" data-lang="vi" role="radio" aria-checked="false" title="베트남어">Tiếng Việt</button>
+        <button type="button" class="qchip qextra" data-lang="ja" role="radio" aria-checked="false" hidden title="일본어">日本語</button>
+        <button type="button" class="qchip qextra" data-lang="ru" role="radio" aria-checked="false" hidden title="러시아어">Русский</button>
+      </div>
+    </div>
+  </div>
 </header>
 
 <main>
   <section class="hero" id="hero">
     <span class="k">LECTURE INTERPRETER</span>
-    <h1>강의실 한·중 실시간 통역</h1>
-    <p class="lead">교수님이 한국어로 길게 강의하시면, 말이 끊기는 지점에서 문단을 자동으로 나누어 <b>한국어 원문</b>과 <b>중국어 번역</b>을 화면에 차곡차곡 쌓아 줍니다. 프로젝터 뒷자리에서도 읽히도록 크게.</p>
+    <h1 id="heroH1">강의실 양방향 실시간 통역</h1>
+    <p class="lead" id="heroLead">교수님이 한국어로 길게 강의하시면, 말이 끊기는 지점에서 문단을 자동으로 나누어 <b>한국어 원문</b>과 <b>학생 언어(中文·English·Tiếng Việt)</b> 번역을 나란히 쌓습니다. 학생이 그 언어로 말하면 거꾸로 <b>한국어</b>로 통역합니다. 프로젝터 뒷자리에서도 읽히도록 크게.</p>
     <div class="steps">
       <div class="step"><b>1 · 준비</b><span id="step1">설정에서 OpenAI API 키와 강의 주제·용어집을 넣습니다.</span></div>
-      <div class="step"><b>2 · 시작</b><span>‘시작’을 누르고 평소처럼 한국어로 강의하십니다.</span></div>
-      <div class="step"><b>3 · 수업 후</b><span>한·중 대본을 파일로 내려받거나 복사해 갑니다.</span></div>
+      <div class="step"><b>2 · 시작</b><span id="step2">‘시작’을 누르고 평소처럼 한국어로 강의하십니다.</span></div>
+      <div class="step"><b>3 · 수업 후</b><span>양방향 대본을 파일로 내려받거나 복사해 갑니다.</span></div>
     </div>
     <div class="acts">
       <button type="button" class="btn primary" id="demoBtn">시연(샘플) 보기</button>
@@ -355,7 +398,7 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
         <option value="gpt-transcribe">gpt-transcribe (최신 모델)</option>
         <option value="whisper-1">whisper-1 (저렴 · 안정)</option>
       </select>
-      <label class="lab" for="targetLang">번역 언어</label>
+      <label class="lab" for="targetLang">상대(학생) 언어</label>
       <select id="targetLang">
         <option value="zh-Hans">중국어 간체 (简体中文)</option>
         <option value="en">영어 (English)</option>
@@ -364,6 +407,7 @@ input[type="range"]{width:100%; accent-color:var(--accent); height:26px; margin:
         <option value="ru">러시아어 (Русский)</option>
       </select>
       <p class="hint" style="margin-top:8px" id="transHint">번역은 gpt-4o-mini로 문맥·용어집을 함께 넣어 다듬습니다.</p>
+      <p class="hint" style="margin-top:6px">통역 방향은 화면 맨 위 <b>방향</b> 단추(한→中 / 中→한 / ⇄ 자동)로 바로 바꿀 수 있습니다.</p>
     </section>
 
     <section class="sec">
@@ -485,7 +529,7 @@ var PRESET_ENSURE = [
 ];
 
 var DEFAULTS = {
-  fs: 2, theme: 'dark', asr: 'gpt-4o-transcribe', target: 'zh-Hans', mode: '',
+  fs: 2, theme: 'dark', asr: 'gpt-4o-transcribe', target: 'zh-Hans', dir: 'fwd', mode: '',
   topic: '', glossary: PRESET_TEXT, glossSeeded: [],
   gain: 1.8, thr: 0.012, sil: 1.2, maxlen: 18, autoNorm: true, device: ''
 };
@@ -508,6 +552,9 @@ function loadCfg(){
   cfg.maxlen = clamp(+cfg.maxlen || 18, 8, 30);
   // 모드를 고른 적이 없으면: 키가 있으면 AI, 없으면 무료 기본
   if (cfg.mode !== 'ai' && cfg.mode !== 'free') cfg.mode = getKey() ? 'ai' : 'free';
+  if (cfg.dir !== 'fwd' && cfg.dir !== 'rev' && cfg.dir !== 'auto') cfg.dir = 'fwd';
+  if (cfg.dir === 'auto' && cfg.mode === 'free') cfg.dir = 'fwd';   // 양방향 자동은 AI 모드 전용
+  if (!LANGS[cfg.target]) cfg.target = 'zh-Hans';
   ensurePresetGlossary();
 }
 
@@ -687,7 +734,9 @@ function updateGlossCount(){
 }
 function updateCountInfo(){
   var n = state.history.length;
-  var chars = state.history.reduce(function(a, h){ return a + (h.ko||'').length; }, 0);
+  var chars = state.history.reduce(function(a, h){
+    return a + (((h.dir === 'rev') ? h.tr : h.ko) || '').length;   // 한국어 쪽 글자수
+  }, 0);
   var el = $('#countInfo');
   if (!el) return;
   el.textContent = n ? ('문단 ' + n + '개 · 한국어 ' + chars.toLocaleString('ko-KR') + '자') : '아직 기록이 없습니다.';
@@ -720,21 +769,99 @@ function heroShow(){
 
 var LANG_ATTR = { 'zh-Hans':'zh-Hans', 'en':'en', 'ja':'ja', 'vi':'vi', 'ru':'ru' };
 
+/* =========================================================
+   통역 방향 (한국어→상대 언어 / 상대 언어→한국어 / 양방향 자동)
+   ========================================================= */
+function langMeta(k){ return LANGS[k] || LANGS['zh-Hans']; }
+function currentDir(){
+  if (cfg.dir === 'auto') return (currentMode() === 'ai') ? 'auto' : 'fwd';
+  return cfg.dir === 'rev' ? 'rev' : 'fwd';
+}
+/* 카드·대본에 붙는 짧은 방향 배지 — 中→한 / 한→中 등 */
+function dirBadge(dir, langKey){
+  var s = langMeta(langKey).short;
+  return dir === 'rev' ? (s + '→한') : ('한→' + s);
+}
+function dirLabel(d, long){
+  var m = langMeta(cfg.target);
+  if (d === 'rev') return long ? (m.name + ' → 한국어') : (m.short + '→한');
+  if (d === 'auto') return long ? '양방향 자동(말한 언어 자동 감지)' : '⇄ 자동';
+  return long ? ('한국어 → ' + m.name) : ('한→' + m.short);
+}
+/* 빠른 선택기·설정 서랍·안내문을 현재 방향과 언어에 맞춘다 */
+function applyDir(){
+  var d = currentDir(), m = langMeta(cfg.target);
+  var f = $('#dirFwd'), r = $('#dirRev');
+  if (f) f.textContent = '한→' + m.short;
+  if (r) r.textContent = m.short + '→한';
+  $$('[data-dir]').forEach(function(b){
+    b.setAttribute('aria-checked', b.getAttribute('data-dir') === d ? 'true' : 'false');
+  });
+  $$('#langChips .qchip').forEach(function(b){
+    var on = b.getAttribute('data-lang') === cfg.target;
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+    if (b.classList.contains('qextra')) b.hidden = !on;
+  });
+  var st2 = $('#step2');
+  if (st2){
+    st2.textContent = (d === 'rev')
+      ? ('‘시작’을 누르고 학생이 ' + m.name + '로 말하면, 들린 원문과 한국어 번역이 함께 쌓입니다.')
+      : (d === 'auto'
+        ? ('‘시작’만 누르면 한국어와 ' + m.name + '를 알아서 구분해 서로 통역합니다.')
+        : '‘시작’을 누르고 평소처럼 한국어로 강의하십니다.');
+  }
+  var micT = $('#micBtn');
+  if (micT) micT.title = '마이크 녹음 시작 / 정지 — 지금 방향: ' + dirLabel(d, true);
+  var tl = $('#targetLang');
+  if (tl) tl.value = cfg.target;
+  return d;
+}
+function setDir(d){
+  if (d !== 'fwd' && d !== 'rev' && d !== 'auto') return;
+  if (d === 'auto' && currentMode() !== 'ai'){
+    toast('양방향 자동은 AI 고정밀 모드에서 쓸 수 있습니다. 지금은 ‘한국어 → 상대 언어’로 동작합니다.', 5600);
+    return;
+  }
+  if (d === cfg.dir) return;
+  var prev = currentDir();
+  cfg.dir = d; saveCfg();
+  applyDir();
+  if (state.recording){
+    if (currentMode() === 'free') freeSwitchLang();                 // 듣는 언어를 새 방향으로 다시 연다
+    else toast('방향을 바꿨습니다. 다음 문단부터 ' + dirLabel(d, true) + '으로 통역합니다.');
+  }else if (prev !== d){
+    toast('통역 방향: ' + dirLabel(d, true), 3200);
+  }
+}
+function setTarget(lang){
+  if (!LANGS[lang] || lang === cfg.target) return;
+  cfg.target = lang; saveCfg();
+  applyDir();
+  if (state.recording && currentMode() === 'free') freeSwitchLang();
+  toast('상대 언어: ' + langMeta(lang).name + ' · ' + dirLabel(currentDir(), true), 4200);
+}
+
 function makeCard(time, opts){
   opts = opts || {};
+  var dir = opts.dir || currentDir();
+  var lang = opts.lang || cfg.target;
+  var rev = (dir === 'rev');
   var el = document.createElement('article');
-  el.className = 'card new pending' + (opts.demo ? ' demo' : '');
+  el.className = 'card new pending' + (opts.demo ? ' demo' : '') + (rev ? ' rev' : '');
   var num = ++state.seq;
   el.setAttribute('data-n', num);
+  el.setAttribute('data-dir', dir);
+  el.setAttribute('data-lang', lang);
   var html = ''
     + '<div class="cmeta">'
     +   '<span class="ct">' + nowTime(time) + '</span>'
     +   '<span class="cnum">#' + num + '</span>'
+    +   '<span class="cdir">' + dirBadge(dir, lang) + '</span>'
     +   '<span class="cst">' + (opts.demo ? '시연' : (opts.live ? '듣는 중…' : '음성 인식 중…')) + '</span>'
     +   '<button type="button" class="ccopy" title="이 문단 복사" aria-label="이 문단 복사">⧉</button>'
     + '</div>'
-    + '<p class="cko"></p>'
-    + '<p class="czh" lang="' + (LANG_ATTR[cfg.target] || 'zh-Hans') + '"></p>';
+    + '<p class="cko' + (rev ? ' src-foreign' : '') + '" lang="' + (rev ? (LANG_ATTR[lang] || '') : 'ko') + '"></p>'
+    + '<p class="czh" lang="' + (rev ? 'ko' : (LANG_ATTR[lang] || '')) + '"></p>';
   el.innerHTML = html;
   if (!opts.demo) el.querySelector('.cko').textContent = opts.live ? '듣는 중…' : '음성을 인식하고 있습니다…';
   $('#stream').appendChild(el);
@@ -764,14 +891,28 @@ function setCardState(el, text, isErr){
   s.textContent = text || '';
   s.className = 'cst' + (isErr ? ' err' : '');
 }
-function fillCard(el, ko, tr, lang){
+function fillCard(el, src, tr, lang, dir){
   if (!el) return;
+  lang = lang || el.getAttribute('data-lang') || cfg.target;
+  dir = dir || el.getAttribute('data-dir') || 'fwd';
+  var rev = (dir === 'rev');
+  el.setAttribute('data-dir', dir);
+  el.setAttribute('data-lang', lang);
   el.classList.remove('pending');
+  el.classList.toggle('rev', rev);
   var k = el.querySelector('.cko');
   var z = el.querySelector('.czh');
-  k.textContent = ko || '';
-  z.textContent = tr || '';
-  if (lang) z.setAttribute('lang', LANG_ATTR[lang] || lang);
+  if (k){
+    k.textContent = src || '';
+    k.classList.toggle('src-foreign', rev);
+    k.setAttribute('lang', rev ? (LANG_ATTR[lang] || '') : 'ko');
+  }
+  if (z){
+    z.textContent = tr || '';
+    z.setAttribute('lang', rev ? 'ko' : (LANG_ATTR[lang] || ''));
+  }
+  var bd = el.querySelector('.cdir');
+  if (bd) bd.textContent = dirBadge(dir, lang);
   setCardState(el, '');
   if (state.follow) scrollBottom();
 }
@@ -807,14 +948,48 @@ $('#jump').addEventListener('click', function(){
 /* =========================================================
    시연(샘플)
    ========================================================= */
-var SAMPLES = [
+var DEMO_FWD = [
   { ko: '오늘은 다공존주의라는 개념을 가지고 함께 생각해 보겠습니다. 우리가 흔히 쓰는 다문화주의라는 말로는 잘 설명되지 않는 이웃들이 있습니다.',
-    tr: '今天我们一起思考一下“多共存主义”这个概念。有些邻居，是我们常用的“多元文化主义”这个说法难以解释清楚的。' },
+    tr: {
+      'zh-Hans': '今天我们一起思考一下“多共存主义”这个概念。有些邻居，是我们常用的“多元文化主义”这个说法难以解释清楚的。',
+      en: 'Today we will think together about the concept of poly-coexistence. There are neighbours whom the word "multiculturalism", which we use so often, cannot explain well.',
+      ja: '今日は「多共存主義」という概念を一緒に考えてみましょう。私たちがよく使う「多文化主義」という言葉ではうまく説明できない隣人たちがいます。',
+      vi: 'Hôm nay chúng ta sẽ cùng suy nghĩ về khái niệm “đa cộng tồn”. Có những người hàng xóm mà từ “chủ nghĩa đa văn hóa” quen thuộc không giải thích được rõ ràng.',
+      ru: 'Сегодня мы вместе подумаем о понятии «многокультурного сосуществования». Есть соседи, которых трудно объяснить привычным словом «мультикультурализм».'
+    } },
   { ko: '다공존주의는 하나의 공통된 정체성으로 모두를 묶으려 하지 않습니다. 서로 다른 삶의 방식이 서로 겹쳐 있는 자리, 그 겹침 자체를 공존의 조건으로 봅니다.',
-    tr: '多共存主义并不试图用一种共同的身份把所有人捆绑在一起。它把彼此不同的生活方式相互交叠的位置——这种交叠本身——视为共存的条件。' },
-  { ko: '그래서 관계적 시민권이라는 개념이 중요해집니다. 시민권을 자격이 아니라 관계로 다시 읽는 것입니다. 자격의 문턱에서 밀려난 사람도 관계 속에서는 이웃이 될 수 있습니다.',
-    tr: '因此，“关系性公民权”这个概念就变得重要。也就是把公民权从“资格”重新读作“关系”。即使在资格的门槛上被排除的人，也能够在关系之中成为邻居。' }
+    tr: {
+      'zh-Hans': '多共存主义并不试图用一种共同的身份把所有人捆绑在一起。它把彼此不同的生活方式相互交叠的位置——这种交叠本身——视为共存的条件。',
+      en: 'Poly-coexistence does not try to bind everyone into one shared identity. It sees the very place where different ways of life overlap — the overlap itself — as the condition of coexistence.',
+      ja: '多共存主義は、一つの共通したアイデンティティで全員をまとめようとはしません。異なる生き方が重なり合うその場所、その重なりそのものを共存の条件と見ます。',
+      vi: 'Đa cộng tồn không cố gắn mọi người vào một bản sắc chung. Nó xem chính nơi các lối sống khác nhau chồng lên nhau — sự chồng lấn ấy — là điều kiện của sự cùng tồn tại.',
+      ru: 'Многокультурное сосуществование не пытается связать всех одной общей идентичностью. Оно считает условием сосуществования само место, где перекрываются разные образы жизни.'
+    } }
 ];
+
+/* 학생 질문(외국어 → 한국어) 시연 — 언어별 두 문장 */
+var DEMO_REV = {
+  'zh-Hans': [
+    { src: '教授，请问多共存主义和多元文化主义最大的区别是什么？', ko: '교수님, 다공존주의와 다문화주의의 가장 큰 차이는 무엇인가요?' },
+    { src: '如果居民的国籍不同，我们还能把他们看作同一个社区的邻居吗？', ko: '주민들의 국적이 다르더라도 같은 공동체의 이웃으로 볼 수 있을까요?' }
+  ],
+  'en': [
+    { src: 'Professor, what is the biggest difference between poly-coexistence and multiculturalism?', ko: '교수님, 다공존주의와 다문화주의의 가장 큰 차이는 무엇인가요?' },
+    { src: 'Can we still treat people with different nationalities as neighbours in the same community?', ko: '국적이 다른 사람들도 같은 공동체의 이웃으로 볼 수 있을까요?' }
+  ],
+  'ja': [
+    { src: '先生、多共存主義と多文化主義の一番の違いは何ですか。', ko: '교수님, 다공존주의와 다문화주의의 가장 큰 차이는 무엇인가요?' },
+    { src: '国籍が違っても、同じ地域の隣人と見なすことはできますか。', ko: '국적이 달라도 같은 지역의 이웃으로 볼 수 있을까요?' }
+  ],
+  'vi': [
+    { src: 'Thưa giáo sư, đa cộng tồn khác gì so với chủ nghĩa đa văn hóa?', ko: '교수님, 다공존주의는 다문화주의와 무엇이 다른가요?' },
+    { src: 'Người có quốc tịch khác có thể được xem là hàng xóm trong cùng một cộng đồng không?', ko: '국적이 다른 사람도 같은 공동체의 이웃으로 볼 수 있을까요?' }
+  ],
+  'ru': [
+    { src: 'Профессор, чем многокультурное сосуществование отличается от мультикультурализма?', ko: '교수님, 다공존주의는 다문화주의와 무엇이 다른가요?' },
+    { src: 'Можно ли считать соседями людей с разным гражданством в одном сообществе?', ko: '국적이 다른 사람들도 한 공동체의 이웃으로 볼 수 있을까요?' }
+  ]
+};
 
 function typeInto(el, text, token, speed){
   return new Promise(function(resolve){
@@ -832,26 +1007,47 @@ function typeInto(el, text, token, speed){
   });
 }
 
+function demoPlan(){
+  var lang = cfg.target;
+  var fwd = DEMO_FWD.map(function(s){
+    return { dir: 'fwd', lang: lang, src: s.ko, tr: s.tr[lang] || s.tr['en'] };
+  });
+  var rev = (DEMO_REV[lang] || DEMO_REV['en']).map(function(s){
+    return { dir: 'rev', lang: lang, src: s.src, tr: s.ko };
+  });
+  var d = currentDir();
+  if (d === 'rev') return rev;
+  if (d === 'auto') return [fwd[0], rev[0], fwd[1]];
+  return fwd;
+}
+
+async function demoOne(it, token){
+  if (token !== state.demoToken) return;
+  var card = makeCard(new Date(), { demo: true, dir: it.dir, lang: it.lang });
+  card.classList.remove('pending');          // 시연 중에는 원문도 큰 글씨로 보이게
+  setCardState(card, '시연');
+  await typeInto(card.querySelector('.cko'), it.src, token, 20);
+  await sleep(240);
+  if (token !== state.demoToken) return;
+  await typeInto(card.querySelector('.czh'), it.tr, token, 28);
+  card.classList.remove('pending');
+  setCardState(card, '시연');
+  state.history.push({ time: nowTime(), ko: it.src, tr: it.tr, lang: it.lang, dir: it.dir, demo: true });
+  updateCountInfo();
+  await sleep(780);
+}
+
 function runDemo(){
   if (state.recording){ toast('녹음을 멈춘 뒤 시연을 보여 드릴게요.'); return; }
   var token = ++state.demoToken;
   closeMenu();
   heroHide();
   setStatus('시연 중', 'busy');
+  var plan = demoPlan();
   (async function(){
-    for (var i = 0; i < SAMPLES.length; i++){
+    for (var i = 0; i < plan.length; i++){
       if (token !== state.demoToken) break;
-      var s = SAMPLES[i];
-      var card = makeCard(new Date(), { demo: true });
-      await typeInto(card.querySelector('.cko'), s.ko, token, 22);
-      await sleep(260);
-      if (token !== state.demoToken) break;
-      await typeInto(card.querySelector('.czh'), s.tr, token, 34);
-      card.classList.remove('pending');
-      setCardState(card, '시연');
-      state.history.push({ time: nowTime(), ko: s.ko, tr: s.tr, lang: cfg.target, demo: true });
-      updateCountInfo();
-      await sleep(900);
+      await demoOne(plan[i], token);
     }
     if (token === state.demoToken){
       setStatus('대기');
@@ -1332,12 +1528,16 @@ async function startRecording(){
   $('#micLab').textContent = '정지';
   $('#micIco').textContent = '■';
   $('#bar').classList.add('rec');
-  setStatus('듣는 중', 'busy');
+  setStatus('듣는 중 · ' + dirLabel(currentDir()), 'busy');
   keepAwake();
   clearInterval(state.timerId);
   state.timerId = setInterval(updateTimer, 500);
   updateTimer();
-  toast('듣고 있습니다. 평소처럼 말씀하시면 문단마다 화면에 쌓입니다.');
+  toast((currentDir() === 'rev')
+    ? ('듣고 있습니다 — ' + langMeta(cfg.target).name + '로 들어오는 말을 한국어로 통역합니다.')
+    : (currentDir() === 'auto'
+      ? '듣고 있습니다 — 말한 언어를 알아서 구분해 서로 통역합니다.'
+      : '듣고 있습니다. 평소처럼 말씀하시면 문단마다 화면에 쌓입니다.'));
   listDevices();
 }
 
@@ -1370,56 +1570,109 @@ function stopRecording(){
 var API = 'https://api.openai.com/v1';
 
 var LANGS = {
-  'zh-Hans': { name: '중국어 간체(简体中文)' },
-  'en': { name: '영어(English)' },
-  'ja': { name: '일본어(日本語)' },
-  'vi': { name: '베트남어(Tiếng Việt)' },
-  'ru': { name: '러시아어(Русский)' }
+  'zh-Hans': { name: '중국어 간체(简体中文)', short: '中', asr: 'zh-CN', api: 'zh', pair: 'zh-CN', sample: '中文(简体)' },
+  'en': { name: '영어(English)', short: 'EN', asr: 'en-US', api: 'en', pair: 'en', sample: 'English' },
+  'ja': { name: '일본어(日本語)', short: '日', asr: 'ja-JP', api: 'ja', pair: 'ja', sample: '日本語' },
+  'vi': { name: '베트남어(Tiếng Việt)', short: 'VI', asr: 'vi-VN', api: 'vi', pair: 'vi', sample: 'Tiếng Việt' },
+  'ru': { name: '러시아어(Русский)', short: 'RU', asr: 'ru-RU', api: 'ru', pair: 'ru', sample: 'Русский' }
 };
 
+/* 음성 인식 힌트 — 방향에 따라 한국어 강의 / 외국어 질문 / 양방향 */
 function asrPrompt(){
   var parts = [];
+  var d = currentDir();
+  var m = langMeta(cfg.target);
   var topic = (cfg.topic || '').trim();
   if (topic) parts.push('강의 주제: ' + topic);
-  parts.push('한국 대학 강의실 강의입니다. 아래 고유명사와 학술용어를 정확히 표기하세요.');
   var g = parseGlossary();
-  if (g.length) parts.push('용어: ' + g.map(function(x){ return x.ko; }).join(', '));
+  if (d === 'rev'){
+    parts.push('한국 대학 강의실에서 학생이 ' + m.name + '로 질문·발언하는 말입니다. 고유명사와 학술용어를 정확히 표기하세요.');
+    if (g.length) parts.push('용어: ' + g.map(function(x){ return x.tr || x.ko; }).join(', '));
+  }else if (d === 'auto'){
+    parts.push('한국 대학 강의실 대화입니다. 교수님의 한국어와 학생의 ' + m.name + '가 섞여 나옵니다. 고유명사와 학술용어를 정확히 표기하세요.');
+    if (g.length) parts.push('용어: ' + g.map(function(x){ return x.ko; }).join(', '));
+  }else{
+    parts.push('한국 대학 강의실 강의입니다. 아래 고유명사와 학술용어를 정확히 표기하세요.');
+    if (g.length) parts.push('용어: ' + g.map(function(x){ return x.ko; }).join(', '));
+  }
   var out = parts.join(' ');
   return out.length > 500 ? out.slice(0, 500) : out;
 }
 
-function sysPrompt(){
-  var lang = LANGS[cfg.target] || LANGS['zh-Hans'];
+/* 직전 문맥 세 문단 */
+function ctxLines(){
+  var lines = [];
+  var ctx = state.history.filter(function(h){ return !h.demo; }).slice(-3);
+  ctx.forEach(function(h, i){
+    lines.push('(' + (i+1) + ') 원문(' + (h.dir === 'rev' ? langMeta(h.lang).short : '한') + '): ' + h.ko);
+    lines.push('    번역(' + (h.dir === 'rev' ? '한' : langMeta(h.lang).short) + '): ' + h.tr);
+  });
+  return lines;
+}
+
+function sysPrompt(dir, langKey){
+  dir = dir || currentDir();
+  langKey = langKey || cfg.target;
+  var m = langMeta(langKey);
   var g = parseGlossary();
   var lines = [];
-  lines.push('당신은 한국 대학 강의실의 실시간 통역사입니다. 교수님이 한국어로 말한 내용을 ' + lang.name + '로 통역합니다.');
+
+  if (dir === 'rev'){
+    lines.push('당신은 한국 대학 강의실의 실시간 통역사입니다. 학생·청중이 ' + m.name + '로 말한 내용을 한국어로 통역합니다.');
+  }else if (dir === 'auto'){
+    lines.push('당신은 한국 대학 강의실의 양방향 실시간 통역사입니다. 입력 문장의 언어를 스스로 판단해, 한국어면 ' + m.name + '로, ' + m.name + '이면 한국어로 통역합니다.');
+  }else{
+    lines.push('당신은 한국 대학 강의실의 실시간 통역사입니다. 교수님이 한국어로 말한 내용을 ' + m.name + '로 통역합니다.');
+  }
   lines.push('');
   lines.push('[강의 주제]');
   lines.push((cfg.topic || '').trim() || '(주제 미지정 — 원문의 내용으로 판단)');
   lines.push('');
+
   if (g.length){
-    lines.push('[용어집] (한국어 = ' + (cfg.target === 'zh-Hans' ? '중국어' : '중국어 기준 역어') + ')');
-    lines.push(g.map(function(x){ return x.ko + ' = ' + (x.tr || x.ko); }).join('\n'));
-    lines.push('한국어 용어가 나오면 위 역어를 그대로 쓰세요. 대상 언어가 중국어가 아니면, 그 용어의 ' + lang.name + ' 학술 표현을 정확히 골라 쓰세요.');
+    if (dir === 'rev'){
+      lines.push('[용어집] (' + m.short + ' = 한국어)');
+      lines.push(g.map(function(x){ return (x.tr || x.ko) + ' = ' + x.ko; }).join('\n'));
+      lines.push('상대 언어 쪽 용어가 나오면 위의 한국어 용어를 그대로 쓰세요.');
+    }else if (dir === 'auto'){
+      lines.push('[용어집] (한국어 = ' + m.short + ')');
+      lines.push(g.map(function(x){ return x.ko + ' = ' + (x.tr || x.ko); }).join('\n'));
+      lines.push('한국어 원문이면 오른쪽 역어를, 상대 언어 원문이면 그 역어에 대응하는 왼쪽 한국어 용어를 쓰세요.');
+    }else{
+      lines.push('[용어집] (한국어 = ' + (langKey === 'zh-Hans' ? '중국어' : '중국어 기준 역어') + ')');
+      lines.push(g.map(function(x){ return x.ko + ' = ' + (x.tr || x.ko); }).join('\n'));
+      lines.push('한국어 용어가 나오면 위 역어를 그대로 쓰세요. 대상 언어가 중국어가 아니면, 그 용어의 ' + m.name + ' 학술 표현을 정확히 골라 쓰세요.');
+    }
     lines.push('');
   }
-  var ctx = state.history.filter(function(h){ return !h.demo; }).slice(-3);
+  var ctx = ctxLines();
   if (ctx.length){
     lines.push('[직전 문맥 — 앞 문단에서 이어진 말]');
-    ctx.forEach(function(h, i){
-      lines.push('(' + (i+1) + ') 원문: ' + h.ko);
-      lines.push('    번역: ' + h.tr);
-    });
-    lines.push('문맥과 이어지게 번역하되, 앞 문단을 반복하지 마세요.');
+    ctx.forEach(function(l){ lines.push(l); });
+    lines.push('문맥과 이어지게 통역하되, 앞 문단을 반복하지 마세요.');
     lines.push('');
   }
+
   lines.push('[과제]');
-  lines.push('입력은 음성 인식(STT)된 한국어 원문입니다. (1) 문맥과 용어집에 맞게 음성 인식 오류만 고쳐 자연스러운 한국어 문단으로 다듬고, (2) 그것을 ' + lang.name + '로 정확하고 자연스러운 학술·강의체로 번역하세요.');
-  lines.push('- 원문의 의미를 바꾸거나 요약하거나 덧붙이지 마세요. 문장 수를 크게 줄이지 마세요.');
-  lines.push('- 명백한 음성 인식 오류(동음이의어·고유명사·조사·숫자)만 문맥에 맞게 바로잡으세요.');
-  lines.push('- 숫자·연도·비율·인용·고유명사는 그대로 유지하세요.');
-  lines.push('- 말투는 강의실에서 학생에게 설명하듯이 합니다.');
-  lines.push('- 출력은 아래 형식의 JSON 하나만: {"ko":"다듬은 한국어 문단","translated":"번역 문단"}');
+  if (dir === 'rev'){
+    lines.push('입력은 음성 인식(STT)된 ' + m.name + ' 원문입니다. (1) 문맥과 용어집에 맞게 음성 인식 오류만 고쳐 자연스러운 ' + m.name + ' 문단으로 다듬고, (2) 그것을 정확하고 자연스러운 한국어로 통역하세요.');
+    lines.push('- 학생의 질문·발언이므로 한국어는 공손한 존댓말로 옮기세요. (예: “교수님, ~인가요?”)');
+    lines.push('- 원문의 의미를 바꾸거나 요약하거나 덧붙이지 마세요. 문장 수를 크게 줄이지 마세요.');
+    lines.push('- 숫자·연도·비율·인용·고유명사는 그대로 유지하세요.');
+    lines.push('- 출력은 아래 형식의 JSON 하나만: {"source":"다듬은 ' + m.short + ' 문단","translated":"한국어 통역 문단"}');
+  }else if (dir === 'auto'){
+    lines.push('입력은 음성 인식(STT)된 한 문단입니다. (1) 문맥과 용어집에 맞게 음성 인식 오류만 고쳐 자연스러운 문단으로 다듬고, (2) 위 규칙대로 통역하세요.');
+    lines.push('- 한국어 문단이면 ' + m.name + '로, 학생의 ' + m.name + ' 질문·발언이면 공손한 한국어 존댓말로 옮깁니다.');
+    lines.push('- 원문의 의미를 바꾸거나 요약하거나 덧붙이지 마세요. 숫자·고유명사는 그대로 유지하세요.');
+    lines.push('- 출력은 아래 형식의 JSON 하나만: {"source":"다듬은 원문","translated":"통역 문단","srcLang":"원문 언어 코드(ko 또는 ' + m.api + ')"}');
+  }else{
+    lines.push('입력은 음성 인식(STT)된 한국어 원문입니다. (1) 문맥과 용어집에 맞게 음성 인식 오류만 고쳐 자연스러운 한국어 문단으로 다듬고, (2) 그것을 ' + m.name + '로 정확하고 자연스러운 학술·강의체로 번역하세요.');
+    lines.push('- 원문의 의미를 바꾸거나 요약하거나 덧붙이지 마세요. 문장 수를 크게 줄이지 마세요.');
+    lines.push('- 명백한 음성 인식 오류(동음이의어·고유명사·조사·숫자)만 문맥에 맞게 바로잡으세요.');
+    lines.push('- 숫자·연도·비율·인용·고유명사는 그대로 유지하세요.');
+    lines.push('- 말투는 강의실에서 학생에게 설명하듯이 합니다.');
+    lines.push('- 출력은 아래 형식의 JSON 하나만: {"source":"다듬은 한국어 문단","translated":"번역 문단"}');
+  }
   return lines.join('\n');
 }
 
@@ -1437,6 +1690,14 @@ async function apiErrorOf(res){
   return err;
 }
 
+/* 음성 인식 언어 코드 — null이면 자동 감지 */
+function asrLangCode(){
+  var d = currentDir();
+  if (d === 'auto') return null;
+  if (d === 'rev') return langMeta(cfg.target).api;
+  return 'ko';
+}
+
 async function transcribe(blob){
   var key = getKey();
   if (!key){ var e0 = new Error('no-key'); e0.code = 'nokey'; throw e0; }
@@ -1444,11 +1705,15 @@ async function transcribe(blob){
   fd.append('file', blob, 'chunk.wav');
   var model = cfg.asr || 'gpt-4o-transcribe';
   fd.append('model', model);
-  if (model === 'gpt-transcribe'){
-    fd.append('languages[]', 'ko');   // gpt-transcribe는 language 대신 languages[]를 받는다
-  }else{
-    fd.append('language', 'ko');
+  var langCode = asrLangCode();
+  if (langCode){
+    if (model === 'gpt-transcribe'){
+      fd.append('languages[]', langCode);   // gpt-transcribe는 language 대신 languages[]를 받는다
+    }else{
+      fd.append('language', langCode);
+    }
   }
+  /* langCode가 null(양방향 자동)이면 language를 보내지 않는다 → OpenAI가 언어를 자동 감지 */
   var p = asrPrompt();
   if (p) fd.append('prompt', p);
   var res = await fetch(API + '/audio/transcriptions', {
@@ -1473,16 +1738,28 @@ function parseJSONLoose(s){
   return null;
 }
 
-async function translate(koText){
+/* 원문 언어 판단(양방향 자동) — 모델 응답 우선, 없으면 한글 포함 여부로 */
+function srcLangOf(obj, text, langKey){
+  var l = String((obj && (obj.srcLang || obj.lang || obj.language || obj.src_lang)) || '').toLowerCase();
+  if (l){
+    if (l.indexOf('ko') === 0 || l === 'korean' || l === '한국어') return 'ko';
+    return langKey;
+  }
+  return /[가-힣]/.test(String(text || '')) ? 'ko' : langKey;
+}
+
+async function translate(text, dir, langKey){
   var key = getKey();
   if (!key){ var e0 = new Error('no-key'); e0.code = 'nokey'; throw e0; }
+  dir = dir || currentDir();
+  langKey = langKey || cfg.target;
   var body = {
     model: 'gpt-4o-mini',
     temperature: 0.2,
     response_format: { type: 'json_object' },
     messages: [
-      { role: 'system', content: sysPrompt() },
-      { role: 'user', content: '음성 인식 원문:\n"""\n' + koText + '\n"""' }
+      { role: 'system', content: sysPrompt(dir, langKey) },
+      { role: 'user', content: '음성 인식 원문:\n"""\n' + text + '\n"""' }
     ]
   };
   var res = await fetch(API + '/chat/completions', {
@@ -1496,12 +1773,15 @@ async function translate(koText){
     ? data.choices[0].message.content : '';
   var obj = parseJSONLoose(content);
   if (!obj){
-    return { ko: koText, translated: String(content || '').trim() };
+    /* JSON이 깨졌을 때: 방향을 모르는 양방향이면 원문 언어로 판단 */
+    var d0 = (dir === 'auto') ? (srcLangOf(null, text, langKey) === 'ko' ? 'fwd' : 'rev') : dir;
+    return { src: text, tr: String(content || '').trim(), dir: d0, lang: langKey };
   }
-  return {
-    ko: String(obj.ko || koText).trim(),
-    translated: String(obj.translated || obj.translation || obj.zh || '').trim()
-  };
+  var src = String(obj.source || obj.src || obj.ko || text).trim();
+  var out = String(obj.translated || obj.translation || obj.zh || obj.tr || '').trim();
+  var d = dir;
+  if (dir === 'auto') d = (srcLangOf(obj, text, langKey) === 'ko') ? 'fwd' : 'rev';
+  return { src: src || text, tr: out, dir: d, lang: langKey };
 }
 
 function humanError(e){
@@ -1525,8 +1805,9 @@ function humanError(e){
 var Q = { items: [], busy: false, pending: 0 };
 
 function enqueue(wav, time){
-  var card = makeCard(time, {});
-  var item = { wav: wav, time: time, card: card, tried: false };
+  var dir = currentDir(), lang = cfg.target;   // 이 문단을 듣기 시작한 시점의 방향·언어로 처리
+  var card = makeCard(time, { dir: dir, lang: lang });
+  var item = { wav: wav, time: time, card: card, tried: false, dir: dir, lang: lang };
   Q.items.push(item);
   Q.pending++;
   pump();
@@ -1565,9 +1846,11 @@ async function pump(){
     if (dark) dark.textContent = text;
     item.card.classList.remove('pending');
     setCardState(item.card, '번역 중…');
-    var out = await translate(text);
-    fillCard(item.card, out.ko || text, out.translated || '', cfg.target);
-    state.history.push({ time: nowTime(item.time), ko: out.ko || text, tr: out.translated || '', lang: cfg.target, demo: false });
+    var out = await translate(text, item.dir, item.lang);
+    var odir = out.dir || item.dir, olang = item.lang;
+    var osrc = out.src || text, otr = out.tr || '';
+    fillCard(item.card, osrc, otr, olang, odir);
+    state.history.push({ time: nowTime(item.time), ko: osrc, tr: otr, lang: olang, dir: odir, demo: false });
     state.lastError = '';
     updateCountInfo();
     showEndnote();
@@ -1618,22 +1901,35 @@ function updateStatusFromQueue(){
 /* =========================================================
    대본 저장 · 복사
    ========================================================= */
+function transcriptDirText(){
+  var seen = { fwd: false, rev: false };
+  state.history.forEach(function(h){ seen[(h.dir === 'rev') ? 'rev' : 'fwd'] = true; });
+  var sh = langMeta(cfg.target).short;
+  if (seen.fwd && seen.rev) return '양방향 (한↔' + sh + ') · ' + langMeta(cfg.target).name;
+  if (seen.rev) return sh + '→한 · ' + langMeta(cfg.target).name;
+  return '한→' + sh + ' · ' + langMeta(cfg.target).name;
+}
+
 function buildTranscript(kind){
   var d = new Date();
   var head = [];
-  var lang = (LANGS[cfg.target] || LANGS['zh-Hans']).name;
+  var dirText = transcriptDirText();
+  var mixed = state.history.some(function(h){ return h.dir === 'rev'; }) &&
+              state.history.some(function(h){ return h.dir !== 'rev'; });
   if (kind === 'md'){
     head.push('# 강의 통역 대본');
     head.push('');
     head.push('- 날짜: ' + fmtDate(d) + ' ' + nowTime(d));
     if (cfg.topic) head.push('- 강의 주제: ' + cfg.topic.trim());
-    head.push('- 번역 언어: ' + lang);
+    head.push('- 통역 방향: ' + dirText);
     head.push('- 문단 수: ' + state.history.length);
     head.push('');
     head.push('---');
     head.push('');
     state.history.forEach(function(h){
-      head.push('**[' + h.time + ']**');
+      var rev = (h.dir === 'rev');
+      var badge = (rev || mixed) ? (' `' + dirBadge(h.dir, h.lang || cfg.target) + '`') : '';
+      head.push('**[' + h.time + ']**' + badge);
       head.push('');
       head.push(h.ko);
       head.push('');
@@ -1644,12 +1940,14 @@ function buildTranscript(kind){
   }
   head.push('강의 통역 대본 — ' + fmtDate(d) + ' ' + nowTime(d));
   if (cfg.topic) head.push('강의 주제: ' + cfg.topic.trim());
-  head.push('번역 언어: ' + lang + ' · 문단 ' + state.history.length + '개');
+  head.push('통역 방향: ' + dirText + ' · 문단 ' + state.history.length + '개');
   head.push('────────────────────────────');
   head.push('');
   state.history.forEach(function(h){
-    head.push('[' + h.time + '] ' + h.ko);
-    if (h.tr) head.push('    ' + h.tr);
+    var rev = (h.dir === 'rev');
+    var badge = (rev || mixed) ? ('[' + dirBadge(h.dir, h.lang || cfg.target) + '] ') : '';
+    head.push('[' + h.time + '] ' + badge + h.ko);
+    if (h.tr) head.push('    ' + (rev ? '한: ' : '') + h.tr);
     head.push('');
   });
   return head.join('\n');
@@ -1770,6 +2068,13 @@ function bind(){
   $$('.msbtn').forEach(function(b){
     b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); });
   });
+  /* 통역 방향 · 상대 언어 빠른 선택(상단 바) */
+  $$('#dirSeg button').forEach(function(b){
+    b.addEventListener('click', function(){ setDir(b.getAttribute('data-dir')); });
+  });
+  $$('#langChips .qchip').forEach(function(b){
+    b.addEventListener('click', function(){ setTarget(b.getAttribute('data-lang')); });
+  });
   $('#instBtn').addEventListener('click', doInstall);
   $('#instBtn2').addEventListener('click', doInstall);
   $('#drawerClose').addEventListener('click', function(){ closeDrawer(); });
@@ -1832,7 +2137,7 @@ function bind(){
     this.setAttribute('aria-label', show ? '키 가리기' : '키 보기');
   });
   $('#asrModel').addEventListener('change', function(){ cfg.asr = this.value; saveCfg(); });
-  $('#targetLang').addEventListener('change', function(){ cfg.target = this.value; saveCfg(); toast('번역 언어: ' + (LANGS[cfg.target] || {}).name); });
+  $('#targetLang').addEventListener('change', function(){ setTarget(this.value); });
   $('#topic').addEventListener('input', function(){ cfg.topic = this.value; saveCfg(); });
   $('#glossary').addEventListener('input', function(){ cfg.glossary = this.value; saveCfg(); updateGlossCount(); });
   $('#presetBtn').addEventListener('click', function(){
@@ -2043,19 +2348,20 @@ var MODE_TEXT = {
   free: {
     step1: '설정 없이 바로 시작할 수 있습니다. 강의 주제·용어집을 넣으면 번역이 조금 더 정확해집니다.',
     fine: '무료 모드: 음성은 이 브라우저(Web Speech)가, 번역은 무료 공개 번역 서비스(MyMemory)가 처리합니다. API 키도 사용료도 들지 않습니다.',
-    help: '브라우저 음성 인식(Web Speech)과 무료 공개 번역(MyMemory)을 씁니다. 키도 결제도 필요 없습니다. 다만 정확도는 AI 모드보다 낮고, 무료 번역 한도를 넘기면 원문만 표시됩니다.',
+    help: '브라우저 음성 인식(Web Speech)과 무료 공개 번역(MyMemory)을 씁니다. 키도 결제도 필요 없습니다. 한국어→상대 언어와 상대 언어→한국어 방향을 모두 쓸 수 있고, 방향을 바꾸면 듣는 언어도 바로 바뀝니다. 다만 정확도는 AI 모드보다 낮고, 무료 번역 한도를 넘기면 원문만 표시됩니다.',
     check: '① 마이크를 켜고 상태표시가 ‘듣는 중’으로 바뀌는지 봅니다. ② 시연(샘플)으로 글자 크기와 테마를 확인합니다. ③ 문단 나누기 정지 시간은 말이 멈춘 뒤 번역으로 넘어가는 시간입니다.'
   },
   ai: {
     step1: '설정에서 OpenAI API 키와 강의 주제·용어집을 넣습니다.',
     fine: 'API 키는 이 브라우저에만 저장되고, 음성은 OpenAI로만 전송됩니다. 별도 서버를 거치지 않습니다.',
-    help: 'OpenAI의 음성 인식과 번역을 씁니다(정확도 높음). OpenAI API 키와 사용료가 필요합니다.',
+    help: 'OpenAI의 음성 인식과 번역을 씁니다(정확도 높음). ⇄ 양방향 자동을 고르면 말한 언어를 알아서 감지해 한국어↔상대 언어로 서로 통역합니다. OpenAI API 키와 사용료가 필요합니다.',
     check: '① 마이크를 켜고 음량 막대가 말할 때 60% 이상 차는지 봅니다. ② 조용히 3초 측정으로 무음 임계값을 맞춥니다. ③ 시연(샘플)으로 글자 크기와 테마를 확인합니다.'
   }
 };
 
 function applyMode(){
   var m = currentMode();
+  if (m === 'free' && cfg.dir === 'auto'){ cfg.dir = 'fwd'; saveCfg(); }   // 양방향 자동은 AI 모드 전용
   document.body.classList.toggle('mode-free', m === 'free');
   document.body.classList.toggle('mode-ai', m === 'ai');
   $$('.msbtn').forEach(function(b){
@@ -2079,11 +2385,11 @@ function applyMode(){
     mp.classList.toggle('primary', m === 'free');
   }
   if ($('#transHint')) $('#transHint').textContent = (m === 'free')
-    ? '무료 모드에서는 문맥 없이 무료 공개 번역(MyMemory)으로 문단을 옮기되, 용어집의 단어는 우선 적용합니다.'
-    : '번역은 gpt-4o-mini로 문맥·용어집을 함께 넣어 다듬습니다.';
+    ? '무료 모드에서는 문맥 없이 무료 공개 번역(MyMemory)으로 문단을 옮기고, 중국어 용어는 용어집을 우선 적용합니다. 방향을 中→한으로 바꾸면 듣는 언어도 중국어로 바뀝니다.'
+    : '번역은 gpt-4o-mini로 문맥·용어집을 함께 넣어 다듬습니다. AI 모드에서는 ⇄ 양방향 자동으로 말한 언어를 알아서 구분하게 할 수 있습니다.';
   if ($('#glossHint')) $('#glossHint').textContent = (m === 'free')
-    ? '무료 모드에서도 중국어 번역 시 용어집의 단어가 우선 적용됩니다. AI 모드에서는 음성 인식 힌트와 문맥 번역까지 함께 반영됩니다.'
-    : '용어집의 한국어는 음성 인식 힌트로, 역어는 번역에 함께 쓰입니다. 대상 언어가 중국어가 아니면 역어 대신 정확한 학술 표현으로 옮기라고 지시합니다.';
+    ? '무료 모드에서도 중국어 번역 시 용어집의 단어가 우선 적용되며, 中→한 방향에서는 중국어 역어를 한국어 용어로 되돌립니다. AI 모드에서는 음성 인식 힌트와 문맥 번역까지 함께 반영됩니다.'
+    : '용어집의 한국어는 음성 인식 힌트로, 역어는 번역에 함께 쓰입니다. 中→한 방향에서는 역어를 한국어 용어로 맞춰 옮깁니다.';
   if ($('#topicLab')) $('#topicLab').textContent = (m === 'free') ? '강의 주제 (대본 머리말에 기록)' : '강의 주제 (음성 인식 힌트)';
   if ($('#dfoot')) $('#dfoot').textContent = (m === 'free')
     ? '무료 모드: 음성은 이 브라우저(Web Speech), 번역은 무료 공개 번역 서비스가 처리합니다. 이 페이지에 별도 서버는 없습니다. 강의실 통역 · 이용승 교수 수업 도구.'
@@ -2094,6 +2400,7 @@ function applyMode(){
     kn.textContent = '무료 기본 모드에서는 키 없이 쓸 수 있습니다. AI 고정밀 모드로 바꿈 때만 필요합니다.';
   }
   if (!state.recording) updateStatusFromQueue();
+  applyDir();
 }
 
 function setMode(m){
@@ -2244,9 +2551,16 @@ function freeCleanInterim(raw){
   return itr;
 }
 
-function freeLangPair(){
-  var map = { 'zh-Hans': 'zh-CN', 'en': 'en', 'ja': 'ja', 'vi': 'vi', 'ru': 'ru' };
-  return 'ko|' + (map[cfg.target] || 'zh-CN');
+/* 지금 방향에 맞는 언어 쌍 — 한→中: ko|zh-CN, 中→한: zh-CN|ko, EN→한: en|ko … */
+function freeLangPair(dir, langKey){
+  dir = dir || currentDir();
+  langKey = langKey || cfg.target;
+  var p = langMeta(langKey).pair;
+  return (dir === 'rev') ? (p + '|ko') : ('ko|' + p);
+}
+/* 무료 모드 음성 인식 언어 — 한국어(ko-KR) 또는 선택한 상대 언어 */
+function freeSrcLang(){
+  return (currentDir() === 'rev') ? langMeta(cfg.target).asr : 'ko-KR';
 }
 function decodeEnt(s){
   return String(s || '')
@@ -2297,8 +2611,10 @@ function mymemory(q, pair){
 
 /* 대체 무료 엔드포인트 (MyMemory가 한도·오류일 때만) */
 function gtxTranslate(q, pair){
-  var tl = pair.split('|')[1];
-  var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=ko&tl=' +
+  var pp = String(pair || 'ko|zh-CN').split('|');
+  var sl = pp[0] || 'ko', tl = pp[1] || 'zh-CN';
+  var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' +
+            encodeURIComponent(sl) + '&tl=' +
             encodeURIComponent(tl) + '&dt=t&q=' + encodeURIComponent(q);
   return fetch(url, { cache: 'no-store' }).then(function(res){
     if (!res.ok){ var e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
@@ -2327,40 +2643,54 @@ async function translateFree(text, pair){
     out.push(await translateChunkFree(chunks[i], pair));
     if (i < chunks.length - 1) await sleep(180);
   }
-  return glossRestore(out.join(' '), g.terms);
+  var res = glossRestore(out.join(' '), g.terms, g.side);
+  // 외국어→한국어일 때 무료 번역기가 붙이는 조사 병기(예: 다공존주의과(와))를 정리
+  if (toKorean(pair)) res = res.replace(/([가-힣])\s?\((와|과|은|는|을|를|이|가|으로|로|의|에|도)\)/g, '$1');
+  return res;
 }
+function toKorean(pair){ return String(pair || '').split('|')[1].toLowerCase().indexOf('ko') === 0; }
 
-/* --- 무료 모드 용어집: 번역 전에 역어를 토큰으로 치환했다가 번역 뒤에 되돌린다 ---
+/* --- 무료 모드 용어집: 번역 전에 용어를 토큰으로 치환했다가 번역 뒤에 되돌린다 ---
    MyMemory는 __LT0__ 형태의 토큰을 그대로 보존한다(2026-12-12 실제 호출로 확인).
+   · 한국어 → 중국어: 용어집의 한국어를 토큰으로 바꾸고 역어(중국어)로 되돌린다.
+   · 중국어 → 한국어: 중국어 역어를 토큰으로 바꾸고 한국어 용어로 되돌린다.
+   · 그 밖의 언어(영어·일본어·베트남어·러시아어)는 치환하지 않는다.
    조사가 붙어 있어도 단어 자체가 치환되도록 단순 부분 문자열 치환 + 긴 단어 우선. */
 var GLOSS_TOKEN = '__LT';
 function glossApply(text, pair){
   var src = String(text == null ? '' : text);
-  var tl = String(pair || '').split('|')[1] || '';
-  if (tl.indexOf('zh') !== 0) return { text: src, terms: [] };   // 중국어 간체일 때만
+  var pp = String(pair || '').split('|');
+  var from = String(pp[0] || '').toLowerCase(), to = String(pp[1] || '').toLowerCase();
+  var side = null;                                  // 되돌릴 쪽
+  if (to.indexOf('zh') === 0) side = 'tr';          // 한국어 → 중국어
+  else if (from.indexOf('zh') === 0) side = 'ko';   // 중국어 → 한국어
+  if (!side) return { text: src, terms: [], side: 'tr' };
   var pairs = parseGlossary().filter(function(p){ return p.ko && p.tr; });
-  if (!pairs.length) return { text: src, terms: [] };
-  pairs.sort(function(a, b){ return b.ko.length - a.ko.length; });
+  if (!pairs.length) return { text: src, terms: [], side: side };
+  var pick = function(p){ return side === 'tr' ? p.ko : p.tr; };
+  pairs = pairs.slice().sort(function(a, b){ return pick(b).length - pick(a).length; });
   var out = src, terms = [];
   pairs.forEach(function(p){
-    if (out.indexOf(p.ko) === -1) return;
+    var needle = pick(p);
+    if (!needle || out.indexOf(needle) === -1) return;
     var token = GLOSS_TOKEN + terms.length + '__';
-    out = out.split(p.ko).join(token);
+    out = out.split(needle).join(token);
     terms.push(p);
   });
-  return { text: out, terms: terms };
+  return { text: out, terms: terms, side: side };
 }
-function glossRestore(tr, terms){
+function glossRestore(tr, terms, side){
   var list = terms || [];
   var out = String(tr == null ? '' : tr);
-  list.forEach(function(p, i){ out = out.split(GLOSS_TOKEN + i + '__').join(p.tr); });
+  var fill = function(p){ return (side === 'ko') ? p.ko : p.tr; };   // 중국어→한국어면 한국어 용어로
+  list.forEach(function(p, i){ out = out.split(GLOSS_TOKEN + i + '__').join(fill(p)); });
   // 번역기가 토큰의 밑줄을 줄이거나 붙여 쓴 경우까지 되돌린다
   out = out.replace(/_{0,2}LT(\d+)_{0,2}/g, function(m, d){
     var p = list[+d];
-    return p ? p.tr : m;
+    return p ? fill(p) : m;
   });
   // 토큰 자리에 생긴 한자 사이 공백을 정리한다(중국어는 단어 사이를 띄우지 않음)
-  if (list.length) out = out.replace(/([\u3400-\u9FFF])[ \t]+([\u3400-\u9FFF])/g, '$1$2');
+  if (list.length && side !== 'ko') out = out.replace(/([\u3400-\u9FFF])[ \t]+([\u3400-\u9FFF])/g, '$1$2');
   return out;
 }
 
@@ -2386,7 +2716,7 @@ function startFreeRecording(){
   setStatus('마이크 허용 대기…', 'busy');
 
   var rec = new SR();
-  rec.lang = 'ko-KR';
+  rec.lang = freeSrcLang();          // 한→中이면 ko-KR, 中→한이면 zh-CN …
   rec.continuous = true;
   rec.interimResults = true;
   rec.maxAlternatives = 1;
@@ -2405,12 +2735,14 @@ function startFreeRecording(){
     if ($('#micLab')) $('#micLab').textContent = '정지';
     if ($('#micIco')) $('#micIco').textContent = '■';
     $('#bar').classList.add('rec');
-    setStatus('듣는 중', 'busy');
+    setStatus('듣는 중 · ' + dirLabel(currentDir()), 'busy');
     keepAwake();
     clearInterval(state.timerId);
     state.timerId = setInterval(updateTimer, 500);
     updateTimer();
-    toast('듣고 있습니다. 말이 잠깐 멈추면 문단마다 번역해 화면에 쌓습니다.');
+    toast((currentDir() === 'rev')
+      ? ('듣고 있습니다 — ' + langMeta(cfg.target).name + '로 들어오는 말을 한국어로 통역합니다. 말이 잠깐 멈추면 문단마다 화면에 쌓습니다.')
+      : '듣고 있습니다. 말이 잠깐 멈추면 문단마다 번역해 화면에 쌓습니다.');
   };
 
   rec.onresult = function(ev){
@@ -2537,27 +2869,30 @@ function flushFree(force){
   }
   var card = FREE.liveCard;
   var at = FREE.liveAt || Date.now();
+  var dir = currentDir(), lang = cfg.target;   // 이 문단을 들은 시점의 방향·언어
   FREE.liveCard = null; FREE.liveAt = 0;
   FREE.finalText = ''; FREE.interim = '';
   /* 번역으로 넘긴 문단을 기억해 둔다 — 재시작 직후 같은 문장이 다시 들어오면 건너뛴다 */
   FREE.sent.push({ t: text, at: Date.now() });
   if (FREE.sent.length > 6) FREE.sent.shift();
-  if (!card || !document.body.contains(card)) card = makeCard(new Date(at), { live: true });
+  if (!card || !document.body.contains(card)) card = makeCard(new Date(at), { live: true, dir: dir, lang: lang });
   var koEl = card.querySelector('.cko');
   if (koEl) koEl.textContent = text;
   card.classList.add('pending');
   setCardState(card, '번역 중…');
-  freeTranslateInto(card, text, at);
+  freeTranslateInto(card, text, at, dir, lang);
 }
 
-function freeTranslateInto(card, text, at){
-  var pair = freeLangPair();
+function freeTranslateInto(card, text, at, dir, lang){
+  dir = dir || 'fwd';
+  lang = lang || cfg.target;
+  var pair = freeLangPair(dir, lang);
   FREE.pending++;
   updateStatusFromQueue();
   FREE.chain = FREE.chain.then(function(){
     return translateFree(text, pair).then(function(tr){
-      fillCard(card, text, tr || '', cfg.target);
-      state.history.push({ time: nowTime(at), ko: text, tr: tr || '', lang: cfg.target, demo: false });
+      fillCard(card, text, tr || '', lang, dir);
+      state.history.push({ time: nowTime(at), ko: text, tr: tr || '', lang: lang, dir: dir, demo: false });
       state.lastError = '';
       updateCountInfo(); showEndnote();
     }).catch(function(e){
@@ -2568,18 +2903,18 @@ function freeTranslateInto(card, text, at){
       setCardState(card, msg, true);
       state.lastError = msg;
       toast(msg, 6500);
-      state.history.push({ time: nowTime(at), ko: text, tr: '', lang: cfg.target, demo: false });
+      state.history.push({ time: nowTime(at), ko: text, tr: '', lang: lang, dir: dir, demo: false });
       updateCountInfo(); showEndnote();
-      freeAddRetry(card, text, at);
+      freeAddRetry(card, text, at, dir, lang);
     }).then(function(){
       FREE.pending = Math.max(0, FREE.pending - 1);
-      if (state.recording) setStatus('듣는 중', 'busy');
+      if (state.recording) setStatus('듣는 중 · ' + dirLabel(currentDir()), 'busy');
       else updateStatusFromQueue();
     });
   });
 }
 
-function freeAddRetry(card, text, at){
+function freeAddRetry(card, text, at, dir, lang){
   if (card.querySelector('.cretry')) return;
   var b = document.createElement('button');
   b.type = 'button';
@@ -2593,9 +2928,25 @@ function freeAddRetry(card, text, at){
     state.history.forEach(function(h, k){ if (i < 0 && h.ko === text && !h.tr) i = k; });
     if (i >= 0) state.history.splice(i, 1);
     updateCountInfo();
-    freeTranslateInto(card, text, at);
+    freeTranslateInto(card, text, at, dir, lang);
   });
   card.appendChild(b);
+}
+
+/* 녹음 중에 방향·언어를 바꾸면: 지금까지 들린 말을 먼저 번역하고, 인식을 새 언어로 다시 시작한다 */
+function freeSwitchLang(){
+  if (!state.recording || currentMode() !== 'free') return;
+  if ((FREE.finalText || '').trim() || (FREE.interim || '').trim()) flushFree(true);
+  FREE.finals = {}; FREE.lastCommitted = ''; FREE.lastCommittedAt = 0;
+  FREE.recent = []; FREE.sent = [];
+  var rec = FREE.rec;
+  if (!rec) return;
+  var nl = freeSrcLang();
+  if (rec.lang === nl) return;                       // 듣는 언어가 그대로면 재시작하지 않는다
+  rec.lang = nl;
+  setStatus('듣는 중 · ' + dirLabel(currentDir()), 'busy');
+  try{ rec.stop(); }catch(e){ /* 다시 시작은 onend가 한다 */ }
+  toast('듣는 언어를 바꿨습니다 — ' + dirLabel(currentDir(), true), 4200);
 }
 
 /* =========================================================
@@ -2603,9 +2954,19 @@ function freeAddRetry(card, text, at){
    ========================================================= */
 function init(){
   loadCfg();
+  // 매니페스트 바로가기: ?dir=rev(학생 질문 듣기) · ?dir=auto(양방향)
+  try{
+    var q = new URLSearchParams(location.search || '');
+    var qd = q.get('dir');
+    if (qd === 'rev' || qd === 'fwd' || qd === 'auto'){
+      if (!(qd === 'auto' && currentMode() === 'free')) cfg.dir = qd;
+      saveCfg();
+    }
+  }catch(e){}
   applyTheme();
   applyFont();
   applyMode();
+  applyDir();
   syncDrawer();
   bind();
   updateKeyState();
@@ -2626,7 +2987,7 @@ init();
 
 /* 테스트·디버그용 최소 노출 (읽기 전용 성격의 내부 함수) */
 window.LectureTranslator = {
-  cfg: cfg, state: state, audio: AUDIO,
+  cfg: cfg, state: state, audio: AUDIO, free: FREE,
   demo: runDemo, stopDemo: stopDemo,
   feedBlock: onBlock,
   startAudio: startAudio, stopAudio: stopAudio,
@@ -2636,6 +2997,8 @@ window.LectureTranslator = {
   translate: translate, transcribe: transcribe,
   glossParse: parseGlossary, glossApply: glossApply, glossRestore: glossRestore,
   translateFree: translateFree, freeLangPair: freeLangPair,
+  dir: currentDir, setDir: setDir, setTarget: setTarget, dirLabel: dirLabel,
+  sysPrompt: sysPrompt, asrPrompt: asrPrompt, asrLangCode: asrLangCode, freeSrcLang: freeSrcLang,
   resetAudio: function(){ resetSegment(); segStartWall = Date.now(); AUDIO.mode = 'rec'; }
 };
 

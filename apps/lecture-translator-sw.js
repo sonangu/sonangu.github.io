@@ -1,4 +1,4 @@
-/* 강의실 한·중 실시간 통역기 — 서비스 워커 (앱 셸 캐시)
+/* 강의실 양방향 실시간 통역기 — 서비스 워커 (앱 셸 캐시)
  *
  *  - 앱 셸(HTML·manifest·아이콘)만 캐시한다. OpenAI API(api.openai.com) 등
  *    외부 API 요청은 가로채지 않고 그대로 네트워크로 통과시킨다.
@@ -8,7 +8,7 @@
  */
 'use strict';
 
-var CACHE = 'lt-shell-v4';
+var CACHE = 'lt-shell-v5';
 var SHELL = [
   '/apps/lecture-translator.html',
   '/apps/lecture-translator-manifest.webmanifest',
