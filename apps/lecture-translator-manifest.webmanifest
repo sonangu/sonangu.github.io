@@ -1,8 +1,8 @@
 {
   "id": "/apps/lecture-translator.html",
-  "name": "강의실 양방향 실시간 통역기(한·중·영·베)",
+  "name": "강의실 양방향 실시간 통역기(한·중·영·베·일)",
   "short_name": "강의통역기",
-  "description": "한국어 강의를 문단마다 끊어 학생 언어(중국어·영어·베트남어)로 쌓고, 학생이 그 언어로 말하면 한국어로 되돌려 주는 양방향 AI 실시간 통역기.",
+  "description": "한국어 강의를 문단마다 끊어 학생 언어(중국어·영어·베트남어·일본어)로 쌓고, 학생이 그 언어로 말하면 한국어로 되돌려 주는 양방향 AI 실시간 통역기.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "/apps/lecture-translator.html",
@@ -51,7 +51,7 @@
     {
       "name": "학생 질문 듣기",
       "short_name": "질문",
-      "description": "상대 언어(중국어·영어·베트남어)로 묻는 말을 한국어로 통역합니다.",
+      "description": "상대 언어(중국어·영어·베트남어·일본어)로 묻는 말을 한국어로 통역합니다.",
       "url": "/apps/lecture-translator.html?dir=rev",
       "icons": [{ "src": "/apps/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
