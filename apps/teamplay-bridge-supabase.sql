@@ -231,7 +231,7 @@ revoke all on public.tp_decks            from anon, authenticated;
 -- -----------------------------------------------------------------------------
 create or replace function public.tp_pin_hash(p_pin text)
 returns text language sql immutable as $$
-  select encode(digest(coalesce(p_pin, ''), 'sha256'), 'hex');
+  select encode(extensions.digest(convert_to(coalesce(p_pin, ''), 'UTF8'), 'sha256'), 'hex');
 $$;
 
 create or replace function public.tp_default_criteria()
@@ -761,12 +761,17 @@ begin
                       'count', (select count(*) from public.tp_evaluations e
                                  where e.team_id = t.id and e.to_sid = m.sid),
                       'scores', coalesce((
-                         select jsonb_object_agg(elem->>'key', coalesce(round(avg((e2.scores->>(elem->>'key'))::numeric), 1), 0))
-                           from jsonb_array_elements(
-                                  coalesce(nullif(c.eval_criteria, '[]'::jsonb), public.tp_default_criteria())
-                                ) as cr(elem)
-                           left join public.tp_evaluations e2
-                             on e2.team_id = t.id and e2.to_sid = m.sid and (e2.scores ? (elem->>'key'))
+                         select jsonb_object_agg(sub.k, sub.val)
+                           from (
+                             select elem->>'key' as k,
+                                    coalesce(round(avg((e2.scores->>(elem->>'key'))::numeric), 1), 0) as val
+                               from jsonb_array_elements(
+                                      coalesce(nullif(c.eval_criteria, '[]'::jsonb), public.tp_default_criteria())
+                                    ) as cr(elem)
+                               left join public.tp_evaluations e2
+                                 on e2.team_id = t.id and e2.to_sid = m.sid and (e2.scores ? (elem->>'key'))
+                              group by elem->>'key'
+                           ) sub
                       ), '{}'::jsonb),
                       'total', coalesce((
                          select round(avg(q.row_mean), 1)

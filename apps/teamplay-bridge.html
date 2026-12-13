@@ -1135,6 +1135,7 @@ var supa = {
         if(!res.ok){
           var msg = (data && (data.message||data.hint||data.details)) || ('HTTP '+res.status);
           if(res.status===404) return err('not_installed');
+          if(data && data.code==='23505') return err('codeExists');
           var e2 = err('net'); e2.detail = msg; return e2;
         }
         if(data && typeof data==='object'){ if(data.ok===undefined) data.ok=true; return data; }
