@@ -697,7 +697,7 @@ begin
   insert into public.tp_evaluations (class_code, team_id, week, from_sid, to_sid, scores, comment)
   select v_code, t.id, v_week, v_from, r."toSid",
          case when jsonb_typeof(r.scores) = 'object' then r.scores else '{}'::jsonb end,
-         left(coalesce(r.comment, ''), 200)
+         left(coalesce(r.comment, ''), 1000)
     from jsonb_to_recordset(p_ratings) as r("toSid" text, scores jsonb, comment text)
     join public.tp_members tm on tm.team_id = t.id and tm.sid = r."toSid"
    where r."toSid" is not null and r."toSid" <> v_from;

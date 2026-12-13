@@ -223,6 +223,13 @@ textarea{min-height:98px; resize:vertical; line-height:1.55}
 .evalcard .who{font-weight:850; font-size:14px}
 .evalcard .sid{font-size:11.5px; color:var(--muted)}
 .evalcard input{border-radius:9px; padding:8px 10px; font-size:13px}
+.evalcard textarea{border-radius:9px; padding:8px 10px; font-size:13px; border:1px solid var(--line); font-family:inherit; line-height:1.55; resize:vertical; min-height:78px; width:100%; box-sizing:border-box}
+.evalcard textarea:focus{outline:2px solid var(--brand); outline-offset:1px}
+.evalsum{font-size:11.5px; font-weight:800; color:#2547C8; background:#EEF3FF; border:1px solid #D8E2FF; border-radius:999px; padding:3px 9px; white-space:nowrap; margin-left:auto}
+.evalsum b{font-size:13.5px}
+.metric.sum{background:#EEF3FF; border-color:#D8E2FF; color:#2B4FC8}
+.metric.sum b{color:#2547C8}
+.evalrow .cmt{white-space:pre-wrap}
 
 /* ---------- 사전 ---------- */
 .dict{display:grid; grid-template-columns:1fr 1fr; gap:10px}
@@ -469,7 +476,7 @@ ko:{
   'mode.live':'실시간 연동 · Supabase','mode.liveShort':'연동',
   'btn.settings':'연동 설정','btn.close':'닫기','btn.cancel':'취소','btn.save':'저장','btn.back':'뒤로',
   'btn.copy':'링크 복사','btn.copied':'복사됨','btn.create':'수업 개설','btn.open':'수업 열기',
-  'btn.addTeam':'조 추가','btn.delTeam':'삭제','btn.csv':'CSV','btn.translate':'번역 보기',
+  'btn.addTeam':'조 추가','btn.delTeam':'삭제','btn.csv':'엑셀 다운로드','btn.translate':'번역 보기',
   'btn.submit':'제출','btn.refresh':'새로고침','btn.enter':'입장','btn.find':'조 찾기','btn.logout':'나가기',
   'btn.board':'보드 보기','btn.demoProf':'교수자 데모','btn.demoStu':'학생 데모','btn.dict':'용어사전','me':'나','unit.weekshort':'주',
   'home.h':'팀플은 흩어지고, 유학생은 말이 막힙니다. 한 화면에서 잇습니다.',
@@ -495,6 +502,8 @@ ko:{
   'dash.evalsDesc':'받은 점수의 평균과 비공개 코멘트입니다. 코멘트는 교수만 볼 수 있습니다.','dash.noTeams':'아직 조가 없습니다. 조를 추가해 주세요.',
   'legend.green':'전원 완료','legend.yellow':'일부 입력','legend.red':'미입력',
   'eval.received':'받은 평가','eval.part':'참여도','eval.resp':'책임감','eval.comm':'소통','eval.avg':'평균','eval.comments':'코멘트','eval.none':'아직 제출 없음',
+  'eval.total':'합계','eval.scoreUnit':'점','eval.fullMark':'만점','eval.xlsTitle':'엑셀 파일 저장','eval.xlsBody':'휴대폰 브라우저에 따라 파일이 바로 저장되지 않을 수 있습니다. 아래에서 공유·저장하거나, 표를 복사해 엑셀에 붙여넣으세요.','eval.xlsShare':'공유·저장','eval.xlsCopy':'표 복사(엑셀 붙여넣기)',
+  'msg.csvSaved':'엑셀 파일을 저장했습니다','msg.copiedTable':'표를 복사했습니다. 엑셀에서 붙여넣기 하세요.','msg.shareUnsupported':'이 브라우저는 공유 기능을 지원하지 않습니다. 표 복사를 이용해 주세요.','msg.dlFail':'파일을 열지 못했습니다',
   'team.progress':'이번 주','team.weeks':'기록','team.membersCount':'명','team.name':'조 이름','ph.teamName':'예: 5조 · 주제',
   'team.addTitle':'조 추가','team.delTitle':'조를 삭제할까요?','team.delBody':'이 조의 조원·기록·평가가 함께 지워집니다.','team.boardTitle':'보드',
   'join.title':'수업 코드로 입장','join.code':'수업 코드','join.team':'조 선택','join.name':'이름','join.sid':'학번','join.pin':'PIN (4자리)',
@@ -505,9 +514,9 @@ ko:{
   'st.done':'완료','st.doing':'진행 중','st.todo':'예정','st.none':'미입력',
   'ws.auto':'자동 번역','ws.autoHint':'내가 쓴 글을 조원 언어로 함께 보여 줍니다.','ws.target':'번역 언어','ws.targetAuto':'화면 언어로',
   'ws.board':'우리 조 보드','ws.boardHint':'이번 주 조원들의 기록입니다. 원문과 번역을 함께 봅니다.',
-  'ws.eval':'조원평가','ws.evalHint':'본인을 제외한 조원을 1~5점으로 평가합니다. 항목은 교수님이 수업별로 정하며, 한 줄 코멘트는 교수님께만 전달됩니다.',
+  'ws.eval':'조원평가','ws.evalHint':'본인을 제외한 조원만 1~5점으로 평가합니다. 항목은 교수님이 수업별로 정합니다. 다른 조원은 내가 준 점수와 자유기술을 절대 볼 수 없으며, 교수자에게만 비공개로 전달됩니다.',
   'ws.evalWeek':'평가 주차','eval.submitted':'제출 완료','eval.mySubmit':'내 평가 제출',
-  'eval.comment':'한 줄 코멘트 (교수만 열람)','ph.comment':'예: 자료 조사를 맡아 꼼꼼히 정리해 줬어요',
+  'eval.comment':'자유기술 (교수자만 열람)','ph.comment':'예: 자료 조사를 맡아 꼼꼼히 정리해 줬어요. 잘한 점과 다음에 바랄 점을 편하게 적어 주세요.',
   'eval.already':'이 주차 평가를 이미 제출했습니다.','eval.noneSelf':'평가할 조원이 없습니다.','eval.noEntries':'아직 이번 주 기록이 없습니다.',
   'role.research':'자료조사','role.present':'발표','role.ppt':'PPT','role.stats':'통계','role.summary':'정리','role.plan':'기획','role.trans':'통역·번역',
   'dict.title':'대학 팀플·학사 용어 사전','dict.desc':'한국 대학에서 자주 쓰는 말을 한국어·중국어·베트남어로 풀었습니다.','dict.search':'용어 검색','dict.none':'검색 결과가 없습니다.',
@@ -537,7 +546,7 @@ ko:{
   'form.title':'제목','form.content':'내용','form.attach':'첨부','form.file':'파일 첨부 (2MB 이하)','form.link':'링크',
   'form.submit':'제출','form.resubmit':'다시 제출','form.done':'제출 완료','form.none':'아직 제출한 보고서가 없습니다.',
   'form.week':'제출 주차','form.status':'우리 조 제출 현황','form.filePicked':'파일을 붙였습니다','form.removeFile':'첨부 지우기','form.saved':'보고서를 제출했습니다',
-  'eval.print':'평가서 인쇄','eval.csv':'평가서 CSV','eval.sheet':'조원평가서','eval.attachHint':'평가서 파일이나 근거 링크를 함께 낼 수 있습니다.',
+  'eval.print':'평가서 인쇄','eval.csv':'평가서 엑셀 다운로드','eval.sheet':'조원평가서','eval.attachHint':'평가서 파일이나 근거 링크를 함께 낼 수 있습니다.',
   'eval.forms':'제출된 평가서','eval.noForms':'아직 제출된 평가서가 없습니다.','eval.self':'본인','eval.sign':'확인 서명',
   'eval.printNote':'이 평가서는 교수자에게만 제출됩니다.','eval.attachLink':'평가서 링크 (선택)','eval.attachFile':'평가서 파일 (선택)','eval.commentShort':'코멘트',
   'eval.pdfHint':'인쇄 창에서 “PDF로 저장”을 고르면 PDF 파일로 보관할 수 있습니다.',
@@ -559,7 +568,7 @@ zh:{
   'mode.live':'实时连接 · Supabase','mode.liveShort':'已连',
   'btn.settings':'连接设置','btn.close':'关闭','btn.cancel':'取消','btn.save':'保存','btn.back':'返回',
   'btn.copy':'复制链接','btn.copied':'已复制','btn.create':'创建课程','btn.open':'打开课程',
-  'btn.addTeam':'添加小组','btn.delTeam':'删除','btn.csv':'CSV','btn.translate':'查看翻译',
+  'btn.addTeam':'添加小组','btn.delTeam':'删除','btn.csv':'Excel 下载','btn.translate':'查看翻译',
   'btn.submit':'提交','btn.refresh':'刷新','btn.enter':'进入','btn.find':'查找小组','btn.logout':'退出',
   'btn.board':'查看看板','btn.demoProf':'教师演示','btn.demoStu':'学生演示','btn.dict':'术语','me':'我','unit.weekshort':'周',
   'home.h':'小组作业散落在各处，留学生又开不了口。一个屏幕把它们连起来。',
@@ -585,6 +594,8 @@ zh:{
   'dash.evalsDesc':'收到的平均分与私密评语。评语仅教师可见。','dash.noTeams':'还没有小组，请添加。',
   'legend.green':'全员完成','legend.yellow':'部分填写','legend.red':'未填写',
   'eval.received':'收到评价','eval.part':'参与度','eval.resp':'责任感','eval.comm':'沟通','eval.avg':'平均','eval.comments':'评语','eval.none':'暂无提交',
+  'eval.total':'合计','eval.scoreUnit':'分','eval.fullMark':'满分','eval.xlsTitle':'保存 Excel 文件','eval.xlsBody':'部分手机浏览器可能无法直接保存文件。请在下方分享·保存，或复制表格后粘贴到 Excel。','eval.xlsShare':'分享·保存','eval.xlsCopy':'复制表格（粘贴到 Excel）',
+  'msg.csvSaved':'已保存 Excel 文件','msg.copiedTable':'已复制表格，请在 Excel 中粘贴。','msg.shareUnsupported':'此浏览器不支持分享功能，请使用复制表格。','msg.dlFail':'无法打开文件',
   'team.progress':'本周','team.weeks':'记录','team.membersCount':'人','team.name':'小组名称','ph.teamName':'例：第5组 · 主题',
   'team.addTitle':'添加小组','team.delTitle':'要删除这个小组吗？','team.delBody':'该组的组员、记录与评价会一起删除。','team.boardTitle':'看板',
   'join.title':'用课程代码进入','join.code':'课程代码','join.team':'选择小组','join.name':'姓名','join.sid':'学号','join.pin':'PIN（4 位）',
@@ -595,9 +606,9 @@ zh:{
   'st.done':'完成','st.doing':'进行中','st.todo':'计划中','st.none':'未填写',
   'ws.auto':'自动翻译','ws.autoHint':'把我写的内容翻译成组员语言一并显示。','ws.target':'翻译语言','ws.targetAuto':'按界面语言',
   'ws.board':'我们的小组看板','ws.boardHint':'本周组员的记录，可同看原文与翻译。',
-  'ws.eval':'组员互评','ws.evalHint':'给除自己外的组员按 1~5 分评分。项目由教师按课程设定，一行评语只发送给教师。',
+  'ws.eval':'组员互评','ws.evalHint':'只对除自己以外的组员按 1~5 分评分，评分项目由教师按课程设定。其他组员绝对看不到你给的分数与自由描述，这些内容只会非公开地提交给教师。',
   'ws.evalWeek':'评价周次','eval.submitted':'已提交','eval.mySubmit':'提交我的评价',
-  'eval.comment':'一行评语（仅教师可见）','ph.comment':'例：负责资料调查，整理得很细致',
+  'eval.comment':'自由描述（仅教师可见）','ph.comment':'例：负责资料调查，整理得很细致。可以写下做得好的地方和希望改进的地方。',
   'eval.already':'本周评价已提交。','eval.noneSelf':'没有可评价的组员。','eval.noEntries':'本周还没有记录。',
   'role.research':'资料调查','role.present':'发表','role.ppt':'PPT','role.stats':'统计','role.summary':'整理','role.plan':'策划','role.trans':'口译·翻译',
   'dict.title':'大学小组·学务术语词典','dict.desc':'把韩国大学常用说法用韩语、中文、越南语解释。','dict.search':'搜索术语','dict.none':'没有结果。',
@@ -627,7 +638,7 @@ zh:{
   'form.title':'标题','form.content':'内容','form.attach':'附件','form.file':'附件（2MB 以下）','form.link':'链接',
   'form.submit':'提交','form.resubmit':'重新提交','form.done':'已提交','form.none':'还没有提交报告。',
   'form.week':'提交周次','form.status':'本组提交情况','form.filePicked':'已附加文件','form.removeFile':'清除附件','form.saved':'已提交报告',
-  'eval.print':'打印评价表','eval.csv':'评价表 CSV','eval.sheet':'组员互评表','eval.attachHint':'可同时提交评价表文件或依据链接。',
+  'eval.print':'打印评价表','eval.csv':'评价表 Excel 下载','eval.sheet':'组员互评表','eval.attachHint':'可同时提交评价表文件或依据链接。',
   'eval.forms':'已提交的评价表','eval.noForms':'还没有提交的评价表。','eval.self':'本人','eval.sign':'确认签名',
   'eval.printNote':'此评价表仅提交给教师。','eval.attachLink':'评价表链接（可选）','eval.attachFile':'评价表文件（可选）','eval.commentShort':'评语',
   'eval.pdfHint':'在打印窗口选择“另存为 PDF”，即可保存为 PDF 文件。',
@@ -649,7 +660,7 @@ vi:{
   'mode.live':'Trực tuyến · Supabase','mode.liveShort':'Kết nối',
   'btn.settings':'Cài đặt kết nối','btn.close':'Đóng','btn.cancel':'Hủy','btn.save':'Lưu','btn.back':'Quay lại',
   'btn.copy':'Sao chép liên kết','btn.copied':'Đã sao chép','btn.create':'Tạo lớp','btn.open':'Mở lớp',
-  'btn.addTeam':'Thêm nhóm','btn.delTeam':'Xóa','btn.csv':'CSV','btn.translate':'Xem bản dịch',
+  'btn.addTeam':'Thêm nhóm','btn.delTeam':'Xóa','btn.csv':'Tải Excel','btn.translate':'Xem bản dịch',
   'btn.submit':'Gửi','btn.refresh':'Làm mới','btn.enter':'Vào','btn.find':'Tìm nhóm','btn.logout':'Thoát',
   'btn.board':'Xem bảng','btn.demoProf':'Demo giảng viên','btn.demoStu':'Demo sinh viên','btn.dict':'Từ điển','me':'Tôi','unit.weekshort':' tuần',
   'home.h':'Bài tập nhóm bị phân tán, du học sinh bị chặn ngôn ngữ. Một màn hình kết nối tất cả.',
@@ -675,6 +686,8 @@ vi:{
   'dash.evalsDesc':'Điểm trung bình nhận được và nhận xét riêng. Chỉ giảng viên xem được nhận xét.','dash.noTeams':'Chưa có nhóm, hãy thêm.',
   'legend.green':'Đủ cả nhóm','legend.yellow':'Một phần','legend.red':'Chưa nhập',
   'eval.received':'Lượt đánh giá','eval.part':'Tham gia','eval.resp':'Trách nhiệm','eval.comm':'Giao tiếp','eval.avg':'TB','eval.comments':'Nhận xét','eval.none':'Chưa có',
+  'eval.total':'Tổng','eval.scoreUnit':'điểm','eval.fullMark':'thang điểm','eval.xlsTitle':'Lưu tệp Excel','eval.xlsBody':'Một số trình duyệt trên điện thoại có thể không lưu được tệp ngay. Hãy chia sẻ·lưu ở dưới, hoặc sao chép bảng rồi dán vào Excel.','eval.xlsShare':'Chia sẻ·Lưu','eval.xlsCopy':'Sao chép bảng (dán vào Excel)',
+  'msg.csvSaved':'Đã lưu tệp Excel','msg.copiedTable':'Đã sao chép bảng. Hãy dán vào Excel.','msg.shareUnsupported':'Trình duyệt này không hỗ trợ chia sẻ. Hãy dùng sao chép bảng.','msg.dlFail':'Không mở được tệp',
   'team.progress':'Tuần này','team.weeks':'Ghi','team.membersCount':'người','team.name':'Tên nhóm','ph.teamName':'VD: Nhóm 5 · chủ đề',
   'team.addTitle':'Thêm nhóm','team.delTitle':'Xóa nhóm này?','team.delBody':'Thành viên, ghi chép và đánh giá của nhóm sẽ bị xóa theo.','team.boardTitle':'Bảng',
   'join.title':'Vào bằng mã lớp','join.code':'Mã lớp','join.team':'Chọn nhóm','join.name':'Tên','join.sid':'MSSV','join.pin':'PIN (4 số)',
@@ -685,9 +698,9 @@ vi:{
   'st.done':'Xong','st.doing':'Đang làm','st.todo':'Dự kiến','st.none':'Chưa nhập',
   'ws.auto':'Dịch tự động','ws.autoHint':'Hiện bản dịch bên cạnh nội dung tôi viết.','ws.target':'Ngôn ngữ dịch','ws.targetAuto':'Theo ngôn ngữ giao diện',
   'ws.board':'Bảng nhóm của tôi','ws.boardHint':'Ghi chép tuần này của nhóm, xem cả bản gốc và bản dịch.',
-  'ws.eval':'Đánh giá đồng đội','ws.evalHint':'Chấm 1–5 điểm cho thành viên khác. Tiêu chí do giảng viên đặt cho từng lớp; nhận xét chỉ gửi giảng viên.',
+  'ws.eval':'Đánh giá đồng đội','ws.evalHint':'Chỉ chấm 1–5 điểm cho các thành viên khác, không gồm bản thân. Tiêu chí do giảng viên đặt cho từng lớp. Các thành viên khác tuyệt đối không thể xem điểm và nhận xét bạn đã cho; nội dung này chỉ được gửi riêng cho giảng viên.',
   'ws.evalWeek':'Tuần đánh giá','eval.submitted':'Đã gửi','eval.mySubmit':'Gửi đánh giá của tôi',
-  'eval.comment':'Nhận xét một dòng (chỉ GV xem)','ph.comment':'VD: Phụ trách tìm tài liệu và tổng hợp rất kỹ',
+  'eval.comment':'Nhận xét tự do (chỉ GV xem)','ph.comment':'VD: Phụ trách tìm tài liệu và tổng hợp rất kỹ. Hãy ghi cả điểm tốt và điều muốn bạn ấy làm tốt hơn.',
   'eval.already':'Bạn đã gửi đánh giá tuần này.','eval.noneSelf':'Không có thành viên để đánh giá.','eval.noEntries':'Tuần này chưa có ghi chép.',
   'role.research':'Tìm tài liệu','role.present':'Thuyết trình','role.ppt':'PPT','role.stats':'Thống kê','role.summary':'Tổng hợp','role.plan':'Lên kế hoạch','role.trans':'Phiên dịch',
   'dict.title':'Từ điển thuật ngữ học vụ','dict.desc':'Giải thích các từ thường gặp ở đại học Hàn bằng tiếng Hàn, Trung, Việt.','dict.search':'Tìm thuật ngữ','dict.none':'Không có kết quả.',
@@ -717,7 +730,7 @@ vi:{
   'form.title':'Tiêu đề','form.content':'Nội dung','form.attach':'Đính kèm','form.file':'Tệp đính kèm (≤2MB)','form.link':'Liên kết',
   'form.submit':'Nộp','form.resubmit':'Nộp lại','form.done':'Đã nộp','form.none':'Chưa nộp báo cáo.',
   'form.week':'Tuần nộp','form.status':'Tình hình nộp của nhóm','form.filePicked':'Đã đính kèm tệp','form.removeFile':'Bỏ tệp','form.saved':'Đã nộp báo cáo',
-  'eval.print':'In phiếu','eval.csv':'CSV phiếu','eval.sheet':'Phiếu đánh giá đồng đội','eval.attachHint':'Có thể nộp kèm tệp phiếu hoặc liên kết.',
+  'eval.print':'In phiếu','eval.csv':'Tải Excel phiếu đánh giá','eval.sheet':'Phiếu đánh giá đồng đội','eval.attachHint':'Có thể nộp kèm tệp phiếu hoặc liên kết.',
   'eval.forms':'Phiếu đã nộp','eval.noForms':'Chưa có phiếu nào.','eval.self':'Bản thân','eval.sign':'Chữ ký xác nhận',
   'eval.printNote':'Phiếu này chỉ gửi cho giảng viên.','eval.attachLink':'Liên kết phiếu (tùy chọn)','eval.attachFile':'Tệp phiếu (tùy chọn)','eval.commentShort':'Nhận xét',
   'eval.pdfHint':'Trong hộp thoại in, chọn “Lưu thành PDF” để lưu tệp PDF.',
@@ -1449,10 +1462,13 @@ function renderProfDash(){
   var evalCards = evalTeams.map(function(tm){
     if(!tm.members.length) return '';
     return '<div style="margin-bottom:14px"><h4 style="font-size:13px;font-weight:850;color:var(--muted);margin-bottom:8px">'+esc(tm.name)+'</h4><div class="evalgrid">'+tm.members.map(function(m){
+      var sum=scoreSumOf(m.scores, crits), max=crits.length*5;
+      var avg=crits.length ? (Math.round((sum/crits.length)*10)/10) : 0;
       var metrics = m.count ? '<div class="metrics">'+
-        crits.map(function(cr){ return '<span class="metric">'+esc(critLabel(cr))+' <b>'+((m.scores&&m.scores[cr.key])||0)+'</b></span>'; }).join('')+
-        '<span class="metric total">'+esc(t2('eval.avg'))+' <b>'+m.total+'</b></span></div>' : '<div class="hint">'+esc(t2('eval.none'))+'</div>';
-      var cmts = (m.comments||[]).slice(0,4).map(function(c){ return '<div class="cmt"><span class="q">'+esc(weekLabel(c.week))+'</span>'+esc(c.text)+'</div>'; }).join('');
+        '<span class="metric sum">'+esc(t2('eval.total'))+' <b>'+numFmt(sum)+'</b> / '+max+esc(t2('eval.scoreUnit'))+'</span>'+
+        '<span class="metric total">'+esc(t2('eval.avg'))+' <b>'+avg.toFixed(1)+'</b></span>'+
+        crits.map(function(cr){ return '<span class="metric">'+esc(critLabel(cr))+' <b>'+((m.scores&&m.scores[cr.key])||0)+'</b></span>'; }).join('')+'</div>' : '<div class="hint">'+esc(t2('eval.none'))+'</div>';
+      var cmts = (m.comments||[]).map(function(c){ return '<div class="cmt"><span class="q">'+esc(weekLabel(c.week))+'</span>'+esc(c.text)+'</div>'; }).join('');
       return '<div class="evalrow"><header><span class="who">'+esc(m.name)+'</span><span class="teamtag">'+esc(t2('eval.received'))+' '+m.count+'</span></header>'+metrics+cmts+'</div>';
     }).join('')+'</div></div>';
   }).join('') || '<div class="empty">'+esc(t2('eval.none'))+'</div>';
@@ -1714,6 +1730,22 @@ function evalRosterHTML(){
     all.map(function(m,i){ return '<tr'+(m.sid===st.sid?' class="merow"':'')+'><td>'+(i+1)+'</td><td>'+esc(m.sid)+'</td><td>'+esc(m.name)+'</td><td>'+(m.sid===st.sid?'●':'')+'</td></tr>'; }).join('')+
     '</tbody></table></div>';
 }
+function numFmt(n){ var v=Math.round((+n||0)*10)/10; return (v%1===0)?String(v):v.toFixed(1); }
+function scoreSumOf(scores, crits){
+  var sum=0; (crits||[]).forEach(function(c){ sum += (+((scores||{})[c.key])||0); });
+  return Math.round(sum*10)/10;
+}
+function evalSumLabel(sum, max, count){
+  var avg = count ? (Math.round((sum/count)*10)/10) : 0;
+  return t('eval.total')+' '+numFmt(sum)+' / '+max+t('eval.scoreUnit')+' ('+t('eval.avg')+' '+avg.toFixed(1)+')';
+}
+function updateEvalSum(sid){
+  if(!S.data || !S.data['class']) return;
+  var crits=criteriaOf(S.data['class']);
+  var r=(S.ratings&&S.ratings[sid])||{scores:{}};
+  var label=evalSumLabel(scoreSumOf(r.scores, crits), crits.length*5, crits.length);
+  $$('.evalsum').forEach(function(b){ if(b.getAttribute('data-sum')===String(sid)) b.textContent=label; });
+}
 function renderEvalSection(){
   var box=$('#evalPanel'); if(!box || !S.data || !S.stu) return;
   var st=S.stu, tm=teamById(st.teamId), week=S.week;
@@ -1722,10 +1754,7 @@ function renderEvalSection(){
   var mates=all.filter(function(m){ return m.sid!==st.sid; });
   var crits=criteriaOf(S.data['class']);
   var peerTpls=(S.data.templates||[]).filter(function(x){ return x.kind==='peer'; });
-  var head='<div class="panel-h"><div><h3>'+esc(t('eval.sheet'))+' · '+esc(weekLabel(week))+'</h3><p class="sub">'+esc(t('ws.evalHint'))+'</p></div>'+
-    '<div class="btn-row"><button type="button" class="btn sm" data-act="print-eval">🖨 '+esc(t('eval.print'))+'</button>'+
-    '<button type="button" class="btn sm" data-act="csv-eval-sheet">⬇ '+esc(t('eval.csv'))+'</button></div></div>';
-  head += '<p class="hint" style="margin:6px 0 0">'+esc(t('eval.pdfHint'))+'</p>';
+  var head='<div class="panel-h"><div><h3>'+esc(t('eval.sheet'))+' · '+esc(weekLabel(week))+'</h3><p class="sub">'+esc(t('ws.evalHint'))+'</p></div></div>';
   var tplBlock = peerTpls.length ? '<div class="sub" style="font-weight:800;margin:2px 0 6px">'+esc(t('tpl.kindPeer'))+'</div><div class="tpllist">'+peerTpls.map(function(x){ return tplCardHTML(x,false); }).join('')+'</div><div class="divider"></div>' : '';
   var critTags='<div class="metrics" style="margin:0 0 10px">'+crits.map(function(c){ return '<span class="metric">'+esc(critLabel(c))+'</span>'; }).join('')+'</div>';
   if(!mates.length){ box.innerHTML=head+tplBlock+evalRosterHTML()+'<div class="empty" style="margin-top:10px">'+esc(t('eval.noneSelf'))+'</div>'; return; }
@@ -1749,8 +1778,11 @@ function renderEvalSection(){
         [1,2,3,4,5].map(function(x){ return '<button type="button" class="star'+(x<=v?' on':'')+'" data-act="star" data-sid="'+esc(m.sid)+'" data-k="'+esc(c.key)+'" data-v="'+x+'" aria-label="'+x+'">★</button>'; }).join('')+
         '</div><b style="font-size:13px">'+v+'</b></div>';
     }).join('');
-    return '<div class="evalcard" data-sid="'+esc(m.sid)+'"><header><span class="who">'+esc(m.name)+'</span><span class="sid">'+esc(m.sid)+'</span></header>'+rows+
-      '<input data-cmt="'+esc(m.sid)+'" maxlength="140" placeholder="'+esc(t('eval.comment'))+'" value="'+esc(r.comment||'')+'"></div>';
+    var sum=scoreSumOf(r.scores, crits), max=crits.length*5;
+    return '<div class="evalcard" data-sid="'+esc(m.sid)+'"><header><span class="who">'+esc(m.name)+'</span><span class="sid">'+esc(m.sid)+'</span>'+
+      '<span class="evalsum" data-sum="'+esc(m.sid)+'">'+esc(evalSumLabel(sum, max, crits.length))+'</span></header>'+rows+
+      '<label class="hint" for="cmt-'+esc(m.sid)+'">'+esc(t('eval.comment'))+'</label>'+
+      '<textarea id="cmt-'+esc(m.sid)+'" data-cmt="'+esc(m.sid)+'" maxlength="1000" rows="3" placeholder="'+esc(t('ph.comment'))+'">'+esc(r.comment||'')+'</textarea></div>';
   }).join('');
   var ev=S.attach.eval||{};
   var attBlock='<div class="attachbox">'+
@@ -1768,11 +1800,11 @@ function submitEval(){
   var st=S.stu, tm=teamById(st.teamId);
   var crits=criteriaOf(S.data['class']);
   var mates=((tm&&tm.members)||[]).filter(function(m){ return m.sid!==st.sid; });
-  $$('#evalCards input[data-cmt]').forEach(function(inp){ var sid=inp.getAttribute('data-cmt'); if(S.ratings[sid]) S.ratings[sid].comment=inp.value; });
+  $$('#evalCards textarea[data-cmt], #evalCards input[data-cmt]').forEach(function(inp){ var sid=inp.getAttribute('data-cmt'); if(S.ratings[sid]) S.ratings[sid].comment=inp.value; });
   var ratings=mates.map(function(m){
     var r=S.ratings[m.sid]||{scores:{},comment:''};
     var sc={}; crits.forEach(function(c){ sc[c.key]=(r.scores&&r.scores[c.key])||4; });
-    return {toSid:m.sid, scores:sc, comment:r.comment||''};
+    return {toSid:m.sid, scores:sc, comment:String(r.comment||'').slice(0,1000)};
   });
   if(!ratings.length){ toast(t('msg.evalNeed'), true); return; }
   var att=(S.attach&&S.attach.eval)||null;
@@ -1863,68 +1895,26 @@ function pickAttachment(input, slot){
   r.readAsDataURL(f);
 }
 
-/* ---------- 인쇄 / CSV ---------- */
-function evalSheetData(){
-  var st=S.stu, tm=teamById(st.teamId);
-  var crits=criteriaOf(S.data['class']);
-  var mates=((tm&&tm.members)||[]).filter(function(m){ return m.sid!==st.sid; });
-  return {crits:crits, rows:mates.map(function(m, i){
-    var r=(S.ratings&&S.ratings[m.sid])||{scores:{}};
-    var sc={}; crits.forEach(function(c){ sc[c.key]=(r.scores&&r.scores[c.key])||''; });
-    return {no:i+1, sid:m.sid, name:m.name, scores:sc, comment:r.comment||''};
-  })};
-}
-function printEvalSheet(){
-  if(!S.stu || !S.data) return;
-  var st=S.stu, tm=teamById(st.teamId), k=S.data['class'];
-  var data=evalSheetData(), crits=data.crits, rows=data.rows;
-  if(!rows.length){ toast(t('eval.noneSelf'), true); return; }
-  var head='<tr><th>#</th><th>'+esc(t('join.sid'))+'</th><th>'+esc(t('join.name'))+'</th>'+
-    crits.map(function(c){ return '<th>'+esc(critLabel(c))+'</th>'; }).join('')+
-    '<th>'+esc(t('eval.commentShort'))+'</th></tr>';
-  var body=rows.map(function(r){
-    return '<tr><td>'+r.no+'</td><td>'+esc(r.sid)+'</td><td>'+esc(r.name)+'</td>'+
-      crits.map(function(c){ return '<td>'+esc(r.scores[c.key])+'</td>'; }).join('')+
-      '<td>'+esc(r.comment)+'</td></tr>';
-  }).join('');
-  $('#printArea').innerHTML='<div class="print-doc">'+
-    '<h1>'+esc(t('eval.sheet'))+'</h1>'+
-    '<div class="meta">'+esc(t('print.class'))+': '+esc(k.name)+' ('+esc(k.code)+') &nbsp;·&nbsp; '+esc(t('print.team'))+': '+esc(tm?tm.name:'')+' &nbsp;·&nbsp; '+esc(t('print.week'))+': '+esc(weekLabel(S.week))+'</div>'+
-    '<div class="meta">'+esc(t('print.evaluator'))+': '+esc(st.name)+' ('+esc(st.sid)+') &nbsp;·&nbsp; '+esc(t('print.date'))+': '+new Date().toLocaleDateString()+'</div>'+
-    '<p class="note">5 = 매우 그렇다 · 1 = 전혀 아니다. '+esc(t('eval.printNote'))+'</p>'+
-    '<table><thead>'+head+'</thead><tbody>'+body+'</tbody></table>'+
-    '<div class="sig"><span>'+esc(t('eval.sign'))+' ______________________________</span><span>'+esc(t('print.date'))+' ____ / ____ / ____</span></div>'+
-  '</div>';
-  window.print();
-}
-function csvEvalSheet(){
-  var st=S.stu; if(!st) return;
-  var data=evalSheetData(), crits=data.crits;
-  var header=['class','team','week','evaluator_sid','evaluator','target_sid','target'].concat(crits.map(function(c){ return c.key; })).concat(['comment']);
-  var rows=[header];
-  var tm=teamById(st.teamId);
-  data.rows.forEach(function(r){
-    rows.push([st.code, tm?tm.name:'', S.week, st.sid, st.name, r.sid, r.name].concat(crits.map(function(c){ return r.scores[c.key]; })).concat([r.comment]));
-  });
-  csvDownload('teamplay-'+st.code+'-peer-sheet.csv', rows);
-}
+/* ---------- 인쇄 / 엑셀 ---------- */
 function printProfSummary(){
   if(!S.data) return;
-  var d=S.data, k=d['class'], crits=criteriaOf(k);
+  var d=S.data, k=d['class'], crits=criteriaOf(k), max=crits.length*5;
   var rows='';
   (d.evals||[]).forEach(function(tm){
     tm.members.forEach(function(m){
+      var sum=scoreSumOf(m.scores, crits);
+      var avg=crits.length ? (Math.round((sum/crits.length)*10)/10) : 0;
       rows+='<tr><td>'+esc(tm.name)+'</td><td>'+esc(m.name)+'</td><td>'+esc(m.sid)+'</td><td>'+m.count+'</td>'+
         crits.map(function(c){ return '<td>'+((m.scores&&m.scores[c.key])||0)+'</td>'; }).join('')+
-        '<td><b>'+m.total+'</b></td><td>'+esc((m.comments||[]).map(function(x){ return '['+x.week+'] '+x.text; }).join(' / '))+'</td></tr>';
+        '<td><b>'+numFmt(sum)+' / '+max+'</b></td><td>'+avg.toFixed(1)+'</td><td>'+esc((m.comments||[]).map(function(x){ return '['+x.week+'] '+x.text; }).join(' / '))+'</td></tr>';
     });
   });
   $('#printArea').innerHTML='<div class="print-doc"><h1>'+esc(t('dash.evals'))+'</h1>'+
     '<div class="meta">'+esc(k.name)+' ('+esc(k.code)+') · '+esc(k.semester||'')+' · '+esc(weekLabel(S.profWeek||k.currentWeek))+'</div>'+
     '<table><thead><tr><th>'+esc(t('join.team'))+'</th><th>'+esc(t('join.name'))+'</th><th>'+esc(t('join.sid'))+'</th><th>'+esc(t('eval.received'))+'</th>'+
       crits.map(function(c){ return '<th>'+esc(critLabel(c))+'</th>'; }).join('')+
-      '<th>'+esc(t('eval.avg'))+'</th><th>'+esc(t('eval.comments'))+'</th></tr></thead><tbody>'+
-      (rows||'<tr><td colspan="'+(6+crits.length)+'">'+esc(t('eval.none'))+'</td></tr>')+'</tbody></table>'+
+      '<th>'+esc(t('eval.total'))+' / '+max+'</th><th>'+esc(t('eval.avg'))+'</th><th>'+esc(t('eval.comments'))+'</th></tr></thead><tbody>'+
+      (rows||'<tr><td colspan="'+(7+crits.length)+'">'+esc(t('eval.none'))+'</td></tr>')+'</tbody></table>'+
     '<p class="note">'+esc(t('dash.evalsDesc'))+'</p></div>';
   window.print();
 }
@@ -2175,18 +2165,94 @@ function csvLogs(){
   csvDownload('teamplay-'+k.code+'-logs.csv', rows);
 }
 function csvEvals(){
-  var d=S.data, k=d['class'], rows=[['class','team','sid','name','received','participation','responsibility','communication','average','comments']];
+  var d=S.data, k=d['class'], crits=criteriaOf(k), max=crits.length*5;
+  var header=['class','team','sid','name','received']
+    .concat(crits.map(function(cr){ return critLabel(cr); }))
+    .concat([t('eval.total')+'('+t('eval.fullMark')+' '+max+t('eval.scoreUnit')+')', t('eval.avg'), t('eval.comments')]);
+  var rows=[header];
   (d.evals||[]).forEach(function(tm){ tm.members.forEach(function(m){
-    rows.push([k.code, tm.name, m.sid, m.name, m.count, m.part, m.resp, m.comm, m.total, (m.comments||[]).map(function(c){ return '['+c.week+'] '+c.text; }).join(' | ')]);
+    var sum=scoreSumOf(m.scores, crits);
+    var avg=crits.length ? (Math.round((sum/crits.length)*10)/10) : 0;
+    rows.push([k.code, tm.name, m.sid, m.name, m.count]
+      .concat(crits.map(function(cr){ return (m.scores&&m.scores[cr.key])||0; }))
+      .concat([numFmt(sum)+' / '+max, avg.toFixed(1), (m.comments||[]).map(function(c){ return '['+c.week+'] '+c.text; }).join(' | ')]));
   }); });
   csvDownload('teamplay-'+k.code+'-evaluations.csv', rows);
 }
+function csvText(rows){
+  return '\uFEFF'+rows.map(function(r){ return r.map(function(c){ return '"'+String(c===undefined||c===null?'':c).replace(/"/g,'""')+'"'; }).join(','); }).join('\r\n');
+}
+function rowsTSV(rows){
+  return rows.map(function(r){ return r.map(function(c){ return String(c===undefined||c===null?'':c).replace(/\t/g,' ').replace(/\r?\n/g,' '); }).join('\t'); }).join('\r\n');
+}
+function isMobileUA(){ return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent||''); }
 function csvDownload(name, rows){
-  var csv='\uFEFF'+rows.map(function(r){ return r.map(function(c){ return '"'+String(c===undefined||c===null?'':c).replace(/"/g,'""')+'"'; }).join(','); }).join('\r\n');
+  var csv=csvText(rows);
   var blob=new Blob([csv], {type:'text/csv;charset=utf-8'});
-  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  var file=null;
+  try{ file=new File([blob], name, {type:'text/csv;charset=utf-8'}); }catch(e){ file=null; }
+  S._csv={name:name, csv:csv, tsv:rowsTSV(rows), file:file};
+  /* 1) 표준 다운로드 — 데스크톱·모바일 모두 먼저 실행 */
+  try{
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url; a.download=name; a.rel='noopener'; a.style.display='none';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 20000);
+  }catch(e){}
+  /* 2) 모바일·인앱·웹뷰에서는 저장이 막히는 경우가 많아 공유/복사 폴백을 함께 연다 */
+  if(isMobileUA()) csvFallbackModal();
+  else toast(t('msg.csvSaved')+': '+name);
+}
+function csvFallbackModal(){
+  var d=S._csv; if(!d) return;
+  var canShare=!!(d.file && navigator.canShare && navigator.canShare({files:[d.file]}) && navigator.share);
+  openModal('📊 '+t('eval.xlsTitle'),
+    '<p class="hint">'+esc(t('eval.xlsBody'))+'</p>'+
+    '<div class="cmt" style="margin-top:8px">'+esc(d.name)+'</div>'+
+    '<div class="btn-row" style="margin-top:12px">'+
+      (canShare?'<button type="button" class="btn primary" data-act="csv-share">📤 '+esc(t('eval.xlsShare'))+'</button>':'')+
+      '<button type="button" class="btn" data-act="csv-copy">📋 '+esc(t('eval.xlsCopy'))+'</button>'+
+      '<button type="button" class="btn" data-act="close-modal">'+esc(t('btn.close'))+'</button>'+
+    '</div>');
+}
+function shareCsv(){
+  var d=S._csv;
+  if(!d || !d.file || !navigator.canShare || !navigator.canShare({files:[d.file]}) || !navigator.share){ toast(t('msg.shareUnsupported'), true); return; }
+  navigator.share({files:[d.file], title:d.name}).then(function(){ closeModal(); }).catch(function(){});
+}
+function copyCsvTable(){
+  var d=S._csv; if(!d) return;
+  function done(){ closeModal(); toast(t('msg.copiedTable')); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(d.tsv).then(done).catch(function(){ fallbackCopy(d.tsv, done); });
+  } else fallbackCopy(d.tsv, done);
+}
+function fallbackCopy(text, done){
+  try{
+    var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, text.length);
+    var ok=document.execCommand('copy'); document.body.removeChild(ta);
+    if(ok) done(); else toast(t('msg.shareUnsupported'), true);
+  }catch(e){ toast(t('msg.shareUnsupported'), true); }
+}
+/* 모바일에서 data: 링크의 download 가 무시되는 경우 → 파일로 변환해 공유/새 탭 열기 */
+function openDataUrlOnMobile(u, name){
+  try{
+    var m=/^data:([^;,]*)(;base64)?,([\s\S]*)$/.exec(u); if(!m) return;
+    var mime=m[1]||'application/octet-stream';
+    var raw=m[2]?atob(m[3].replace(/\s/g,'')):decodeURIComponent(m[3]);
+    var arr=new Uint8Array(raw.length); for(var i=0;i<raw.length;i++) arr[i]=raw.charCodeAt(i);
+    var blob=new Blob([arr], {type:mime});
+    try{
+      var f=new File([blob], name, {type:mime});
+      if(navigator.canShare && navigator.canShare({files:[f]}) && navigator.share){ navigator.share({files:[f]}).catch(function(){}); return; }
+    }catch(err){}
+    var url=URL.createObjectURL(blob);
+    var w=window.open(url, '_blank');
+    if(!w) toast(t('msg.dlFail'), true);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 120000);
+  }catch(e){ toast(t('msg.dlFail'), true); }
 }
 
 /* =========================================================================
@@ -2236,6 +2302,21 @@ function bindEvents(){
     else if(S.stu && S.view==='ws') renderWs();
     else if(S.view==='join') showJoin(false);
   });
+  document.addEventListener('input', function(e){
+    var ta=e.target && e.target.closest ? e.target.closest('#evalCards textarea[data-cmt]') : null;
+    if(!ta) return;
+    var sid=ta.getAttribute('data-cmt');
+    if(S.ratings && S.ratings[sid]) S.ratings[sid].comment=ta.value;
+  });
+  /* 모바일: data: 첨부의 download 가 무시되는 브라우저에서 파일을 바로 열거나 공유한다 */
+  document.addEventListener('click', function(e){
+    var a=e.target && e.target.closest ? e.target.closest('a[download]') : null;
+    if(!a || !isMobileUA()) return;
+    var href=a.getAttribute('href')||'';
+    if(href.indexOf('data:')!==0) return;
+    e.preventDefault();
+    openDataUrlOnMobile(href, a.getAttribute('download')||'file');
+  });
   document.addEventListener('click', function(e){
     var el=e.target.closest('[data-act]'); if(!el) return;
     var act=el.getAttribute('data-act');
@@ -2270,6 +2351,7 @@ function bindEvents(){
       var wrap=el.closest('.rate');
       $$('.star', wrap).forEach(function(s2){ s2.classList.toggle('on', +s2.getAttribute('data-v')<=v); });
       var out=wrap.querySelector('b'); if(out) out.textContent=v;
+      updateEvalSum(sid);
       return;
     }
     if(act==='eval-submit'){ submitEval(); return; }
@@ -2277,8 +2359,8 @@ function bindEvents(){
     if(act==='open-dict'){ dictModal(); return; }
     if(act==='open-settings'){ settingsModal(); return; }
     if(act==='set-tab'){ S.tab=el.getAttribute('data-tab'); renderTab(); return; }
-    if(act==='print-eval'){ printEvalSheet(); return; }
-    if(act==='csv-eval-sheet'){ csvEvalSheet(); return; }
+    if(act==='csv-share'){ shareCsv(); return; }
+    if(act==='csv-copy'){ copyCsvTable(); return; }
     if(act==='print-prof-eval'){ printProfSummary(); return; }
     if(act==='open-class-settings'){ classSettingsModal(); return; }
     if(act==='del-tpl'){
