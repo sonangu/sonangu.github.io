@@ -487,8 +487,8 @@ ko:{
   'prof.new':'새 수업 열기','prof.newDesc':'수업 코드와 교수 PIN을 정하면 학생 초대 링크가 만들어집니다.',
   'prof.open':'기존 수업 열기','prof.openDesc':'수업 코드와 교수 PIN으로 들어갑니다.','prof.enter':'열기',
   'prof.logout':'교수자 화면 나가기',
-  'f.className':'수업명','f.semester':'학기','f.weeks':'총 주차 수','f.code':'수업 코드','f.pin':'교수 PIN (4자리)','f.pin4':'PIN (4자리)',
-  'ph.className':'예: 자유전공학부 세미나','ph.code':'예: DU2026-A','ph.semester':'예: 2026-1학기',
+  'f.className':'수업명','f.univ':'대학명','f.profName':'담당 교수명','f.semester':'학기','f.weeks':'총 주차 수','f.code':'수업 코드 (자동 추천 · 수정 가능)','f.pin':'교수 PIN (4자리)','f.pin4':'PIN (4자리)',
+  'ph.className':'예: 권력·의무·자유 세미나','ph.univ':'예: 대구대학교 (또는 DU)','ph.profName':'예: 이용승 (또는 LYS)','ph.code':'예: DU-LYS-POWER','ph.semester':'예: 2026-1학기',
   'dash.invite':'학생 초대 링크','dash.linkHint':'이 링크를 보내면 수업 코드가 자동으로 채워집니다.','dash.week':'이번 주차',
   'stat.students':'학생','stat.teams':'조','stat.fill':'이번 주 입력','stat.eval':'평가 제출',
   'dash.traffic':'조별 신호등','dash.trafficHint':'진행이 밀린 조를 한눈에 봅니다. 초록은 전원 완료.','dash.evals':'조원평가 집계',
@@ -577,8 +577,8 @@ zh:{
   'prof.new':'新建课程','prof.newDesc':'设定课程代码和教师 PIN 后，会生成学生邀请链接。',
   'prof.open':'打开已有课程','prof.openDesc':'用课程代码和教师 PIN 进入。','prof.enter':'打开',
   'prof.logout':'退出教师端',
-  'f.className':'课程名称','f.semester':'学期','f.weeks':'总周数','f.code':'课程代码','f.pin':'教师 PIN（4 位）','f.pin4':'PIN（4 位）',
-  'ph.className':'例：自由专业学部研讨会','ph.code':'例：DU2026-A','ph.semester':'例：2026-1 学期',
+  'f.className':'课程名称','f.univ':'大学名称','f.profName':'授课教师','f.semester':'学期','f.weeks':'总周数','f.code':'课程代码（自动推荐 · 可修改）','f.pin':'教师 PIN（4 位）','f.pin4':'PIN（4 位）',
+  'ph.className':'例：自由专业学部研讨会','ph.univ':'例：大邱大学 (DU)','ph.profName':'例：李容承 (LYS)','ph.code':'例：DU-LYS-POWER','ph.semester':'例：2026-1 学期',
   'dash.invite':'学生邀请链接','dash.linkHint':'发送此链接，课程代码会自动填入。','dash.week':'本周',
   'stat.students':'学生','stat.teams':'小组','stat.fill':'本周填写','stat.eval':'提交评价',
   'dash.traffic':'小组红绿灯','dash.trafficHint':'一眼看出进度落后的小组，绿色为全员完成。','dash.evals':'组员互评汇总',
@@ -667,8 +667,8 @@ vi:{
   'prof.new':'Mở lớp mới','prof.newDesc':'Đặt mã lớp và PIN giảng viên để tạo liên kết mời sinh viên.',
   'prof.open':'Mở lớp đã có','prof.openDesc':'Vào bằng mã lớp và PIN giảng viên.','prof.enter':'Mở',
   'prof.logout':'Thoát giao diện giảng viên',
-  'f.className':'Tên lớp','f.semester':'Học kỳ','f.weeks':'Tổng số tuần','f.code':'Mã lớp','f.pin':'PIN giảng viên (4 số)','f.pin4':'PIN (4 số)',
-  'ph.className':'VD: Seminar Khoa Tự do','ph.code':'VD: DU2026-A','ph.semester':'VD: HK1 2026',
+  'f.className':'Tên lớp','f.univ':'Trường đại học','f.profName':'Giảng viên','f.semester':'Học kỳ','f.weeks':'Tổng số tuần','f.code':'Mã lớp (tự gợi ý · có thể sửa)','f.pin':'PIN giảng viên (4 số)','f.pin4':'PIN (4 số)',
+  'ph.className':'VD: Seminar Khoa Tự do','ph.univ':'VD: Đại học Daegu (DU)','ph.profName':'VD: Lee Yongseung (LYS)','ph.code':'VD: DU-LYS-POWER','ph.semester':'VD: HK1 2026',
   'dash.invite':'Liên kết mời sinh viên','dash.linkHint':'Gửi liên kết này, mã lớp sẽ tự điền.','dash.week':'Tuần này',
   'stat.students':'Sinh viên','stat.teams':'Nhóm','stat.fill':'Đã điền tuần này','stat.eval':'Đã gửi đánh giá',
   'dash.traffic':'Đèn báo theo nhóm','dash.trafficHint':'Thấy ngay nhóm chậm tiến độ. Xanh là đủ cả nhóm.','dash.evals':'Tổng hợp đánh giá đồng đội',
@@ -1090,7 +1090,7 @@ var demo = {
    ========================================================================= */
 var RPC = {
   ping:           ['tp_ping', function(){ return {}; }],
-  createClass:    ['tp_create_class', function(p){ return {p_code:p.code, p_name:p.name, p_semester:p.semester||'', p_weeks:+p.weeks||15, p_pin:String(p.pin)}; }],
+  createClass:    ['tp_create_class', function(p){ return {p_code:p.code, p_name:p.name, p_semester:p.semester||'', p_weeks:+p.weeks||15, p_pin:String(p.pin), p_univ:p.univ||'', p_prof_name:p.profName||''}; }],
   getClass:       ['tp_get_class', function(p){ return {p_code:p.code}; }],
   authClass:      ['tp_auth_class', function(p){ return {p_code:p.code, p_pin:String(p.pin)}; }],
   setWeek:        ['tp_set_week', function(p){ return {p_code:p.code, p_pin:String(p.pin), p_week:+p.week||1}; }],
@@ -1322,9 +1322,39 @@ function goProf(){
   if(S.prof && S.prof.code && S.prof.pin){ showView('prof'); loadProf(); }
   else renderProfGate();
 }
+function koInitials(str){
+  var CHO=['G','GG','N','D','DD','R','M','B','BB','S','SS','','J','JJ','CH','K','T','P','H'];
+  var out='';
+  str=String(str||'').trim();
+  for(var i=0;i<str.length;i++){
+    var ch=str.charAt(i), code=str.charCodeAt(i);
+    if(/[A-Za-z0-9]/.test(ch)) out+=ch.toUpperCase();
+    else if(code>=0xAC00 && code<=0xD7A3){
+      var idx=Math.floor((code-0xAC00)/588);
+      if(CHO[idx]) out+=CHO[idx].charAt(0);
+    }
+  }
+  return out;
+}
+function suggestClassCode(univ, prof, name){
+  var uMap={'대구대':'DU','대구대학교':'DU','경북대':'KNU','경북대학교':'KNU','영남대':'YU','영남대학교':'YU','계명대':'KMU','서울대':'SNU','연세대':'YU','고려대':'KU','부산대':'PNU','전남대':'CNU'};
+  var uClean=String(univ||'').replace(/대학교|대학/g,'').trim();
+  var u=uMap[String(univ||'').trim()] || uMap[uClean] || koInitials(uClean).slice(0,4) || 'UNI';
+  var p=koInitials(prof).slice(0,4) || 'PROF';
+  var sMap={'권력':'POWER','자유':'FREE','의무':'DUTY','정의':'JUST','인공지능':'AI','빅컨셉':'BIG','이민':'MIG','다문화':'MULTI','세미나':'SEM','정치':'POL','토론':'DEB','팀플':'TEAM'};
+  var nStr=String(name||'').trim(), s='';
+  for(var k in sMap){ if(nStr.indexOf(k)>=0){ s=sMap[k]; break; } }
+  if(!s) s=koInitials(nStr).slice(0,5) || 'CLS';
+  return (u+'-'+p+'-'+s).replace(/[^A-Z0-9-]/g,'').slice(0,22);
+}
+function updateAutoCode(){
+  var codeEl=$('#cCode'); if(!codeEl || codeEl.dataset.manual==='1') return;
+  var u=$('#cUniv')?$('#cUniv').value:'', p=$('#cProf')?$('#cProf').value:'', n=$('#cName')?$('#cName').value:'';
+  if(!u && !p && !n) return;
+  codeEl.value=suggestClassCode(u,p,n);
+}
 function renderProfGate(){
   showView('prof');
-  var years = new Date().getFullYear();
   $('#v-prof').innerHTML = ''+
   '<div class="panel" style="margin-top:0">'+
     '<h2>'+esc(t('home.prof.title'))+'</h2>'+
@@ -1334,13 +1364,17 @@ function renderProfGate(){
     '<div class="panel" style="margin-top:0">'+
       '<h3>'+esc(t('prof.new'))+'</h3><p class="sub">'+esc(t('prof.newDesc'))+'</p>'+
       '<form id="fCreate" class="form" style="margin-top:14px">'+
+        '<div class="row2">'+
+          '<div class="field"><label for="cUniv">'+esc(t('f.univ'))+'</label><input id="cUniv" maxlength="30" placeholder="'+esc(t('ph.univ'))+'"></div>'+
+          '<div class="field"><label for="cProf">'+esc(t('f.profName'))+'</label><input id="cProf" maxlength="30" placeholder="'+esc(t('ph.profName'))+'"></div>'+
+        '</div>'+
         '<div class="field"><label for="cName">'+esc(t('f.className'))+'</label><input id="cName" maxlength="70" placeholder="'+esc(t('ph.className'))+'"></div>'+
         '<div class="row2">'+
           '<div class="field"><label for="cSem">'+esc(t('f.semester'))+'</label><input id="cSem" maxlength="30" placeholder="'+esc(t('ph.semester'))+'"></div>'+
           '<div class="field"><label for="cWeeks">'+esc(t('f.weeks'))+'</label><select id="cWeeks"><option>8</option><option>10</option><option selected>15</option><option>16</option></select></div>'+
         '</div>'+
         '<div class="row2">'+
-          '<div class="field"><label for="cCode">'+esc(t('f.code'))+'</label><input id="cCode" maxlength="20" placeholder="'+esc(t('ph.code'))+'" value="DU'+years+'-A"></div>'+
+          '<div class="field"><label for="cCode">'+esc(t('f.code'))+'</label><input id="cCode" maxlength="24" placeholder="'+esc(t('ph.code'))+'" value="DU-LYS-SEM"></div>'+
           '<div class="field"><label for="cPin">'+esc(t('f.pin'))+'</label><input id="cPin" inputmode="numeric" maxlength="4" placeholder="0000"></div>'+
         '</div>'+
         '<button class="btn primary block" type="submit">'+esc(t('btn.create'))+'</button>'+
@@ -1499,9 +1533,11 @@ function findClass(){
 }
 function renderJoinTeams(k, teams){
   var box=$('#joinStep2'); if(!box) return;
-  if(!teams.length){ box.innerHTML='<div class="divider"></div><div class="empty">'+esc(t('join.noTeams'))+'</div>'; return; }
-  box.innerHTML = '<div class="divider"></div>'+
-    '<div class="field"><label>'+esc(t('join.team'))+'</label><div class="chips" id="teamPick">'+
+  var meta=[k.univ, k.profName?(k.profName+(LANG==='ko'?' 교수':'')):'', k.name].filter(Boolean).join(' · ');
+  var infoBanner='<div style="margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#eef4ff;border:1px solid #c7dbff;font-size:13px;color:#1e3a8a"><strong>'+esc(meta)+'</strong>'+(k.semester?' ('+esc(k.semester)+')':'')+'</div>';
+  if(!teams.length){ box.innerHTML='<div class="divider"></div>'+infoBanner+'<div class="empty" style="margin-top:10px">'+esc(t('join.noTeams'))+'</div>'; return; }
+  box.innerHTML = '<div class="divider"></div>'+infoBanner+
+    '<div class="field" style="margin-top:12px"><label>'+esc(t('join.team'))+'</label><div class="chips" id="teamPick">'+
       teams.map(function(tm){ return '<button type="button" class="chip'+(S.joinTeamId===tm.id?' on':'')+'" data-act="pick-team" data-team="'+esc(tm.id)+'">'+esc(tm.name)+' <span style="opacity:.7">('+tm.memberCount+')</span></button>'; }).join('')+
     '</div></div>'+
     '<form id="fJoin" class="form" style="margin-top:14px">'+
@@ -2299,8 +2335,9 @@ function bindEvents(){
     if(f.id==='fCreate'){
       e.preventDefault();
       var code=($('#cCode').value||'').trim().toUpperCase(), name=($('#cName').value||'').trim(), pin=($('#cPin').value||'').trim();
+      var univ=($('#cUniv')?$('#cUniv').value:'').trim(), profName=($('#cProf')?$('#cProf').value:'').trim();
       if(!name || !code || !/^\d{4}$/.test(pin)){ toast(t('msg.needFields'), true); return; }
-      api('createClass', {code:code, name:name, semester:($('#cSem').value||'').trim(), weeks:+($('#cWeeks').value||15), pin:pin}).then(function(r){
+      api('createClass', {code:code, name:name, univ:univ, profName:profName, semester:($('#cSem').value||'').trim(), weeks:+($('#cWeeks').value||15), pin:pin}).then(function(r){
         if(!r || !r.ok){ toast(msgOf(r), true); return; }
         S.prof={code:code, pin:pin}; S.profWeek=1; sessSave({role:'prof', prof:S.prof});
         toast(t('msg.classCreated')); loadProf();
@@ -2365,6 +2402,11 @@ function bindEvents(){
       });
       return;
     }
+  });
+  document.addEventListener('input', function(e){
+    var id=e.target&&e.target.id;
+    if(id==='cUniv' || id==='cProf' || id==='cName') updateAutoCode();
+    if(id==='cCode') e.target.dataset.manual='1';
   });
   document.addEventListener('change', function(e){
     if(e.target.id==='wkProf'){

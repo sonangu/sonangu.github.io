@@ -248,7 +248,8 @@ $$;
 create or replace function public.tp_class_json(c public.tp_classes)
 returns jsonb language sql immutable as $$
   select jsonb_build_object(
-    'code', c.code, 'name', c.name, 'semester', coalesce(c.semester, ''),
+    'code', c.code, 'name', c.name, 'univ', coalesce(c.univ, ''), 'profName', coalesce(c.prof_name, ''),
+    'semester', coalesce(c.semester, ''),
     'weeks', c.weeks, 'currentWeek', c.current_week,
     'criteria', coalesce(nullif(c.eval_criteria, '[]'::jsonb), public.tp_default_criteria())
   );
@@ -260,6 +261,7 @@ $$;
 drop function if exists public.tp_ping();
 drop function if exists public.tp_create_class(text,text,text,int,text);
 drop function if exists public.tp_create_class(text,text,text,int,text,jsonb);
+drop function if exists public.tp_create_class(text,text,text,int,text,jsonb,text,text);
 drop function if exists public.tp_get_class(text);
 drop function if exists public.tp_auth_class(text,text);
 drop function if exists public.tp_set_week(text,text,int);
@@ -288,7 +290,7 @@ $$;
 
 create or replace function public.tp_create_class(
   p_code text, p_name text, p_semester text default '', p_weeks int default 15,
-  p_pin text default '', p_criteria jsonb default null
+  p_pin text default '', p_criteria jsonb default null, p_univ text default '', p_prof_name text default ''
 )
 returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
 declare
@@ -298,7 +300,7 @@ declare
   v_criteria jsonb := coalesce(nullif(p_criteria, 'null'::jsonb), public.tp_default_criteria());
   r public.tp_classes;
 begin
-  if v_code = '' or length(v_code) > 20 or v_name = '' then
+  if v_code = '' or length(v_code) > 24 or v_name = '' then
     return jsonb_build_object('ok', false, 'error', 'invalid');
   end if;
   if coalesce(p_pin, '') !~ '^[0-9]{4}$' then
@@ -311,8 +313,8 @@ begin
     return jsonb_build_object('ok', false, 'error', 'code_exists');
   end if;
 
-  insert into public.tp_classes (code, name, semester, weeks, current_week, pin_hash, eval_criteria)
-  values (v_code, v_name, trim(coalesce(p_semester, '')), v_weeks, 1, public.tp_pin_hash(p_pin), v_criteria)
+  insert into public.tp_classes (code, name, univ, prof_name, semester, weeks, current_week, pin_hash, eval_criteria)
+  values (v_code, v_name, trim(coalesce(p_univ, '')), trim(coalesce(p_prof_name, '')), trim(coalesce(p_semester, '')), v_weeks, 1, public.tp_pin_hash(p_pin), v_criteria)
   returning * into r;
 
   return jsonb_build_object('ok', true, 'class', public.tp_class_json(r));
@@ -931,7 +933,7 @@ declare
   fn text;
   fns text[] := array[
     'public.tp_ping()',
-    'public.tp_create_class(text,text,text,int,text,jsonb)',
+    'public.tp_create_class(text,text,text,int,text,jsonb,text,text)',
     'public.tp_get_class(text)',
     'public.tp_auth_class(text,text)',
     'public.tp_set_week(text,text,int)',
