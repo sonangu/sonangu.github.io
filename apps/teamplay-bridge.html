@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="ko" data-mode="demo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>팀플 브리지 — 팀플 진행·기여·조원평가 + 유학생 소통 | 이용승 교수 수업 도구</title>
+<meta name="description" content="대학 팀플의 진행 상황·기여도·조원평가를 한 화면에서 기록하고, 유학생과 한국인이 서로의 언어로 소통하도록 번역과 학사 용어 사전을 결합한 무설치 웹 앱. 한국어·중국어·베트남어 3개 언어. 교수는 조별 신호등과 평가 집계를, 학생은 자기 언어로 주차별 기록을 남깁니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://yslee.pe.kr/apps/teamplay-bridge.html">
+<meta name="theme-color" content="#EEF2F8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="팀플 브리지 — 팀플 진행·기여·조원평가 + 유학생 소통">
+<meta property="og:description" content="주차별 진행·기여 기록, 조별 신호등, 조원평가 집계, 한·중·베 3개국어 UI와 자동 번역까지 — 링크 하나로 시작하는 대학 팀플 보드.">
+<meta property="og:url" content="https://yslee.pe.kr/apps/teamplay-bridge.html">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+:root{
+  --bg:#EEF2F8; --card:#FFFFFF; --card2:#F8FAFE;
+  --ink:#0F1729; --ink2:#3D4C66; --muted:#6D7C95;
+  --line:#E1E7F1; --line2:#EDF1F8;
+  --brand:#2F5BEA; --brand-ink:#FFFFFF; --brand-soft:#E9EEFF;
+  --teal:#0E9F8A; --teal-soft:#E3F6F2;
+  --g:#159A5B; --y:#C98A00; --r:#D93B3B;
+  --g-soft:#E6F6EC; --y-soft:#FCF3DC; --r-soft:#FCE9E9;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 24px rgba(16,24,40,.06);
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Microsoft YaHei","Hiragino Sans",sans-serif;
+  font-size:15.5px; line-height:1.62; letter-spacing:-.011em;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit; font-size:inherit; color:inherit; cursor:pointer}
+input,select,textarea{font-family:inherit; font-size:inherit}
+h1,h2,h3,h4{margin:0; line-height:1.3; letter-spacing:-.03em}
+p{margin:0}
+a{color:var(--brand)}
+
+/* ---------- 상단 바 ---------- */
+.topbar{position:sticky; top:0; z-index:40; background:rgba(255,255,255,.93); border-bottom:1px solid var(--line); backdrop-filter:saturate(1.5) blur(10px)}
+.top-in{max-width:var(--maxw); margin:0 auto; padding:10px 20px; display:flex; align-items:center; gap:12px}
+.brand{display:flex; align-items:center; gap:10px; min-width:0; text-decoration:none; color:inherit; background:none; border:0; padding:0; text-align:left}
+.brand-emoji{width:36px; height:36px; border-radius:11px; display:grid; place-items:center; font-size:19px; flex:0 0 auto; background:linear-gradient(135deg,#2F5BEA,#7A96FF); box-shadow:0 5px 14px rgba(47,91,234,.28)}
+.brand-txt{display:flex; flex-direction:column; min-width:0; line-height:1.22}
+.brand-txt strong{font-size:16px; font-weight:850; letter-spacing:-.035em}
+.brand-txt small{font-size:11.5px; color:var(--muted); max-width:44vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.top-right{margin-left:auto; display:flex; align-items:center; gap:8px; flex:0 0 auto}
+.badge{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; padding:5px 9px; border-radius:999px; background:var(--brand-soft); color:#2547C8; border:1px solid #D3DEFF; white-space:nowrap; letter-spacing:-.01em}
+.badge.live{background:var(--teal-soft); color:#0B7A6B; border-color:#BFEAE1}
+.badge .bdot{width:6px; height:6px; border-radius:50%; background:currentColor; flex:0 0 auto}
+.badge .b-long{display:inline}
+.badge .b-short{display:none}
+@media (max-width:720px){
+  .brand-txt small{display:none}
+  .badge .b-long{display:none}
+  .badge .b-short{display:inline}
+}
+.lang{border:1px solid var(--line); background:#fff; border-radius:10px; padding:6px 8px; font-size:12.5px; font-weight:700; color:var(--ink2); max-width:112px}
+.icon-btn{width:34px; height:34px; border-radius:10px; border:1px solid var(--line); background:#fff; display:grid; place-items:center; font-size:15px; color:var(--ink2)}
+.icon-btn:hover{border-color:#C7D4EE; color:var(--ink)}
+
+/* ---------- 공통 레이아웃 ---------- */
+.wrap{max-width:var(--maxw); margin:0 auto; padding:22px 20px 64px}
+@media (max-width:560px){ .wrap{padding:16px 14px 52px} .top-in{padding:9px 14px} }
+.view{animation:fade .22s ease}
+@keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+
+/* ---------- 히어로 ---------- */
+.hero{position:relative; border-radius:22px; padding:26px 28px; border:1px solid var(--line); box-shadow:var(--shadow); overflow:hidden;
+  background:
+    radial-gradient(900px 300px at 8% -40%, rgba(47,91,234,.15), transparent 62%),
+    radial-gradient(720px 260px at 96% -20%, rgba(14,159,138,.13), transparent 62%),
+    #fff;}
+.hero h2{font-size:clamp(21px,3.3vw,30px); font-weight:850; line-height:1.26; max-width:660px}
+.hero .lead{margin-top:10px; color:var(--ink2); max-width:640px; font-size:14.5px}
+.pills{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px}
+.pill{font-size:12.5px; font-weight:750; color:#2A3A57; background:#F1F5FD; border:1px solid #E0E8F7; padding:6px 11px; border-radius:999px; display:inline-flex; align-items:center; gap:6px}
+@media (max-width:560px){ .hero{padding:20px 18px; border-radius:18px} }
+
+/* ---------- 역할 선택 카드 ---------- */
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px}
+@media (max-width:780px){ .grid2{grid-template-columns:1fr} }
+.choice{display:flex; flex-direction:column; gap:7px; padding:19px; border-radius:18px; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow); text-align:left; font:inherit; color:inherit; transition:transform .15s, border-color .15s, box-shadow .15s; min-width:0}
+.choice:hover{transform:translateY(-2px); border-color:#C9D6F5; box-shadow:0 14px 30px rgba(20,40,90,.10)}
+.choice .ico{width:40px; height:40px; border-radius:12px; display:grid; place-items:center; font-size:20px; background:#EDF2FF; margin-bottom:2px}
+.choice.prof .ico{background:#E7F5F1}
+.choice h3{font-size:17px; font-weight:850}
+.choice p{font-size:13.5px; color:var(--muted); line-height:1.55}
+.choice .go{margin-top:auto; padding-top:8px; font-size:13px; font-weight:850; color:var(--brand); display:flex; align-items:center; gap:6px}
+.choice.prof .go{color:#0B7A6B}
+
+/* ---------- 데모 스트립 ---------- */
+.strip{margin-top:14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 14px; border-radius:14px; border:1px dashed #C9D7F6; background:#F7FAFF}
+.strip .strip-t{font-size:12.5px; font-weight:800; color:#2B4FC8; display:flex; align-items:center; gap:6px}
+
+/* ---------- 패널 ---------- */
+.panel{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px; margin-top:16px; min-width:0}
+.panel.narrow{max-width:620px; margin-left:auto; margin-right:auto}
+.panel-h{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.panel h3{font-size:15.5px; font-weight:850}
+.panel h2{font-size:19px; font-weight:850}
+.muted{color:var(--muted)}
+.sub{font-size:13px; color:var(--muted); margin-top:4px}
+.divider{height:1px; background:var(--line2); margin:16px 0}
+
+/* ---------- 폼 ---------- */
+.form{display:flex; flex-direction:column; gap:14px}
+.field{display:flex; flex-direction:column; gap:6px; min-width:0}
+.field>label{font-size:12.5px; font-weight:800; color:var(--ink2)}
+input,select,textarea{font:inherit; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:11px; padding:10px 12px; width:100%; max-width:100%; outline:none; transition:border-color .15s, box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:#9FB6F2; box-shadow:0 0 0 3px rgba(47,91,234,.12)}
+textarea{min-height:98px; resize:vertical; line-height:1.55}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.row3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+@media (max-width:640px){ .row2,.row3{grid-template-columns:1fr} }
+.hint{font-size:12.5px; color:var(--muted); line-height:1.5}
+.inline{display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap}
+.inline>.field{flex:1 1 200px}
+.inline>.btn{flex:0 0 auto; height:42px}
+
+/* ---------- 버튼 ---------- */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:11px; padding:10px 15px; font-weight:800; font-size:14px; transition:.15s; white-space:nowrap}
+.btn:hover{border-color:#C7D4EE; background:#FAFCFF}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 6px 16px rgba(47,91,234,.24)}
+.btn.primary:hover{background:#2549C8; border-color:#2549C8}
+.btn.teal{background:var(--teal); border-color:var(--teal); color:#fff; box-shadow:0 6px 16px rgba(14,159,138,.22)}
+.btn.teal:hover{background:#0C8A78; border-color:#0C8A78}
+.btn.sm{padding:7px 11px; font-size:12.5px; border-radius:9px}
+.btn.danger{color:#B42323; border-color:#F2D5D5; background:#FFF8F8}
+.btn.danger:hover{background:#FFF1F1}
+.btn.block{width:100%}
+.btn:disabled{opacity:.55; cursor:not-allowed; transform:none}
+.btn-row{display:flex; gap:8px; flex-wrap:wrap}
+
+/* ---------- 칩 ---------- */
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{border:1px solid var(--line); background:#F9FBFF; border-radius:999px; padding:7px 12px; font-size:13px; font-weight:750; color:var(--ink2); transition:.15s}
+.chip:hover{border-color:#C7D4EE}
+.chip.on{background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 4px 12px rgba(47,91,234,.22)}
+
+/* ---------- 통계 ---------- */
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:11px; margin-top:16px}
+@media (max-width:700px){ .stats{grid-template-columns:1fr 1fr} }
+.stat{background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 15px; box-shadow:var(--shadow); min-width:0}
+.stat b{display:block; font-size:22px; font-weight:850; line-height:1.2; letter-spacing:-.04em}
+.stat span{font-size:12px; color:var(--muted); font-weight:750}
+.stat.accent b{color:var(--brand)}
+
+/* ---------- 조 카드 ---------- */
+.teamgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px}
+.team{border:1px solid var(--line); border-radius:14px; padding:14px; background:linear-gradient(180deg,#fff,#FBFCFE); display:flex; flex-direction:column; gap:10px; min-width:0; box-shadow:0 1px 0 rgba(16,24,40,.02)}
+.team.g{box-shadow:inset 3px 0 0 var(--g)}
+.team.y{box-shadow:inset 3px 0 0 var(--y)}
+.team.r{box-shadow:inset 3px 0 0 var(--r)}
+.team header{display:flex; align-items:center; gap:8px; min-width:0}
+.team h4{font-size:14.5px; font-weight:850; flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.cnt{font-size:11.5px; font-weight:800; color:var(--muted); background:#F2F6FC; border:1px solid var(--line2); border-radius:8px; padding:2px 7px; flex:0 0 auto}
+.team footer{display:flex; gap:6px; margin-top:2px}
+.team footer .btn{flex:1 1 auto}
+.light{width:9px; height:9px; border-radius:50%; flex:0 0 auto}
+.light.g{background:var(--g); box-shadow:0 0 0 3px var(--g-soft)}
+.light.y{background:var(--y); box-shadow:0 0 0 3px var(--y-soft)}
+.light.r{background:var(--r); box-shadow:0 0 0 3px var(--r-soft)}
+.memlist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px}
+.memlist li{display:flex; align-items:center; gap:7px; font-size:13px; min-width:0}
+.memlist .nm{flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--ink2)}
+.memlist .wk{font-size:11px; color:var(--muted); font-weight:750; flex:0 0 auto}
+.dot{width:7px; height:7px; border-radius:50%; flex:0 0 auto; background:#CFD8E8}
+.dot.g{background:var(--g)} .dot.y{background:var(--y)} .dot.r{background:var(--r)}
+.legend{display:flex; gap:12px; flex-wrap:wrap; font-size:12px; color:var(--muted); font-weight:700; margin-top:10px}
+.legend span{display:inline-flex; align-items:center; gap:5px}
+
+/* ---------- 평가 집계 ---------- */
+.evalgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:11px}
+.evalrow{border:1px solid var(--line); border-radius:14px; padding:13px 14px; background:#fff; display:flex; flex-direction:column; gap:9px; min-width:0}
+.evalrow header{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.evalrow .who{font-weight:850; font-size:14px}
+.evalrow .teamtag{font-size:11px; color:var(--muted); font-weight:750}
+.metrics{display:flex; gap:6px; flex-wrap:wrap}
+.metric{background:#F4F7FD; border:1px solid #E7EDF8; border-radius:9px; padding:5px 8px; font-size:11.5px; color:var(--muted); display:flex; gap:5px; align-items:baseline; font-weight:750}
+.metric b{font-size:13.5px; color:var(--ink)}
+.metric.total{background:#EEF3FF; border-color:#D8E2FF; color:#2B4FC8}
+.metric.total b{color:#2547C8}
+.cmt{font-size:12.5px; color:var(--ink2); background:#FBFCFE; border:1px dashed var(--line); border-radius:9px; padding:7px 9px; line-height:1.5; overflow-wrap:anywhere}
+.cmt .q{color:var(--muted); font-size:11px; font-weight:750; display:block; margin-bottom:2px}
+
+/* ---------- 기록 카드 ---------- */
+.entries{display:flex; flex-direction:column; gap:10px}
+.entry{border:1px solid var(--line); border-radius:13px; padding:12px 14px; background:#fff; display:flex; flex-direction:column; gap:7px; min-width:0}
+.entry.me{border-color:#C9D8FB; background:#FBFCFF}
+.entry header{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.entry .who{font-weight:850; font-size:13.5px}
+.entry .role{font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; background:#EEF3FF; color:#2B4FC8}
+.entry .txt{font-size:13.8px; color:var(--ink2); white-space:pre-wrap; overflow-wrap:anywhere}
+.entry .meta{font-size:11.5px; color:var(--muted); display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.entry .meta a{color:var(--brand); text-decoration:none; overflow-wrap:anywhere}
+.status{font-size:11px; font-weight:800; padding:2px 7px; border-radius:7px; flex:0 0 auto}
+.status.done{background:var(--g-soft); color:#0E7444}
+.status.doing{background:var(--y-soft); color:#8A5F00}
+.status.todo{background:#F0F3F9; color:#6D7C95}
+.trans{margin-top:1px; padding:7px 10px; border-left:3px solid #BFD3FF; background:#F7FAFF; border-radius:0 8px 8px 0; font-size:13px; color:#31507F; white-space:pre-wrap; overflow-wrap:anywhere}
+.trans.loading{opacity:.6}
+.empty{padding:22px 14px; text-align:center; color:var(--muted); font-size:13px; border:1px dashed var(--line); border-radius:12px; background:#FBFCFE}
+
+/* ---------- 별점 ---------- */
+.rate{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.rate>span{font-size:12px; font-weight:800; color:var(--muted); width:52px; flex:0 0 auto}
+.stars{display:flex; gap:4px}
+.star{width:29px; height:29px; border-radius:8px; border:1px solid var(--line); background:#fff; font-size:13.5px; line-height:1; display:grid; place-items:center; color:#C9D3E6; padding:0}
+.star.on{background:#FFF7DE; border-color:#F0D68A; color:#D69A00}
+.star:focus-visible{outline:2px solid var(--brand); outline-offset:1px}
+
+/* ---------- 평가 작성 카드 ---------- */
+.evalcard{border:1px solid var(--line); border-radius:14px; padding:14px; background:#fff; display:flex; flex-direction:column; gap:10px; min-width:0}
+.evalcard header{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.evalcard .who{font-weight:850; font-size:14px}
+.evalcard .sid{font-size:11.5px; color:var(--muted)}
+.evalcard input{border-radius:9px; padding:8px 10px; font-size:13px}
+
+/* ---------- 사전 ---------- */
+.dict{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media (max-width:720px){ .dict{grid-template-columns:1fr} }
+.dict-item{border:1px solid var(--line); border-radius:12px; padding:12px; background:#fff; min-width:0}
+.dict-item h4{font-size:14px; margin-bottom:5px}
+.dict-item .langs{display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 7px}
+.dict-item .lg{font-size:11px; background:#F4F7FD; border:1px solid #E7EDF8; border-radius:7px; padding:2px 7px; color:var(--ink2)}
+.dict-item p{font-size:12.5px; color:var(--muted); line-height:1.5}
+
+/* ---------- 모달 / 토스트 ---------- */
+.modal{position:fixed; inset:0; z-index:80; background:rgba(12,20,38,.46); display:flex; align-items:center; justify-content:center; padding:16px; backdrop-filter:blur(2px)}
+.modal-box{background:#fff; border-radius:18px; max-width:760px; width:100%; max-height:86vh; overflow:auto; box-shadow:0 30px 70px rgba(10,20,40,.32); padding:18px 20px 20px}
+.modal-h{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px}
+.modal-h h3{font-size:16px; font-weight:850}
+.toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:90; background:#101A2E; color:#fff; padding:11px 16px; border-radius:12px; font-size:13.5px; font-weight:750; box-shadow:0 12px 30px rgba(0,0,0,.25); max-width:min(92vw,540px); text-align:center}
+.toast.err{background:#8E2020}
+
+/* ---------- 푸터 ---------- */
+.foot{margin-top:26px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); display:flex; gap:10px; justify-content:space-between; flex-wrap:wrap}
+.foot a{color:var(--muted); text-decoration:none}
+.foot a:hover{color:var(--brand)}
+.ws-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.ws-head .who-line{display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); font-weight:700; margin-top:5px}
+.ws-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.ws-actions label{font-size:12px; font-weight:800; color:var(--muted); display:flex; align-items:center; gap:6px}
+.ws-actions select{width:auto; min-width:96px; padding:7px 9px; font-size:12.5px; font-weight:750}
+.grid-ws{display:grid; grid-template-columns:1.02fr .98fr; gap:14px; margin-top:14px; align-items:start}
+@media (max-width:900px){ .grid-ws{grid-template-columns:1fr} }
+.grid-ws>.panel{margin-top:0}
+.seg{display:inline-flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#fff}
+.seg button{border:0; background:transparent; padding:7px 12px; font-size:12.5px; font-weight:750; color:var(--muted)}
+.seg button.on{background:var(--brand); color:#fff}
+.tag{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; padding:3px 8px; border-radius:999px; background:#F2F6FC; border:1px solid var(--line2); color:var(--ink2)}
+.switch{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:750; color:var(--ink2); cursor:pointer}
+.switch input{width:16px; height:16px; accent-color:var(--brand); margin:0}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+/* ---------- 단계 카드 ---------- */
+.step{border:1px solid var(--line); border-radius:13px; padding:14px; background:var(--card2); min-width:0}
+.step .num{width:24px; height:24px; border-radius:8px; background:var(--brand-soft); color:#2547C8; font-weight:850; font-size:12px; display:grid; place-items:center; margin-bottom:8px}
+.step h4{font-size:13.5px; font-weight:850}
+.step p{font-size:12.5px; color:var(--muted); margin-top:3px; line-height:1.5}
+.step-note{margin-top:12px; font-size:12.5px; color:var(--muted); background:#FBFCFE; border:1px dashed var(--line); border-radius:10px; padding:9px 11px; line-height:1.55}
+
+/* ---------- 탭 ---------- */
+.tabs{display:flex; gap:4px; margin-top:14px; border-bottom:1px solid var(--line); overflow-x:auto}
+.tab{border:0; background:none; padding:11px 14px; font-size:13.5px; font-weight:800; color:var(--muted); border-bottom:2px solid transparent; white-space:nowrap; border-radius:8px 8px 0 0}
+.tab:hover{color:var(--ink2); background:#F7F9FD}
+.tab.on{color:var(--brand); border-bottom-color:var(--brand)}
+#tabBody>.panel{margin-top:14px}
+
+/* ---------- 명단 표 ---------- */
+.tblwrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin-top:8px}
+table.roster{width:100%; border-collapse:collapse; font-size:13px; min-width:320px}
+table.roster th,table.roster td{padding:8px 10px; text-align:left; border-bottom:1px solid var(--line2)}
+table.roster th{background:#F7F9FD; font-size:12px; color:var(--muted); font-weight:800; white-space:nowrap}
+table.roster tr:last-child td{border-bottom:0}
+table.roster tr.merow{background:#F4F8FF}
+
+/* ---------- 양식 카드 ---------- */
+.tpllist{display:flex; flex-direction:column; gap:8px; margin-top:8px}
+.tplcard{border:1px solid var(--line); border-radius:12px; padding:11px 12px; background:#FBFCFE; display:flex; flex-direction:column; gap:8px; min-width:0}
+.tplhead{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.tplhead strong{font-size:13.5px}
+
+/* ---------- 첨부 / 평가항목 ---------- */
+.attachbox{border:1px dashed #C9D7F6; background:#F7FAFF; border-radius:12px; padding:12px; margin-top:12px; display:flex; flex-direction:column; gap:8px}
+.critrow{display:flex; align-items:center; gap:8px; margin-bottom:6px}
+.critrow .cnum{width:20px; font-size:12px; color:var(--muted); font-weight:800; flex:0 0 auto}
+.critrow input{flex:1 1 auto}
+
+/* ---------- 라이브 안내 ---------- */
+.notice{margin-top:12px; padding:11px 13px; border-radius:12px; background:#FFF6E5; border:1px solid #F3DCA8; color:#7A5300; font-size:13px; font-weight:700; line-height:1.5}
+
+/* ---------- 토론 타임라인 ---------- */
+.timeline{position:relative; padding-left:16px}
+.timeline::before{content:''; position:absolute; left:4px; top:6px; bottom:6px; width:2px; background:var(--line); border-radius:2px}
+.disc{position:relative; border:1px solid var(--line); border-radius:12px; background:#fff; padding:11px 13px; margin-bottom:8px; min-width:0}
+.disc::before{content:''; position:absolute; left:-15px; top:17px; width:8px; height:8px; border-radius:50%; background:var(--brand); box-shadow:0 0 0 3px #E9EEFF}
+.disc-h{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px}
+.disc-date{font-size:11.5px; font-weight:800; color:#2B4FC8; background:#EEF3FF; border-radius:7px; padding:2px 7px}
+.disc-h strong{font-size:13.5px}
+.disc-h .btn{margin-left:auto}
+.disc-txt{font-size:13.5px; color:var(--ink2); white-space:pre-wrap; overflow-wrap:anywhere}
+
+/* ---------- 인쇄 ---------- */
+#printArea{display:none}
+@media print{
+  body{background:#fff}
+  .topbar, main, footer, #toast, #modal{display:none !important}
+  #printArea{display:block}
+  @page{margin:14mm}
+}
+.print-doc{color:#000; font-size:11pt}
+.print-doc h1{font-size:17pt; text-align:center; margin:0 0 10px}
+.print-doc .meta{font-size:10pt; color:#222; margin:3px 0}
+.print-doc .note{font-size:9pt; color:#444; margin:8px 0 10px}
+.print-doc table{width:100%; border-collapse:collapse; margin-top:6px}
+.print-doc th,.print-doc td{border:1px solid #555; padding:6px 7px; font-size:9.5pt; vertical-align:top}
+.print-doc th{background:#eee; font-weight:700}
+.print-doc .sig{display:flex; justify-content:space-between; margin-top:24px; font-size:10pt}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-in">
+    <button class="brand" data-act="home" aria-label="Teamplay Bridge">
+      <span class="brand-emoji">🧩</span>
+      <span class="brand-txt">
+        <strong data-i18n="app.title">팀플 브리지</strong>
+        <small data-i18n="app.sub">팀플 진행·기여·조원평가 + 유학생 소통</small>
+      </span>
+    </button>
+    <div class="top-right">
+      <span class="badge" id="modeBadge"><span class="bdot"></span><span class="b-long" id="modeLong">데모 모드 · 이 기기 저장</span><span class="b-short" id="modeShort">데모</span></span>
+      <select class="lang" id="langSel" aria-label="Language">
+        <option value="ko">한국어</option>
+        <option value="zh">中文</option>
+        <option value="vi">Tiếng Việt</option>
+      </select>
+      <button class="icon-btn" id="btnSettings" data-act="open-settings" data-i18n-title="btn.settings" title="연동 설정" aria-label="연동 설정">⚙</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <!-- ================= 홈 ================= -->
+  <section id="v-home" class="view">
+    <div class="hero">
+      <h2 data-i18n="home.h">팀플은 흩어지고, 유학생은 말이 막힙니다. 한 화면에서 잇습니다.</h2>
+      <p class="lead" data-i18n="home.lead">주차별 진행과 기여를 기록하고, 조별 신호등으로 확인합니다. 유학생은 자기 언어로 쓰고 조원은 번역으로 읽습니다. 설치도 로그인도 없이 링크 하나로.</p>
+      <div class="pills">
+        <span class="pill">🚦 <span data-i18n="feat.traffic">조별 신호등</span></span>
+        <span class="pill">🌏 <span data-i18n="feat.i18n">한·중·베 3개국어</span></span>
+        <span class="pill">🔁 <span data-i18n="feat.tr">자동 번역</span></span>
+        <span class="pill">📊 <span data-i18n="feat.eval">조원평가 집계</span></span>
+        <span class="pill">🗓 <span data-i18n="feat.disc">토론 기록</span></span>
+        <span class="pill">📎 <span data-i18n="feat.deck">발표 자료</span></span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <button class="choice prof" data-act="go-prof">
+        <span class="ico">🎓</span>
+        <h3 data-i18n="home.prof.title">교수자</h3>
+        <p data-i18n="home.prof.desc">수업을 열고 조를 만들고, 이번 주 신호등과 조원평가를 한눈에 봅니다.</p>
+        <span class="go"><span data-i18n="home.prof.cta">교수자로 시작</span> →</span>
+      </button>
+      <button class="choice" data-act="go-join">
+        <span class="ico">🧑‍🎓</span>
+        <h3 data-i18n="home.stu.title">학생</h3>
+        <p data-i18n="home.stu.desc">수업 코드와 조를 고르고 학번+PIN으로 바로 입장합니다.</p>
+        <span class="go"><span data-i18n="home.stu.cta">학생으로 입장</span> →</span>
+      </button>
+    </div>
+
+    <div class="strip">
+      <span class="strip-t">🎬 <span data-i18n="home.demo">데모 수업</span></span>
+      <span class="hint" data-i18n="home.demoDesc">샘플 수업 DU2026-A가 들어 있습니다. 학번 20260101 · PIN 1234로 학생 화면도 바로 볼 수 있습니다.</span>
+      <div class="btn-row" id="stripBtns">
+        <button class="btn sm" data-act="demo-prof" data-i18n="home.demoProf">교수자 데모</button>
+        <button class="btn sm" data-act="demo-stu" data-i18n="home.demoStu">학생 데모</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h">
+        <h3 data-i18n="home.how">이렇게 씁니다</h3>
+        <button class="btn sm" data-act="open-dict">📖 <span data-i18n="home.dict">대학 팀플 용어 사전</span></button>
+      </div>
+      <div class="row3">
+        <div class="step">
+          <div class="num">1</div>
+          <h4 data-i18n="step1.t">교수: 수업 열기</h4>
+          <p data-i18n="step1.d">수업 코드와 PIN, 주차 수만 넣으면 끝. 초대 링크 한 줄로 배포합니다.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h4 data-i18n="step2.t">학생: 30초 입장</h4>
+          <p data-i18n="step2.d">코드 → 조 선택 → 학번·이름·PIN. 주차마다 역할과 한 일을 자기 언어로 기록합니다.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h4 data-i18n="step3.t">함께: 신호등과 평가</h4>
+          <p data-i18n="step3.d">입력이 밀린 조는 노랑·빨강으로 보이고, 평가는 익명 집계로 교수만 봅니다.</p>
+        </div>
+      </div>
+      <div class="step-note" data-i18n="home.note">교수자 화면은 수업 코드+PIN으로, 학생 화면은 학번+PIN으로 보호됩니다. 지금은 이 기기에 저장하는 데모 모드이며, Supabase 주소를 넣으면 여러 명이 실시간으로 함께 씁니다.</div>
+    </div>
+  </section>
+
+  <!-- ================= 교수자 ================= -->
+  <section id="v-prof" class="view" hidden></section>
+
+  <!-- ================= 학생 입장 ================= -->
+  <section id="v-join" class="view" hidden></section>
+
+  <!-- ================= 학생 작업 ================= -->
+  <section id="v-ws" class="view" hidden></section>
+</main>
+
+<footer class="wrap" style="padding-top:0">
+  <div class="foot">
+    <span><span data-i18n="foot.tool">이용승 교수님 수업 도구</span> · <a href="https://yslee.pe.kr" target="_blank" rel="noopener">yslee.pe.kr</a></span>
+    <span id="footMode">Demo</span>
+  </div>
+</footer>
+
+<div id="printArea" aria-hidden="true"></div>
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-h">
+      <h3 id="modalTitle">—</h3>
+      <button class="btn sm" data-act="close-modal" data-i18n="btn.close">닫기</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================================
+   팀플 브리지 — 팀플 진행·기여·조원평가 + 유학생 소통 (한·중·베)
+   · 저장 계층: 데모(localStorage) / Supabase REST(rpc) — 설정 시 자동 전환
+   · 번역: MyMemory 무료 API (ko·zh·vi), 실패 시 원문 유지
+   ========================================================================= */
+
+/* 실제 Supabase 프로젝트 (2026-12-13 연결).
+   teamplay-bridge-supabase.sql 이 아직 실행되지 않았거나 오프라인이면
+   자동으로 데모 모드(localStorage)로 안전하게 폴백한다.
+   ?demo=1 로 강제 데모, ?sb_url=...&sb_key=... 로 다른 프로젝트 연결. */
+var DEFAULT_SUPABASE_URL = 'https://hwkpqlninxxgogxeyeub.supabase.co';
+var DEFAULT_SUPABASE_KEY = 'sb_publishable_3IsPx17jop5M2vFsfobzQg_4cjQkQyT';
+
+var I18N = {
+ko:{
+  'app.title':'팀플 브리지','app.sub':'팀플 진행·기여·조원평가 + 유학생 소통',
+  'mode.demo':'데모 모드 · 이 기기 저장','mode.demoShort':'데모',
+  'mode.live':'실시간 연동 · Supabase','mode.liveShort':'연동',
+  'btn.settings':'연동 설정','btn.close':'닫기','btn.cancel':'취소','btn.save':'저장','btn.back':'뒤로',
+  'btn.copy':'링크 복사','btn.copied':'복사됨','btn.create':'수업 개설','btn.open':'수업 열기',
+  'btn.addTeam':'조 추가','btn.delTeam':'삭제','btn.csv':'CSV','btn.translate':'번역 보기',
+  'btn.submit':'제출','btn.refresh':'새로고침','btn.enter':'입장','btn.find':'조 찾기','btn.logout':'나가기',
+  'btn.board':'보드 보기','btn.demoProf':'교수자 데모','btn.demoStu':'학생 데모','btn.dict':'용어사전','me':'나','unit.weekshort':'주',
+  'home.h':'팀플은 흩어지고, 유학생은 말이 막힙니다. 한 화면에서 잇습니다.',
+  'home.lead':'주차별 진행과 기여를 기록하고, 조별 신호등으로 확인합니다. 유학생은 자기 언어로 쓰고 조원은 번역으로 읽습니다. 설치도 로그인도 없이 링크 하나로.',
+  'feat.traffic':'조별 신호등','feat.i18n':'한·중·베 3개국어','feat.tr':'자동 번역','feat.eval':'조원평가 집계','feat.disc':'토론 기록','feat.deck':'발표 자료',
+  'home.prof.title':'교수자','home.prof.desc':'수업을 열고 조를 만들고, 이번 주 신호등과 조원평가를 한눈에 봅니다.','home.prof.cta':'교수자로 시작',
+  'home.stu.title':'학생','home.stu.desc':'수업 코드와 조를 고르고 학번+PIN으로 바로 입장합니다.','home.stu.cta':'학생으로 입장',
+  'home.demo':'데모 수업','home.demoDesc':'샘플 수업 DU2026-A가 들어 있습니다. 학번 20260101 · PIN 1234로 학생 화면도 바로 볼 수 있습니다.',
+  'home.demoProf':'교수자 데모','home.demoStu':'학생 데모','home.how':'이렇게 씁니다','home.dict':'대학 팀플 용어 사전',
+  'home.note':'교수자 화면은 수업 코드+PIN으로, 학생 화면은 학번+PIN으로 보호됩니다. 지금은 이 기기에 저장하는 데모 모드이며, Supabase 주소를 넣으면 여러 명이 실시간으로 함께 씁니다.',
+  'step1.t':'교수: 수업 열기','step1.d':'수업 코드와 PIN, 주차 수만 넣으면 끝. 초대 링크 한 줄로 배포합니다.',
+  'step2.t':'학생: 30초 입장','step2.d':'코드 → 조 선택 → 학번·이름·PIN. 주차마다 역할과 한 일을 자기 언어로 기록합니다.',
+  'step3.t':'함께: 신호등과 평가','step3.d':'입력이 밀린 조는 노랑·빨강으로 보이고, 평가는 익명 집계로 교수만 봅니다.',
+  'foot.tool':'이용승 교수님 수업 도구',
+  'prof.new':'새 수업 열기','prof.newDesc':'수업 코드와 교수 PIN을 정하면 학생 초대 링크가 만들어집니다.',
+  'prof.open':'기존 수업 열기','prof.openDesc':'수업 코드와 교수 PIN으로 들어갑니다.','prof.enter':'열기',
+  'prof.logout':'교수자 화면 나가기',
+  'f.className':'수업명','f.semester':'학기','f.weeks':'총 주차 수','f.code':'수업 코드','f.pin':'교수 PIN (4자리)','f.pin4':'PIN (4자리)',
+  'ph.className':'예: 자유전공학부 세미나','ph.code':'예: DU2026-A','ph.semester':'예: 2026-1학기',
+  'dash.invite':'학생 초대 링크','dash.linkHint':'이 링크를 보내면 수업 코드가 자동으로 채워집니다.','dash.week':'이번 주차',
+  'stat.students':'학생','stat.teams':'조','stat.fill':'이번 주 입력','stat.eval':'평가 제출',
+  'dash.traffic':'조별 신호등','dash.trafficHint':'진행이 밀린 조를 한눈에 봅니다. 초록은 전원 완료.','dash.evals':'조원평가 집계',
+  'dash.evalsDesc':'받은 점수의 평균과 비공개 코멘트입니다. 코멘트는 교수만 볼 수 있습니다.','dash.noTeams':'아직 조가 없습니다. 조를 추가해 주세요.',
+  'legend.green':'전원 완료','legend.yellow':'일부 입력','legend.red':'미입력',
+  'eval.received':'받은 평가','eval.part':'참여도','eval.resp':'책임감','eval.comm':'소통','eval.avg':'평균','eval.comments':'코멘트','eval.none':'아직 제출 없음',
+  'team.progress':'이번 주','team.weeks':'기록','team.membersCount':'명','team.name':'조 이름','ph.teamName':'예: 5조 · 주제',
+  'team.addTitle':'조 추가','team.delTitle':'조를 삭제할까요?','team.delBody':'이 조의 조원·기록·평가가 함께 지워집니다.','team.boardTitle':'보드',
+  'join.title':'수업 코드로 입장','join.code':'수업 코드','join.team':'조 선택','join.name':'이름','join.sid':'학번','join.pin':'PIN (4자리)',
+  'join.enterTitle':'입장 정보','join.hint':'처음이면 새로 등록되고, 같은 학번+PIN으로 다시 들어오면 내 기록이 이어집니다.',
+  'join.noTeams':'이 수업에는 아직 조가 없습니다. 교수자에게 문의하세요.','join.memberCount':'조원',
+  'ws.week':'주차','ws.mine':'이번 주 내 기록','ws.role':'담당 역할','ws.did':'이번 주 한 일',
+  'ph.did':'내 언어로 편하게 적어 주세요. 조원에게는 번역되어 보입니다.','ws.link':'참고 링크·메모','ws.status':'완료 상태',
+  'st.done':'완료','st.doing':'진행 중','st.todo':'예정','st.none':'미입력',
+  'ws.auto':'자동 번역','ws.autoHint':'내가 쓴 글을 조원 언어로 함께 보여 줍니다.','ws.target':'번역 언어','ws.targetAuto':'화면 언어로',
+  'ws.board':'우리 조 보드','ws.boardHint':'이번 주 조원들의 기록입니다. 원문과 번역을 함께 봅니다.',
+  'ws.eval':'조원평가','ws.evalHint':'본인을 제외한 조원을 1~5점으로 평가합니다. 항목은 교수님이 수업별로 정하며, 한 줄 코멘트는 교수님께만 전달됩니다.',
+  'ws.evalWeek':'평가 주차','eval.submitted':'제출 완료','eval.mySubmit':'내 평가 제출',
+  'eval.comment':'한 줄 코멘트 (교수만 열람)','ph.comment':'예: 자료 조사를 맡아 꼼꼼히 정리해 줬어요',
+  'eval.already':'이 주차 평가를 이미 제출했습니다.','eval.noneSelf':'평가할 조원이 없습니다.','eval.noEntries':'아직 이번 주 기록이 없습니다.',
+  'role.research':'자료조사','role.present':'발표','role.ppt':'PPT','role.stats':'통계','role.summary':'정리','role.plan':'기획','role.trans':'통역·번역',
+  'dict.title':'대학 팀플·학사 용어 사전','dict.desc':'한국 대학에서 자주 쓰는 말을 한국어·중국어·베트남어로 풀었습니다.','dict.search':'용어 검색','dict.none':'검색 결과가 없습니다.',
+  'set.title':'연동 설정','set.desc':'Supabase 프로젝트 주소와 anon 키를 넣으면 이 기기가 아니라 Supabase에 저장되어 여러 명이 실시간으로 함께 씁니다. SQL 파일(teamplay-bridge-supabase.sql)을 먼저 실행해 주세요.',
+  'set.url':'Supabase URL','set.key':'anon (public) key','set.demo':'데모 모드로 되돌리기','set.connected':'연결됨','set.notConnected':'지금은 데모 모드입니다',
+  'set.hint':'?sb_url=주소&sb_key=키 로도 바로 연결할 수 있습니다.','set.test':'연결 확인',
+  'msg.classCreated':'수업을 열었습니다','msg.codeExists':'이미 쓰는 수업 코드입니다','msg.needPin':'4자리 PIN을 입력하세요',
+  'msg.needFields':'필수 항목을 채워 주세요','msg.classNotFound':'수업을 찾을 수 없습니다','msg.pinWrong':'PIN이 맞지 않습니다',
+  'msg.netErr':'연결에 실패했습니다. 잠시 뒤 다시 시도해 주세요','msg.teamAdded':'조를 추가했습니다','msg.teamDeleted':'조를 삭제했습니다',
+  'msg.copied':'초대 링크를 복사했습니다','msg.saved':'저장했습니다','msg.evalSaved':'평가를 제출했습니다','msg.evalDup':'이 주차 평가는 이미 제출했습니다',
+  'msg.transFail':'번역하지 못해 원문만 보여 줍니다','msg.loginFail':'학번 또는 PIN이 맞지 않습니다','msg.pickTeam':'조를 먼저 선택하세요',
+  'msg.needAll':'이름·학번·PIN을 모두 입력하세요','msg.notInstalled':'Supabase에 SQL 파일이 아직 적용되지 않았습니다. teamplay-bridge-supabase.sql을 실행해 주세요.',
+  'msg.sbOk':'Supabase에 연결했습니다','msg.invalid':'입력값을 확인해 주세요','msg.evalNeed':'조원을 한 명 이상 평가해 주세요',
+  'msg.team_not_found':'조를 찾을 수 없습니다','msg.demoBack':'데모 모드로 돌아왔습니다','msg.no_config':'Supabase 주소와 키를 먼저 넣어 주세요',
+  'tab.log':'기록·보드','tab.team':'토론·발표','tab.eval':'조원평가','tab.forms':'양식·보고서',
+  'set.class':'수업 설정','set.classDesc':'평가항목과 평가 양식을 관리합니다. 학생 화면에 바로 반영됩니다.',
+  'crit.title':'조원평가 항목','crit.desc':'1~5점 척도로 평가할 항목입니다. 이름을 고치거나 항목을 더하고 지울 수 있습니다.',
+  'crit.add':'항목 추가','crit.placeholder':'새 항목 이름 (예: 문제해결력)','crit.need':'항목을 하나 이상 남겨 주세요',
+  'tpl.section':'평가 양식','tpl.desc':'중간평가 보고서·조원평가 양식을 올려 두면 학생 화면에 나타납니다. 파일(2MB 이하)·링크·텍스트 모두 됩니다.',
+  'tpl.empty':'아직 올린 양식이 없습니다.','tpl.kind':'종류','tpl.kindMid':'중간평가 보고서','tpl.kindPeer':'조원평가 양식',
+  'tpl.mode':'방식','tpl.modeFile':'파일','tpl.modeLink':'링크','tpl.modeText':'텍스트','tpl.title':'양식 이름',
+  'tpl.file':'파일 선택 (2MB 이하)','tpl.link':'링크 주소','tpl.text':'텍스트 내용','tpl.upload':'양식 올리기',
+  'tpl.download':'내려받기','tpl.open':'열기','tpl.use':'이 내용으로 쓰기','tpl.saved':'양식을 올렸습니다','tpl.deleted':'양식을 삭제했습니다',
+  'tpl.tooBig':'파일이 너무 큽니다(2MB 이하). 더 큰 파일은 링크로 올려 주세요.','tpl.need':'양식 이름과 내용을 채워 주세요','tpl.pickFile':'파일을 선택하세요',
+  'tpl.noStudent':'교수님이 올린 양식이 아직 없습니다.','tpl.storageHint':'큰 파일은 Supabase Storage나 드라이브 링크로 올리는 것이 좋습니다.',
+  'form.midTitle':'중간평가 보고서','form.midDesc':'양식을 내려받아 작성한 뒤 파일이나 링크로 제출하세요. 내용을 직접 써도 됩니다.',
+  'form.title':'제목','form.content':'내용','form.attach':'첨부','form.file':'파일 첨부 (2MB 이하)','form.link':'링크',
+  'form.submit':'제출','form.resubmit':'다시 제출','form.done':'제출 완료','form.none':'아직 제출한 보고서가 없습니다.',
+  'form.week':'제출 주차','form.status':'우리 조 제출 현황','form.filePicked':'파일을 붙였습니다','form.removeFile':'첨부 지우기','form.saved':'보고서를 제출했습니다',
+  'eval.print':'평가서 인쇄','eval.csv':'평가서 CSV','eval.sheet':'조원평가서','eval.attachHint':'평가서 파일이나 근거 링크를 함께 낼 수 있습니다.',
+  'eval.forms':'제출된 평가서','eval.noForms':'아직 제출된 평가서가 없습니다.','eval.self':'본인','eval.sign':'확인 서명',
+  'eval.printNote':'이 평가서는 교수자에게만 제출됩니다.','eval.attachLink':'평가서 링크 (선택)','eval.attachFile':'평가서 파일 (선택)','eval.commentShort':'코멘트',
+  'eval.pdfHint':'인쇄 창에서 “PDF로 저장”을 고르면 PDF 파일로 보관할 수 있습니다.',
+  'print.class':'수업','print.team':'조','print.week':'주차','print.evaluator':'작성자','print.date':'작성일',
+  'mode.fallback':'데모 모드 · 실시간 연동 준비 필요','mode.fallbackShort':'데모',
+  'notice.live':'Supabase에 연결하지 못했습니다. 지금은 이 기기 저장(데모)으로 동작합니다. SQL 파일을 실행한 뒤 [연동 설정]에서 다시 연결해 주세요.',
+  'prof.tplHint':'개설 후 [수업 설정]에서 평가항목과 평가 양식을 바꿀 수 있습니다.',
+  'disc.title':'토론 기록','disc.desc':'날짜별 회의록을 남기면 조원과 교수님이 타임라인으로 봅니다. 번역도 함께 보입니다.',
+  'disc.date':'날짜','disc.topic':'주제','disc.text':'결정사항·진행 내용','disc.ph':'예: 중간발표 역할 나누기, 다음 회의까지 조사할 범위',
+  'disc.add':'기록 추가','disc.empty':'아직 토론 기록이 없습니다.','disc.need':'주제와 내용을 적어 주세요','disc.saved':'토론 기록을 남겼습니다','disc.deleted':'기록을 지웠습니다',
+  'deck.title':'발표 자료','deck.desc':'중간·최종 발표본(PPT/PDF)을 올려 두면 조원과 교수님이 바로 열람합니다. 2MB 이하 파일 또는 드라이브·캔바 링크.',
+  'deck.name':'자료 이름','deck.kind':'구분','deck.kindMid':'중간 발표','deck.kindFinal':'최종 발표',
+  'deck.file':'파일 (PPT/PDF, 2MB 이하)','deck.link':'공유 링크 (드라이브·캔바·원드라이브)','deck.upload':'자료 올리기',
+  'deck.empty':'아직 올린 발표 자료가 없습니다.','deck.saved':'발표 자료를 올렸습니다','deck.need':'이름과 파일 또는 링크를 넣어 주세요','deck.deleted':'자료를 지웠습니다',
+},
+zh:{
+  'app.title':'团队项目桥','app.sub':'小组进度·贡献·互评 + 留学生沟通',
+  'mode.demo':'演示模式 · 仅存本机','mode.demoShort':'演示',
+  'mode.live':'实时连接 · Supabase','mode.liveShort':'已连',
+  'btn.settings':'连接设置','btn.close':'关闭','btn.cancel':'取消','btn.save':'保存','btn.back':'返回',
+  'btn.copy':'复制链接','btn.copied':'已复制','btn.create':'创建课程','btn.open':'打开课程',
+  'btn.addTeam':'添加小组','btn.delTeam':'删除','btn.csv':'CSV','btn.translate':'查看翻译',
+  'btn.submit':'提交','btn.refresh':'刷新','btn.enter':'进入','btn.find':'查找小组','btn.logout':'退出',
+  'btn.board':'查看看板','btn.demoProf':'教师演示','btn.demoStu':'学生演示','btn.dict':'术语','me':'我','unit.weekshort':'周',
+  'home.h':'小组作业散落在各处，留学生又开不了口。一个屏幕把它们连起来。',
+  'home.lead':'按周记录进度与贡献，用小组红绿灯一眼看清。留学生用自己的语言写，组员读翻译。无需安装、无需登录，一个链接就开始。',
+  'feat.traffic':'小组红绿灯','feat.i18n':'韩·中·越 三语','feat.tr':'自动翻译','feat.eval':'组员互评汇总','feat.disc':'讨论记录','feat.deck':'发表资料',
+  'home.prof.title':'教师','home.prof.desc':'创建课程与小组，一眼看清本周红绿灯和互评结果。','home.prof.cta':'以教师身份开始',
+  'home.stu.title':'学生','home.stu.desc':'输入课程代码、选择小组，用学号+PIN 直接进入。','home.stu.cta':'学生进入',
+  'home.demo':'演示课程','home.demoDesc':'已内置示例课程 DU2026-A。用学号 20260101 · PIN 1234 可直接体验学生端。',
+  'home.demoProf':'教师演示','home.demoStu':'学生演示','home.how':'使用流程','home.dict':'大学小组项目术语词典',
+  'home.note':'教师端由课程代码+PIN 保护，学生端由学号+PIN 保护。现在是把数据存在本机的演示模式；填入 Supabase 地址后，多人可实时共用。',
+  'step1.t':'教师：创建课程','step1.d':'只需课程代码、PIN 和周数，一行邀请链接即可分发。',
+  'step2.t':'学生：30 秒进入','step2.d':'代码 → 选组 → 学号、姓名、PIN。每周用自己的语言记录角色和完成事项。',
+  'step3.t':'一起：红绿灯与互评','step3.d':'未按时填写的小组显示黄、红；互评匿名汇总，仅教师可见。',
+  'foot.tool':'李容承教授课堂工具',
+  'prof.new':'新建课程','prof.newDesc':'设定课程代码和教师 PIN 后，会生成学生邀请链接。',
+  'prof.open':'打开已有课程','prof.openDesc':'用课程代码和教师 PIN 进入。','prof.enter':'打开',
+  'prof.logout':'退出教师端',
+  'f.className':'课程名称','f.semester':'学期','f.weeks':'总周数','f.code':'课程代码','f.pin':'教师 PIN（4 位）','f.pin4':'PIN（4 位）',
+  'ph.className':'例：自由专业学部研讨会','ph.code':'例：DU2026-A','ph.semester':'例：2026-1 学期',
+  'dash.invite':'学生邀请链接','dash.linkHint':'发送此链接，课程代码会自动填入。','dash.week':'本周',
+  'stat.students':'学生','stat.teams':'小组','stat.fill':'本周填写','stat.eval':'提交评价',
+  'dash.traffic':'小组红绿灯','dash.trafficHint':'一眼看出进度落后的小组，绿色为全员完成。','dash.evals':'组员互评汇总',
+  'dash.evalsDesc':'收到的平均分与私密评语。评语仅教师可见。','dash.noTeams':'还没有小组，请添加。',
+  'legend.green':'全员完成','legend.yellow':'部分填写','legend.red':'未填写',
+  'eval.received':'收到评价','eval.part':'参与度','eval.resp':'责任感','eval.comm':'沟通','eval.avg':'平均','eval.comments':'评语','eval.none':'暂无提交',
+  'team.progress':'本周','team.weeks':'记录','team.membersCount':'人','team.name':'小组名称','ph.teamName':'例：第5组 · 主题',
+  'team.addTitle':'添加小组','team.delTitle':'要删除这个小组吗？','team.delBody':'该组的组员、记录与评价会一起删除。','team.boardTitle':'看板',
+  'join.title':'用课程代码进入','join.code':'课程代码','join.team':'选择小组','join.name':'姓名','join.sid':'学号','join.pin':'PIN（4 位）',
+  'join.enterTitle':'进入信息','join.hint':'首次进入会自动注册；用同一学号+PIN 再次进入可继续填写。',
+  'join.noTeams':'该课程还没有小组，请联系教师。','join.memberCount':'组员',
+  'ws.week':'周次','ws.mine':'本周我的记录','ws.role':'担任角色','ws.did':'本周做了什么',
+  'ph.did':'用你的语言写就好，组员会看到翻译。','ws.link':'参考链接·备注','ws.status':'完成状态',
+  'st.done':'完成','st.doing':'进行中','st.todo':'计划中','st.none':'未填写',
+  'ws.auto':'自动翻译','ws.autoHint':'把我写的内容翻译成组员语言一并显示。','ws.target':'翻译语言','ws.targetAuto':'按界面语言',
+  'ws.board':'我们的小组看板','ws.boardHint':'本周组员的记录，可同看原文与翻译。',
+  'ws.eval':'组员互评','ws.evalHint':'给除自己外的组员按 1~5 分评分。项目由教师按课程设定，一行评语只发送给教师。',
+  'ws.evalWeek':'评价周次','eval.submitted':'已提交','eval.mySubmit':'提交我的评价',
+  'eval.comment':'一行评语（仅教师可见）','ph.comment':'例：负责资料调查，整理得很细致',
+  'eval.already':'本周评价已提交。','eval.noneSelf':'没有可评价的组员。','eval.noEntries':'本周还没有记录。',
+  'role.research':'资料调查','role.present':'发表','role.ppt':'PPT','role.stats':'统计','role.summary':'整理','role.plan':'策划','role.trans':'口译·翻译',
+  'dict.title':'大学小组·学务术语词典','dict.desc':'把韩国大学常用说法用韩语、中文、越南语解释。','dict.search':'搜索术语','dict.none':'没有结果。',
+  'set.title':'连接设置','set.desc':'填入 Supabase 项目地址和 anon 密钥后，数据保存在 Supabase，多人实时共用。请先执行 SQL 文件（teamplay-bridge-supabase.sql）。',
+  'set.url':'Supabase URL','set.key':'anon (public) key','set.demo':'回到演示模式','set.connected':'已连接','set.notConnected':'当前为演示模式',
+  'set.hint':'也可以用 ?sb_url=地址&sb_key=密钥 直接连接。','set.test':'检查连接',
+  'msg.classCreated':'课程已创建','msg.codeExists':'该课程代码已被使用','msg.needPin':'请输入 4 位 PIN',
+  'msg.needFields':'请填写必填项','msg.classNotFound':'找不到该课程','msg.pinWrong':'PIN 不正确',
+  'msg.netErr':'连接失败，请稍后再试','msg.teamAdded':'已添加小组','msg.teamDeleted':'已删除小组',
+  'msg.copied':'已复制邀请链接','msg.saved':'已保存','msg.evalSaved':'已提交评价','msg.evalDup':'本周评价已提交',
+  'msg.transFail':'翻译失败，仅显示原文','msg.loginFail':'学号或 PIN 不正确','msg.pickTeam':'请先选择小组',
+  'msg.needAll':'请填写姓名、学号、PIN','msg.notInstalled':'Supabase 还没有应用 SQL 文件，请先执行 teamplay-bridge-supabase.sql。',
+  'msg.sbOk':'已连接 Supabase','msg.invalid':'请检查输入值','msg.evalNeed':'请至少评价一位组员',
+  'msg.team_not_found':'找不到小组','msg.demoBack':'已回到演示模式','msg.no_config':'请先填写 Supabase 地址和密钥',
+  'tab.log':'记录·看板','tab.team':'讨论·发表','tab.eval':'组员互评','tab.forms':'表格·报告',
+  'set.class':'课程设置','set.classDesc':'管理评价项目与评价表格，学生端会立即更新。',
+  'crit.title':'互评项目','crit.desc':'按 1~5 分评价的项目。可以改名、添加或删除。',
+  'crit.add':'添加项目','crit.placeholder':'新项目名称（例：解决问题能力）','crit.need':'请至少保留一个项目',
+  'tpl.section':'评价表格','tpl.desc':'上传中期报告、组员互评表格后会显示在学生端。文件（2MB 以下）、链接、文本均可。',
+  'tpl.empty':'还没有上传表格。','tpl.kind':'类型','tpl.kindMid':'中期评价报告','tpl.kindPeer':'组员互评表格',
+  'tpl.mode':'方式','tpl.modeFile':'文件','tpl.modeLink':'链接','tpl.modeText':'文本','tpl.title':'表格名称',
+  'tpl.file':'选择文件（2MB 以下）','tpl.link':'链接地址','tpl.text':'文本内容','tpl.upload':'上传表格',
+  'tpl.download':'下载','tpl.open':'打开','tpl.use':'用此内容填写','tpl.saved':'已上传表格','tpl.deleted':'已删除表格',
+  'tpl.tooBig':'文件过大（2MB 以下）。更大的文件请用链接。','tpl.need':'请填写名称和内容','tpl.pickFile':'请选择文件',
+  'tpl.noStudent':'教师还没有上传表格。','tpl.storageHint':'大文件建议上传到 Supabase Storage 或用云盘链接。',
+  'form.midTitle':'中期评价报告','form.midDesc':'下载表格填写后用文件或链接提交，也可以直接写内容。',
+  'form.title':'标题','form.content':'内容','form.attach':'附件','form.file':'附件（2MB 以下）','form.link':'链接',
+  'form.submit':'提交','form.resubmit':'重新提交','form.done':'已提交','form.none':'还没有提交报告。',
+  'form.week':'提交周次','form.status':'本组提交情况','form.filePicked':'已附加文件','form.removeFile':'清除附件','form.saved':'已提交报告',
+  'eval.print':'打印评价表','eval.csv':'评价表 CSV','eval.sheet':'组员互评表','eval.attachHint':'可同时提交评价表文件或依据链接。',
+  'eval.forms':'已提交的评价表','eval.noForms':'还没有提交的评价表。','eval.self':'本人','eval.sign':'确认签名',
+  'eval.printNote':'此评价表仅提交给教师。','eval.attachLink':'评价表链接（可选）','eval.attachFile':'评价表文件（可选）','eval.commentShort':'评语',
+  'eval.pdfHint':'在打印窗口选择“另存为 PDF”，即可保存为 PDF 文件。',
+  'print.class':'课程','print.team':'小组','print.week':'周次','print.evaluator':'填写人','print.date':'日期',
+  'mode.fallback':'演示模式 · 需要连接设置','mode.fallbackShort':'演示',
+  'notice.live':'无法连接 Supabase，当前以本机存储（演示）运行。执行 SQL 文件后请在 [连接设置] 中重新连接。',
+  'prof.tplHint':'创建后可在 [课程设置] 中修改评价项目与评价表格。',
+  'disc.title':'讨论记录','disc.desc':'按日期记录会议内容，组员和教师可按时间线查看，并显示翻译。',
+  'disc.date':'日期','disc.topic':'主题','disc.text':'决定事项·进展','disc.ph':'例：分工中期发表，下次会议前的调查范围',
+  'disc.add':'添加记录','disc.empty':'还没有讨论记录。','disc.need':'请填写主题和内容','disc.saved':'已添加讨论记录','disc.deleted':'已删除记录',
+  'deck.title':'发表资料','deck.desc':'上传中期/最终发表文件（PPT/PDF），组员和教师可直接查看。2MB 以下文件或 Drive/Canva 链接。',
+  'deck.name':'资料名称','deck.kind':'类型','deck.kindMid':'中期发表','deck.kindFinal':'最终发表',
+  'deck.file':'文件（PPT/PDF，2MB 以下）','deck.link':'共享链接（Drive/Canva/OneDrive）','deck.upload':'上传资料',
+  'deck.empty':'还没有上传资料。','deck.saved':'已上传资料','deck.need':'请填写名称和文件或链接','deck.deleted':'已删除资料',
+},
+vi:{
+  'app.title':'Cầu nối nhóm','app.sub':'Tiến độ · đóng góp · đánh giá + giao tiếp du học sinh',
+  'mode.demo':'Chế độ demo · lưu trên máy này','mode.demoShort':'Demo',
+  'mode.live':'Trực tuyến · Supabase','mode.liveShort':'Kết nối',
+  'btn.settings':'Cài đặt kết nối','btn.close':'Đóng','btn.cancel':'Hủy','btn.save':'Lưu','btn.back':'Quay lại',
+  'btn.copy':'Sao chép liên kết','btn.copied':'Đã sao chép','btn.create':'Tạo lớp','btn.open':'Mở lớp',
+  'btn.addTeam':'Thêm nhóm','btn.delTeam':'Xóa','btn.csv':'CSV','btn.translate':'Xem bản dịch',
+  'btn.submit':'Gửi','btn.refresh':'Làm mới','btn.enter':'Vào','btn.find':'Tìm nhóm','btn.logout':'Thoát',
+  'btn.board':'Xem bảng','btn.demoProf':'Demo giảng viên','btn.demoStu':'Demo sinh viên','btn.dict':'Từ điển','me':'Tôi','unit.weekshort':' tuần',
+  'home.h':'Bài tập nhóm bị phân tán, du học sinh bị chặn ngôn ngữ. Một màn hình kết nối tất cả.',
+  'home.lead':'Ghi lại tiến độ và đóng góp từng tuần, nhìn bằng đèn báo của nhóm. Du học sinh viết bằng tiếng của mình, thành viên đọc bản dịch. Không cài đặt, không đăng nhập, chỉ một liên kết.',
+  'feat.traffic':'Đèn báo theo nhóm','feat.i18n':'3 ngôn ngữ Hàn–Trung–Việt','feat.tr':'Dịch tự động','feat.eval':'Tổng hợp đánh giá','feat.disc':'Ghi chép thảo luận','feat.deck':'Tài liệu thuyết trình',
+  'home.prof.title':'Giảng viên','home.prof.desc':'Mở lớp, tạo nhóm, xem đèn báo tuần này và tổng hợp đánh giá trong một màn hình.','home.prof.cta':'Bắt đầu với tư cách giảng viên',
+  'home.stu.title':'Sinh viên','home.stu.desc':'Nhập mã lớp, chọn nhóm, vào ngay bằng MSSV + PIN.','home.stu.cta':'Vào với tư cách sinh viên',
+  'home.demo':'Lớp demo','home.demoDesc':'Đã có lớp mẫu DU2026-A. Dùng MSSV 20260101 · PIN 1234 để thử giao diện sinh viên.',
+  'home.demoProf':'Demo giảng viên','home.demoStu':'Demo sinh viên','home.how':'Cách dùng','home.dict':'Từ điển thuật ngữ làm việc nhóm',
+  'home.note':'Giao diện giảng viên được bảo vệ bằng mã lớp + PIN, giao diện sinh viên bằng MSSV + PIN. Hiện là chế độ demo lưu trên máy này; khi nhập địa chỉ Supabase, nhiều người dùng chung theo thời gian thực.',
+  'step1.t':'Giảng viên: mở lớp','step1.d':'Chỉ cần mã lớp, PIN và số tuần. Gửi một liên kết mời là xong.',
+  'step2.t':'Sinh viên: vào trong 30 giây','step2.d':'Mã → chọn nhóm → MSSV, tên, PIN. Mỗi tuần ghi vai trò và việc đã làm bằng tiếng của mình.',
+  'step3.t':'Cùng nhau: đèn báo và đánh giá','step3.d':'Nhóm chậm hiện vàng, đỏ; đánh giá tổng hợp ẩn danh, chỉ giảng viên xem.',
+  'foot.tool':'Công cụ lớp học của GS. Lee Yongseung',
+  'prof.new':'Mở lớp mới','prof.newDesc':'Đặt mã lớp và PIN giảng viên để tạo liên kết mời sinh viên.',
+  'prof.open':'Mở lớp đã có','prof.openDesc':'Vào bằng mã lớp và PIN giảng viên.','prof.enter':'Mở',
+  'prof.logout':'Thoát giao diện giảng viên',
+  'f.className':'Tên lớp','f.semester':'Học kỳ','f.weeks':'Tổng số tuần','f.code':'Mã lớp','f.pin':'PIN giảng viên (4 số)','f.pin4':'PIN (4 số)',
+  'ph.className':'VD: Seminar Khoa Tự do','ph.code':'VD: DU2026-A','ph.semester':'VD: HK1 2026',
+  'dash.invite':'Liên kết mời sinh viên','dash.linkHint':'Gửi liên kết này, mã lớp sẽ tự điền.','dash.week':'Tuần này',
+  'stat.students':'Sinh viên','stat.teams':'Nhóm','stat.fill':'Đã điền tuần này','stat.eval':'Đã gửi đánh giá',
+  'dash.traffic':'Đèn báo theo nhóm','dash.trafficHint':'Thấy ngay nhóm chậm tiến độ. Xanh là đủ cả nhóm.','dash.evals':'Tổng hợp đánh giá đồng đội',
+  'dash.evalsDesc':'Điểm trung bình nhận được và nhận xét riêng. Chỉ giảng viên xem được nhận xét.','dash.noTeams':'Chưa có nhóm, hãy thêm.',
+  'legend.green':'Đủ cả nhóm','legend.yellow':'Một phần','legend.red':'Chưa nhập',
+  'eval.received':'Lượt đánh giá','eval.part':'Tham gia','eval.resp':'Trách nhiệm','eval.comm':'Giao tiếp','eval.avg':'TB','eval.comments':'Nhận xét','eval.none':'Chưa có',
+  'team.progress':'Tuần này','team.weeks':'Ghi','team.membersCount':'người','team.name':'Tên nhóm','ph.teamName':'VD: Nhóm 5 · chủ đề',
+  'team.addTitle':'Thêm nhóm','team.delTitle':'Xóa nhóm này?','team.delBody':'Thành viên, ghi chép và đánh giá của nhóm sẽ bị xóa theo.','team.boardTitle':'Bảng',
+  'join.title':'Vào bằng mã lớp','join.code':'Mã lớp','join.team':'Chọn nhóm','join.name':'Tên','join.sid':'MSSV','join.pin':'PIN (4 số)',
+  'join.enterTitle':'Thông tin vào lớp','join.hint':'Lần đầu sẽ tự đăng ký; vào lại bằng cùng MSSV + PIN để tiếp tục ghi chép.',
+  'join.noTeams':'Lớp chưa có nhóm, hãy liên hệ giảng viên.','join.memberCount':'Thành viên',
+  'ws.week':'Tuần','ws.mine':'Ghi chép tuần này của tôi','ws.role':'Vai trò','ws.did':'Đã làm gì tuần này',
+  'ph.did':'Cứ viết bằng ngôn ngữ của bạn, thành viên sẽ thấy bản dịch.','ws.link':'Liên kết · ghi chú','ws.status':'Trạng thái',
+  'st.done':'Xong','st.doing':'Đang làm','st.todo':'Dự kiến','st.none':'Chưa nhập',
+  'ws.auto':'Dịch tự động','ws.autoHint':'Hiện bản dịch bên cạnh nội dung tôi viết.','ws.target':'Ngôn ngữ dịch','ws.targetAuto':'Theo ngôn ngữ giao diện',
+  'ws.board':'Bảng nhóm của tôi','ws.boardHint':'Ghi chép tuần này của nhóm, xem cả bản gốc và bản dịch.',
+  'ws.eval':'Đánh giá đồng đội','ws.evalHint':'Chấm 1–5 điểm cho thành viên khác. Tiêu chí do giảng viên đặt cho từng lớp; nhận xét chỉ gửi giảng viên.',
+  'ws.evalWeek':'Tuần đánh giá','eval.submitted':'Đã gửi','eval.mySubmit':'Gửi đánh giá của tôi',
+  'eval.comment':'Nhận xét một dòng (chỉ GV xem)','ph.comment':'VD: Phụ trách tìm tài liệu và tổng hợp rất kỹ',
+  'eval.already':'Bạn đã gửi đánh giá tuần này.','eval.noneSelf':'Không có thành viên để đánh giá.','eval.noEntries':'Tuần này chưa có ghi chép.',
+  'role.research':'Tìm tài liệu','role.present':'Thuyết trình','role.ppt':'PPT','role.stats':'Thống kê','role.summary':'Tổng hợp','role.plan':'Lên kế hoạch','role.trans':'Phiên dịch',
+  'dict.title':'Từ điển thuật ngữ học vụ','dict.desc':'Giải thích các từ thường gặp ở đại học Hàn bằng tiếng Hàn, Trung, Việt.','dict.search':'Tìm thuật ngữ','dict.none':'Không có kết quả.',
+  'set.title':'Cài đặt kết nối','set.desc':'Nhập địa chỉ dự án Supabase và khóa anon để lưu trên Supabase, nhiều người dùng chung thời gian thực. Hãy chạy tệp SQL (teamplay-bridge-supabase.sql) trước.',
+  'set.url':'Supabase URL','set.key':'anon (public) key','set.demo':'Trở về chế độ demo','set.connected':'Đã kết nối','set.notConnected':'Hiện là chế độ demo',
+  'set.hint':'Cũng có thể nối bằng ?sb_url=địa chỉ&sb_key=khóa.','set.test':'Kiểm tra kết nối',
+  'msg.classCreated':'Đã mở lớp','msg.codeExists':'Mã lớp đã tồn tại','msg.needPin':'Nhập PIN 4 số',
+  'msg.needFields':'Vui lòng điền đủ mục bắt buộc','msg.classNotFound':'Không tìm thấy lớp','msg.pinWrong':'PIN không đúng',
+  'msg.netErr':'Kết nối thất bại, thử lại sau','msg.teamAdded':'Đã thêm nhóm','msg.teamDeleted':'Đã xóa nhóm',
+  'msg.copied':'Đã sao chép liên kết mời','msg.saved':'Đã lưu','msg.evalSaved':'Đã gửi đánh giá','msg.evalDup':'Đã gửi đánh giá tuần này',
+  'msg.transFail':'Dịch thất bại, chỉ hiện bản gốc','msg.loginFail':'MSSV hoặc PIN không đúng','msg.pickTeam':'Chọn nhóm trước',
+  'msg.needAll':'Nhập đủ tên, MSSV, PIN','msg.notInstalled':'Supabase chưa có tệp SQL. Hãy chạy teamplay-bridge-supabase.sql.',
+  'msg.sbOk':'Đã kết nối Supabase','msg.invalid':'Kiểm tra lại giá trị nhập','msg.evalNeed':'Hãy đánh giá ít nhất một thành viên',
+  'msg.team_not_found':'Không tìm thấy nhóm','msg.demoBack':'Đã trở về chế độ demo','msg.no_config':'Hãy nhập địa chỉ và khóa Supabase trước',
+  'tab.log':'Ghi chép · Bảng','tab.team':'Thảo luận · Trình bày','tab.eval':'Đánh giá','tab.forms':'Biểu mẫu · Báo cáo',
+  'set.class':'Cài đặt lớp','set.classDesc':'Quản lý tiêu chí đánh giá và biểu mẫu; áp dụng ngay cho sinh viên.',
+  'crit.title':'Tiêu chí đánh giá','crit.desc':'Các tiêu chí chấm 1–5 điểm. Có thể đổi tên, thêm hoặc xóa.',
+  'crit.add':'Thêm tiêu chí','crit.placeholder':'Tên tiêu chí mới (VD: Giải quyết vấn đề)','crit.need':'Giữ lại ít nhất một tiêu chí',
+  'tpl.section':'Biểu mẫu đánh giá','tpl.desc':'Tải lên mẫu báo cáo giữa kỳ và đánh giá đồng đội; sẽ hiện ở giao diện sinh viên. Hỗ trợ tệp (≤2MB), liên kết, văn bản.',
+  'tpl.empty':'Chưa có biểu mẫu.','tpl.kind':'Loại','tpl.kindMid':'Báo cáo giữa kỳ','tpl.kindPeer':'Mẫu đánh giá đồng đội',
+  'tpl.mode':'Hình thức','tpl.modeFile':'Tệp','tpl.modeLink':'Liên kết','tpl.modeText':'Văn bản','tpl.title':'Tên biểu mẫu',
+  'tpl.file':'Chọn tệp (≤2MB)','tpl.link':'Địa chỉ liên kết','tpl.text':'Nội dung văn bản','tpl.upload':'Tải lên',
+  'tpl.download':'Tải xuống','tpl.open':'Mở','tpl.use':'Dùng nội dung này','tpl.saved':'Đã tải biểu mẫu','tpl.deleted':'Đã xóa biểu mẫu',
+  'tpl.tooBig':'Tệp quá lớn (≤2MB). Với tệp lớn hơn, hãy dùng liên kết.','tpl.need':'Điền tên và nội dung','tpl.pickFile':'Hãy chọn tệp',
+  'tpl.noStudent':'Giảng viên chưa tải biểu mẫu.','tpl.storageHint':'Tệp lớn nên đưa lên Supabase Storage hoặc dùng liên kết Drive.',
+  'form.midTitle':'Báo cáo giữa kỳ','form.midDesc':'Tải biểu mẫu, điền rồi nộp bằng tệp hoặc liên kết. Cũng có thể viết trực tiếp.',
+  'form.title':'Tiêu đề','form.content':'Nội dung','form.attach':'Đính kèm','form.file':'Tệp đính kèm (≤2MB)','form.link':'Liên kết',
+  'form.submit':'Nộp','form.resubmit':'Nộp lại','form.done':'Đã nộp','form.none':'Chưa nộp báo cáo.',
+  'form.week':'Tuần nộp','form.status':'Tình hình nộp của nhóm','form.filePicked':'Đã đính kèm tệp','form.removeFile':'Bỏ tệp','form.saved':'Đã nộp báo cáo',
+  'eval.print':'In phiếu','eval.csv':'CSV phiếu','eval.sheet':'Phiếu đánh giá đồng đội','eval.attachHint':'Có thể nộp kèm tệp phiếu hoặc liên kết.',
+  'eval.forms':'Phiếu đã nộp','eval.noForms':'Chưa có phiếu nào.','eval.self':'Bản thân','eval.sign':'Chữ ký xác nhận',
+  'eval.printNote':'Phiếu này chỉ gửi cho giảng viên.','eval.attachLink':'Liên kết phiếu (tùy chọn)','eval.attachFile':'Tệp phiếu (tùy chọn)','eval.commentShort':'Nhận xét',
+  'eval.pdfHint':'Trong hộp thoại in, chọn “Lưu thành PDF” để lưu tệp PDF.',
+  'print.class':'Lớp','print.team':'Nhóm','print.week':'Tuần','print.evaluator':'Người điền','print.date':'Ngày',
+  'mode.fallback':'Demo · cần cấu hình kết nối','mode.fallbackShort':'Demo',
+  'notice.live':'Không kết nối được Supabase. Hiện chạy bằng bộ nhớ máy (demo). Hãy chạy tệp SQL rồi kết nối lại trong [Cài đặt kết nối].',
+  'prof.tplHint':'Sau khi tạo, có thể sửa tiêu chí và biểu mẫu trong [Cài đặt lớp].',
+  'disc.title':'Ghi chép thảo luận','disc.desc':'Ghi biên bản theo ngày; thành viên và giảng viên xem theo dòng thời gian, kèm bản dịch.',
+  'disc.date':'Ngày','disc.topic':'Chủ đề','disc.text':'Nội dung · quyết định','disc.ph':'VD: chia vai trò thuyết trình, phạm vi tìm hiểu cho buổi sau',
+  'disc.add':'Thêm ghi chép','disc.empty':'Chưa có ghi chép thảo luận.','disc.need':'Nhập chủ đề và nội dung','disc.saved':'Đã thêm ghi chép','disc.deleted':'Đã xóa ghi chép',
+  'deck.title':'Tài liệu thuyết trình','deck.desc':'Tải lên bản thuyết trình giữa kỳ/cuối kỳ (PPT/PDF); thành viên và giảng viên xem ngay. Tệp ≤2MB hoặc liên kết Drive/Canva.',
+  'deck.name':'Tên tài liệu','deck.kind':'Loại','deck.kindMid':'Giữa kỳ','deck.kindFinal':'Cuối kỳ',
+  'deck.file':'Tệp (PPT/PDF, ≤2MB)','deck.link':'Liên kết chia sẻ (Drive/Canva/OneDrive)','deck.upload':'Tải lên',
+  'deck.empty':'Chưa có tài liệu.','deck.saved':'Đã tải tài liệu','deck.need':'Nhập tên và tệp hoặc liên kết','deck.deleted':'Đã xóa tài liệu',
+}
+};
+var LANGS = ['ko','zh','vi'];
+var LANG = 'ko';
+function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.ko[k] || k; }
+
+/* 기본 조원평가 항목 5개 (1~5점). 교수는 수업 설정에서 수업별로 수정할 수 있다. */
+var DEFAULT_CRITERIA = [
+  {key:'creativity',    names:{ko:'창의성', zh:'创造力',        vi:'Sáng tạo'}},
+  {key:'contribution',  names:{ko:'기여도', zh:'贡献度',        vi:'Đóng góp'}},
+  {key:'diligence',     names:{ko:'성실도', zh:'诚实度(责任心)', vi:'Chuyên cần'}},
+  {key:'participation', names:{ko:'참여도', zh:'参与度',        vi:'Tham gia'}},
+  {key:'cooperation',   names:{ko:'협동성', zh:'合作性',        vi:'Hợp tác'}}
+];
+function defaultCriteria(){ return JSON.parse(JSON.stringify(DEFAULT_CRITERIA)); }
+function criteriaOf(k){ return (k && k.criteria && k.criteria.length) ? k.criteria : defaultCriteria(); }
+function critLabel(c){ var n=(c&&c.names)||{}; return n[LANG] || n.ko || (c&&c.key) || ''; }
+
+/* ---------- 대학 팀플·학사 용어 사전 (14개) ---------- */
+var DICT = [
+ {ko:'팀플(조별과제)', zh:'小组作业', vi:'Bài tập nhóm',
+  exp:{ko:'여러 명이 한 과제를 나눠 함께 완성하는 수업 방식.', zh:'多人分工共同完成一个作业的上课方式。', vi:'Hình thức nhiều người chia việc để hoàn thành một bài tập.'}},
+ {ko:'수강정정', zh:'选课更正', vi:'Đổi môn học',
+  exp:{ko:'정해진 기간에 이미 신청한 과목을 바꾸는 일.', zh:'在规定期限内更改已选课程。', vi:'Đổi môn đã đăng ký trong thời gian quy định.'}},
+ {ko:'절대평가', zh:'绝对评价', vi:'Đánh giá tuyệt đối',
+  exp:{ko:'다른 학생과 비교하지 않고 정해진 기준으로 성적을 주는 방식.', zh:'不与他人比较，按既定标准给分。', vi:'Chấm theo chuẩn định sẵn, không so với người khác.'}},
+ {ko:'상대평가', zh:'相对评价', vi:'Đánh giá tương đối',
+  exp:{ko:'같은 수업 학생들의 성적 분포 안에서 등급을 나누는 방식.', zh:'按同班成绩分布划分等级。', vi:'Chia hạng theo phân phối điểm của cả lớp.'}},
+ {ko:'계절학기', zh:'季节学期', vi:'Học kỳ hè–đông',
+  exp:{ko:'방학 중에 짧게 열리는 보충 수업 기간.', zh:'假期里短期开设的补充学期。', vi:'Kỳ học ngắn trong dịp nghỉ.'}},
+ {ko:'무임승차', zh:'搭便车', vi:'Ăn theo',
+  exp:{ko:'조 활동에 거의 참여하지 않고 점수를 함께 받는 것.', zh:'几乎不参与却同样拿分。', vi:'Gần như không tham gia mà vẫn được điểm chung.'}},
+ {ko:'역할분담', zh:'分工', vi:'Phân công vai trò',
+  exp:{ko:'조원마다 맡을 일을 나누는 것.', zh:'给每个组员分配任务。', vi:'Chia việc cho từng thành viên.'}},
+ {ko:'중간점검', zh:'中期检查', vi:'Kiểm tra giữa kỳ',
+  exp:{ko:'마감 전에 진행 상황을 확인하는 시간.', zh:'截止前检查进度。', vi:'Buổi rà soát tiến độ trước hạn.'}},
+ {ko:'발표', zh:'发表', vi:'Thuyết trình',
+  exp:{ko:'조사한 내용을 수업에서 설명하는 것.', zh:'在课堂上讲解调查内容。', vi:'Trình bày nội dung đã tìm hiểu trước lớp.'}},
+ {ko:'출석', zh:'出勤', vi:'Điểm danh',
+  exp:{ko:'수업에 나왔는지 확인하는 것.', zh:'确认是否到课。', vi:'Xác nhận có mặt ở lớp.'}},
+ {ko:'학점', zh:'学分', vi:'Tín chỉ',
+  exp:{ko:'과목을 마치면 받는 단위.', zh:'完成课程后获得的单位。', vi:'Đơn vị nhận được khi hoàn thành môn.'}},
+ {ko:'성적이의신청', zh:'成绩异议申请', vi:'Phúc khảo điểm',
+  exp:{ko:'성적이 잘못됐다고 판단될 때 정해진 기간에 정정을 요청하는 것.', zh:'认为成绩有误时在规定期限内申请更正。', vi:'Yêu cầu sửa điểm trong thời hạn nếu thấy sai.'}},
+ {ko:'조원평가', zh:'组员互评', vi:'Đánh giá đồng đội',
+  exp:{ko:'조원이 서로의 기여를 평가하는 것.', zh:'组员互相评价贡献。', vi:'Thành viên đánh giá đóng góp của nhau.'}},
+ {ko:'면담', zh:'面谈', vi:'Gặp giảng viên',
+  exp:{ko:'교수님과 정해진 시간에 만나 상담하는 것.', zh:'与教授在约定时间面谈。', vi:'Gặp giảng viên theo lịch hẹn.'}}
+];
+
+/* ---------- 저장 키 / 상태 ---------- */
+var KEY = {db:'tpb.db.v1', cfg:'tpb.cfg.v1', sess:'tpb.sess.v1', tr:'tpb.tr.v1'};
+var CFG = {ui:'ko', autoTr:true, trLang:'', sbUrl:'', sbKey:''};
+var LIVE_OK = null; /* null=확인 중, true=연동됨, false=폴백 */
+var S = {view:'home', prof:null, stu:null, joinCode:'', joinTeams:null, joinTeamId:'', data:null, boardTeam:null,
+         evalSubmitted:false, evalFile:null, tab:'log', reportWeek:null, attach:{}, ratings:{}};
+
+function cfgLoad(){
+  var saved=null;
+  try{ saved = localStorage.getItem(KEY.cfg); }catch(e){}
+  if(saved){ try{ var c=JSON.parse(saved); for(var k in CFG){ if(c[k]!==undefined) CFG[k]=c[k]; } }catch(e){} }
+  else { CFG.sbUrl=DEFAULT_SUPABASE_URL; CFG.sbKey=DEFAULT_SUPABASE_KEY; }
+  try{
+    var q = new URLSearchParams(location.search);
+    if(q.get('sb_url')) CFG.sbUrl = q.get('sb_url');
+    if(q.get('sb_key')) CFG.sbKey = q.get('sb_key');
+    if(q.get('demo')==='1'){ CFG.sbUrl=''; CFG.sbKey=''; }
+    if(q.get('ui') && I18N[q.get('ui')]) CFG.ui = q.get('ui');
+  }catch(e){}
+}
+function cfgSave(){ try{ localStorage.setItem(KEY.cfg, JSON.stringify(CFG)); }catch(e){} }
+function sessLoad(){ try{ return JSON.parse(localStorage.getItem(KEY.sess)||'null'); }catch(e){ return null; } }
+function sessSave(o){ try{ o ? localStorage.setItem(KEY.sess, JSON.stringify(o)) : localStorage.removeItem(KEY.sess); }catch(e){} }
+function liveMode(){ return !!(CFG.sbUrl && CFG.sbKey); }
+function useLive(){ return liveMode() && LIVE_OK===true; }
+
+/* =========================================================================
+   데모 저장소 (localStorage)
+   ========================================================================= */
+function pubClass(c){ return {code:c.code, name:c.name, semester:c.semester||'', weeks:+c.weeks||15, currentWeek:+c.currentWeek||1,
+  criteria: (c.criteria && c.criteria.length) ? c.criteria : defaultCriteria()}; }
+function err(e){ return {ok:false, error:e}; }
+
+var demo = {
+  db:function(){
+    var d=null;
+    try{ d = JSON.parse(localStorage.getItem(KEY.db)||'null'); }catch(e){}
+    if(!d || !d.classes){ d = {v:1, seeded:false, classes:{}, teams:{}, members:{}, logs:[], evals:[]}; }
+    d.logs=d.logs||[]; d.evals=d.evals||[]; d.teams=d.teams||{}; d.members=d.members||{};
+    d.templates=d.templates||[]; d.reports=d.reports||[]; d.evalFiles=d.evalFiles||[];
+    d.discussions=d.discussions||[]; d.decks=d.decks||[];
+    return d;
+  },
+  save:function(d){ try{ localStorage.setItem(KEY.db, JSON.stringify(d)); }catch(e){} },
+  member:function(d, code, teamId, sid){ var m=(d.members[code]||{})[teamId]||[]; for(var i=0;i<m.length;i++){ if(m[i].sid===sid) return m[i]; } return null; },
+  team:function(d, code, teamId){ var ts=d.teams[code]||[]; for(var i=0;i<ts.length;i++){ if(ts[i].id===teamId) return ts[i]; } return null; },
+
+  call:function(action, p){
+    p = p||{};
+    var d = this.db(), self=this, code=(p.code||'').toUpperCase(), c, i, j, m, ts, ms;
+    switch(action){
+      case 'ping': return Promise.resolve({ok:true, mode:'demo', version:1});
+
+      case 'createClass':
+        if(!code || !p.name || !String(p.pin||'').match(/^\d{4}$/)) return Promise.resolve(err('invalid'));
+        if(d.classes[code]) return Promise.resolve(err('code_exists'));
+        d.classes[code] = {code:code, name:String(p.name).trim(), semester:(p.semester||'').trim(), weeks:Math.max(1,Math.min(30,+p.weeks||15)), currentWeek:1, pin:String(p.pin), criteria:defaultCriteria(), createdAt:Date.now()};
+        d.teams[code]=[]; d.members[code]={};
+        self.save(d);
+        return Promise.resolve({ok:true, 'class':pubClass(d.classes[code])});
+
+      case 'getClass':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        ts = (d.teams[code]||[]).map(function(x){ return {id:x.id, name:x.name, memberCount:((d.members[code]||{})[x.id]||[]).length}; });
+        return Promise.resolve({ok:true, 'class':pubClass(c), teams:ts});
+
+      case 'authClass':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        if(String(c.pin)!==String(p.pin)) return Promise.resolve(err('pin_wrong'));
+        return Promise.resolve({ok:true, 'class':pubClass(c)});
+
+      case 'setWeek':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        if(String(c.pin)!==String(p.pin)) return Promise.resolve(err('pin_wrong'));
+        c.currentWeek = Math.max(1, Math.min(c.weeks, +p.week||1)); self.save(d);
+        return Promise.resolve({ok:true, week:c.currentWeek});
+
+      case 'createTeam':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        if(String(c.pin)!==String(p.pin)) return Promise.resolve(err('pin_wrong'));
+        if(!p.name) return Promise.resolve(err('invalid'));
+        d.teams[code] = d.teams[code]||[];
+        if(d.teams[code].length >= 40) return Promise.resolve(err('invalid'));
+        d.teams[code].push({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), name:String(p.name).trim()});
+        d.members[code] = d.members[code]||{};
+        self.save(d);
+        return Promise.resolve({ok:true, teams:(d.teams[code]).map(function(x){ return {id:x.id,name:x.name,memberCount:((d.members[code]||{})[x.id]||[]).length}; })});
+
+      case 'deleteTeam':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        if(String(c.pin)!==String(p.pin)) return Promise.resolve(err('pin_wrong'));
+        d.teams[code] = (d.teams[code]||[]).filter(function(x){ return x.id!==p.teamId; });
+        if(d.members[code]) delete d.members[code][p.teamId];
+        d.logs = d.logs.filter(function(l){ return !(l.code===code && l.teamId===p.teamId); });
+        d.evals = d.evals.filter(function(e){ return !(e.code===code && e.teamId===p.teamId); });
+        self.save(d);
+        return Promise.resolve({ok:true});
+
+      case 'join':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        if(!self.team(d, code, p.teamId)) return Promise.resolve(err('team_not_found'));
+        if(!p.sid || !String(p.pin||'').match(/^\d{4}$/)) return Promise.resolve(err('invalid'));
+        ms = d.members[code] = d.members[code]||{};
+        ms[p.teamId] = ms[p.teamId]||[];
+        m = self.member(d, code, p.teamId, p.sid);
+        if(m){ if(String(m.pin)!==String(p.pin)) return Promise.resolve(err('login_fail')); }
+        else {
+          if(!p.name) return Promise.resolve(err('invalid'));
+          m = {sid:String(p.sid), name:String(p.name).trim(), pin:String(p.pin), joinedAt:Date.now()};
+          ms[p.teamId].push(m);
+        }
+        self.save(d);
+        return Promise.resolve({ok:true, member:{sid:m.sid, name:m.name}, team:self.team(d,code,p.teamId), isNew:!m.joinedAt?false:undefined});
+
+      case 'saveLog':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        m = self.member(d, code, p.teamId, p.sid);
+        if(!m || String(m.pin)!==String(p.pin)) return Promise.resolve(err('login_fail'));
+        var wk = Math.max(1, Math.min(c.weeks, +p.week||1));
+        var found=null;
+        for(i=0;i<d.logs.length;i++){ if(d.logs[i].code===code && d.logs[i].teamId===p.teamId && d.logs[i].sid===p.sid && +d.logs[i].week===wk){ found=d.logs[i]; break; } }
+        var rec = {code:code, teamId:p.teamId, sid:String(p.sid), week:wk, role:(p.role||''), text:(p.text||''), link:(p.link||''), status:(p.status||'doing'), updatedAt:Date.now()};
+        if(found){ for(var k in rec){ found[k]=rec[k]; } } else { d.logs.push(rec); }
+        self.save(d);
+        return Promise.resolve({ok:true, log:rec});
+
+      case 'classData':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        ts = (d.teams[code]||[]).map(function(x){
+          return {id:x.id, name:x.name, members:(((d.members[code]||{})[x.id])||[]).map(function(mm){ return {sid:mm.sid, name:mm.name}; })};
+        });
+        var logs = d.logs.filter(function(l){ return l.code===code; });
+        var tpls = (d.templates||[]).filter(function(x){ return x.code===code; });
+        var reps = (d.reports||[]).filter(function(x){ return x.code===code; });
+        var discs = (d.discussions||[]).filter(function(x){ return x.code===code; });
+        var decks = (d.decks||[]).filter(function(x){ return x.code===code; });
+        return Promise.resolve({ok:true, 'class':pubClass(c), teams:ts, logs:logs, templates:tpls, reports:reps, discussions:discs, decks:decks});
+
+      case 'saveEval':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        m = self.member(d, code, p.teamId, p.fromSid);
+        if(!m || String(m.pin)!==String(p.pin)) return Promise.resolve(err('login_fail'));
+        var ratings = p.ratings||[];
+        if(!ratings.length) return Promise.resolve(err('invalid'));
+        for(i=0;i<d.evals.length;i++){
+          if(d.evals[i].code===code && d.evals[i].teamId===p.teamId && d.evals[i].fromSid===String(p.fromSid) && +d.evals[i].week===+p.week) return Promise.resolve(err('eval_dup'));
+        }
+        if(p.attachment && (p.attachment.fileName || p.attachment.link)){
+          d.evalFiles = (d.evalFiles||[]).filter(function(f){ return !(f.code===code && f.teamId===p.teamId && f.fromSid===String(p.fromSid) && +f.week===+p.week); });
+          d.evalFiles.push({code:code, teamId:p.teamId, week:+p.week, fromSid:String(p.fromSid), link:(p.attachment.link||''), fileName:(p.attachment.fileName||''), mime:(p.attachment.mime||''), dataUrl:(p.attachment.dataUrl||''), at:Date.now()});
+        }
+        for(j=0;j<ratings.length;j++){
+          var r = ratings[j];
+          var sc={}; for(var ck in (r.scores||{})){
+            var v=+r.scores[ck]; if(v>=1 && v<=5) sc[ck]=v;
+          }
+          d.evals.push({code:code, teamId:p.teamId, week:+p.week, fromSid:String(p.fromSid), toSid:String(r.toSid),
+            scores:sc, comment:(r.comment||''), at:Date.now()});
+        }
+        self.save(d);
+        return Promise.resolve({ok:true, saved:ratings.length});
+
+      case 'evals':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        if(String(c.pin)!==String(p.pin)) return Promise.resolve(err('pin_wrong'));
+        var out = [];
+        (d.teams[code]||[]).forEach(function(tm){
+          var mems = (((d.members[code]||{})[tm.id])||[]).map(function(mm){
+            var rows = d.evals.filter(function(e){ return e.code===code && e.teamId===tm.id && e.toSid===mm.sid; });
+            var n=rows.length, cmts=[], scoresOut={}, crits=criteriaOf(c);
+            rows.forEach(function(r){ if(r.comment) cmts.push({week:r.week, text:r.comment}); });
+            crits.forEach(function(cr){
+              var s=0, cn=0;
+              rows.forEach(function(r){ var v=(r.scores||{})[cr.key]; if(typeof v==='number'){ s+=v; cn++; } });
+              scoresOut[cr.key] = cn? Math.round(s/cn*10)/10 : 0;
+            });
+            var vals = crits.map(function(cr){ return scoresOut[cr.key]; }).filter(function(v){ return v>0; });
+            return {sid:mm.sid, name:mm.name, count:n, scores:scoresOut,
+              total: vals.length ? Math.round(vals.reduce(function(a,b){ return a+b; },0)/vals.length*10)/10 : 0,
+              comments:cmts};
+          });
+          out.push({id:tm.id, name:tm.name, members:mems});
+        });
+        var subs = d.evals.filter(function(e){ return e.code===code; }).map(function(e){ return {week:+e.week, fromSid:e.fromSid}; });
+        var forms = (d.evalFiles||[]).filter(function(f){ return f.code===code; }).map(function(f){
+          var nm=''; ((d.members[code]||{})[f.teamId]||[]).forEach(function(mm){ if(mm.sid===f.fromSid) nm=mm.name; });
+          return {teamId:f.teamId, week:+f.week, fromSid:f.fromSid, fromName:nm, link:f.link||'', fileName:f.fileName||'', mime:f.mime||'', dataUrl:f.dataUrl||'', at:f.at};
+        });
+        return Promise.resolve({ok:true, teams:out, submissions:subs, forms:forms});
+
+      case 'evalStatus':
+        var mine = d.evals.filter(function(e){ return e.code===code && e.teamId===p.teamId && e.fromSid===String(p.sid) && +e.week===+p.week; });
+        var myFile = (d.evalFiles||[]).filter(function(f){ return f.code===code && f.teamId===p.teamId && f.fromSid===String(p.sid) && +f.week===+p.week; })[0]||null;
+        return Promise.resolve({ok:true, submitted:mine.length>0, attachment:myFile});
+
+      case 'addDiscussion':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        m = self.member(d, code, p.teamId, p.sid);
+        if(!m || String(m.pin)!==String(p.pin)) return Promise.resolve(err('login_fail'));
+        if(!p.topic || !p.text) return Promise.resolve(err('invalid'));
+        d.discussions.push({id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,4), code:code, teamId:p.teamId,
+          date:String(p.date||'').slice(0,10)||new Date().toISOString().slice(0,10), topic:String(p.topic).slice(0,120),
+          text:String(p.text).slice(0,4000), bySid:String(p.sid), byName:m.name, at:Date.now()});
+        self.save(d);
+        return Promise.resolve({ok:true, discussions:d.discussions.filter(function(x){ return x.code===code; })});
+
+      case 'deleteDiscussion':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        var isProf = String(c.pin)===String(p.pin);
+        if(!isProf){ m = self.member(d, code, p.teamId, p.sid); if(!m || String(m.pin)!==String(p.pin)) return Promise.resolve(err('login_fail')); }
+        d.discussions = (d.discussions||[]).filter(function(x){ return !(x.code===code && x.id===p.id && (isProf || x.bySid===String(p.sid))); });
+        self.save(d);
+        return Promise.resolve({ok:true});
+
+      case 'saveDeck':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        m = self.member(d, code, p.teamId, p.sid);
+        if(!m || String(m.pin)!==String(p.pin)) return Promise.resolve(err('login_fail'));
+        if(!p.title || (!p.dataUrl && !p.link)) return Promise.resolve(err('invalid'));
+        d.decks.push({id:'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,4), code:code, teamId:p.teamId,
+          title:String(p.title).slice(0,120), kind:(p.kind==='final'?'final':'mid'), link:(p.link||''),
+          fileName:(p.fileName||''), mime:(p.mime||''), size:(+p.size||0), dataUrl:(p.dataUrl||''),
+          bySid:String(p.sid), byName:m.name, at:Date.now()});
+        self.save(d);
+        return Promise.resolve({ok:true, decks:d.decks.filter(function(x){ return x.code===code; })});
+
+      case 'deleteDeck':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        var isProf2 = String(c.pin)===String(p.pin);
+        if(!isProf2){ m = self.member(d, code, p.teamId, p.sid); if(!m || String(m.pin)!==String(p.pin)) return Promise.resolve(err('login_fail')); }
+        d.decks = (d.decks||[]).filter(function(x){ return !(x.code===code && x.id===p.id && (isProf2 || x.bySid===String(p.sid))); });
+        self.save(d);
+        return Promise.resolve({ok:true});
+
+      case 'saveCriteria':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        if(String(c.pin)!==String(p.pin)) return Promise.resolve(err('pin_wrong'));
+        if(!p.criteria || !p.criteria.length || p.criteria.length>8) return Promise.resolve(err('invalid'));
+        var crit=[];
+        for(i=0;i<p.criteria.length;i++){
+          var it=p.criteria[i], nm=(it.names||{});
+          crit.push({key:String(it.key||('c'+i)).slice(0,30),
+            names:{ko:String(nm.ko||'').slice(0,24), zh:String(nm.zh||nm.ko||'').slice(0,24), vi:String(nm.vi||nm.ko||'').slice(0,24)}});
+        }
+        c.criteria=crit; self.save(d);
+        return Promise.resolve({ok:true, 'class':pubClass(c)});
+
+      case 'saveTemplate':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        if(String(c.pin)!==String(p.pin)) return Promise.resolve(err('pin_wrong'));
+        if(!p.title || ['file','link','text'].indexOf(p.mode)<0) return Promise.resolve(err('invalid'));
+        if(p.mode==='file' && !p.dataUrl) return Promise.resolve(err('invalid'));
+        if(p.mode==='link' && !p.link) return Promise.resolve(err('invalid'));
+        if(p.mode==='text' && !p.text) return Promise.resolve(err('invalid'));
+        d.templates.push({id:'tpl'+Date.now().toString(36)+Math.random().toString(36).slice(2,4), code:code,
+          kind:(p.kind==='peer'?'peer':'mid'), title:String(p.title).slice(0,80), mode:p.mode,
+          text:String(p.text||'').slice(0,20000), link:(p.link||''), fileName:(p.fileName||''), mime:(p.mime||''),
+          size:(+p.size||0), dataUrl:(p.dataUrl||''), at:Date.now()});
+        self.save(d);
+        return Promise.resolve({ok:true, templates:d.templates.filter(function(x){ return x.code===code; })});
+
+      case 'deleteTemplate':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        if(String(c.pin)!==String(p.pin)) return Promise.resolve(err('pin_wrong'));
+        d.templates = (d.templates||[]).filter(function(x){ return !(x.code===code && x.id===p.id); });
+        self.save(d);
+        return Promise.resolve({ok:true});
+
+      case 'saveReport':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        m = self.member(d, code, p.teamId, p.sid);
+        if(!m || String(m.pin)!==String(p.pin)) return Promise.resolve(err('login_fail'));
+        var rw = Math.max(1, Math.min(c.weeks, +p.week||1));
+        var rep=null;
+        for(i=0;i<d.reports.length;i++){ if(d.reports[i].code===code && d.reports[i].teamId===p.teamId && d.reports[i].sid===String(p.sid) && +d.reports[i].week===rw){ rep=d.reports[i]; break; } }
+        var rec2 = {code:code, teamId:p.teamId, sid:String(p.sid), week:rw, title:(p.title||'').slice(0,120), text:String(p.text||'').slice(0,20000), link:(p.link||''), fileName:(p.fileName||''), mime:(p.mime||''), size:(+p.size||0), dataUrl:(p.dataUrl||''), at:Date.now()};
+        if(rep){ for(var kk in rec2){ rep[kk]=rec2[kk]; } } else { d.reports.push(rec2); }
+        self.save(d);
+        return Promise.resolve({ok:true, report:rec2});
+
+      default: return Promise.resolve(err('invalid'));
+    }
+  }
+};
+
+/* =========================================================================
+   Supabase 저장소 (pure fetch → /rest/v1/rpc/*)
+   ========================================================================= */
+var RPC = {
+  ping:           ['tp_ping', function(){ return {}; }],
+  createClass:    ['tp_create_class', function(p){ return {p_code:p.code, p_name:p.name, p_semester:p.semester||'', p_weeks:+p.weeks||15, p_pin:String(p.pin)}; }],
+  getClass:       ['tp_get_class', function(p){ return {p_code:p.code}; }],
+  authClass:      ['tp_auth_class', function(p){ return {p_code:p.code, p_pin:String(p.pin)}; }],
+  setWeek:        ['tp_set_week', function(p){ return {p_code:p.code, p_pin:String(p.pin), p_week:+p.week||1}; }],
+  createTeam:     ['tp_create_team', function(p){ return {p_code:p.code, p_pin:String(p.pin), p_name:p.name}; }],
+  deleteTeam:     ['tp_delete_team', function(p){ return {p_code:p.code, p_pin:String(p.pin), p_team_id:p.teamId}; }],
+  join:           ['tp_join', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid), p_name:p.name||'', p_pin:String(p.pin)}; }],
+  saveLog:        ['tp_save_log', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid), p_pin:String(p.pin), p_week:+p.week||1, p_role:p.role||'', p_text:p.text||'', p_link:p.link||'', p_status:p.status||'doing'}; }],
+  classData:      ['tp_class_data', function(p){ return {p_code:p.code}; }],
+  saveEval:       ['tp_save_eval', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_from_sid:String(p.fromSid), p_pin:String(p.pin), p_week:+p.week||1, p_ratings:p.ratings||[], p_attachment:p.attachment||null}; }],
+  evals:          ['tp_eval_summary', function(p){ return {p_code:p.code, p_pin:String(p.pin)}; }],
+  evalStatus:     ['tp_eval_status', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid), p_week:+p.week||1}; }],
+  saveTemplate:   ['tp_save_template', function(p){ return {p_code:p.code, p_pin:String(p.pin), p_kind:p.kind||'mid', p_title:p.title||'', p_mode:p.mode||'text', p_text:p.text||'', p_link:p.link||'', p_file_name:p.fileName||'', p_mime:p.mime||'', p_size:+p.size||0, p_data_url:p.dataUrl||''}; }],
+  deleteTemplate: ['tp_delete_template', function(p){ return {p_code:p.code, p_pin:String(p.pin), p_id:String(p.id)}; }],
+  saveReport:     ['tp_save_report', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid), p_pin:String(p.pin), p_week:+p.week||1, p_title:p.title||'', p_text:p.text||'', p_link:p.link||'', p_file_name:p.fileName||'', p_mime:p.mime||'', p_size:+p.size||0, p_data_url:p.dataUrl||''}; }],
+  addDiscussion:  ['tp_add_discussion', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid), p_pin:String(p.pin), p_date:p.date||'', p_topic:p.topic||'', p_text:p.text||''}; }],
+  deleteDiscussion:['tp_delete_discussion', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid||''), p_pin:String(p.pin||''), p_id:String(p.id)}; }],
+  saveDeck:       ['tp_save_deck', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid), p_pin:String(p.pin), p_title:p.title||'', p_kind:p.kind||'mid', p_link:p.link||'', p_file_name:p.fileName||'', p_mime:p.mime||'', p_size:+p.size||0, p_data_url:p.dataUrl||''}; }],
+  deleteDeck:     ['tp_delete_deck', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid||''), p_pin:String(p.pin||''), p_id:String(p.id)}; }]
+};
+
+var supa = {
+  call:function(action, p){
+    p = p||{};
+    var map = RPC[action];
+    if(!map) return Promise.resolve(err('invalid'));
+    var url = String(CFG.sbUrl||'').replace(/\/+$/,'');
+    var key = CFG.sbKey;
+    if(!url || !key) return Promise.resolve(err('no_config'));
+    var ctrl=null, timer=null, opts={
+      method:'POST',
+      headers:{'apikey':key, 'Authorization':'Bearer '+key, 'Content-Type':'application/json', 'Accept':'application/json'},
+      body: JSON.stringify(map[1](p))
+    };
+    if(typeof AbortController!=='undefined'){
+      ctrl=new AbortController(); opts.signal=ctrl.signal;
+      timer=setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 7000);
+    }
+    return fetch(url + '/rest/v1/rpc/' + map[0], opts).then(function(res){
+      if(timer) clearTimeout(timer);
+      return res.text().then(function(txt){
+        var data=null; try{ data = txt ? JSON.parse(txt) : null; }catch(e){}
+        if(!res.ok){
+          var msg = (data && (data.message||data.hint||data.details)) || ('HTTP '+res.status);
+          if(res.status===404) return err('not_installed');
+          var e2 = err('net'); e2.detail = msg; return e2;
+        }
+        if(data && typeof data==='object'){ if(data.ok===undefined) data.ok=true; return data; }
+        return err('invalid');
+      });
+    }).catch(function(){ if(timer) clearTimeout(timer); return err('net'); });
+  }
+};
+
+function api(action, p){ return useLive() ? supa.call(action, p) : demo.call(action, p); }
+
+/* =========================================================================
+   번역 (MyMemory, ko·zh·vi) — 실패하면 원문 유지
+   ========================================================================= */
+var MM = {ko:'ko', zh:'zh-CN', vi:'vi'};
+var trMem = {};
+function trCacheLoad(){ try{ trMem = JSON.parse(localStorage.getItem(KEY.tr)||'{}'); }catch(e){ trMem={}; } }
+function trCacheSave(){ try{
+  var ks = Object.keys(trMem);
+  if(ks.length > 240){ var keep={}; ks.slice(-180).forEach(function(k){ keep[k]=trMem[k]; }); trMem=keep; }
+  localStorage.setItem(KEY.tr, JSON.stringify(trMem));
+}catch(e){} }
+function detectLang(s){
+  s = String(s||'');
+  if(/[\uac00-\ud7a3]/.test(s)) return 'ko';
+  if(/[\u4e00-\u9fff]/.test(s)) return 'zh';
+  if(/[ăâđêôơưĂÂĐÊÔƠƯ]/i.test(s) || /\b(và|của|không|những|mình|chúng|tuần|nhóm)\b/i.test(s)) return 'vi';
+  return 'ko';
+}
+function translate(text, target){
+  var src = detectLang(text);
+  if(!text || !target || src===target) return Promise.resolve(text);
+  var q = String(text).slice(0, 460);
+  var ck = src+'>'+target+'>'+q;
+  if(trMem[ck]) return Promise.resolve(trMem[ck]);
+  var u = 'https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair='+MM[src]+'|'+MM[target]+'&de=teamplay%40yslee.pe.kr';
+  return fetch(u).then(function(r){ return r.json(); }).then(function(d){
+    var out = d && d.responseData && d.responseData.translatedText;
+    if(!out || /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID/i.test(out)) throw new Error('bad');
+    trMem[ck] = out; trCacheSave();
+    return out;
+  }).catch(function(){ return null; });
+}
+
+/* =========================================================================
+   샘플 수업 시드 (데모)
+   ========================================================================= */
+function seedDemo(){
+  var d = demo.db();
+  if(d.seeded && d.classes['DU2026-A']) return;
+  var CODE='DU2026-A';
+  d.classes[CODE] = {code:CODE, name:'자유전공학부 세미나 · 팀 프로젝트', semester:'2026-1학기', weeks:15, currentWeek:6, pin:'1234', criteria:defaultCriteria(), createdAt:Date.now()-86400000*40};
+  d.teams[CODE] = [
+    {id:'t1', name:'1조 · 다문화 도시'},
+    {id:'t2', name:'2조 · 지방소멸'},
+    {id:'t3', name:'3조 · AI와 일자리'},
+    {id:'t4', name:'4조 · 청년 주거'}
+  ];
+  d.members[CODE] = {
+    t1:[{sid:'20260101',name:'김민준',pin:'1234'},{sid:'20260102',name:'이서연',pin:'1234'},{sid:'20260103',name:'王小明',pin:'1234'},{sid:'20260104',name:'Nguyễn Thị Mai',pin:'1234'}],
+    t2:[{sid:'20260105',name:'박지훈',pin:'1234'},{sid:'20260106',name:'陈思远',pin:'1234'},{sid:'20260107',name:'Trần Văn Hùng',pin:'1234'},{sid:'20260108',name:'최유진',pin:'1234'}],
+    t3:[{sid:'20260109',name:'정하늘',pin:'1234'},{sid:'20260110',name:'Phạm Thu Hà',pin:'1234'},{sid:'20260111',name:'김도윤',pin:'1234'},{sid:'20260112',name:'한지우',pin:'1234'}],
+    t4:[{sid:'20260113',name:'오세훈',pin:'1234'},{sid:'20260114',name:'李佳',pin:'1234'},{sid:'20260115',name:'Lê Minh Anh',pin:'1234'},{sid:'20260116',name:'윤서준',pin:'1234'}]
+  };
+  var roles = ['research','present','ppt','stats','summary'];
+  var wtext = ['오리엔테이션과 주제 후보를 정리했습니다.','자료 검색 범위를 정하고 공유 폴더를 만들었습니다.','중간 발표용 개요와 목차를 작성했습니다.','설문 문항 초안을 만들고 조원에게 공유했습니다.','중간 점검 피드백을 반영해 목차를 고쳤습니다.'];
+  d.logs = [];
+  for(var w=1; w<=5; w++){
+    for(var tm in d.members[CODE]){
+      d.members[CODE][tm].forEach(function(mm, idx){
+        d.logs.push({code:CODE, teamId:tm, sid:mm.sid, week:w, role:roles[(idx+w)%roles.length],
+          text:(mm.name+' · '+w+'주차: '+wtext[w-1]), link:'', status:'done', updatedAt:Date.now()-86400000*(40-w*5)});
+      });
+    }
+  }
+  d.logs.push(
+    {code:CODE,teamId:'t1',sid:'20260101',week:6,role:'research',text:'이번 주에는 다문화 가정 인터뷰 대상자를 3명 섭외했고, 질문지를 정리했습니다. 다음 주에 예비 인터뷰를 진행합니다.',link:'',status:'done',updatedAt:Date.now()-3600000*7},
+    {code:CODE,teamId:'t1',sid:'20260102',week:6,role:'ppt',text:'인터뷰 내용을 바탕으로 발표 슬라이드 1~6장을 만들었습니다. 표지는 다음 주에 조원들과 확정할게요.',link:'',status:'done',updatedAt:Date.now()-3600000*6},
+    {code:CODE,teamId:'t1',sid:'20260103',week:6,role:'stats',text:'本周我整理了统计厅的多文化家庭数据，并做成了三张图表。下周会把图表放进PPT。',link:'',status:'done',updatedAt:Date.now()-3600000*5},
+    {code:CODE,teamId:'t1',sid:'20260104',week:6,role:'summary',text:'Tuần này mình tổng hợp biên bản họp và tài liệu tham khảo, đã đăng lên thư mục chung của nhóm.',link:'',status:'done',updatedAt:Date.now()-3600000*4},
+    {code:CODE,teamId:'t2',sid:'20260105',week:6,role:'research',text:'지방소멸 관련 기사 5건을 스크랩하고 요약했습니다.',link:'',status:'done',updatedAt:Date.now()-3600000*9},
+    {code:CODE,teamId:'t2',sid:'20260106',week:6,role:'stats',text:'我在找中国乡村振兴的案例，还需要整理成对比表格。',link:'',status:'doing',updatedAt:Date.now()-3600000*8},
+    {code:CODE,teamId:'t2',sid:'20260108',week:6,role:'summary',text:'발표 순서를 정리해서 공유 폴더에 올렸습니다.',link:'',status:'done',updatedAt:Date.now()-3600000*3},
+    {code:CODE,teamId:'t4',sid:'20260113',week:6,role:'plan',text:'청년 주거 통계 자료를 찾아 세 개의 표로 정리했습니다.',link:'',status:'done',updatedAt:Date.now()-3600000*10},
+    {code:CODE,teamId:'t4',sid:'20260114',week:6,role:'research',text:'我负责收集韩国公共租赁住房的政策资料，已经整理成一页摘要。',link:'',status:'done',updatedAt:Date.now()-3600000*11},
+    {code:CODE,teamId:'t4',sid:'20260115',week:6,role:'ppt',text:'Mình đã làm xong khung slide và gửi cho cả nhóm xem trước.',link:'',status:'done',updatedAt:Date.now()-3600000*12}
+  );
+  d.discussions = [
+    {id:'d1', code:CODE, teamId:'t1', date:'2026-11-27', topic:'주제 확정과 역할 나누기',
+     text:'주제를 "다문화 도시의 언어 접근성"으로 정했습니다. 자료조사는 김민준, 인터뷰 섭외는 이서연, 통계는 王小明, 정리는 Nguyễn Thị Mai가 맡습니다.',
+     bySid:'20260101', byName:'김민준', at:Date.now()-86400000*16},
+    {id:'d2', code:CODE, teamId:'t1', date:'2026-12-04', topic:'예비 인터뷰 질문지 피드백',
+     text:'질문지 12문항 중 3개를 줄이고, 통역이 필요한 질문은 따로 표시하기로 했습니다. 다음 회의는 12월 11일 저녁 7시.',
+     bySid:'20260103', byName:'王小明', at:Date.now()-86400000*9}
+  ];
+  d.decks = [
+    {id:'k1', code:CODE, teamId:'t1', title:'중간발표 초안 (12월 4일)', kind:'mid',
+     link:'https://drive.google.com/drive/my-drive', fileName:'', mime:'', size:0, dataUrl:'',
+     bySid:'20260102', byName:'이서연', at:Date.now()-86400000*9}
+  ];
+  var evalTexts = ['발표 자료를 먼저 만들어 와서 논의가 빨랐어요.','번역을 맡아 유학생 조원과 소통을 이어 줬습니다.','마감 전날까지 자료를 보완해 줘서 고마웠어요.','회의 시간을 잘 맞춰 줘서 진행이 수월했습니다.','자료 조사 범위를 넓혀 줘서 도움이 됐어요.'];
+  d.evals = [];
+  [['t1',5],['t4',5]].forEach(function(pair){
+    var tm = pair[0], wk = pair[1];
+    d.members[CODE][tm].forEach(function(from, fi){
+      d.members[CODE][tm].forEach(function(to, ti){
+        if(from.sid===to.sid) return;
+        var n = fi*4 + ti, sc={};
+        DEFAULT_CRITERIA.forEach(function(cr, ci){ sc[cr.key] = 3 + ((fi*(ci+1) + ti*2) % 3); });
+        d.evals.push({code:CODE, teamId:tm, week:wk, fromSid:from.sid, toSid:to.sid,
+          scores:sc, comment: (n%3===0) ? evalTexts[n % evalTexts.length] : '', at:Date.now()-86400000*4});
+      });
+    });
+  });
+  d.seeded = true;
+  demo.save(d);
+}
+/* =========================================================================
+   공통 유틸 · I18N 적용
+   ========================================================================= */
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function esc(s){ return String(s===undefined||s===null?'':s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function safeUrl(u){ u=String(u||'').trim(); if(!u) return ''; if(!/^https?:\/\//i.test(u)) u='https://'+u; return /^https?:\/\//i.test(u) ? u : ''; }
+function weekLabel(n){ return LANG==='ko' ? n+'주차' : (LANG==='zh' ? '第'+n+'周' : 'Tuần '+n); }
+function dateLabel(ts){ if(!ts) return ''; var d=new Date(ts); return (d.getMonth()+1)+'.'+d.getDate(); }
+function msgOf(r){
+  if(!r) return t('msg.netErr');
+  var code = r.error || (r.ok===false?'invalid':'net');
+  var k = 'msg.'+code;
+  return (I18N.ko[k] !== undefined) ? t(k) : (r.detail ? String(r.detail) : t('msg.netErr'));
+}
+var toastTimer=null;
+function toast(msg, isErr){
+  var el=$('#toast'); el.textContent=msg; el.classList.toggle('err', !!isErr); el.hidden=false;
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ el.hidden=true; }, 2600);
+}
+function openModal(title, html){ $('#modalTitle').textContent=title; $('#modalBody').innerHTML=html; $('#modal').hidden=false; }
+function closeModal(){ $('#modal').hidden=true; $('#modalBody').innerHTML=''; }
+function copyText(text){
+  function done(){ toast(t('msg.copied')); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); done();
+  }
+}
+function paintMode(){
+  var live = liveMode(), ok = (LIVE_OK===true), fallback = (live && LIVE_OK===false);
+  $('#modeBadge').classList.toggle('live', ok);
+  $('#modeLong').textContent = t(ok?'mode.live':fallback?'mode.fallback':'mode.demo');
+  $('#modeShort').textContent = t(ok?'mode.liveShort':fallback?'mode.fallbackShort':'mode.demoShort');
+  $('#footMode').textContent = ok ? 'Supabase · REST /rest/v1/rpc' : (fallback ? 'localStorage (fallback)' : 'localStorage');
+  var strip=$('#stripBtns'); if(strip) strip.hidden = ok;
+}
+function applyI18n(){
+  document.documentElement.lang = LANG;
+  $$('[data-i18n]').forEach(function(el){ var k=el.getAttribute('data-i18n'); if(I18N.ko[k]!==undefined) el.textContent=t(k); });
+  $$('[data-i18n-title]').forEach(function(el){ var k=el.getAttribute('data-i18n-title'); if(I18N.ko[k]!==undefined) el.title=t(k); });
+  $('#langSel').value = LANG;
+  paintMode();
+}
+function showView(id){
+  ['v-home','v-prof','v-join','v-ws'].forEach(function(v){ $('#'+v).hidden = (v!=='v-'+id); });
+  S.view=id; window.scrollTo(0,0);
+}
+function roleLabels(str){
+  return String(str||'').split(',').filter(Boolean).map(function(k){ return I18N.ko['role.'+k]!==undefined ? t('role.'+k) : k; });
+}
+function teamById(id){ var ts=(S.data&&S.data.teams)||[]; for(var i=0;i<ts.length;i++){ if(ts[i].id===id) return ts[i]; } return null; }
+function memberOf(teamId, sid){ var tm=teamById(teamId); if(!tm) return null; var ms=tm.members||[]; for(var i=0;i<ms.length;i++){ if(ms[i].sid===sid) return ms[i]; } return null; }
+
+/* =========================================================================
+   홈 / 교수자 입장
+   ========================================================================= */
+function goHome(){
+  showView('home'); applyI18n(); paintMode();
+}
+function goProf(){
+  if(S.prof && S.prof.code && S.prof.pin){ showView('prof'); loadProf(); }
+  else renderProfGate();
+}
+function renderProfGate(){
+  showView('prof');
+  var years = new Date().getFullYear();
+  $('#v-prof').innerHTML = ''+
+  '<div class="panel" style="margin-top:0">'+
+    '<h2>'+esc(t('home.prof.title'))+'</h2>'+
+    '<p class="sub">'+esc(t('home.prof.desc'))+'</p>'+
+  '</div>'+
+  '<div class="grid2" style="align-items:start">'+
+    '<div class="panel" style="margin-top:0">'+
+      '<h3>'+esc(t('prof.new'))+'</h3><p class="sub">'+esc(t('prof.newDesc'))+'</p>'+
+      '<form id="fCreate" class="form" style="margin-top:14px">'+
+        '<div class="field"><label for="cName">'+esc(t('f.className'))+'</label><input id="cName" maxlength="70" placeholder="'+esc(t('ph.className'))+'"></div>'+
+        '<div class="row2">'+
+          '<div class="field"><label for="cSem">'+esc(t('f.semester'))+'</label><input id="cSem" maxlength="30" placeholder="'+esc(t('ph.semester'))+'"></div>'+
+          '<div class="field"><label for="cWeeks">'+esc(t('f.weeks'))+'</label><select id="cWeeks"><option>8</option><option>10</option><option selected>15</option><option>16</option></select></div>'+
+        '</div>'+
+        '<div class="row2">'+
+          '<div class="field"><label for="cCode">'+esc(t('f.code'))+'</label><input id="cCode" maxlength="20" placeholder="'+esc(t('ph.code'))+'" value="DU'+years+'-A"></div>'+
+          '<div class="field"><label for="cPin">'+esc(t('f.pin'))+'</label><input id="cPin" inputmode="numeric" maxlength="4" placeholder="0000"></div>'+
+        '</div>'+
+        '<button class="btn primary block" type="submit">'+esc(t('btn.create'))+'</button>'+
+        '<p class="hint">'+esc(t('prof.tplHint'))+'</p>'+
+      '</form>'+
+    '</div>'+
+    '<div class="panel" style="margin-top:0">'+
+      '<h3>'+esc(t('prof.open'))+'</h3><p class="sub">'+esc(t('prof.openDesc'))+'</p>'+
+      '<form id="fOpen" class="form" style="margin-top:14px">'+
+        '<div class="field"><label for="oCode">'+esc(t('f.code'))+'</label><input id="oCode" maxlength="20" placeholder="'+esc(t('ph.code'))+'"></div>'+
+        '<div class="field"><label for="oPin">'+esc(t('f.pin'))+'</label><input id="oPin" inputmode="numeric" maxlength="4" placeholder="0000"></div>'+
+        '<button class="btn block" type="submit">'+esc(t('prof.enter'))+'</button>'+
+      '</form>'+
+      (liveMode()?'' : '<p class="hint" style="margin-top:12px">Demo · DU2026-A / 1234</p>')+
+    '</div>'+
+  '</div>';
+}
+
+/* =========================================================================
+   교수자 대시보드
+   ========================================================================= */
+function loadProf(){
+  var code=S.prof.code, pin=S.prof.pin;
+  return api('classData', {code:code}).then(function(cd){
+    if(!cd || !cd.ok){ S.prof=null; sessSave(null); renderProfGate(); toast(msgOf(cd), true); return; }
+    return api('evals', {code:code, pin:pin}).then(function(ev){
+      if(!ev || !ev.ok){ S.prof=null; sessSave(null); renderProfGate(); toast(msgOf(ev), true); return; }
+      S.data = {'class':cd['class'], teams:cd.teams||[], logs:cd.logs||[], evals:ev.teams||[], submissions:ev.submissions||[], forms:ev.forms||[], templates:cd.templates||[], reports:cd.reports||[], discussions:cd.discussions||[], decks:cd.decks||[]};
+      if(!S.profWeek) S.profWeek = cd['class'].currentWeek || 1;
+      if(S.profWeek > cd['class'].weeks) S.profWeek = cd['class'].weeks;
+      showView('prof');
+      renderProfDash();
+    });
+  });
+}
+function teamWeekState(t, week){
+  var logs=(S.data.logs||[]).filter(function(l){ return l.teamId===t.id && +l.week===+week; });
+  var total=(t.members||[]).length;
+  var done=logs.filter(function(l){ return l.status==='done'; }).length;
+  var cls='r'; if(total && done>=total) cls='g'; else if(logs.length>0) cls='y';
+  return {cls:cls, done:done, total:total, entries:logs};
+}
+function renderProfDash(){
+  var d=S.data, k=d['class'], week=S.profWeek;
+  var members=0; d.teams.forEach(function(t){ members += (t.members||[]).length; });
+  var weekDone=(d.logs||[]).filter(function(l){ return +l.week===+week && l.status==='done'; }).length;
+  var subSet={}; (d.submissions||[]).forEach(function(s){ if(+s.week===+week) subSet[s.fromSid]=1; });
+  var subs=Object.keys(subSet).length;
+  var invite=location.href.split('?')[0].split('#')[0]+'?class='+encodeURIComponent(k.code)+(LANG!=='ko'?'&ui='+LANG:'');
+  var weekOpts='';
+  for(var w=1; w<=k.weeks; w++){ weekOpts += '<option value="'+w+'"'+(w==week?' selected':'')+'>'+esc(weekLabel(w))+'</option>'; }
+
+  var teamCards = d.teams.length ? d.teams.map(function(t){
+    var st=teamWeekState(t, week);
+    var memRows = (t.members||[]).length ? t.members.map(function(m){
+      var l=null; (d.logs||[]).forEach(function(x){ if(x.teamId===t.id && x.sid===m.sid && +x.week===+week) l=x; });
+      var dot = !l ? '' : (l.status==='done'?'g':(l.status==='doing'?'y':'r'));
+      var wkSet={}; (d.logs||[]).forEach(function(x){ if(x.teamId===t.id && x.sid===m.sid) wkSet[x.week]=1; });
+      var weeks=Object.keys(wkSet).length;
+      return '<li><span class="dot '+dot+'"></span><span class="nm">'+esc(m.name)+'</span><span class="wk">'+esc(t2('team.weeks'))+' '+weeks+'</span></li>';
+    }).join('') : '<li class="hint">'+esc(t2('join.memberCount'))+' 0</li>';
+    return '<article class="team '+st.cls+'" data-team="'+esc(t.id)+'">'+
+      '<header><span class="light '+st.cls+'"></span><h4>'+esc(t.name)+'</h4><span class="cnt">'+st.done+'/'+st.total+'</span></header>'+
+      '<ul class="memlist">'+memRows+'</ul>'+
+      '<footer><button class="btn sm" data-act="board-team" data-team="'+esc(t.id)+'">'+esc(t2('btn.board'))+'</button>'+
+      '<button class="btn sm danger" data-act="del-team" data-team="'+esc(t.id)+'">'+esc(t2('btn.delTeam'))+'</button></footer>'+
+    '</article>';
+  }).join('') : '<div class="empty">'+esc(t2('dash.noTeams'))+'</div>';
+
+  var crits = criteriaOf(k);
+  var evalTeams = (d.evals||[]).filter(function(tm){ return (tm.members||[]).some(function(m){ return m.count>0; }); });
+  var evalCards = evalTeams.map(function(tm){
+    if(!tm.members.length) return '';
+    return '<div style="margin-bottom:14px"><h4 style="font-size:13px;font-weight:850;color:var(--muted);margin-bottom:8px">'+esc(tm.name)+'</h4><div class="evalgrid">'+tm.members.map(function(m){
+      var metrics = m.count ? '<div class="metrics">'+
+        crits.map(function(cr){ return '<span class="metric">'+esc(critLabel(cr))+' <b>'+((m.scores&&m.scores[cr.key])||0)+'</b></span>'; }).join('')+
+        '<span class="metric total">'+esc(t2('eval.avg'))+' <b>'+m.total+'</b></span></div>' : '<div class="hint">'+esc(t2('eval.none'))+'</div>';
+      var cmts = (m.comments||[]).slice(0,4).map(function(c){ return '<div class="cmt"><span class="q">'+esc(weekLabel(c.week))+'</span>'+esc(c.text)+'</div>'; }).join('');
+      return '<div class="evalrow"><header><span class="who">'+esc(m.name)+'</span><span class="teamtag">'+esc(t2('eval.received'))+' '+m.count+'</span></header>'+metrics+cmts+'</div>';
+    }).join('')+'</div></div>';
+  }).join('') || '<div class="empty">'+esc(t2('eval.none'))+'</div>';
+
+  $('#v-prof').innerHTML = ''+
+  '<div class="panel" style="margin-top:0">'+
+    '<div class="panel-h" style="margin-bottom:8px">'+
+      '<div><h2>'+esc(k.name)+'</h2>'+
+        '<div class="ws-head who-line"><span class="tag">'+esc(k.code)+'</span><span>'+(k.semester?esc(k.semester)+' · ':'')+k.weeks+esc(t2('unit.weekshort'))+'</span></div>'+
+      '</div>'+
+      '<div class="ws-actions">'+
+        '<label>'+esc(t2('dash.week'))+' <select id="wkProf">'+weekOpts+'</select></label>'+
+        '<button class="btn sm" data-act="open-class-settings">⚙ '+esc(t2('set.class'))+'</button>'+
+        '<button class="btn sm" data-act="copy-invite">🔗 '+esc(t2('btn.copy'))+'</button>'+
+        '<button class="btn sm" data-act="csv-logs">⬇ '+esc(t2('btn.csv'))+'</button>'+
+        '<button class="btn sm" data-act="prof-exit">'+esc(t2('prof.logout'))+'</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="hint" style="margin-top:6px">'+esc(t2('dash.linkHint'))+' <span style="color:var(--brand);word-break:break-all">'+esc(invite)+'</span></div>'+
+  '</div>'+
+  '<div class="stats">'+
+    '<div class="stat"><b>'+members+'</b><span>'+esc(t2('stat.students'))+'</span></div>'+
+    '<div class="stat"><b>'+d.teams.length+'</b><span>'+esc(t2('stat.teams'))+'</span></div>'+
+    '<div class="stat accent"><b>'+weekDone+'/'+members+'</b><span>'+esc(t2('stat.fill'))+'</span></div>'+
+    '<div class="stat"><b>'+subs+'/'+members+'</b><span>'+esc(t2('stat.eval'))+'</span></div>'+
+  '</div>'+
+  '<div class="panel">'+
+    '<div class="panel-h"><div><h3>'+esc(t2('dash.traffic'))+'</h3><p class="sub">'+esc(t2('dash.trafficHint'))+'</p></div>'+
+      '<button class="btn sm" data-act="add-team">+ '+esc(t2('btn.addTeam'))+'</button></div>'+
+    '<div class="teamgrid">'+teamCards+'</div>'+
+    '<div class="legend">'+
+      '<span><i class="light g"></i>'+esc(t2('legend.green'))+'</span>'+
+      '<span><i class="light y"></i>'+esc(t2('legend.yellow'))+'</span>'+
+      '<span><i class="light r"></i>'+esc(t2('legend.red'))+'</span>'+
+    '</div>'+
+  '</div>'+
+  '<div class="panel">'+
+    '<div class="panel-h"><div><h3>'+esc(t2('dash.evals'))+'</h3><p class="sub">'+esc(t2('dash.evalsDesc'))+'</p></div>'+
+      '<div class="btn-row"><button class="btn sm" data-act="print-prof-eval">🖨 '+esc(t2('eval.print'))+'</button>'+
+      '<button class="btn sm" data-act="csv-evals">⬇ '+esc(t2('btn.csv'))+'</button></div></div>'+
+    '<div class="metrics" style="margin-bottom:12px">'+crits.map(function(cr){ return '<span class="metric">'+esc(critLabel(cr))+'</span>'; }).join('')+'</div>'+
+    '<div>'+evalCards+'</div>'+
+    '<div class="divider"></div>'+
+    '<div class="sub" style="font-weight:800;margin-bottom:8px">'+esc(t2('eval.forms'))+'</div>'+
+    formsHTML(d)+
+  '</div>';
+}
+function t2(k){ return t(k); }
+
+/* =========================================================================
+   학생 입장
+   ========================================================================= */
+function goJoin(){ S.joinTeams=null; S.joinTeamId=''; showJoin(false); }
+function showJoin(auto){
+  showView('join');
+  $('#v-join').innerHTML = '<div class="panel narrow" style="margin-top:0">'+
+    '<h2>'+esc(t('join.title'))+'</h2>'+
+    '<form id="fFind" class="form" style="margin-top:14px">'+
+      '<div class="field"><label for="jCode">'+esc(t('join.code'))+'</label>'+
+        '<div class="inline"><input id="jCode" maxlength="20" placeholder="'+esc(t('ph.code'))+'" value="'+esc(S.joinCode||'')+'">'+
+        '<button class="btn primary" type="submit">'+esc(t('btn.find'))+'</button></div>'+
+      '</div>'+
+    '</form>'+
+    '<p class="hint" style="margin-top:10px">'+esc(t('join.hint'))+'</p>'+
+    '<div id="joinStep2"></div>'+
+  '</div>';
+  if(auto && S.joinCode) findClass();
+}
+function findClass(){
+  var code=(($('#jCode')&&$('#jCode').value)||S.joinCode||'').trim().toUpperCase();
+  if(!code){ toast(t('msg.needFields'), true); return; }
+  S.joinCode=code;
+  return api('getClass', {code:code}).then(function(r){
+    if(!r || !r.ok){ toast(msgOf(r), true); return; }
+    S.joinTeams=r.teams||[]; S.joinTeamId='';
+    renderJoinTeams(r['class'], S.joinTeams);
+  });
+}
+function renderJoinTeams(k, teams){
+  var box=$('#joinStep2'); if(!box) return;
+  if(!teams.length){ box.innerHTML='<div class="divider"></div><div class="empty">'+esc(t('join.noTeams'))+'</div>'; return; }
+  box.innerHTML = '<div class="divider"></div>'+
+    '<div class="field"><label>'+esc(t('join.team'))+'</label><div class="chips" id="teamPick">'+
+      teams.map(function(tm){ return '<button type="button" class="chip'+(S.joinTeamId===tm.id?' on':'')+'" data-act="pick-team" data-team="'+esc(tm.id)+'">'+esc(tm.name)+' <span style="opacity:.7">('+tm.memberCount+')</span></button>'; }).join('')+
+    '</div></div>'+
+    '<form id="fJoin" class="form" style="margin-top:14px">'+
+      '<div class="row2">'+
+        '<div class="field"><label for="jName">'+esc(t('join.name'))+'</label><input id="jName" maxlength="40" autocomplete="name"></div>'+
+        '<div class="field"><label for="jSid">'+esc(t('join.sid'))+'</label><input id="jSid" maxlength="20" inputmode="numeric" autocomplete="off"></div>'+
+      '</div>'+
+      '<div class="field"><label for="jPin">'+esc(t('join.pin'))+'</label><input id="jPin" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="0000"></div>'+
+      '<button class="btn primary block" type="submit">'+esc(t('btn.enter'))+'</button>'+
+    '</form>';
+}
+function pickTeam(teamId){
+  S.joinTeamId=teamId;
+  $$('#teamPick .chip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-team')===teamId); });
+}
+
+/* =========================================================================
+   학생 작업 공간
+   ========================================================================= */
+function loadWs(){
+  var st=S.stu;
+  return api('classData', {code:st.code}).then(function(cd){
+    if(!cd || !cd.ok){ S.stu=null; sessSave(null); showJoin(false); toast(msgOf(cd), true); return; }
+    S.data={'class':cd['class'], teams:cd.teams||[], logs:cd.logs||[], templates:cd.templates||[], reports:cd.reports||[], discussions:cd.discussions||[], decks:cd.decks||[]};
+    if(!S.week) S.week = cd['class'].currentWeek || 1;
+    if(!memberOf(st.teamId, st.sid)){ S.stu=null; sessSave(null); showJoin(false); toast(t('msg.loginFail'), true); return; }
+    showView('ws');
+    renderWs();
+    return refreshEvalStatus();
+  });
+}
+function refreshEvalStatus(){
+  var st=S.stu;
+  return api('evalStatus', {code:st.code, teamId:st.teamId, sid:st.sid, week:S.week}).then(function(r){
+    S.evalSubmitted=!!(r && r.ok && r.submitted);
+    S.evalFile=(r && r.attachment) ? {link:r.attachment.link||'', fileName:r.attachment.fileName||''} : null;
+    if(S.tab==='eval') renderEvalSection();
+  });
+}
+function myLog(week){
+  var st=S.stu, out=null;
+  (S.data.logs||[]).forEach(function(l){ if(l.teamId===st.teamId && l.sid===st.sid && +l.week===+week) out=l; });
+  return out;
+}
+function renderWs(){
+  var st=S.stu, k=S.data['class'], tm=teamById(st.teamId);
+  var wkSet={}; (S.data.logs||[]).forEach(function(l){ if(l.teamId===st.teamId && l.sid===st.sid) wkSet[l.week]=1; });
+  var myWeeks=Object.keys(wkSet).length;
+  var weekOpts=''; for(var w=1; w<=k.weeks; w++){ weekOpts+='<option value="'+w+'"'+(w==S.week?' selected':'')+'>'+esc(weekLabel(w))+'</option>'; }
+  var tabs=[['log',t('tab.log')],['team',t('tab.team')],['eval',t('tab.eval')],['forms',t('tab.forms')]];
+  $('#v-ws').innerHTML = ''+
+  '<div class="panel" style="margin-top:0">'+
+    '<div class="ws-head">'+
+      '<div style="min-width:0"><h2>'+esc(t('ws.mine'))+'</h2>'+
+        '<div class="who-line"><span class="tag">'+esc(st.name)+'</span><span class="tag">'+esc(tm?tm.name:'')+'</span><span>'+esc(k.name)+' · '+esc(k.code)+'</span><span>'+esc(t('team.weeks'))+' '+myWeeks+'</span></div>'+
+      '</div>'+
+      '<div class="ws-actions">'+
+        '<label>'+esc(t('ws.week'))+' <select id="wkStu">'+weekOpts+'</select></label>'+
+        '<button class="btn sm" data-act="open-dict">📖 '+esc(t('btn.dict'))+'</button>'+
+        '<button class="btn sm" data-act="stu-exit">'+esc(t('btn.logout'))+'</button>'+
+      '</div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="tabs" id="wsTabs">'+tabs.map(function(x){ return '<button class="tab'+(S.tab===x[0]?' on':'')+'" data-act="set-tab" data-tab="'+x[0]+'">'+esc(x[1])+'</button>'; }).join('')+'</div>'+
+  '<div id="tabBody"></div>';
+  renderTab();
+}
+function renderTab(){
+  var body=$('#tabBody'); if(!body) return;
+  $$('#wsTabs .tab').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab')===S.tab); });
+  if(S.tab==='eval'){ body.innerHTML='<div class="panel" id="evalPanel"></div>'; renderEvalSection(); }
+  else if(S.tab==='team'){ body.innerHTML='<div class="panel" id="teamPanel"></div>'; renderTeamTab(); }
+  else if(S.tab==='forms'){ body.innerHTML='<div class="panel" id="formsPanel"></div>'; renderFormsTab(); }
+  else { body.innerHTML=logTabHTML(); renderBoard(); }
+}
+function logTabHTML(){
+  var st=S.stu, week=S.week, log=myLog(week);
+  var roleKeys=String((log&&log.role)||'').split(',').filter(Boolean);
+  var status=(log&&log.status)||'doing';
+  var roles=['research','present','ppt','stats','summary','plan','trans'];
+  var trTargets=['ko','zh','vi'];
+  return '<div class="grid-ws">'+
+    '<div class="panel">'+
+      '<div class="panel-h"><h3>'+esc(weekLabel(week))+' · '+esc(t('ws.mine'))+'</h3></div>'+
+      '<form id="fLog" class="form">'+
+        '<div class="field"><label>'+esc(t('ws.role'))+'</label><div class="chips" id="roleChips">'+
+          roles.map(function(rk){ return '<button type="button" class="chip'+(roleKeys.indexOf(rk)>=0?' on':'')+'" data-act="role" data-role="'+rk+'">'+esc(t('role.'+rk))+'</button>'; }).join('')+
+        '</div></div>'+
+        '<div class="field"><label for="lText">'+esc(t('ws.did'))+'</label>'+
+          '<textarea id="lText" maxlength="1200" placeholder="'+esc(t('ph.did'))+'">'+esc(log?log.text:'')+'</textarea></div>'+
+        '<div class="field"><label for="lLink">'+esc(t('ws.link'))+'</label><input id="lLink" maxlength="200" value="'+esc(log?log.link:'')+'" placeholder="https://..."></div>'+
+        '<div class="field"><label>'+esc(t('ws.status'))+'</label><div class="seg" id="statusSeg">'+
+          ['done','doing','todo'].map(function(s){ return '<button type="button" class="'+(status===s?'on':'')+'" data-act="status" data-status="'+s+'">'+esc(t('st.'+s))+'</button>'; }).join('')+
+        '</div></div>'+
+        '<div class="field" style="gap:8px">'+
+          '<label class="switch"><input type="checkbox" id="autoTr"'+(CFG.autoTr?' checked':'')+'> '+esc(t('ws.auto'))+'</label>'+
+          '<div class="inline"><span class="hint" style="flex:1 1 160px">'+esc(t('ws.autoHint'))+'</span>'+
+            '<select id="trLang" style="width:auto;min-width:112px" aria-label="'+esc(t('ws.target'))+'">'+
+            '<option value=""'+(!CFG.trLang?' selected':'')+'>'+esc(t('ws.targetAuto'))+'</option>'+
+            trTargets.map(function(x){ return '<option value="'+x+'"'+(CFG.trLang===x?' selected':'')+'>'+esc(x==='ko'?'한국어':x==='zh'?'中文':'Tiếng Việt')+'</option>'; }).join('')+'</select></div>'+
+        '</div>'+
+        '<button class="btn primary block" type="submit">'+esc(t('btn.save'))+'</button>'+
+      '</form>'+
+    '</div>'+
+    '<div class="panel">'+
+      '<div class="panel-h"><div><h3>'+esc(t('ws.board'))+'</h3><p class="sub">'+esc(t('ws.boardHint'))+'</p></div>'+
+        '<button class="btn sm" data-act="tr-show">🌐 '+esc(t('btn.translate'))+'</button></div>'+
+      '<div class="entries" id="entries"></div>'+
+    '</div>'+
+  '</div>';
+}
+function renderBoard(){
+  var st=S.stu, tm=teamById(st.teamId), week=S.week, box=$('#entries');
+  if(!box) return;
+  if(!tm){ box.innerHTML=''; return; }
+  var logs=(S.data.logs||[]).filter(function(l){ return l.teamId===tm.id && +l.week===+week; });
+  var target=CFG.autoTr ? (CFG.trLang || LANG) : '';
+  var html = (tm.members||[]).map(function(m){
+    var log=null; logs.forEach(function(l){ if(l.sid===m.sid) log=l; });
+    if(!log) return '<article class="entry"><header><span class="who">'+esc(m.name)+'</span><span class="status todo">'+esc(t('st.none'))+'</span></header><div class="meta">'+esc(weekLabel(week))+'</div></article>';
+    return '<article class="entry '+(m.sid===st.sid?'me':'')+'">'+
+      '<header><span class="who">'+esc(m.name)+(m.sid===st.sid?' <span class="hint">('+esc(t('me'))+')</span>':'')+'</span>'+
+        roleLabels(log.role).map(function(r){ return '<span class="role">'+esc(r)+'</span>'; }).join('')+
+        '<span class="status '+esc(log.status)+'">'+esc(t('st.'+log.status))+'</span></header>'+
+      '<div class="txt">'+esc(log.text)+'</div>'+
+      (log.link?'<div class="meta"><a href="'+esc(safeUrl(log.link))+'" target="_blank" rel="noopener noreferrer">'+esc(log.link)+'</a></div>':'')+
+      (target && log.text ? '<div class="trans loading" data-tr-src="'+esc(log.text)+'">…</div>' : '')+
+    '</article>';
+  }).join('');
+  var blank=(tm.members||[]).length===0 ? '<div class="empty">'+esc(t('join.noTeams'))+'</div>' : '';
+  box.innerHTML = (logs.length? html : html) + blank;
+  if(!logs.length) box.insertAdjacentHTML('afterbegin','<div class="empty" style="margin-bottom:8px">'+esc(t('eval.noEntries'))+'</div>');
+  if(target) hydrateTranslations(box, target);
+}
+function hydrateTranslations(root, target){
+  $$('[data-tr-src]', root).forEach(function(el){
+    var src=el.getAttribute('data-tr-src')||'';
+    if(!src || detectLang(src)===target){ el.remove(); return; }
+    translate(src, target).then(function(out){
+      if(!el.isConnected) return;
+      if(out && out!==src){ el.textContent=out; el.classList.remove('loading'); }
+      else el.remove();
+    });
+  });
+}
+function tplModeLabel(m){ return t('tpl.mode'+(m==='file'?'File':m==='link'?'Link':'Text')); }
+function tplCardHTML(x, admin){
+  var act='';
+  if(x.mode==='file' && x.dataUrl) act += '<a class="btn sm" download="'+esc(x.fileName||'template')+'" href="'+esc(x.dataUrl)+'">⬇ '+esc(t('tpl.download'))+'</a>';
+  if(x.mode==='link') act += '<a class="btn sm" target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(x.link))+'">↗ '+esc(t('tpl.open'))+'</a>';
+  if(x.mode==='text' && !admin && x.kind!=='peer') act += '<button type="button" class="btn sm" data-act="tpl-use" data-id="'+esc(x.id)+'">'+esc(t('tpl.use'))+'</button>';
+  if(admin) act += '<button type="button" class="btn sm danger" data-act="del-tpl" data-id="'+esc(x.id)+'">'+esc(t('btn.delTeam'))+'</button>';
+  var body = x.mode==='text' ? '<div class="cmt" style="white-space:pre-wrap;max-height:110px;overflow:auto">'+esc(String(x.text||'').slice(0,360))+(String(x.text||'').length>360?'…':'')+'</div>' : '';
+  return '<div class="tplcard"><div class="tplhead"><span class="tag">'+esc(t(x.kind==='peer'?'tpl.kindPeer':'tpl.kindMid'))+'</span><strong>'+esc(x.title)+'</strong><span class="hint">'+esc(tplModeLabel(x.mode))+(x.fileName?' · '+esc(x.fileName):'')+'</span></div>'+body+'<div class="btn-row">'+act+'</div></div>';
+}
+function formsHTML(d){
+  var fs=(d.forms||[]).slice();
+  if(!fs.length) return '<div class="empty">'+esc(t('eval.noForms'))+'</div>';
+  var teamName={}; (d.teams||[]).forEach(function(x){ teamName[x.id]=x.name; });
+  fs.sort(function(a,b){ return b.week-a.week; });
+  return '<div class="entries">'+fs.map(function(f){
+    return '<div class="entry"><header><span class="who">'+esc(f.fromName||f.fromSid)+'</span>'+
+      '<span class="role">'+esc(teamName[f.teamId]||'')+'</span><span class="role">'+esc(weekLabel(f.week))+'</span></header>'+
+      '<div class="meta">'+(f.fileName?'<a href="'+esc(f.dataUrl||'#')+'" download="'+esc(f.fileName)+'">📎 '+esc(f.fileName)+'</a>':'')+
+      (f.link?'<a href="'+esc(safeUrl(f.link))+'" target="_blank" rel="noopener noreferrer">🔗 '+esc(f.link)+'</a>':'')+
+      (!f.fileName&&!f.link?'<span class="hint">'+esc(t('eval.attachLink'))+' —</span>':'')+
+      '<span>'+esc(dateLabel(f.at))+'</span></div></div>';
+  }).join('')+'</div>';
+}
+function evalRosterHTML(){
+  var st=S.stu, tm=teamById(st.teamId);
+  var all=(tm&&tm.members)||[];
+  return '<div class="tblwrap"><table class="roster"><thead><tr><th>#</th><th>'+esc(t('join.sid'))+'</th><th>'+esc(t('join.name'))+'</th><th>'+esc(t('eval.self'))+'</th></tr></thead><tbody>'+
+    all.map(function(m,i){ return '<tr'+(m.sid===st.sid?' class="merow"':'')+'><td>'+(i+1)+'</td><td>'+esc(m.sid)+'</td><td>'+esc(m.name)+'</td><td>'+(m.sid===st.sid?'●':'')+'</td></tr>'; }).join('')+
+    '</tbody></table></div>';
+}
+function renderEvalSection(){
+  var box=$('#evalPanel'); if(!box || !S.data || !S.stu) return;
+  var st=S.stu, tm=teamById(st.teamId), week=S.week;
+  if(!tm){ box.innerHTML=''; return; }
+  var all=tm.members||[];
+  var mates=all.filter(function(m){ return m.sid!==st.sid; });
+  var crits=criteriaOf(S.data['class']);
+  var peerTpls=(S.data.templates||[]).filter(function(x){ return x.kind==='peer'; });
+  var head='<div class="panel-h"><div><h3>'+esc(t('eval.sheet'))+' · '+esc(weekLabel(week))+'</h3><p class="sub">'+esc(t('ws.evalHint'))+'</p></div>'+
+    '<div class="btn-row"><button type="button" class="btn sm" data-act="print-eval">🖨 '+esc(t('eval.print'))+'</button>'+
+    '<button type="button" class="btn sm" data-act="csv-eval-sheet">⬇ '+esc(t('eval.csv'))+'</button></div></div>';
+  head += '<p class="hint" style="margin:6px 0 0">'+esc(t('eval.pdfHint'))+'</p>';
+  var tplBlock = peerTpls.length ? '<div class="sub" style="font-weight:800;margin:2px 0 6px">'+esc(t('tpl.kindPeer'))+'</div><div class="tpllist">'+peerTpls.map(function(x){ return tplCardHTML(x,false); }).join('')+'</div><div class="divider"></div>' : '';
+  var critTags='<div class="metrics" style="margin:0 0 10px">'+crits.map(function(c){ return '<span class="metric">'+esc(critLabel(c))+'</span>'; }).join('')+'</div>';
+  if(!mates.length){ box.innerHTML=head+tplBlock+evalRosterHTML()+'<div class="empty" style="margin-top:10px">'+esc(t('eval.noneSelf'))+'</div>'; return; }
+  if(S.evalSubmitted){
+    var f=S.evalFile;
+    box.innerHTML=head+tplBlock+evalRosterHTML()+
+      '<div class="empty" style="margin-top:10px">✓ '+esc(t('eval.already'))+'</div>'+
+      (f && (f.fileName||f.link) ? '<div class="cmt" style="margin-top:8px">'+(f.fileName?'📎 '+esc(f.fileName)+' ':'')+(f.link?' · <a href="'+esc(safeUrl(f.link))+'" target="_blank" rel="noopener noreferrer">'+esc(f.link)+'</a>':'')+'</div>' : '');
+    return;
+  }
+  if(!S.ratings){ S.ratings={}; }
+  S.attach=S.attach||{};
+  var cards=mates.map(function(m){
+    var r=S.ratings[m.sid];
+    if(!r || !r.scores){ r=S.ratings[m.sid]={scores:{}, comment:''}; }
+    if(typeof r.comment!=='string') r.comment='';
+    crits.forEach(function(c){ if(typeof r.scores[c.key]!=='number') r.scores[c.key]=4; });
+    var rows=crits.map(function(c){
+      var v=r.scores[c.key];
+      return '<div class="rate" data-k="'+esc(c.key)+'"><span>'+esc(critLabel(c))+'</span><div class="stars">'+
+        [1,2,3,4,5].map(function(x){ return '<button type="button" class="star'+(x<=v?' on':'')+'" data-act="star" data-sid="'+esc(m.sid)+'" data-k="'+esc(c.key)+'" data-v="'+x+'" aria-label="'+x+'">★</button>'; }).join('')+
+        '</div><b style="font-size:13px">'+v+'</b></div>';
+    }).join('');
+    return '<div class="evalcard" data-sid="'+esc(m.sid)+'"><header><span class="who">'+esc(m.name)+'</span><span class="sid">'+esc(m.sid)+'</span></header>'+rows+
+      '<input data-cmt="'+esc(m.sid)+'" maxlength="140" placeholder="'+esc(t('eval.comment'))+'" value="'+esc(r.comment||'')+'"></div>';
+  }).join('');
+  var ev=S.attach.eval||{};
+  var attBlock='<div class="attachbox">'+
+      '<div class="sub" style="font-weight:800">'+esc(t('form.attach'))+' <span class="hint">· '+esc(t('eval.attachHint'))+'</span></div>'+
+      '<div class="field"><label for="evalFile">'+esc(t('eval.attachFile'))+'</label><input type="file" id="evalFile" accept=".pdf,.hwp,.hwpx,.doc,.docx,.txt,.md,.png,.jpg,.jpeg">'+
+        '<div class="hint" id="evalFileInfo">'+(ev.fileName?'📎 '+esc(ev.fileName):'')+'</div></div>'+
+      '<div class="field"><label for="evalLink">'+esc(t('eval.attachLink'))+'</label><input id="evalLink" maxlength="300" value="'+esc(ev.link||'')+'" placeholder="https://..."></div>'+
+    '</div>';
+  box.innerHTML=head+tplBlock+evalRosterHTML()+critTags+
+    '<div class="evalgrid" id="evalCards">'+cards+'</div>'+
+    attBlock+
+    '<div class="btn-row" style="margin-top:12px"><button type="button" class="btn primary" data-act="eval-submit">'+esc(t('eval.mySubmit'))+'</button></div>';
+}
+function submitEval(){
+  var st=S.stu, tm=teamById(st.teamId);
+  var crits=criteriaOf(S.data['class']);
+  var mates=((tm&&tm.members)||[]).filter(function(m){ return m.sid!==st.sid; });
+  $$('#evalCards input[data-cmt]').forEach(function(inp){ var sid=inp.getAttribute('data-cmt'); if(S.ratings[sid]) S.ratings[sid].comment=inp.value; });
+  var ratings=mates.map(function(m){
+    var r=S.ratings[m.sid]||{scores:{},comment:''};
+    var sc={}; crits.forEach(function(c){ sc[c.key]=(r.scores&&r.scores[c.key])||4; });
+    return {toSid:m.sid, scores:sc, comment:r.comment||''};
+  });
+  if(!ratings.length){ toast(t('msg.evalNeed'), true); return; }
+  var att=(S.attach&&S.attach.eval)||null;
+  var linkEl=$('#evalLink'); var link=linkEl?String(linkEl.value||'').trim():'';
+  var attachment={link:link, fileName:(att&&att.fileName)||'', mime:(att&&att.mime)||'', dataUrl:(att&&att.dataUrl)||''};
+  if(!attachment.fileName && !attachment.link) attachment=null;
+  api('saveEval', {code:st.code, teamId:st.teamId, fromSid:st.sid, pin:st.pin, week:S.week, ratings:ratings, attachment:attachment}).then(function(r){
+    if(r && r.ok){
+      S.evalSubmitted=true; S.evalFile=attachment; S.lastRatings=ratings; S.attach.eval=null;
+      renderEvalSection(); toast(t('msg.evalSaved'));
+    } else toast(msgOf(r), true);
+  });
+}
+
+/* ---------- 학생: 양식 · 중간평가 보고서 ---------- */
+function renderFormsTab(){
+  var box=$('#formsPanel'); if(!box || !S.data || !S.stu) return;
+  var st=S.stu, k=S.data['class'];
+  var wk=(S.reportWeek||S.week);
+  var mine=null;
+  (S.data.reports||[]).forEach(function(r){ if(r.teamId===st.teamId && r.sid===st.sid && +r.week===+wk) mine=r; });
+  var wkOpts=''; for(var w=1; w<=k.weeks; w++){ wkOpts+='<option value="'+w+'"'+(w==wk?' selected':'')+'>'+esc(weekLabel(w))+'</option>'; }
+  var att=(S.attach&&S.attach.report)||null;
+  var tpls=S.data.templates||[];
+  var list=tpls.length ? tpls.map(function(x){ return tplCardHTML(x,false); }).join('') : '<div class="empty">'+esc(t('tpl.noStudent'))+'</div>';
+  var teamReports=(S.data.reports||[]).filter(function(r){ return r.teamId===st.teamId; }).sort(function(a,b){ return b.week-a.week; });
+  var tm=teamById(st.teamId);
+  var repRows=teamReports.map(function(r){
+    var nm=''; ((tm&&tm.members)||[]).forEach(function(m){ if(m.sid===r.sid) nm=m.name; });
+    return '<div class="entry'+(r.sid===st.sid?' me':'')+'"><header><span class="who">'+esc(nm||r.sid)+'</span>'+
+      '<span class="role">'+esc(weekLabel(r.week))+'</span>'+
+      (r.sid===st.sid?'<span class="status done">'+esc(t('form.done'))+'</span>':'')+'</header>'+
+      '<div class="txt"><strong>'+esc(r.title||t('form.midTitle'))+'</strong>'+(r.text?'\n'+esc(String(r.text).slice(0,300)):'')+'</div>'+
+      '<div class="meta">'+(r.fileName?'<a href="'+esc(r.dataUrl||'#')+'" download="'+esc(r.fileName)+'">📎 '+esc(r.fileName)+'</a>':'')+
+      (r.link?'<a href="'+esc(safeUrl(r.link))+'" target="_blank" rel="noopener noreferrer">🔗 '+esc(r.link)+'</a>':'')+
+      '<span>'+esc(dateLabel(r.at))+'</span></div></div>';
+  }).join('');
+  box.innerHTML='<div class="panel-h"><div><h3>'+esc(t('form.midTitle'))+'</h3><p class="sub">'+esc(t('form.midDesc'))+'</p></div></div>'+
+    '<div class="tpllist">'+list+'</div>'+
+    '<div class="divider"></div>'+
+    '<form id="fReport" class="form">'+
+      '<div class="row2">'+
+        '<div class="field"><label for="repWeek">'+esc(t('form.week'))+'</label><select id="repWeek">'+wkOpts+'</select></div>'+
+        '<div class="field"><label for="repTitle">'+esc(t('form.title'))+'</label><input id="repTitle" maxlength="120" value="'+esc(mine?mine.title:t('form.midTitle'))+'"></div>'+
+      '</div>'+
+      '<div class="field"><label for="repText">'+esc(t('form.content'))+'</label><textarea id="repText" maxlength="20000" style="min-height:140px" placeholder="'+esc(t('form.midDesc'))+'">'+esc(mine?mine.text:'')+'</textarea></div>'+
+      '<div class="field"><label for="repFile">'+esc(t('form.file'))+'</label><input type="file" id="repFile" accept=".pdf,.hwp,.hwpx,.doc,.docx,.txt,.md,.png,.jpg,.jpeg">'+
+        '<div class="hint" id="repFileInfo">'+(att&&att.fileName?'📎 '+esc(att.fileName):(mine&&mine.fileName?'📎 '+esc(mine.fileName):''))+'</div></div>'+
+      '<div class="field"><label for="repLink">'+esc(t('form.link'))+'</label><input id="repLink" maxlength="300" value="'+esc(mine?mine.link:'')+'" placeholder="https://..."></div>'+
+      '<button class="btn primary block" type="submit">'+esc(mine?t('form.resubmit'):t('form.submit'))+'</button>'+
+    '</form>'+
+    '<div class="divider"></div>'+
+    '<div class="sub" style="font-weight:800;margin-bottom:8px">'+esc(t('form.status'))+'</div>'+
+    '<div class="entries">'+(repRows||'<div class="empty">'+esc(t('form.none'))+'</div>')+'</div>';
+}
+function saveReport(){
+  var st=S.stu;
+  var title=($('#repTitle').value||'').trim(), text=($('#repText').value||'').trim(), link=($('#repLink').value||'').trim();
+  var att=(S.attach&&S.attach.report)||null;
+  var wk=+($('#repWeek').value||S.week);
+  if(!title && !text && !link && !(att&&att.fileName)){ toast(t('msg.needFields'), true); return; }
+  api('saveReport', {code:st.code, teamId:st.teamId, sid:st.sid, pin:st.pin, week:wk, title:title,
+    text:text, link:link, fileName:(att&&att.fileName)||'', mime:(att&&att.mime)||'',
+    size:(att&&att.size)||0, dataUrl:(att&&att.dataUrl)||''}).then(function(r){
+    if(!r || !r.ok){ toast(msgOf(r), true); return; }
+    var rec={teamId:st.teamId, sid:st.sid, week:wk, title:title, text:text, link:link,
+      fileName:(att&&att.fileName)||'', mime:(att&&att.mime)||'', dataUrl:(att&&att.dataUrl)||'', at:Date.now()};
+    var found=null; (S.data.reports||[]).forEach(function(x){ if(x.teamId===st.teamId && x.sid===st.sid && +x.week===wk) found=x; });
+    if(found){ for(var kk in rec){ found[kk]=rec[kk]; } } else { (S.data.reports=S.data.reports||[]).push(rec); }
+    S.attach.report=null; S.reportWeek=wk;
+    renderFormsTab(); toast(t('form.saved'));
+  });
+}
+
+/* ---------- 파일 첨부 ---------- */
+function pickAttachment(input, slot){
+  var f=input.files && input.files[0];
+  if(!f) return;
+  if(f.size > 2*1024*1024){ toast(t('tpl.tooBig'), true); input.value=''; return; }
+  var r=new FileReader();
+  r.onload=function(){
+    S.attach=S.attach||{};
+    S.attach[slot]={fileName:f.name, mime:f.type||'', size:f.size, dataUrl:String(r.result)};
+    var info=$(slot==='report'?'#repFileInfo':slot==='eval'?'#evalFileInfo':slot==='deck'?'#deckFileInfo':'#tplFileInfo');
+    if(info) info.textContent='📎 '+f.name;
+    toast(t('form.filePicked')+': '+f.name);
+  };
+  r.readAsDataURL(f);
+}
+
+/* ---------- 인쇄 / CSV ---------- */
+function evalSheetData(){
+  var st=S.stu, tm=teamById(st.teamId);
+  var crits=criteriaOf(S.data['class']);
+  var mates=((tm&&tm.members)||[]).filter(function(m){ return m.sid!==st.sid; });
+  return {crits:crits, rows:mates.map(function(m, i){
+    var r=(S.ratings&&S.ratings[m.sid])||{scores:{}};
+    var sc={}; crits.forEach(function(c){ sc[c.key]=(r.scores&&r.scores[c.key])||''; });
+    return {no:i+1, sid:m.sid, name:m.name, scores:sc, comment:r.comment||''};
+  })};
+}
+function printEvalSheet(){
+  if(!S.stu || !S.data) return;
+  var st=S.stu, tm=teamById(st.teamId), k=S.data['class'];
+  var data=evalSheetData(), crits=data.crits, rows=data.rows;
+  if(!rows.length){ toast(t('eval.noneSelf'), true); return; }
+  var head='<tr><th>#</th><th>'+esc(t('join.sid'))+'</th><th>'+esc(t('join.name'))+'</th>'+
+    crits.map(function(c){ return '<th>'+esc(critLabel(c))+'</th>'; }).join('')+
+    '<th>'+esc(t('eval.commentShort'))+'</th></tr>';
+  var body=rows.map(function(r){
+    return '<tr><td>'+r.no+'</td><td>'+esc(r.sid)+'</td><td>'+esc(r.name)+'</td>'+
+      crits.map(function(c){ return '<td>'+esc(r.scores[c.key])+'</td>'; }).join('')+
+      '<td>'+esc(r.comment)+'</td></tr>';
+  }).join('');
+  $('#printArea').innerHTML='<div class="print-doc">'+
+    '<h1>'+esc(t('eval.sheet'))+'</h1>'+
+    '<div class="meta">'+esc(t('print.class'))+': '+esc(k.name)+' ('+esc(k.code)+') &nbsp;·&nbsp; '+esc(t('print.team'))+': '+esc(tm?tm.name:'')+' &nbsp;·&nbsp; '+esc(t('print.week'))+': '+esc(weekLabel(S.week))+'</div>'+
+    '<div class="meta">'+esc(t('print.evaluator'))+': '+esc(st.name)+' ('+esc(st.sid)+') &nbsp;·&nbsp; '+esc(t('print.date'))+': '+new Date().toLocaleDateString()+'</div>'+
+    '<p class="note">5 = 매우 그렇다 · 1 = 전혀 아니다. '+esc(t('eval.printNote'))+'</p>'+
+    '<table><thead>'+head+'</thead><tbody>'+body+'</tbody></table>'+
+    '<div class="sig"><span>'+esc(t('eval.sign'))+' ______________________________</span><span>'+esc(t('print.date'))+' ____ / ____ / ____</span></div>'+
+  '</div>';
+  window.print();
+}
+function csvEvalSheet(){
+  var st=S.stu; if(!st) return;
+  var data=evalSheetData(), crits=data.crits;
+  var header=['class','team','week','evaluator_sid','evaluator','target_sid','target'].concat(crits.map(function(c){ return c.key; })).concat(['comment']);
+  var rows=[header];
+  var tm=teamById(st.teamId);
+  data.rows.forEach(function(r){
+    rows.push([st.code, tm?tm.name:'', S.week, st.sid, st.name, r.sid, r.name].concat(crits.map(function(c){ return r.scores[c.key]; })).concat([r.comment]));
+  });
+  csvDownload('teamplay-'+st.code+'-peer-sheet.csv', rows);
+}
+function printProfSummary(){
+  if(!S.data) return;
+  var d=S.data, k=d['class'], crits=criteriaOf(k);
+  var rows='';
+  (d.evals||[]).forEach(function(tm){
+    tm.members.forEach(function(m){
+      rows+='<tr><td>'+esc(tm.name)+'</td><td>'+esc(m.name)+'</td><td>'+esc(m.sid)+'</td><td>'+m.count+'</td>'+
+        crits.map(function(c){ return '<td>'+((m.scores&&m.scores[c.key])||0)+'</td>'; }).join('')+
+        '<td><b>'+m.total+'</b></td><td>'+esc((m.comments||[]).map(function(x){ return '['+x.week+'] '+x.text; }).join(' / '))+'</td></tr>';
+    });
+  });
+  $('#printArea').innerHTML='<div class="print-doc"><h1>'+esc(t('dash.evals'))+'</h1>'+
+    '<div class="meta">'+esc(k.name)+' ('+esc(k.code)+') · '+esc(k.semester||'')+' · '+esc(weekLabel(S.profWeek||k.currentWeek))+'</div>'+
+    '<table><thead><tr><th>'+esc(t('join.team'))+'</th><th>'+esc(t('join.name'))+'</th><th>'+esc(t('join.sid'))+'</th><th>'+esc(t('eval.received'))+'</th>'+
+      crits.map(function(c){ return '<th>'+esc(critLabel(c))+'</th>'; }).join('')+
+      '<th>'+esc(t('eval.avg'))+'</th><th>'+esc(t('eval.comments'))+'</th></tr></thead><tbody>'+
+      (rows||'<tr><td colspan="'+(6+crits.length)+'">'+esc(t('eval.none'))+'</td></tr>')+'</tbody></table>'+
+    '<p class="note">'+esc(t('dash.evalsDesc'))+'</p></div>';
+  window.print();
+}
+
+/* ---------- 교수자: 수업 설정 (평가항목 · 양식) ---------- */
+function classSettingsModal(){
+  if(!S.prof || !S.data) return;
+  var k=S.data['class'], tpls=S.data.templates||[], crits=criteriaOf(k);
+  var list = tpls.length ? tpls.map(function(x){ return tplCardHTML(x,true); }).join('') : '<div class="empty">'+esc(t('tpl.empty'))+'</div>';
+  var critRows = crits.map(function(c,i){
+    return '<div class="critrow" data-key="'+esc(c.key)+'"><span class="cnum">'+(i+1)+'</span>'+
+      '<input class="critInput" maxlength="24" value="'+esc(critLabel(c))+'">'+
+      '<button type="button" class="btn sm danger" data-act="crit-del" aria-label="delete">✕</button></div>';
+  }).join('');
+  openModal('⚙ '+t('set.class'),
+    '<p class="hint">'+esc(t('set.classDesc'))+'</p>'+
+    '<div class="divider"></div>'+
+    '<h3 style="margin-bottom:4px">'+esc(t('crit.title'))+'</h3>'+
+    '<p class="hint" style="margin-bottom:8px">'+esc(t('crit.desc'))+'</p>'+
+    '<div id="critList">'+critRows+'</div>'+
+    '<div class="inline" style="margin-top:8px"><div class="field"><input id="critNew" maxlength="24" placeholder="'+esc(t('crit.placeholder'))+'"></div>'+
+      '<button type="button" class="btn" data-act="crit-add">+ '+esc(t('crit.add'))+'</button></div>'+
+    '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn primary" data-act="crit-save">'+esc(t('btn.save'))+'</button></div>'+
+    '<div class="divider"></div>'+
+    '<h3 style="margin-bottom:4px">'+esc(t('tpl.section'))+'</h3>'+
+    '<p class="hint" style="margin-bottom:8px">'+esc(t('tpl.desc'))+'</p>'+
+    '<div class="tpllist">'+list+'</div>'+
+    '<div class="divider"></div>'+
+    '<form id="fTpl" class="form">'+
+      '<div class="row2">'+
+        '<div class="field"><label for="tplKind">'+esc(t('tpl.kind'))+'</label><select id="tplKind">'+
+          '<option value="mid">'+esc(t('tpl.kindMid'))+'</option><option value="peer">'+esc(t('tpl.kindPeer'))+'</option></select></div>'+
+        '<div class="field"><label for="tplMode">'+esc(t('tpl.mode'))+'</label><select id="tplMode">'+
+          '<option value="file">'+esc(t('tpl.modeFile'))+'</option><option value="link">'+esc(t('tpl.modeLink'))+'</option><option value="text">'+esc(t('tpl.modeText'))+'</option></select></div>'+
+      '</div>'+
+      '<div class="field"><label for="tplTitle">'+esc(t('tpl.title'))+'</label><input id="tplTitle" maxlength="80"></div>'+
+      '<div class="field" id="fldFile"><label for="tplFile">'+esc(t('tpl.file'))+'</label><input type="file" id="tplFile" accept=".pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.md,.png,.jpg,.jpeg"><div class="hint" id="tplFileInfo"></div></div>'+
+      '<div class="field" id="fldLink" hidden><label for="tplLink">'+esc(t('tpl.link'))+'</label><input id="tplLink" maxlength="400" placeholder="https://..."></div>'+
+      '<div class="field" id="fldText" hidden><label for="tplText">'+esc(t('tpl.text'))+'</label><textarea id="tplText" maxlength="20000" style="min-height:120px"></textarea></div>'+
+      '<button class="btn primary block" type="submit">'+esc(t('tpl.upload'))+'</button>'+
+    '</form>'+
+    '<p class="hint" style="margin-top:8px">'+esc(t('tpl.storageHint'))+'</p>');
+}
+function saveCriteriaUI(){
+  var k=S.data['class'], old=criteriaOf(k), oldMap={};
+  old.forEach(function(c){ oldMap[c.key]=c; });
+  var rows=$$('#critList .critrow'), arr=[];
+  rows.forEach(function(row,i){
+    var key=row.getAttribute('data-key');
+    var val=(row.querySelector('input').value||'').trim();
+    if(!val) return;
+    var base=oldMap[key], names={ko:val, zh:val, vi:val};
+    if(base && base.names){ names.ko=base.names.ko||val; names.zh=base.names.zh||val; names.vi=base.names.vi||val; }
+    names[LANG]=val;
+    if(!key || key.indexOf('new-')===0) key='c'+i+'-'+Date.now();
+    arr.push({key:key, names:names});
+  });
+  if(!arr.length){ toast(t('crit.need'), true); return; }
+  api('saveCriteria', {code:S.prof.code, pin:S.prof.pin, criteria:arr}).then(function(r){
+    if(!r || !r.ok){ toast(msgOf(r), true); return; }
+    S.data['class'].criteria=r['class'].criteria;
+    toast(t('msg.saved'));
+    loadProf().then(function(){ classSettingsModal(); });
+  });
+}
+function addCritRow(){
+  var inp=$('#critNew'); if(!inp) return;
+  var v=(inp.value||'').trim(); if(!v) return;
+  var list=$('#critList');
+  list.insertAdjacentHTML('beforeend','<div class="critrow" data-key="new-'+Date.now()+'"><span class="cnum">'+list.children.length+1+'</span>'+
+    '<input class="critInput" maxlength="24" value="'+esc(v)+'"><button type="button" class="btn sm danger" data-act="crit-del">✕</button></div>');
+  inp.value='';
+}
+function localToday(){ var d=new Date(); return new Date(Date.now()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+function discItemHTML(x, admin){
+  var mine=S.stu && x.bySid===S.stu.sid;
+  var del=(admin||mine)?'<button type="button" class="btn sm danger" data-act="del-disc" data-id="'+esc(x.id)+'">✕</button>':'';
+  return '<div class="disc"><div class="disc-h"><span class="disc-date">'+esc(x.date||'')+'</span><strong>'+esc(x.topic)+'</strong>'+
+    '<span class="hint">'+esc(x.byName||'')+'</span>'+del+'</div>'+
+    '<div class="disc-txt">'+esc(x.text)+'</div>'+
+    (CFG.autoTr?'<div class="trans loading" data-tr-src="'+esc(x.text)+'">…</div>':'')+'</div>';
+}
+function deckCardHTML(k, admin){
+  var file = k.dataUrl ? '<a class="btn sm" download="'+esc(k.fileName||'deck')+'" href="'+esc(k.dataUrl)+'">⬇ '+esc(t('tpl.download'))+'</a>' : '';
+  var link = k.link ? '<a class="btn sm" target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(k.link))+'">↗ '+esc(t('tpl.open'))+'</a>' : '';
+  var del = (admin || (S.stu && k.bySid===S.stu.sid)) ? '<button type="button" class="btn sm danger" data-act="del-deck" data-id="'+esc(k.id)+'">'+esc(t('btn.delTeam'))+'</button>' : '';
+  return '<div class="entry"><header><span class="who">'+esc(k.title)+'</span><span class="role">'+esc(t(k.kind==='final'?'deck.kindFinal':'deck.kindMid'))+'</span></header>'+
+    '<div class="meta"><span>'+esc(k.byName||'')+'</span><span>'+esc(dateLabel(k.at))+'</span>'+(k.fileName?'<span>📎 '+esc(k.fileName)+'</span>':'')+'</div>'+
+    '<div class="btn-row">'+file+link+del+'</div></div>';
+}
+function renderTeamTab(){
+  var box=$('#teamPanel'); if(!box || !S.data || !S.stu) return;
+  var st=S.stu, tm=teamById(st.teamId);
+  if(!tm){ box.innerHTML=''; return; }
+  var discs=(S.data.discussions||[]).filter(function(x){ return x.teamId===tm.id; })
+    .sort(function(a,b){ return String(b.date||'').localeCompare(String(a.date||'')) || (b.at-a.at); });
+  var decks=(S.data.decks||[]).filter(function(x){ return x.teamId===tm.id; }).sort(function(a,b){ return b.at-a.at; });
+  var att=(S.attach&&S.attach.deck)||null;
+  box.innerHTML='<div class="panel-h"><div><h3>'+esc(t('disc.title'))+'</h3><p class="sub">'+esc(t('disc.desc'))+'</p></div></div>'+
+    '<form id="fDisc" class="form">'+
+      '<div class="row2">'+
+        '<div class="field"><label for="dDate">'+esc(t('disc.date'))+'</label><input type="date" id="dDate" value="'+localToday()+'"></div>'+
+        '<div class="field"><label for="dTopic">'+esc(t('disc.topic'))+'</label><input id="dTopic" maxlength="120"></div>'+
+      '</div>'+
+      '<div class="field"><label for="dText">'+esc(t('disc.text'))+'</label><textarea id="dText" maxlength="4000" placeholder="'+esc(t('disc.ph'))+'" style="min-height:90px"></textarea></div>'+
+      '<button class="btn primary block" type="submit">+ '+esc(t('disc.add'))+'</button>'+
+    '</form>'+
+    '<div class="timeline" id="discList" style="margin-top:14px">'+
+      (discs.length? discs.map(function(x){ return discItemHTML(x,false); }).join('') : '<div class="empty">'+esc(t('disc.empty'))+'</div>')+
+    '</div>'+
+    '<div class="divider"></div>'+
+    '<div class="panel-h"><div><h3>'+esc(t('deck.title'))+'</h3><p class="sub">'+esc(t('deck.desc'))+'</p></div></div>'+
+    '<form id="fDeck" class="form">'+
+      '<div class="row2">'+
+        '<div class="field"><label for="kTitle">'+esc(t('deck.name'))+'</label><input id="kTitle" maxlength="120"></div>'+
+        '<div class="field"><label for="kKind">'+esc(t('deck.kind'))+'</label><select id="kKind"><option value="mid">'+esc(t('deck.kindMid'))+'</option><option value="final">'+esc(t('deck.kindFinal'))+'</option></select></div>'+
+      '</div>'+
+      '<div class="field"><label for="deckFile">'+esc(t('deck.file'))+'</label><input type="file" id="deckFile" accept=".ppt,.pptx,.pdf,.key,.odp,.hwp,.hwpx"><div class="hint" id="deckFileInfo">'+(att&&att.fileName?'📎 '+esc(att.fileName):'')+'</div></div>'+
+      '<div class="field"><label for="kLink">'+esc(t('deck.link'))+'</label><input id="kLink" maxlength="400" placeholder="https://drive.google.com/..."></div>'+
+      '<button class="btn primary block" type="submit">'+esc(t('deck.upload'))+'</button>'+
+    '</form>'+
+    '<div class="entries" style="margin-top:12px">'+
+      (decks.length? decks.map(function(x){ return deckCardHTML(x,false); }).join('') : '<div class="empty">'+esc(t('deck.empty'))+'</div>')+
+    '</div>';
+  if(CFG.autoTr) hydrateTranslations($('#discList'), CFG.trLang||LANG);
+}
+function reloadWsData(){
+  var st=S.stu;
+  return api('classData', {code:st.code}).then(function(cd){
+    if(cd && cd.ok){
+      S.data['class']=cd['class']; S.data.teams=cd.teams||[]; S.data.logs=cd.logs||[];
+      S.data.templates=cd.templates||[]; S.data.reports=cd.reports||[];
+      S.data.discussions=cd.discussions||[]; S.data.decks=cd.decks||[];
+    }
+    renderTab();
+  });
+}
+function addDiscussionUI(){
+  var st=S.stu;
+  var topic=($('#dTopic').value||'').trim(), text=($('#dText').value||'').trim(), date=($('#dDate').value||localToday());
+  if(!topic || !text){ toast(t('disc.need'), true); return; }
+  api('addDiscussion', {code:st.code, teamId:st.teamId, sid:st.sid, pin:st.pin, date:date, topic:topic, text:text}).then(function(r){
+    if(!r || !r.ok){ toast(msgOf(r), true); return; }
+    reloadWsData(); toast(t('disc.saved'));
+  });
+}
+function saveDeckUI(){
+  var st=S.stu;
+  var title=($('#kTitle').value||'').trim(), kind=$('#kKind').value, link=($('#kLink').value||'').trim();
+  var att=(S.attach&&S.attach.deck)||null;
+  if(!title || (!link && !(att&&att.fileName))){ toast(t('deck.need'), true); return; }
+  api('saveDeck', {code:st.code, teamId:st.teamId, sid:st.sid, pin:st.pin, title:title, kind:kind, link:link,
+    fileName:(att&&att.fileName)||'', mime:(att&&att.mime)||'', size:(att&&att.size)||0, dataUrl:(att&&att.dataUrl)||''}).then(function(r){
+    if(!r || !r.ok){ toast(msgOf(r), true); return; }
+    S.attach.deck=null; reloadWsData(); toast(t('deck.saved'));
+  });
+}
+function deleteDiscussionUI(id){
+  var isProf=(S.view==='prof' && S.prof);
+  var p={id:id};
+  if(isProf){ p.code=S.prof.code; p.pin=S.prof.pin; p.teamId=S.profBoardTeam||''; }
+  else { p.code=S.stu.code; p.pin=S.stu.pin; p.sid=S.stu.sid; p.teamId=S.stu.teamId; }
+  api('deleteDiscussion', p).then(function(r){
+    if(!r || !r.ok){ toast(msgOf(r), true); return; }
+    toast(t('disc.deleted'));
+    if(isProf){ var tid=S.profBoardTeam; loadProf().then(function(){ if(tid) boardModal(tid); }); }
+    else reloadWsData();
+  });
+}
+function deleteDeckUI(id){
+  var isProf=(S.view==='prof' && S.prof);
+  var p={id:id};
+  if(isProf){ p.code=S.prof.code; p.pin=S.prof.pin; p.teamId=S.profBoardTeam||''; }
+  else { p.code=S.stu.code; p.pin=S.stu.pin; p.sid=S.stu.sid; p.teamId=S.stu.teamId; }
+  api('deleteDeck', p).then(function(r){
+    if(!r || !r.ok){ toast(msgOf(r), true); return; }
+    toast(t('deck.deleted'));
+    if(isProf){ var tid=S.profBoardTeam; loadProf().then(function(){ if(tid) boardModal(tid); }); }
+    else reloadWsData();
+  });
+}
+function profTeamExtras(teamId){
+  var discs=(S.data.discussions||[]).filter(function(x){ return x.teamId===teamId; })
+    .sort(function(a,b){ return String(b.date||'').localeCompare(String(a.date||'')) || (b.at-a.at); });
+  var decks=(S.data.decks||[]).filter(function(x){ return x.teamId===teamId; }).sort(function(a,b){ return b.at-a.at; });
+  return '<div class="divider"></div>'+
+    '<h4 style="font-size:13.5px;font-weight:850;margin-bottom:8px">'+esc(t('disc.title'))+'</h4>'+
+    (discs.length? '<div class="timeline">'+discs.map(function(x){ return discItemHTML(x,true); }).join('')+'</div>' : '<div class="empty">'+esc(t('disc.empty'))+'</div>')+
+    '<h4 style="font-size:13.5px;font-weight:850;margin:14px 0 8px">'+esc(t('deck.title'))+'</h4>'+
+    (decks.length? '<div class="entries">'+decks.map(function(x){ return deckCardHTML(x,true); }).join('')+'</div>' : '<div class="empty">'+esc(t('deck.empty'))+'</div>');
+}
+function saveLog(){
+  var st=S.stu, text=($('#lText').value||'').trim();
+  var roles=$$('#roleChips .chip.on').map(function(c){ return c.getAttribute('data-role'); }).join(',');
+  var statusEl=$('#statusSeg button.on'); var status=statusEl?statusEl.getAttribute('data-status'):'doing';
+  if(!text){ $('#lText').focus(); toast(t('msg.invalid'), true); return; }
+  api('saveLog', {code:st.code, teamId:st.teamId, sid:st.sid, pin:st.pin, week:S.week, role:roles, text:text, link:($('#lLink').value||'').trim(), status:status}).then(function(r){
+    if(!r || !r.ok){ toast(msgOf(r), true); return; }
+    var l=myLog(S.week);
+    if(l){ l.role=roles; l.text=text; l.link=($('#lLink').value||'').trim(); l.status=status; l.updatedAt=Date.now(); }
+    else (S.data.logs=S.data.logs||[]).push({teamId:st.teamId, sid:st.sid, week:S.week, role:roles, text:text, link:$('#lLink').value||'', status:status, updatedAt:Date.now()});
+    renderBoard(); toast(t('msg.saved'));
+  });
+}
+
+/* =========================================================================
+   교수자 — 조 추가/삭제 · 팀 보드 · CSV
+   ========================================================================= */
+function addTeamModal(){
+  openModal(t('team.addTitle'),
+    '<form id="fTeam" class="form"><div class="field"><label for="teamName">'+esc(t('team.name'))+'</label>'+
+    '<input id="teamName" maxlength="40" placeholder="'+esc(t('ph.teamName'))+'"></div>'+
+    '<button class="btn primary block" type="submit">'+esc(t('btn.addTeam'))+'</button></form>');
+  setTimeout(function(){ var i=$('#teamName'); if(i) i.focus(); },60);
+}
+function delTeamModal(teamId){
+  var tm=teamById(teamId); if(!tm) return;
+  openModal(t('team.delTitle'), '<p class="sub">'+esc(t('team.delBody'))+'</p>'+
+    '<div class="btn-row" style="margin-top:14px"><button class="btn danger" data-act="del-team-ok" data-team="'+esc(teamId)+'">'+esc(t('btn.delTeam'))+'</button>'+
+    '<button class="btn" data-act="close-modal">'+esc(t('btn.cancel'))+'</button></div>');
+}
+function boardModal(teamId){
+  var tm=teamById(teamId); if(!tm) return;
+  S.profBoardTeam=teamId;
+  var week=S.profWeek;
+  var logs=(S.data.logs||[]).filter(function(l){ return l.teamId===teamId && +l.week===+week; });
+  var target=(CFG.autoTr? (CFG.trLang || LANG) : '');
+  var body=(tm.members||[]).map(function(m){
+    var log=null; logs.forEach(function(l){ if(l.sid===m.sid) log=l; });
+    if(!log) return '<article class="entry"><header><span class="who">'+esc(m.name)+'</span><span class="status todo">'+esc(t('st.none'))+'</span></header></article>';
+    return '<article class="entry"><header><span class="who">'+esc(m.name)+'</span>'+
+      roleLabels(log.role).map(function(r){ return '<span class="role">'+esc(r)+'</span>'; }).join('')+
+      '<span class="status '+esc(log.status)+'">'+esc(t('st.'+log.status))+'</span></header>'+
+      '<div class="txt">'+esc(log.text)+'</div>'+
+      (target && log.text?'<div class="trans loading" data-tr-src="'+esc(log.text)+'">…</div>':'')+'</article>';
+  }).join('');
+  openModal(tm.name+' · '+weekLabel(week), '<div class="entries">'+(body||'<div class="empty">'+esc(t('eval.noEntries'))+'</div>')+'</div>'+profTeamExtras(teamId));
+  if(target) hydrateTranslations($('#modalBody'), target);
+}
+function csvLogs(){
+  var d=S.data, k=d['class'];
+  var rows=[['class','team','sid','name','week','role','status','text','link','updated']];
+  var nameMap={}; d.teams.forEach(function(t){ (t.members||[]).forEach(function(m){ nameMap[t.id+'|'+m.sid]=m.name; }); });
+  var teamName={}; d.teams.forEach(function(t){ teamName[t.id]=t.name; });
+  (d.logs||[]).slice().sort(function(a,b){ return (+a.week-+b.week) || String(a.teamId).localeCompare(String(b.teamId)); }).forEach(function(l){
+    rows.push([k.code, teamName[l.teamId]||l.teamId, l.sid, nameMap[l.teamId+'|'+l.sid]||'', l.week, roleLabels(l.role).join('/'), t('st.'+l.status), l.text, l.link, l.updatedAt?new Date(l.updatedAt).toISOString():'']);
+  });
+  csvDownload('teamplay-'+k.code+'-logs.csv', rows);
+}
+function csvEvals(){
+  var d=S.data, k=d['class'], rows=[['class','team','sid','name','received','participation','responsibility','communication','average','comments']];
+  (d.evals||[]).forEach(function(tm){ tm.members.forEach(function(m){
+    rows.push([k.code, tm.name, m.sid, m.name, m.count, m.part, m.resp, m.comm, m.total, (m.comments||[]).map(function(c){ return '['+c.week+'] '+c.text; }).join(' | ')]);
+  }); });
+  csvDownload('teamplay-'+k.code+'-evaluations.csv', rows);
+}
+function csvDownload(name, rows){
+  var csv='\uFEFF'+rows.map(function(r){ return r.map(function(c){ return '"'+String(c===undefined||c===null?'':c).replace(/"/g,'""')+'"'; }).join(','); }).join('\r\n');
+  var blob=new Blob([csv], {type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+}
+
+/* =========================================================================
+   모달 — 용어 사전 / 연동 설정
+   ========================================================================= */
+function dictModal(){
+  var html='<p class="hint">'+esc(t('dict.desc'))+'</p>'+
+    '<div class="field" style="margin-top:10px"><input id="dictQ" placeholder="'+esc(t('dict.search'))+'" aria-label="'+esc(t('dict.search'))+'"></div>'+
+    '<div class="dict" id="dictList" style="margin-top:12px">'+dictItems('')+'</div>';
+  openModal('📖 '+t('dict.title'), html);
+  var q=$('#dictQ'); if(q){ q.addEventListener('input', function(){ $('#dictList').innerHTML=dictItems(q.value); }); }
+}
+function dictItems(q){
+  q=String(q||'').trim().toLowerCase();
+  var list=DICT.filter(function(it){
+    if(!q) return true;
+    return (it.ko+' '+it.zh+' '+it.vi+' '+(it.exp[LANG]||'')).toLowerCase().indexOf(q)>=0;
+  });
+  if(!list.length) return '<div class="empty">'+esc(t('dict.none'))+'</div>';
+  return list.map(function(it){
+    var others=['ko','zh','vi'].filter(function(l){ return l!==LANG; }).map(function(l){ return '<span class="lg">'+(l==='ko'?'한국어':l==='zh'?'中文':'Tiếng Việt')+' · '+esc(it[l])+'</span>'; }).join('');
+    return '<div class="dict-item"><h4>'+esc(it[LANG])+'</h4><div class="langs">'+others+'</div><p>'+esc(it.exp[LANG]||'')+'</p></div>';
+  }).join('');
+}
+function settingsModal(){
+  openModal('⚙ '+t('set.title'),
+    '<p class="hint">'+esc(t('set.desc'))+'</p>'+
+    '<div class="form" style="margin-top:12px">'+
+      '<div class="field"><label for="sbUrl">'+esc(t('set.url'))+'</label><input id="sbUrl" value="'+esc(CFG.sbUrl||'')+'" placeholder="https://xxxx.supabase.co" autocomplete="off"></div>'+
+      '<div class="field"><label for="sbKey">'+esc(t('set.key'))+'</label><input id="sbKey" value="'+esc(CFG.sbKey||'')+'" placeholder="eyJhbGciOiJIUzI1NiIs..." autocomplete="off"></div>'+
+      '<div class="hint">'+esc(t('set.hint'))+'</div>'+
+      '<div class="btn-row"><button class="btn primary" data-act="setting-save">'+esc(t('btn.save'))+'</button>'+
+      '<button class="btn" data-act="setting-test">'+esc(t('set.test'))+'</button>'+
+      '<button class="btn danger" data-act="setting-demo">'+esc(t('set.demo'))+'</button></div>'+
+      '<div class="hint" id="setStatus">'+(liveMode()?'● '+esc(t('set.connected')):'○ '+esc(t('set.notConnected')))+'</div>'+
+    '</div>');
+}
+
+/* =========================================================================
+   이벤트
+   ========================================================================= */
+function bindEvents(){
+  $('#langSel').addEventListener('change', function(e){
+    LANG=LANGS.indexOf(e.target.value)>=0?e.target.value:'ko';
+    CFG.ui=LANG; cfgSave(); applyI18n();
+    if(S.prof && S.view==='prof') loadProf();
+    else if(S.stu && S.view==='ws') renderWs();
+    else if(S.view==='join') showJoin(false);
+  });
+  document.addEventListener('click', function(e){
+    var el=e.target.closest('[data-act]'); if(!el) return;
+    var act=el.getAttribute('data-act');
+    if(act==='home'){ goHome(); return; }
+    if(act==='go-prof'){ goProf(); return; }
+    if(act==='go-join'){ goJoin(); return; }
+    if(act==='demo-prof'){ S.prof={code:'DU2026-A', pin:'1234'}; S.profWeek=6; sessSave({role:'prof', prof:S.prof}); loadProf(); return; }
+    if(act==='demo-stu'){ S.stu={code:'DU2026-A', teamId:'t1', sid:'20260101', name:'김민준', pin:'1234'}; S.tab='log'; S.week=null; S.ratings={}; S.attach={}; sessSave({role:'stu', stu:S.stu}); loadWs(); return; }
+    if(act==='prof-exit'){ S.prof=null; S.data=null; sessSave(null); renderProfGate(); return; }
+    if(act==='stu-exit'){ S.stu=null; S.data=null; sessSave(null); showJoin(false); return; }
+    if(act==='copy-invite'){ var k=S.data['class']; copyText(location.href.split('?')[0].split('#')[0]+'?class='+encodeURIComponent(k.code)+(LANG!=='ko'?'&ui='+LANG:'')); return; }
+    if(act==='csv-logs'){ csvLogs(); return; }
+    if(act==='csv-evals'){ csvEvals(); return; }
+    if(act==='add-team'){ addTeamModal(); return; }
+    if(act==='del-team'){ delTeamModal(el.getAttribute('data-team')); return; }
+    if(act==='del-team-ok'){
+      var tid=el.getAttribute('data-team');
+      api('deleteTeam', {code:S.prof.code, pin:S.prof.pin, teamId:tid}).then(function(r){
+        if(r && r.ok){ closeModal(); toast(t('msg.teamDeleted')); loadProf(); } else toast(msgOf(r), true);
+      }); return;
+    }
+    if(act==='board-team'){ boardModal(el.getAttribute('data-team')); return; }
+    if(act==='close-modal'){ closeModal(); return; }
+    if(act==='pick-team'){ pickTeam(el.getAttribute('data-team')); return; }
+    if(act==='role'){ el.classList.toggle('on'); return; }
+    if(act==='status'){ $$('#statusSeg button').forEach(function(b){ b.classList.remove('on'); }); el.classList.add('on'); return; }
+    if(act==='star'){
+      var sid=el.getAttribute('data-sid'), k2=el.getAttribute('data-k'), v=+el.getAttribute('data-v');
+      if(!S.ratings[sid]) S.ratings[sid]={scores:{},comment:''};
+      if(!S.ratings[sid].scores) S.ratings[sid].scores={};
+      S.ratings[sid].scores[k2]=v;
+      var wrap=el.closest('.rate');
+      $$('.star', wrap).forEach(function(s2){ s2.classList.toggle('on', +s2.getAttribute('data-v')<=v); });
+      var out=wrap.querySelector('b'); if(out) out.textContent=v;
+      return;
+    }
+    if(act==='eval-submit'){ submitEval(); return; }
+    if(act==='tr-show'){ CFG.autoTr=true; cfgSave(); var cb=$('#autoTr'); if(cb) cb.checked=true; renderBoard(); return; }
+    if(act==='open-dict'){ dictModal(); return; }
+    if(act==='open-settings'){ settingsModal(); return; }
+    if(act==='set-tab'){ S.tab=el.getAttribute('data-tab'); renderTab(); return; }
+    if(act==='print-eval'){ printEvalSheet(); return; }
+    if(act==='csv-eval-sheet'){ csvEvalSheet(); return; }
+    if(act==='print-prof-eval'){ printProfSummary(); return; }
+    if(act==='open-class-settings'){ classSettingsModal(); return; }
+    if(act==='del-tpl'){
+      var dtid=el.getAttribute('data-id');
+      api('deleteTemplate', {code:S.prof.code, pin:S.prof.pin, id:dtid}).then(function(r){
+        if(r && r.ok){ toast(t('tpl.deleted')); loadProf().then(function(){ classSettingsModal(); }); }
+        else toast(msgOf(r), true);
+      }); return;
+    }
+    if(act==='tpl-use'){
+      var utid=el.getAttribute('data-id'), tpl=null;
+      (S.data.templates||[]).forEach(function(x){ if(x.id===utid) tpl=x; });
+      if(!tpl) return;
+      if(S.tab!=='forms'){ S.tab='forms'; renderTab(); }
+      var ta=$('#repText'); if(ta){ ta.value=tpl.text||''; ta.focus(); }
+      return;
+    }
+    if(act==='del-disc'){ deleteDiscussionUI(el.getAttribute('data-id')); return; }
+    if(act==='del-deck'){ deleteDeckUI(el.getAttribute('data-id')); return; }
+    if(act==='crit-add'){ addCritRow(); return; }
+    if(act==='crit-del'){ var crow=el.closest('.critrow'); if(crow && $$('#critList .critrow').length>1) crow.remove(); return; }
+    if(act==='crit-save'){ saveCriteriaUI(); return; }
+    if(act==='setting-save'){
+      var u=($('#sbUrl').value||'').trim().replace(/\/+$/,''), kk=($('#sbKey').value||'').trim();
+      if(!u || !kk){ CFG.sbUrl=''; CFG.sbKey=''; cfgSave(); LIVE_OK=false; paintMode(); closeModal(); toast(t('set.notConnected')); return; }
+      CFG.sbUrl=u; CFG.sbKey=kk; cfgSave();
+      var ss=$('#setStatus'); if(ss) ss.textContent='…';
+      supa.call('ping',{}).then(function(r){
+        if(r && r.ok){
+          LIVE_OK=true; paintMode(); toast(t('msg.sbOk'));
+          setTimeout(function(){ location.reload(); }, 500);
+        } else {
+          LIVE_OK=false; paintMode(); toast(msgOf(r), true);
+          if(ss) ss.textContent='✕ '+msgOf(r);
+        }
+      });
+      return;
+    }
+    if(act==='setting-test'){
+      var u2=($('#sbUrl').value||'').trim().replace(/\/+$/,''), k3=($('#sbKey').value||'').trim();
+      if(!u2||!k3){ $('#setStatus').textContent='✕ '+t('msg.needFields'); return; }
+      var prevU=CFG.sbUrl, prevK=CFG.sbKey, prevLive=LIVE_OK;
+      CFG.sbUrl=u2; CFG.sbKey=k3;
+      supa.call('ping',{}).then(function(r){
+        CFG.sbUrl=prevU; CFG.sbKey=prevK; LIVE_OK=prevLive; paintMode();
+        $('#setStatus').textContent=(r && r.ok ? '● '+t('set.connected') : '✕ '+msgOf(r));
+      });
+      return;
+    }
+    if(act==='setting-demo'){ CFG.sbUrl=''; CFG.sbKey=''; cfgSave(); paintMode(); closeModal(); toast(t('msg.demoBack')||t('set.notConnected')); goHome(); return; }
+  });
+  document.addEventListener('submit', function(e){
+    var f=e.target;
+    if(f.id==='fCreate'){
+      e.preventDefault();
+      var code=($('#cCode').value||'').trim().toUpperCase(), name=($('#cName').value||'').trim(), pin=($('#cPin').value||'').trim();
+      if(!name || !code || !/^\d{4}$/.test(pin)){ toast(t('msg.needFields'), true); return; }
+      api('createClass', {code:code, name:name, semester:($('#cSem').value||'').trim(), weeks:+($('#cWeeks').value||15), pin:pin}).then(function(r){
+        if(!r || !r.ok){ toast(msgOf(r), true); return; }
+        S.prof={code:code, pin:pin}; S.profWeek=1; sessSave({role:'prof', prof:S.prof});
+        toast(t('msg.classCreated')); loadProf();
+      });
+      return;
+    }
+    if(f.id==='fOpen'){
+      e.preventDefault();
+      var oc=($('#oCode').value||'').trim().toUpperCase(), op=($('#oPin').value||'').trim();
+      if(!oc || !/^\d{4}$/.test(op)){ toast(t('msg.needFields'), true); return; }
+      api('authClass', {code:oc, pin:op}).then(function(r){
+        if(!r || !r.ok){ toast(msgOf(r), true); return; }
+        S.prof={code:oc, pin:op}; S.profWeek=r['class'].currentWeek; sessSave({role:'prof', prof:S.prof}); loadProf();
+      });
+      return;
+    }
+    if(f.id==='fFind'){ e.preventDefault(); findClass(); return; }
+    if(f.id==='fJoin'){
+      e.preventDefault();
+      if(!S.joinTeamId){ toast(t('msg.pickTeam'), true); return; }
+      var nm=($('#jName').value||'').trim(), sid=($('#jSid').value||'').trim(), jp=($('#jPin').value||'').trim();
+      if(!nm || !sid || !/^\d{4}$/.test(jp)){ toast(t('msg.needAll'), true); return; }
+      api('join', {code:S.joinCode, teamId:S.joinTeamId, sid:sid, name:nm, pin:jp}).then(function(r){
+        if(!r || !r.ok){ toast(msgOf(r), true); return; }
+        S.stu={code:S.joinCode, teamId:S.joinTeamId, sid:sid, name:r.member?r.member.name:nm, pin:jp};
+        S.week=null; S.ratings={}; S.evalSubmitted=false; S.evalFile=null;
+        S.tab='log'; S.reportWeek=null; S.attach={};
+        sessSave({role:'stu', stu:S.stu}); loadWs();
+      });
+      return;
+    }
+    if(f.id==='fLog'){ e.preventDefault(); saveLog(); return; }
+    if(f.id==='fReport'){ e.preventDefault(); saveReport(); return; }
+    if(f.id==='fDisc'){ e.preventDefault(); addDiscussionUI(); return; }
+    if(f.id==='fDeck'){ e.preventDefault(); saveDeckUI(); return; }
+    if(f.id==='fTpl'){
+      e.preventDefault();
+      var tkind=$('#tplKind').value, tmode=$('#tplMode').value, ttitle=($('#tplTitle').value||'').trim();
+      var tatt=(S.attach&&S.attach.tpl)||null;
+      var payload={code:S.prof.code, pin:S.prof.pin, kind:tkind, mode:tmode, title:ttitle,
+        text:'', link:'', fileName:'', mime:'', size:0, dataUrl:''};
+      if(!ttitle){ toast(t('tpl.need'), true); return; }
+      if(tmode==='file'){
+        if(!tatt || !tatt.fileName){ toast(t('tpl.pickFile'), true); return; }
+        payload.fileName=tatt.fileName; payload.mime=tatt.mime; payload.size=tatt.size; payload.dataUrl=tatt.dataUrl;
+      }
+      if(tmode==='link'){ payload.link=($('#tplLink').value||'').trim(); if(!payload.link){ toast(t('tpl.need'), true); return; } }
+      if(tmode==='text'){ payload.text=($('#tplText').value||'').trim(); if(!payload.text){ toast(t('tpl.need'), true); return; } }
+      api('saveTemplate', payload).then(function(r){
+        if(!r || !r.ok){ toast(msgOf(r), true); return; }
+        S.attach.tpl=null; toast(t('tpl.saved'));
+        loadProf().then(function(){ classSettingsModal(); });
+      });
+      return;
+    }
+    if(f.id==='fTeam'){
+      e.preventDefault();
+      var tn=($('#teamName').value||'').trim(); if(!tn){ toast(t('msg.needFields'), true); return; }
+      api('createTeam', {code:S.prof.code, pin:S.prof.pin, name:tn}).then(function(r){
+        if(!r || !r.ok){ toast(msgOf(r), true); return; }
+        closeModal(); toast(t('msg.teamAdded')); loadProf();
+      });
+      return;
+    }
+  });
+  document.addEventListener('change', function(e){
+    if(e.target.id==='wkProf'){
+      var w=+e.target.value; S.profWeek=w;
+      api('setWeek', {code:S.prof.code, pin:S.prof.pin, week:w}).then(function(){ loadProf(); });
+      return;
+    }
+    if(e.target.id==='wkStu'){
+      S.week=+e.target.value; S.ratings={}; S.evalSubmitted=false; S.evalFile=null; renderWs(); refreshEvalStatus(); return;
+    }
+    if(e.target.id==='autoTr'){ CFG.autoTr=e.target.checked; cfgSave(); renderBoard(); return; }
+    if(e.target.id==='trLang'){ CFG.trLang=e.target.value; cfgSave(); renderBoard(); return; }
+    if(e.target.id==='tplMode'){
+      var tm=e.target.value;
+      if($('#fldFile')) $('#fldFile').hidden=(tm!=='file');
+      if($('#fldLink')) $('#fldLink').hidden=(tm!=='link');
+      if($('#fldText')) $('#fldText').hidden=(tm!=='text');
+      return;
+    }
+    if(e.target.id==='tplFile'){ pickAttachment(e.target,'tpl'); return; }
+    if(e.target.id==='deckFile'){ pickAttachment(e.target,'deck'); return; }
+    if(e.target.id==='repFile'){ pickAttachment(e.target,'report'); return; }
+    if(e.target.id==='evalFile'){ pickAttachment(e.target,'eval'); return; }
+    if(e.target.id==='repWeek'){ S.reportWeek=+e.target.value; renderFormsTab(); return; }
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !$('#modal').hidden) closeModal(); });
+  $('#modal').addEventListener('click', function(e){ if(e.target.id==='modal') closeModal(); });
+}
+
+/* =========================================================================
+   시작
+   ========================================================================= */
+function showLiveNotice(){
+  var home=$('#v-home'); if(!home || home.querySelector('.notice')) return;
+  home.insertAdjacentHTML('afterbegin','<div class="notice">⚠ '+esc(t('notice.live'))+'</div>');
+}
+function probe(){
+  LIVE_OK=null; paintMode();
+  if(!liveMode()){ LIVE_OK=false; paintMode(); boot(); return; }
+  supa.call('ping', {}).then(function(r){
+    LIVE_OK=!!(r && r.ok);
+    paintMode(); boot();
+  });
+}
+function boot(){
+  var q={}; try{ q=new URLSearchParams(location.search); }catch(e){}
+  var classParam=(q.get('class')||'').trim().toUpperCase();
+  var saved=sessLoad();
+  paintMode();
+  if(classParam){ S.joinCode=classParam; showJoin(true); return; }
+  if(saved && saved.role==='prof' && saved.prof && saved.prof.code){ S.prof=saved.prof; showView('prof'); loadProf(); return; }
+  if(saved && saved.role==='stu' && saved.stu && saved.stu.code){ S.stu=saved.stu; loadWs(); return; }
+  showView('home');
+  if(liveMode() && LIVE_OK===false) showLiveNotice();
+}
+function init(){
+  cfgLoad();
+  LANG = I18N[CFG.ui] ? CFG.ui : 'ko';
+  if(CFG.trLang && LANGS.indexOf(CFG.trLang)<0) CFG.trLang = '';
+  trCacheLoad();
+  seedDemo();
+  applyI18n();
+  bindEvents();
+  probe();
+}
+window.__TPB={S:S, CFG:CFG, api:api, t:t, lang:function(){return LANG;}, demo:demo};
+document.addEventListener('DOMContentLoaded', init);
+if(document.readyState!=='loading'){ init(); }
+})();
+</script>
+</body>
+</html>
