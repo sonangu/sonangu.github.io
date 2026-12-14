@@ -306,6 +306,14 @@ table.roster tr.merow{background:#F4F8FF}
 .critrow .cnum{width:20px; font-size:12px; color:var(--muted); font-weight:800; flex:0 0 auto}
 .critrow input{flex:1 1 auto}
 
+/* ---------- 수업 설정 모달 (탭) ---------- */
+.setpanel{padding-top:2px}
+.readbox{flex:1 1 auto; min-width:0; font-size:15px; font-weight:900; letter-spacing:.4px; color:var(--navy);
+  background:#F1F5FD; border:1px solid #DCE6F8; border-radius:11px; padding:10px 12px; overflow-wrap:anywhere}
+.field>label .req{color:#C22A2A; font-weight:900}
+.inline>.readbox{display:flex; align-items:center; min-height:42px}
+@media (max-width:560px){ .inline>.readbox{flex:1 1 100%} .inline>[data-act="copy-invite"]{flex:0 0 auto} }
+
 /* ---------- 라이브 안내 ---------- */
 .notice{margin-top:12px; padding:11px 13px; border-radius:12px; background:#FFF6E5; border:1px solid #F3DCA8; color:#7A5300; font-size:13px; font-weight:700; line-height:1.5}
 
@@ -659,6 +667,13 @@ ko:{
   'msg.team_not_found':'조를 찾을 수 없습니다','msg.demoBack':'데모 모드로 돌아왔습니다','msg.no_config':'Supabase 주소와 키를 먼저 넣어 주세요',
   'tab.log':'기록·보드','tab.team':'토론·발표','tab.eval':'조원평가','tab.forms':'양식·보고서',
   'set.class':'수업 설정',
+  'set.tabInfo':'수업 정보','set.tabCrit':'평가 항목','set.tabTpl':'평가 양식',
+  'set.code':'수업 코드','set.copyLink':'초대 링크 복사','set.codeHint':'학생은 이 코드로 들어옵니다. 코드는 바꿀 수 없습니다.',
+  'set.newPin':'관리 PIN 변경','set.pinPh':'변경할 4자리 PIN (비워두면 기존 번호 유지)',
+  'set.pinHelp':'바꾸면 지금부터 새 PIN으로 열립니다. 잊지 않게 따로 적어 두세요.',
+  'set.saveInfo':'수업 정보 저장','set.saved':'수업 정보를 저장했습니다',
+  'set.nameNeed':'수업명을 입력하세요','set.pinInvalid':'PIN은 숫자 4자리로 입력하세요',
+  'crit.save':'평가 항목 저장',
   'crit.title':'조원평가 항목','crit.desc':'1~5점 척도 · 이름 수정·추가·삭제',
   'crit.add':'항목 추가','crit.placeholder':'새 항목 이름 (예: 문제해결력)','crit.need':'항목을 하나 이상 남겨 주세요',
   'tpl.section':'평가 양식','tpl.desc':'파일(2MB 이하)·링크·텍스트로 올리면 학생 화면에 나타납니다.',
@@ -762,6 +777,13 @@ zh:{
   'msg.team_not_found':'找不到小组','msg.demoBack':'已回到演示模式','msg.no_config':'请先填写 Supabase 地址和密钥',
   'tab.log':'记录·看板','tab.team':'讨论·发表','tab.eval':'组员互评','tab.forms':'表格·报告',
   'set.class':'课程设置',
+  'set.tabInfo':'课程信息','set.tabCrit':'互评项目','set.tabTpl':'评价表格',
+  'set.code':'课程代码','set.copyLink':'复制邀请链接','set.codeHint':'学生用这个代码进入。代码不能更改。',
+  'set.newPin':'更改管理 PIN','set.pinPh':'新的 4 位 PIN（留空则保持原号码）',
+  'set.pinHelp':'更改后开始使用新的 PIN 进入，请另行记下。',
+  'set.saveInfo':'保存课程信息','set.saved':'课程信息已保存',
+  'set.nameNeed':'请输入课程名称','set.pinInvalid':'PIN 请输入 4 位数字',
+  'crit.save':'保存评价项目',
   'crit.title':'互评项目','crit.desc':'1~5 分项目 · 可改名·添加·删除',
   'crit.add':'添加项目','crit.placeholder':'新项目名称（例：解决问题能力）','crit.need':'请至少保留一个项目',
   'tpl.section':'评价表格','tpl.desc':'文件（2MB 以下）、链接或文本，上传后显示在学生端。',
@@ -865,6 +887,13 @@ vi:{
   'msg.team_not_found':'Không tìm thấy nhóm','msg.demoBack':'Đã trở về chế độ demo','msg.no_config':'Hãy nhập địa chỉ và khóa Supabase trước',
   'tab.log':'Ghi chép · Bảng','tab.team':'Thảo luận · Trình bày','tab.eval':'Đánh giá','tab.forms':'Biểu mẫu · Báo cáo',
   'set.class':'Cài đặt lớp',
+  'set.tabInfo':'Thông tin lớp','set.tabCrit':'Tiêu chí đánh giá','set.tabTpl':'Biểu mẫu đánh giá',
+  'set.code':'Mã lớp','set.copyLink':'Sao chép liên kết mời','set.codeHint':'Sinh viên vào lớp bằng mã này. Không thể đổi mã.',
+  'set.newPin':'Đổi PIN quản lý','set.pinPh':'PIN 4 số mới (để trống giữ nguyên số cũ)',
+  'set.pinHelp':'Sau khi đổi, hãy dùng PIN mới để vào lớp. Nhớ ghi lại.',
+  'set.saveInfo':'Lưu thông tin lớp','set.saved':'Đã lưu thông tin lớp',
+  'set.nameNeed':'Hãy nhập tên lớp','set.pinInvalid':'PIN phải là 4 chữ số',
+  'crit.save':'Lưu tiêu chí đánh giá',
   'crit.title':'Tiêu chí đánh giá','crit.desc':'Thang 1–5 điểm · sửa·thêm·xóa tên',
   'crit.add':'Thêm tiêu chí','crit.placeholder':'Tên tiêu chí mới (VD: Giải quyết vấn đề)','crit.need':'Giữ lại ít nhất một tiêu chí',
   'tpl.section':'Biểu mẫu đánh giá','tpl.desc':'Tệp (≤2MB), liên kết hoặc văn bản — hiện ngay ở giao diện sinh viên.',
@@ -956,7 +985,7 @@ var KEY = {db:'tpb.db.v1', cfg:'tpb.cfg.v1', sess:'tpb.sess.v1', tr:'tpb.tr.v1'}
 var CFG = {ui:'ko', autoTr:true, trLang:'', sbUrl:'', sbKey:''};
 var LIVE_OK = null; /* null=확인 중, true=연동됨, false=폴백 */
 var S = {view:'home', prof:null, stu:null, joinCode:'', joinTeams:null, joinTeamId:'', data:null, boardTeam:null,
-         evalSubmitted:false, evalFile:null, tab:'log', reportWeek:null, attach:{}, ratings:{}};
+         evalSubmitted:false, evalFile:null, tab:'log', setTab:'info', reportWeek:null, attach:{}, ratings:{}};
 
 function cfgLoad(){
   var saved=null;
@@ -980,7 +1009,7 @@ function useLive(){ return liveMode() && LIVE_OK===true; }
 /* =========================================================================
    데모 저장소 (localStorage)
    ========================================================================= */
-function pubClass(c){ return {code:c.code, name:c.name, semester:c.semester||'', weeks:+c.weeks||15, currentWeek:+c.currentWeek||1,
+function pubClass(c){ return {code:c.code, name:c.name, univ:c.univ||'', profName:c.profName||'', semester:c.semester||'', weeks:+c.weeks||15, currentWeek:+c.currentWeek||1,
   criteria: (c.criteria && c.criteria.length) ? c.criteria : defaultCriteria()}; }
 function err(e){ return {ok:false, error:e}; }
 
@@ -1007,7 +1036,7 @@ var demo = {
       case 'createClass':
         if(!code || !p.name || !String(p.pin||'').match(/^\d{4}$/)) return Promise.resolve(err('invalid'));
         if(d.classes[code]) return Promise.resolve(err('code_exists'));
-        d.classes[code] = {code:code, name:String(p.name).trim(), semester:(p.semester||'').trim(), weeks:Math.max(1,Math.min(30,+p.weeks||15)), currentWeek:1, pin:String(p.pin), criteria:defaultCriteria(), createdAt:Date.now()};
+        d.classes[code] = {code:code, name:String(p.name).trim(), univ:(p.univ||'').trim(), profName:(p.profName||'').trim(), semester:(p.semester||'').trim(), weeks:Math.max(1,Math.min(30,+p.weeks||15)), currentWeek:1, pin:String(p.pin), criteria:defaultCriteria(), createdAt:Date.now()};
         d.teams[code]=[]; d.members[code]={};
         self.save(d);
         return Promise.resolve({ok:true, 'class':pubClass(d.classes[code])});
@@ -1023,6 +1052,25 @@ var demo = {
         if(!c) return Promise.resolve(err('class_not_found'));
         if(String(c.pin)!==String(p.pin)) return Promise.resolve(err('pin_wrong'));
         return Promise.resolve({ok:true, 'class':pubClass(c)});
+
+      case 'updateClass':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        if(String(c.pin)!==String(p.pin)) return Promise.resolve(err('pin_wrong'));
+        var nm2 = String(p.name||'').trim();
+        if(!nm2 || nm2.length>70) return Promise.resolve(err('invalid'));
+        var npin = String(p.newPin||'').trim();
+        if(npin && !/^\d{4}$/.test(npin)) return Promise.resolve(err('invalid'));
+        var nweeks = Math.max(1, Math.min(30, +p.weeks||c.weeks||15));
+        c.name = nm2;
+        c.univ = String(p.univ===undefined ? (c.univ||'') : p.univ).trim().slice(0,30);
+        c.profName = String(p.profName===undefined ? (c.profName||'') : p.profName).trim().slice(0,30);
+        c.semester = String(p.semester===undefined ? (c.semester||'') : p.semester).trim().slice(0,30);
+        c.weeks = nweeks;
+        c.currentWeek = Math.max(1, Math.min(nweeks, +c.currentWeek||1));
+        if(npin) c.pin = npin;
+        self.save(d);
+        return Promise.resolve({ok:true, 'class':pubClass(c), changedPin:!!npin});
 
       case 'setWeek':
         c = d.classes[code];
@@ -1292,6 +1340,8 @@ var demo = {
 var RPC = {
   ping:           ['tp_ping', function(){ return {}; }],
   createClass:    ['tp_create_class', function(p){ return {p_code:p.code, p_name:p.name, p_semester:p.semester||'', p_weeks:+p.weeks||15, p_pin:String(p.pin), p_univ:p.univ||'', p_prof_name:p.profName||''}; }],
+  updateClass:    ['tp_update_class_info', function(p){ return {p_code:p.code, p_pin:String(p.pin), p_name:p.name, p_semester:p.semester||'', p_weeks:+p.weeks||15, p_univ:p.univ||'', p_prof_name:p.profName||'', p_new_pin:p.newPin||''}; }],
+  saveCriteria:   ['tp_set_criteria', function(p){ return {p_code:p.code, p_pin:String(p.pin), p_criteria:p.criteria}; }],
   getClass:       ['tp_get_class', function(p){ return {p_code:p.code}; }],
   authClass:      ['tp_auth_class', function(p){ return {p_code:p.code, p_pin:String(p.pin)}; }],
   setWeek:        ['tp_set_week', function(p){ return {p_code:p.code, p_pin:String(p.pin), p_week:+p.week||1}; }],
@@ -1390,7 +1440,7 @@ function seedDemo(){
   var d = demo.db();
   if(d.seeded && d.classes['DU2026-A']) return;
   var CODE='DU2026-A';
-  d.classes[CODE] = {code:CODE, name:'자유전공학부 세미나 · 팀 프로젝트', semester:'2026-1학기', weeks:15, currentWeek:6, pin:'1234', criteria:defaultCriteria(), createdAt:Date.now()-86400000*40};
+  d.classes[CODE] = {code:CODE, name:'자유전공학부 세미나 · 팀 프로젝트', univ:'대구대학교', profName:'이용승', semester:'2026-1학기', weeks:15, currentWeek:6, pin:'1234', criteria:defaultCriteria(), createdAt:Date.now()-86400000*40};
   d.teams[CODE] = [
     {id:'t1', name:'1조 · 다문화 도시'},
     {id:'t2', name:'2조 · 지방소멸'},
@@ -1465,10 +1515,11 @@ function esc(s){ return String(s===undefined||s===null?'':s).replace(/[&<>"']/g,
 function safeUrl(u){ u=String(u||'').trim(); if(!u) return ''; if(!/^https?:\/\//i.test(u)) u='https://'+u; return /^https?:\/\//i.test(u) ? u : ''; }
 function weekLabel(n){ return LANG==='ko' ? n+'주차' : (LANG==='zh' ? '第'+n+'周' : 'Tuần '+n); }
 function dateLabel(ts){ if(!ts) return ''; var d=new Date(ts); return (d.getMonth()+1)+'.'+d.getDate(); }
+var MSG_ALIAS = {code_exists:'codeExists', pin_wrong:'pinWrong', class_not_found:'classNotFound', login_fail:'loginFail', eval_dup:'evalDup', not_installed:'notInstalled'};
 function msgOf(r){
   if(!r) return t('msg.netErr');
   var code = r.error || (r.ok===false?'invalid':'net');
-  var k = 'msg.'+code;
+  var k = 'msg.'+(MSG_ALIAS[code]||code);
   return (I18N.ko[k] !== undefined) ? t(k) : (r.detail ? String(r.detail) : t('msg.netErr'));
 }
 var toastTimer=null;
@@ -2249,26 +2300,56 @@ function printProfSummary(){
   window.print();
 }
 
-/* ---------- 교수자: 수업 설정 (평가항목 · 양식) ---------- */
-function classSettingsModal(){
+/* ---------- 교수자: 수업 설정 (수업 정보 · 평가항목 · 양식) ---------- */
+var SET_TABS = ['info','crit','tpl'];
+function classSettingsModal(tab){
   if(!S.prof || !S.data) return;
   var k=S.data['class'], tpls=S.data.templates||[], crits=criteriaOf(k);
+  S.setTab = SET_TABS.indexOf(tab)>=0 ? tab : (SET_TABS.indexOf(S.setTab)>=0 ? S.setTab : 'info');
   var list = tpls.length ? tpls.map(function(x){ return tplCardHTML(x,true); }).join('') : '<div class="empty">'+esc(t('tpl.empty'))+'</div>';
   var critRows = crits.map(function(c,i){
     return '<div class="critrow" data-key="'+esc(c.key)+'"><span class="cnum">'+(i+1)+'</span>'+
       '<input class="critInput" maxlength="24" value="'+esc(critLabel(c))+'">'+
       '<button type="button" class="btn sm danger" data-act="crit-del" aria-label="delete">✕</button></div>';
   }).join('');
-  openModal('⚙ '+t('set.class'),
-    '<h3 style="margin-bottom:4px">'+esc(t('crit.title'))+'</h3>'+
-    '<p class="hint" style="margin-bottom:8px">'+esc(t('crit.desc'))+'</p>'+
+
+  /* --- 수업 정보 탭 --- */
+  var wkOpts=[4,6,8,10,12,15,16,20];
+  if(wkOpts.indexOf(+k.weeks)<0) wkOpts.push(+k.weeks);
+  wkOpts.sort(function(a,b){ return a-b; });
+  var weekSel = wkOpts.map(function(w){ return '<option value="'+w+'"'+(+k.weeks===w?' selected':'')+'>'+esc(weekLabel(w))+'</option>'; }).join('');
+  var infoHTML =
+    '<div class="form" style="margin-top:14px">'+
+      '<div class="field"><label>'+esc(t('set.code'))+'</label>'+
+        '<div class="inline"><div class="readbox" id="setCode">'+esc(k.code)+'</div>'+
+          '<button type="button" class="btn" data-act="copy-invite">🔗 '+esc(t('set.copyLink'))+'</button></div>'+
+        '<div class="hint">'+esc(t('set.codeHint'))+'</div></div>'+
+      '<div class="row2">'+
+        '<div class="field"><label for="setUniv">'+esc(t('f.univ'))+'</label><input id="setUniv" maxlength="30" value="'+esc(k.univ||'')+'" placeholder="'+esc(t('ph.univ'))+'"></div>'+
+        '<div class="field"><label for="setProf">'+esc(t('f.profName'))+'</label><input id="setProf" maxlength="30" value="'+esc(k.profName||'')+'" placeholder="'+esc(t('ph.profName'))+'"></div>'+
+      '</div>'+
+      '<div class="field"><label for="setName">'+esc(t('f.className'))+' <span class="req">*</span></label><input id="setName" maxlength="70" value="'+esc(k.name||'')+'" placeholder="'+esc(t('ph.className'))+'"></div>'+
+      '<div class="row2">'+
+        '<div class="field"><label for="setSem">'+esc(t('f.semester'))+'</label><input id="setSem" maxlength="30" value="'+esc(k.semester||'')+'" placeholder="'+esc(t('ph.semester'))+'"></div>'+
+        '<div class="field"><label for="setWeeks">'+esc(t('f.weeks'))+'</label><select id="setWeeks">'+weekSel+'</select></div>'+
+      '</div>'+
+      '<div class="field"><label for="setNewPin">'+esc(t('set.newPin'))+'</label>'+
+        '<input id="setNewPin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="'+esc(t('set.pinPh'))+'">'+
+        '<div class="hint">'+esc(t('set.pinHelp'))+'</div></div>'+
+      '<div class="btn-row"><button type="button" class="btn primary" data-act="class-info-save">'+esc(t('set.saveInfo'))+'</button></div>'+
+    '</div>';
+
+  /* --- 평가 항목 탭 --- */
+  var critHTML =
+    '<p class="hint" style="margin:14px 0 10px">'+esc(t('crit.desc'))+'</p>'+
     '<div id="critList">'+critRows+'</div>'+
     '<div class="inline" style="margin-top:8px"><div class="field"><input id="critNew" maxlength="24" placeholder="'+esc(t('crit.placeholder'))+'"></div>'+
       '<button type="button" class="btn" data-act="crit-add">+ '+esc(t('crit.add'))+'</button></div>'+
-    '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn primary" data-act="crit-save">'+esc(t('btn.save'))+'</button></div>'+
-    '<div class="divider"></div>'+
-    '<h3 style="margin-bottom:4px">'+esc(t('tpl.section'))+'</h3>'+
-    '<p class="hint" style="margin-bottom:8px">'+esc(t('tpl.desc'))+'</p>'+
+    '<div class="btn-row" style="margin-top:12px"><button type="button" class="btn primary" data-act="crit-save">'+esc(t('crit.save'))+'</button></div>';
+
+  /* --- 평가 양식 탭 --- */
+  var tplHTML =
+    '<p class="hint" style="margin:14px 0 10px">'+esc(t('tpl.desc'))+'</p>'+
     '<div class="tpllist">'+list+'</div>'+
     '<div class="divider"></div>'+
     '<form id="fTpl" class="form">'+
@@ -2283,7 +2364,49 @@ function classSettingsModal(){
       '<div class="field" id="fldLink" hidden><label for="tplLink">'+esc(t('tpl.link'))+'</label><input id="tplLink" maxlength="400" placeholder="https://..."></div>'+
       '<div class="field" id="fldText" hidden><label for="tplText">'+esc(t('tpl.text'))+'</label><textarea id="tplText" maxlength="20000" style="min-height:120px"></textarea></div>'+
       '<button class="btn primary block" type="submit">'+esc(t('tpl.upload'))+'</button>'+
-    '</form>');
+    '</form>';
+
+  var tabs=[['info','🎓 '+t('set.tabInfo')],['crit','📊 '+t('set.tabCrit')],['tpl','📎 '+t('set.tabTpl')]];
+  openModal('⚙ '+t('set.class'),
+    '<div class="tabs" id="setTabs" role="tablist">'+tabs.map(function(x){
+      return '<button class="tab'+(S.setTab===x[0]?' on':'')+'" type="button" role="tab" data-act="class-set-tab" data-tab="'+x[0]+'" aria-selected="'+(S.setTab===x[0]?'true':'false')+'">'+esc(x[1])+'</button>';
+    }).join('')+'</div>'+
+    '<div class="setpanel" id="setTab-info"'+(S.setTab==='info'?'':' hidden')+'>'+infoHTML+'</div>'+
+    '<div class="setpanel" id="setTab-crit"'+(S.setTab==='crit'?'':' hidden')+'>'+critHTML+'</div>'+
+    '<div class="setpanel" id="setTab-tpl"'+(S.setTab==='tpl'?'':' hidden')+'>'+tplHTML+'</div>');
+}
+function setClassTab(tab){
+  if(SET_TABS.indexOf(tab)<0) return;
+  S.setTab=tab;
+  SET_TABS.forEach(function(x){ var panel=$('#setTab-'+x); if(panel) panel.hidden=(x!==tab); });
+  $$('#setTabs .tab').forEach(function(b){
+    var on=b.getAttribute('data-tab')===tab;
+    b.classList.toggle('on', on); b.setAttribute('aria-selected', on?'true':'false');
+  });
+}
+function saveClassInfoUI(){
+  if(!S.prof || !S.data) return;
+  var k=S.data['class'];
+  var nameEl=$('#setName'), univEl=$('#setUniv'), profEl=$('#setProf'), semEl=$('#setSem'), wkEl=$('#setWeeks'), pinEl=$('#setNewPin');
+  var name=nameEl ? (nameEl.value||'').trim() : '';
+  var univ=univEl ? (univEl.value||'').trim() : '';
+  var profName=profEl ? (profEl.value||'').trim() : '';
+  var sem=semEl ? (semEl.value||'').trim() : '';
+  var weeks=wkEl ? (+wkEl.value||15) : (+k.weeks||15);
+  var newPin=pinEl ? String(pinEl.value||'').replace(/\D/g,'') : '';
+  if(!name){ toast(t('set.nameNeed'), true); if(nameEl){ try{ nameEl.focus(); }catch(e){} } return; }
+  if(newPin && !/^\d{4}$/.test(newPin)){ toast(t('set.pinInvalid'), true); return; }
+  var btn=$('[data-act="class-info-save"]'); if(btn) btn.disabled=true;
+  api('updateClass', {code:S.prof.code, pin:S.prof.pin, name:name, univ:univ, profName:profName, semester:sem, weeks:weeks, newPin:newPin}).then(function(r){
+    if(btn) btn.disabled=false;
+    if(!r || !r.ok){ toast(msgOf(r), true); return; }
+    if(newPin){ S.prof.pin=newPin; sessSave({role:'prof', prof:S.prof}); }
+    if(S.profWeek && S.profWeek>weeks) S.profWeek=weeks;
+    S.setTab='info';
+    toast(t('set.saved'));
+    closeModal();
+    loadProf();
+  });
 }
 function saveCriteriaUI(){
   var k=S.data['class'], old=criteriaOf(k), oldMap={};
@@ -2304,7 +2427,7 @@ function saveCriteriaUI(){
     if(!r || !r.ok){ toast(msgOf(r), true); return; }
     S.data['class'].criteria=r['class'].criteria;
     toast(t('msg.saved'));
-    loadProf().then(function(){ classSettingsModal(); });
+    loadProf().then(function(){ classSettingsModal('crit'); });
   });
 }
 function addCritRow(){
@@ -2742,11 +2865,13 @@ function bindEvents(){
     if(act==='csv-share'){ shareCsv(); return; }
     if(act==='csv-copy'){ copyCsvTable(); return; }
     if(act==='print-prof-eval'){ printProfSummary(); return; }
-    if(act==='open-class-settings'){ classSettingsModal(); return; }
+    if(act==='open-class-settings'){ classSettingsModal('info'); return; }
+    if(act==='class-set-tab'){ setClassTab(el.getAttribute('data-tab')); return; }
+    if(act==='class-info-save'){ saveClassInfoUI(); return; }
     if(act==='del-tpl'){
       var dtid=el.getAttribute('data-id');
       api('deleteTemplate', {code:S.prof.code, pin:S.prof.pin, id:dtid}).then(function(r){
-        if(r && r.ok){ toast(t('tpl.deleted')); loadProf().then(function(){ classSettingsModal(); }); }
+        if(r && r.ok){ toast(t('tpl.deleted')); loadProf().then(function(){ classSettingsModal('tpl'); }); }
         else toast(msgOf(r), true);
       }); return;
     }
@@ -2838,7 +2963,7 @@ function bindEvents(){
       api('saveTemplate', payload).then(function(r){
         if(!r || !r.ok){ toast(msgOf(r), true); return; }
         S.attach.tpl=null; toast(t('tpl.saved'));
-        loadProf().then(function(){ classSettingsModal(); });
+        loadProf().then(function(){ classSettingsModal('tpl'); });
       });
       return;
     }

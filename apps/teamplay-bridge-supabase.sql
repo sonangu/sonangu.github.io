@@ -298,6 +298,7 @@ drop function if exists public.tp_save_template(text,text,text,text,text,text,te
 drop function if exists public.tp_delete_template(text,text,text);
 drop function if exists public.tp_save_report(text,text,text,text,int,text,text,text,text,text,int,text);
 drop function if exists public.tp_set_criteria(text,text,jsonb);
+drop function if exists public.tp_update_class_info(text,text,text,text,int,text,text,text);
 drop function if exists public.tp_add_discussion(text,text,text,text,text,text,text);
 drop function if exists public.tp_delete_discussion(text,text,text,text,text);
 drop function if exists public.tp_save_deck(text,text,text,text,text,text,text,text,text,int,text);
@@ -386,6 +387,55 @@ begin
   update public.tp_classes set current_week = v_week where code = v_code;
   return jsonb_build_object('ok', true, 'week', v_week);
 end $$;
+
+create or replace function public.tp_update_class_info(
+  p_code text,
+  p_pin text,
+  p_name text,
+  p_semester text default '',
+  p_weeks int default 15,
+  p_univ text default '',
+  p_prof_name text default '',
+  p_new_pin text default ''
+)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_code text := upper(trim(coalesce(p_code, '')));
+  v_name text := trim(coalesce(p_name, ''));
+  v_weeks int := greatest(1, least(30, coalesce(p_weeks, 15)));
+  v_new_pin text := trim(coalesce(p_new_pin, ''));
+  c public.tp_classes;
+begin
+  select * into c from public.tp_classes where code = v_code;
+  if not found then
+    return jsonb_build_object('ok', false, 'error', 'class_not_found');
+  end if;
+  if c.pin_hash <> public.tp_pin_hash(p_pin) then
+    return jsonb_build_object('ok', false, 'error', 'pin_wrong');
+  end if;
+  if v_name = '' or length(v_name) > 70 then
+    return jsonb_build_object('ok', false, 'error', 'invalid');
+  end if;
+  if v_new_pin <> '' and v_new_pin !~ '^[0-9]{4}$' then
+    return jsonb_build_object('ok', false, 'error', 'invalid');
+  end if;
+
+  update public.tp_classes set
+    name        = v_name,
+    semester    = left(trim(coalesce(p_semester, '')), 30),
+    weeks       = v_weeks,
+    current_week = least(greatest(coalesce(current_week, 1), 1), v_weeks),
+    univ        = left(trim(coalesce(p_univ, '')), 30),
+    prof_name   = left(trim(coalesce(p_prof_name, '')), 30),
+    pin_hash    = case when v_new_pin = '' then pin_hash else public.tp_pin_hash(v_new_pin) end
+  where code = v_code
+  returning * into c;
+
+  return jsonb_build_object('ok', true, 'class', public.tp_class_json(c), 'changedPin', (v_new_pin <> ''));
+end $$;
+
+-- 수업 정보(수업명·학기·주차·대학·교수명) 및 관리 PIN 변경
+drop function if exists public.tp_update_class_info(text,text,text,text,int,text,text,text);
 
 -- 평가항목 수정 (항목 추가·삭제·이름 변경)
 create or replace function public.tp_set_criteria(p_code text, p_pin text, p_criteria jsonb)
@@ -1045,6 +1095,7 @@ declare
     'public.tp_auth_class(text,text)',
     'public.tp_set_week(text,text,int)',
     'public.tp_set_criteria(text,text,jsonb)',
+    'public.tp_update_class_info(text,text,text,text,int,text,text,text)',
     'public.tp_create_team(text,text,text)',
     'public.tp_delete_team(text,text,text)',
     'public.tp_join(text,text,text,text,text,boolean)',
