@@ -72,6 +72,8 @@ create table if not exists public.tp_members (
   unique (team_id, sid)
 );
 create index if not exists tp_members_team_idx on public.tp_members(team_id);
+-- 학번은 대소문자·앞뒤 공백을 무시하고 한 사람으로 본다(같은 조에 중복 등록 방지)
+create unique index if not exists tp_members_team_sid_norm_idx on public.tp_members (team_id, upper(btrim(sid)));
 
 create table if not exists public.tp_logs (
   id         uuid primary key default gen_random_uuid(),
@@ -444,15 +446,19 @@ end $$;
 -- -----------------------------------------------------------------------------
 -- 5. RPC — 학생 입장 / 기록 / 보고서
 -- -----------------------------------------------------------------------------
-create or replace function public.tp_join(p_code text, p_team_id text, p_sid text, p_name text default '', p_pin text default '')
+-- 이전 5인자 버전은 지운다(학번 정규화·중복 방지 이전 함수)
+drop function if exists public.tp_join(text, text, text, text, text);
+
+create or replace function public.tp_join(p_code text, p_team_id text, p_sid text, p_name text default '', p_pin text default '', p_force boolean default false)
 returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   v_code text := upper(trim(coalesce(p_code, '')));
-  v_sid  text := trim(coalesce(p_sid, ''));
+  v_sid  text := upper(btrim(coalesce(p_sid, '')));
   v_name text := trim(coalesce(p_name, ''));
   c public.tp_classes;
   t public.tp_teams;
   m public.tp_members;
+  dup public.tp_members;
 begin
   select * into c from public.tp_classes where code = v_code;
   if not found then return jsonb_build_object('ok', false, 'error', 'class_not_found'); end if;
@@ -463,11 +469,27 @@ begin
   if v_sid = '' or length(v_sid) > 20 then return jsonb_build_object('ok', false, 'error', 'invalid'); end if;
   if coalesce(p_pin, '') !~ '^[0-9]{4}$' then return jsonb_build_object('ok', false, 'error', 'invalid'); end if;
 
-  select * into m from public.tp_members where team_id = t.id and sid = v_sid;
+  -- 같은 조에 이미 있는 학번이면(대소문자·공백 무시) 새로 만들지 않고 기존 조원으로 입장
+  select * into m from public.tp_members
+   where team_id = t.id and upper(btrim(sid)) = v_sid
+   order by joined_at limit 1;
   if found then
     if m.pin_hash <> public.tp_pin_hash(p_pin) then return jsonb_build_object('ok', false, 'error', 'login_fail'); end if;
+    if v_name <> '' and lower(btrim(m.name)) <> lower(v_name) then
+      update public.tp_members set name = v_name where id = m.id returning * into m;
+    end if;
   else
     if v_name = '' then return jsonb_build_object('ok', false, 'error', 'invalid'); end if;
+    -- 학번은 다르지만 같은 이름이 이미 있으면 재입장 실수일 수 있으므로 먼저 확인을 구한다
+    if not coalesce(p_force, false) then
+      select * into dup from public.tp_members
+       where team_id = t.id and lower(btrim(name)) = lower(v_name)
+       order by joined_at limit 1;
+      if found then
+        return jsonb_build_object('ok', false, 'error', 'name_exists',
+          'existing', jsonb_build_object('sid', dup.sid, 'name', dup.name, 'sidHint', right(dup.sid, 4)));
+      end if;
+    end if;
     insert into public.tp_members (class_code, team_id, sid, name, pin_hash)
     values (v_code, t.id, v_sid, v_name, public.tp_pin_hash(p_pin))
     returning * into m;
@@ -476,6 +498,50 @@ begin
   return jsonb_build_object('ok', true,
     'member', jsonb_build_object('sid', m.sid, 'name', m.name),
     'team', jsonb_build_object('id', t.id, 'name', t.name));
+end $$;
+
+-- 조를 고른 학생에게 이미 등록된 조원 명단(빠른 재입장용)
+create or replace function public.tp_team_members(p_code text, p_team_id text)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_code text := upper(trim(coalesce(p_code, '')));
+  t public.tp_teams;
+  v jsonb;
+begin
+  select * into t from public.tp_teams where class_code = v_code and id::text = coalesce(p_team_id, '');
+  if not found then return jsonb_build_object('ok', false, 'error', 'team_not_found'); end if;
+  select coalesce(jsonb_agg(jsonb_build_object('sid', sid, 'name', name, 'sidHint', right(sid, 4)) order by joined_at), '[]'::jsonb)
+    into v from public.tp_members where team_id = t.id;
+  return jsonb_build_object('ok', true, 'members', v);
+end $$;
+
+-- 교수자: 조원 한 명 삭제(그 조원의 기록·평가·보고서 포함)
+create or replace function public.tp_delete_member(p_code text, p_pin text, p_team_id text, p_sid text)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_code text := upper(trim(coalesce(p_code, '')));
+  v_sid  text := upper(btrim(coalesce(p_sid, '')));
+  c public.tp_classes;
+  t public.tp_teams;
+  v_id uuid;
+begin
+  select * into c from public.tp_classes where code = v_code;
+  if not found then return jsonb_build_object('ok', false, 'error', 'class_not_found'); end if;
+  if c.pin_hash <> public.tp_pin_hash(p_pin) then return jsonb_build_object('ok', false, 'error', 'pin_wrong'); end if;
+  select * into t from public.tp_teams where class_code = v_code and id::text = coalesce(p_team_id, '');
+  if not found then return jsonb_build_object('ok', false, 'error', 'team_not_found'); end if;
+
+  select id into v_id from public.tp_members where team_id = t.id and upper(btrim(sid)) = v_sid limit 1;
+  if v_id is null then return jsonb_build_object('ok', false, 'error', 'member_not_found'); end if;
+
+  delete from public.tp_logs         where team_id = t.id and upper(btrim(sid)) = v_sid;
+  delete from public.tp_evaluations  where team_id = t.id and (upper(btrim(from_sid)) = v_sid or upper(btrim(to_sid)) = v_sid);
+  delete from public.tp_eval_attachments where team_id = t.id and upper(btrim(from_sid)) = v_sid;
+  delete from public.tp_reports      where team_id = t.id and upper(btrim(sid)) = v_sid;
+  delete from public.tp_discussions  where team_id = t.id and upper(btrim(created_by_sid)) = v_sid;
+  delete from public.tp_decks        where team_id = t.id and upper(btrim(uploaded_by_sid)) = v_sid;
+  delete from public.tp_members      where id = v_id;
+  return jsonb_build_object('ok', true);
 end $$;
 
 create or replace function public.tp_save_log(
@@ -940,7 +1006,9 @@ declare
     'public.tp_set_criteria(text,text,jsonb)',
     'public.tp_create_team(text,text,text)',
     'public.tp_delete_team(text,text,text)',
-    'public.tp_join(text,text,text,text,text)',
+    'public.tp_join(text,text,text,text,text,boolean)',
+    'public.tp_team_members(text,text)',
+    'public.tp_delete_member(text,text,text,text)',
     'public.tp_save_log(text,text,text,text,int,text,text,text,text)',
     'public.tp_class_data(text)',
     'public.tp_save_eval(text,text,text,text,int,jsonb,jsonb)',

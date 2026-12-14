@@ -144,6 +144,9 @@ textarea{min-height:98px; resize:vertical; line-height:1.55}
 .chip{border:1px solid var(--line); background:#F9FBFF; border-radius:999px; padding:7px 12px; font-size:13px; font-weight:750; color:var(--ink2); transition:.15s}
 .chip:hover{border-color:#C7D4EE}
 .chip.on{background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 4px 12px rgba(47,91,234,.22)}
+.qjoin{margin-top:10px; padding:11px 13px; border:1px solid #D9E4F8; background:#F6F9FF; border-radius:12px}
+.xbtn{flex:0 0 auto; width:22px; height:22px; line-height:1; padding:0; border:1px solid #F2D5D5; background:#FFF8F8; color:#B42323; border-radius:50%; font-size:14px; font-weight:800; cursor:pointer}
+.xbtn:hover{background:#FFEDED}
 
 /* ---------- 통계 ---------- */
 .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:11px; margin-top:16px}
@@ -509,6 +512,9 @@ ko:{
   'join.title':'수업 코드로 입장','join.code':'수업 코드','join.team':'조 선택','join.name':'이름','join.sid':'학번','join.pin':'PIN (4자리)',
   'join.enterTitle':'입장 정보','join.hint':'처음이면 새로 등록되고, 같은 학번+PIN으로 다시 들어오면 내 기록이 이어집니다.',
   'join.noTeams':'이 수업에는 아직 조가 없습니다. 교수자에게 문의하세요.','join.memberCount':'조원',
+  'join.quick':'기존 조원 빠른 입장','join.quickHint':'이미 들어온 적이 있으면 자기 이름을 누르면 학번이 채워집니다. PIN 4자리만 넣고 입장하세요.','join.quickEmpty':'이 조에는 아직 등록된 조원이 없습니다.','join.newHint':'처음 입장이면 아래에 이름·학번을 새로 입력하세요. 한 번 등록하면 다음부터는 위에서 바로 들어올 수 있습니다.',
+  'join.nameExistsTitle':'같은 이름의 조원이 이미 있습니다','join.nameExistsBody':'이 조에 같은 이름으로 등록된 조원이 있습니다(학번 끝 {hint}). 같은 사람이면 위의 \'기존 조원 빠른 입장\'에서 들어가 주세요. 정말 다른 사람(동명이인)이면 아래를 눌러 새로 등록합니다.','join.nameExistsGo':'동명이인입니다. 새로 등록',
+  'btn.delMember':'조원 삭제','prof.delMemberTitle':'이 조원을 삭제할까요?','prof.delMemberBody':'이 조원의 기록·보고서·평가가 함께 지워집니다. 되돌릴 수 없습니다.','msg.memberDeleted':'조원을 삭제했습니다','msg.member_not_found':'그 조원을 찾을 수 없습니다',
   'ws.week':'주차','ws.mine':'이번 주 내 기록','ws.role':'담당 역할','ws.did':'이번 주 한 일',
   'ph.did':'내 언어로 편하게 적어 주세요. 조원에게는 번역되어 보입니다.','ws.link':'참고 링크·메모','ws.status':'완료 상태',
   'st.done':'완료','st.doing':'진행 중','st.todo':'예정','st.none':'미입력',
@@ -601,6 +607,9 @@ zh:{
   'join.title':'用课程代码进入','join.code':'课程代码','join.team':'选择小组','join.name':'姓名','join.sid':'学号','join.pin':'PIN（4 位）',
   'join.enterTitle':'进入信息','join.hint':'首次进入会自动注册；用同一学号+PIN 再次进入可继续填写。',
   'join.noTeams':'该课程还没有小组，请联系教师。','join.memberCount':'组员',
+  'join.quick':'已登记组员快速进入','join.quickHint':'如果之前进过，点自己的名字会自动填入学号，只需再输 4 位 PIN。','join.quickEmpty':'该组还没有已登记的组员。','join.newHint':'第一次进入时，请在下面填写姓名·学号。登记过一次以后就能在上面直接进入。',
+  'join.nameExistsTitle':'已有同名组员','join.nameExistsBody':'该组已有同名的组员（学号末 {hint}）。如果是本人，请用上面的 \'已登记组员快速进入\'；如果确实是同名的另一个人，请点下面重新登记。','join.nameExistsGo':'我是同名的另一个人，重新登记',
+  'btn.delMember':'删除组员','prof.delMemberTitle':'要删除这名组员吗？','prof.delMemberBody':'该组员的记录·报告·评价会一并删除，且无法恢复。','msg.memberDeleted':'已删除组员','msg.member_not_found':'找不到该组员',
   'ws.week':'周次','ws.mine':'本周我的记录','ws.role':'担任角色','ws.did':'本周做了什么',
   'ph.did':'用你的语言写就好，组员会看到翻译。','ws.link':'参考链接·备注','ws.status':'完成状态',
   'st.done':'完成','st.doing':'进行中','st.todo':'计划中','st.none':'未填写',
@@ -693,6 +702,9 @@ vi:{
   'join.title':'Vào bằng mã lớp','join.code':'Mã lớp','join.team':'Chọn nhóm','join.name':'Tên','join.sid':'MSSV','join.pin':'PIN (4 số)',
   'join.enterTitle':'Thông tin vào lớp','join.hint':'Lần đầu sẽ tự đăng ký; vào lại bằng cùng MSSV + PIN để tiếp tục ghi chép.',
   'join.noTeams':'Lớp chưa có nhóm, hãy liên hệ giảng viên.','join.memberCount':'Thành viên',
+  'join.quick':'Vào nhanh bằng tên đã đăng ký','join.quickHint':'Nếu đã từng vào, bấm tên của mình để tự điền MSSV, chỉ cần nhập 4 số PIN.','join.quickEmpty':'Nhóm này chưa có thành viên nào đã đăng ký.','join.newHint':'Lần đầu vào, hãy điền tên·MSSV ở dưới. Sau khi đăng ký một lần, lần sau có thể vào ngay ở trên.',
+  'join.nameExistsTitle':'Đã có thành viên cùng tên','join.nameExistsBody':'Nhóm này đã có thành viên cùng tên (MSSV kết thúc {hint}). Nếu là bạn, hãy vào bằng \'Vào nhanh bằng tên đã đăng ký\' ở trên. Nếu thực sự là người khác trùng tên, hãy bấm nút dưới để đăng ký mới.','join.nameExistsGo':'Là người khác trùng tên, đăng ký mới',
+  'btn.delMember':'Xóa thành viên','prof.delMemberTitle':'Xóa thành viên này?','prof.delMemberBody':'Ghi chép·báo cáo·đánh giá của thành viên này sẽ bị xóa cùng. Không thể hoàn tác.','msg.memberDeleted':'Đã xóa thành viên','msg.member_not_found':'Không tìm thấy thành viên đó',
   'ws.week':'Tuần','ws.mine':'Ghi chép tuần này của tôi','ws.role':'Vai trò','ws.did':'Đã làm gì tuần này',
   'ph.did':'Cứ viết bằng ngôn ngữ của bạn, thành viên sẽ thấy bản dịch.','ws.link':'Liên kết · ghi chú','ws.status':'Trạng thái',
   'st.done':'Xong','st.doing':'Đang làm','st.todo':'Dự kiến','st.none':'Chưa nhập',
@@ -839,7 +851,7 @@ var demo = {
     return d;
   },
   save:function(d){ try{ localStorage.setItem(KEY.db, JSON.stringify(d)); }catch(e){} },
-  member:function(d, code, teamId, sid){ var m=(d.members[code]||{})[teamId]||[]; for(var i=0;i<m.length;i++){ if(m[i].sid===sid) return m[i]; } return null; },
+  member:function(d, code, teamId, sid){ var m=(d.members[code]||{})[teamId]||[]; for(var i=0;i<m.length;i++){ if(String(m[i].sid||'').trim().toUpperCase()===String(sid||'').trim().toUpperCase()) return m[i]; } return null; },
   team:function(d, code, teamId){ var ts=d.teams[code]||[]; for(var i=0;i<ts.length;i++){ if(ts[i].id===teamId) return ts[i]; } return null; },
 
   call:function(action, p){
@@ -905,15 +917,45 @@ var demo = {
         if(!p.sid || !String(p.pin||'').match(/^\d{4}$/)) return Promise.resolve(err('invalid'));
         ms = d.members[code] = d.members[code]||{};
         ms[p.teamId] = ms[p.teamId]||[];
-        m = self.member(d, code, p.teamId, p.sid);
-        if(m){ if(String(m.pin)!==String(p.pin)) return Promise.resolve(err('login_fail')); }
+        var nsid = String(p.sid).trim().toUpperCase();
+        m = self.member(d, code, p.teamId, nsid);
+        if(m){ if(String(m.pin)!==String(p.pin)) return Promise.resolve(err('login_fail'));
+          if(p.name && String(m.name).trim().toLowerCase()!==String(p.name).trim().toLowerCase()){ m.name=String(p.name).trim(); self.save(d); } }
         else {
           if(!p.name) return Promise.resolve(err('invalid'));
-          m = {sid:String(p.sid), name:String(p.name).trim(), pin:String(p.pin), joinedAt:Date.now()};
+          if(!p.force){
+            var dup=ms[p.teamId].filter(function(x){ return String(x.name||'').trim().toLowerCase()===String(p.name).trim().toLowerCase(); })[0];
+            if(dup) return Promise.resolve({ok:false, error:'name_exists', existing:{sid:dup.sid, name:dup.name, sidHint:String(dup.sid).slice(-4)}});
+          }
+          m = {sid:nsid, name:String(p.name).trim(), pin:String(p.pin), joinedAt:Date.now()};
           ms[p.teamId].push(m);
         }
         self.save(d);
         return Promise.resolve({ok:true, member:{sid:m.sid, name:m.name}, team:self.team(d,code,p.teamId), isNew:!m.joinedAt?false:undefined});
+
+      case 'teamMembers':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        if(!self.team(d, code, p.teamId)) return Promise.resolve(err('team_not_found'));
+        var tms=((d.members[code]||{})[p.teamId]||[]).map(function(x){ return {sid:x.sid, name:x.name, sidHint:String(x.sid).slice(-4)}; });
+        return Promise.resolve({ok:true, members:tms});
+
+      case 'deleteMember':
+        c = d.classes[code];
+        if(!c) return Promise.resolve(err('class_not_found'));
+        if(String(c.pin)!==String(p.pin)) return Promise.resolve(err('pin_wrong'));
+        var del=((d.members[code]||{})[p.teamId]||[]).filter(function(x){ return String(x.sid).trim().toUpperCase()===String(p.sid).trim().toUpperCase(); })[0];
+        if(!del) return Promise.resolve(err('member_not_found'));
+        d.members[code][p.teamId] = d.members[code][p.teamId].filter(function(x){ return x!==del; });
+        var same=function(v){ return String(v||'').trim().toUpperCase()===String(del.sid).trim().toUpperCase(); };
+        d.logs = d.logs.filter(function(l){ return !(l.code===code && l.teamId===p.teamId && same(l.sid)); });
+        d.evals = (d.evals||[]).filter(function(e){ return !(e.code===code && e.teamId===p.teamId && (same(e.fromSid)||same(e.toSid))); });
+        d.reports = (d.reports||[]).filter(function(r){ return !(r.code===code && r.teamId===p.teamId && same(r.sid)); });
+        d.evalFiles = (d.evalFiles||[]).filter(function(f){ return !(f.code===code && f.teamId===p.teamId && same(f.fromSid)); });
+        d.discussions = (d.discussions||[]).filter(function(x){ return !(x.code===code && x.teamId===p.teamId && same(x.bySid)); });
+        d.decks = (d.decks||[]).filter(function(x){ return !(x.code===code && x.teamId===p.teamId && same(x.bySid)); });
+        self.save(d);
+        return Promise.resolve({ok:true});
 
       case 'saveLog':
         c = d.classes[code];
@@ -1109,7 +1151,9 @@ var RPC = {
   setWeek:        ['tp_set_week', function(p){ return {p_code:p.code, p_pin:String(p.pin), p_week:+p.week||1}; }],
   createTeam:     ['tp_create_team', function(p){ return {p_code:p.code, p_pin:String(p.pin), p_name:p.name}; }],
   deleteTeam:     ['tp_delete_team', function(p){ return {p_code:p.code, p_pin:String(p.pin), p_team_id:p.teamId}; }],
-  join:           ['tp_join', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid), p_name:p.name||'', p_pin:String(p.pin)}; }],
+  join:           ['tp_join', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid), p_name:p.name||'', p_pin:String(p.pin), p_force:!!p.force}; }],
+  teamMembers:    ['tp_team_members', function(p){ return {p_code:p.code, p_team_id:p.teamId}; }],
+  deleteMember:   ['tp_delete_member', function(p){ return {p_code:p.code, p_pin:String(p.pin), p_team_id:p.teamId, p_sid:String(p.sid)}; }],
   saveLog:        ['tp_save_log', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid), p_pin:String(p.pin), p_week:+p.week||1, p_role:p.role||'', p_text:p.text||'', p_link:p.link||'', p_status:p.status||'doing'}; }],
   classData:      ['tp_class_data', function(p){ return {p_code:p.code}; }],
   saveEval:       ['tp_save_eval', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_from_sid:String(p.fromSid), p_pin:String(p.pin), p_week:+p.week||1, p_ratings:p.ratings||[], p_attachment:p.attachment||null}; }],
@@ -1323,7 +1367,8 @@ function roleLabels(str){
   return String(str||'').split(',').filter(Boolean).map(function(k){ return I18N.ko['role.'+k]!==undefined ? t('role.'+k) : k; });
 }
 function teamById(id){ var ts=(S.data&&S.data.teams)||[]; for(var i=0;i<ts.length;i++){ if(ts[i].id===id) return ts[i]; } return null; }
-function memberOf(teamId, sid){ var tm=teamById(teamId); if(!tm) return null; var ms=tm.members||[]; for(var i=0;i<ms.length;i++){ if(ms[i].sid===sid) return ms[i]; } return null; }
+function memberOf(teamId, sid){ var tm=teamById(teamId); if(!tm) return null; var ms=tm.members||[]; for(var i=0;i<ms.length;i++){ if(isSameSid(ms[i].sid, sid)) return ms[i]; } return null; }
+function isSameSid(a, b){ return String(a||'').trim().toUpperCase() === String(b||'').trim().toUpperCase(); }
 
 /* =========================================================================
    홈 / 교수자 입장
@@ -1447,7 +1492,8 @@ function renderProfDash(){
       var dot = !l ? '' : (l.status==='done'?'g':(l.status==='doing'?'y':'r'));
       var wkSet={}; (d.logs||[]).forEach(function(x){ if(x.teamId===t.id && x.sid===m.sid) wkSet[x.week]=1; });
       var weeks=Object.keys(wkSet).length;
-      return '<li><span class="dot '+dot+'"></span><span class="nm">'+esc(m.name)+'</span><span class="wk">'+esc(t2('team.weeks'))+' '+weeks+'</span></li>';
+      return '<li><span class="dot '+dot+'"></span><span class="nm">'+esc(m.name)+'</span><span class="wk">'+esc(t2('team.weeks'))+' '+weeks+'</span>'+
+        '<button type="button" class="xbtn" data-act="del-member" data-team="'+esc(t.id)+'" data-sid="'+esc(m.sid)+'" data-name="'+esc(m.name)+'" title="'+esc(t2('btn.delMember'))+'" aria-label="'+esc(t2('btn.delMember'))+'">×</button></li>';
     }).join('') : '<li class="hint">'+esc(t2('join.memberCount'))+' 0</li>';
     return '<article class="team '+st.cls+'" data-team="'+esc(t.id)+'">'+
       '<header><span class="light '+st.cls+'"></span><h4>'+esc(t.name)+'</h4><span class="cnt">'+st.done+'/'+st.total+'</span></header>'+
@@ -1556,7 +1602,9 @@ function renderJoinTeams(k, teams){
     '<div class="field" style="margin-top:12px"><label>'+esc(t('join.team'))+'</label><div class="chips" id="teamPick">'+
       teams.map(function(tm){ return '<button type="button" class="chip'+(S.joinTeamId===tm.id?' on':'')+'" data-act="pick-team" data-team="'+esc(tm.id)+'">'+esc(tm.name)+' <span style="opacity:.7">('+tm.memberCount+')</span></button>'; }).join('')+
     '</div></div>'+
+    '<div id="teamPickMates"></div>'+
     '<form id="fJoin" class="form" style="margin-top:14px">'+
+      '<div class="hint" style="margin-bottom:6px">'+esc(t('join.newHint'))+'</div>'+
       '<div class="row2">'+
         '<div class="field"><label for="jName">'+esc(t('join.name'))+'</label><input id="jName" maxlength="40" autocomplete="name"></div>'+
         '<div class="field"><label for="jSid">'+esc(t('join.sid'))+'</label><input id="jSid" maxlength="20" inputmode="numeric" autocomplete="off"></div>'+
@@ -1568,6 +1616,46 @@ function renderJoinTeams(k, teams){
 function pickTeam(teamId){
   S.joinTeamId=teamId;
   $$('#teamPick .chip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-team')===teamId); });
+  renderTeamMates();
+}
+function doJoin(force){
+  if(!S.joinTeamId){ toast(t('msg.pickTeam'), true); return; }
+  var nm=(($('#jName')||{}).value||'').trim(), sid=(($('#jSid')||{}).value||'').trim(), jp=(($('#jPin')||{}).value||'').trim();
+  if(!nm || !sid || !/^\d{4}$/.test(jp)){ toast(t('msg.needAll'), true); return; }
+  api('join', {code:S.joinCode, teamId:S.joinTeamId, sid:sid, name:nm, pin:jp, force:!!force}).then(function(r){
+    if(r && r.ok){
+      var nsid=(r.member && r.member.sid) ? r.member.sid : sid;
+      var nname=(r.member && r.member.name) ? r.member.name : nm;
+      S.stu={code:S.joinCode, teamId:S.joinTeamId, sid:nsid, name:nname, pin:jp};
+      S.week=null; S.ratings={}; S.evalSubmitted=false; S.evalFile=null;
+      S.tab='log'; S.reportWeek=null; S.attach={};
+      sessSave({role:'stu', stu:S.stu}); loadWs();
+      return;
+    }
+    if(r && !r.ok && r.error==='name_exists'){
+      var hint=(r.existing && r.existing.sidHint) || '';
+      openModal(t('join.nameExistsTitle'),
+        '<p class="sub">'+esc(String(t('join.nameExistsBody')).replace('{hint}', hint))+'</p>'+
+        '<div class="btn-row" style="margin-top:14px"><button class="btn primary" data-act="join-force">'+esc(t('join.nameExistsGo'))+'</button>'+
+        '<button class="btn" data-act="close-modal">'+esc(t('btn.cancel'))+'</button></div>');
+      return;
+    }
+    toast(msgOf(r), true);
+  });
+}
+function renderTeamMates(){
+  var box=$('#teamPickMates'); if(!box || !S.joinCode || !S.joinTeamId){ if(box) box.innerHTML=''; return; }
+  api('teamMembers', {code:S.joinCode, teamId:S.joinTeamId}).then(function(r){
+    var b=$('#teamPickMates'); if(!b || !b.isConnected) return;
+    if(!r || !r.ok){ b.innerHTML=''; return; }
+    var ms=r.members||[];
+    b.innerHTML='<div class="qjoin"><div class="sub" style="font-weight:800">'+esc(t('join.quick'))+'</div>'+
+      (ms.length
+        ? '<div class="hint">'+esc(t('join.quickHint'))+'</div><div class="chips" style="margin-top:8px">'+ms.map(function(m){
+            return '<button type="button" class="chip" data-act="quick-join" data-sid="'+esc(m.sid)+'" data-name="'+esc(m.name)+'">'+esc(m.name)+' <span style="opacity:.6">'+esc(String(m.sid||'').slice(-4))+'</span></button>';
+          }).join('')+'</div>'
+        : '<div class="hint">'+esc(t('join.quickEmpty'))+'</div>')+'</div>';
+  });
 }
 
 /* =========================================================================
@@ -1727,7 +1815,7 @@ function evalRosterHTML(){
   var st=S.stu, tm=teamById(st.teamId);
   var all=(tm&&tm.members)||[];
   return '<div class="tblwrap"><table class="roster"><thead><tr><th>#</th><th>'+esc(t('join.sid'))+'</th><th>'+esc(t('join.name'))+'</th><th>'+esc(t('eval.self'))+'</th></tr></thead><tbody>'+
-    all.map(function(m,i){ return '<tr'+(m.sid===st.sid?' class="merow"':'')+'><td>'+(i+1)+'</td><td>'+esc(m.sid)+'</td><td>'+esc(m.name)+'</td><td>'+(m.sid===st.sid?'●':'')+'</td></tr>'; }).join('')+
+    all.map(function(m,i){ return '<tr'+(isSameSid(m.sid,st.sid)?' class="merow"':'')+'><td>'+(i+1)+'</td><td>'+esc(m.sid)+'</td><td>'+esc(m.name)+'</td><td>'+(isSameSid(m.sid,st.sid)?'●':'')+'</td></tr>'; }).join('')+
     '</tbody></table></div>';
 }
 function numFmt(n){ var v=Math.round((+n||0)*10)/10; return (v%1===0)?String(v):v.toFixed(1); }
@@ -1751,16 +1839,16 @@ function renderEvalSection(){
   var st=S.stu, tm=teamById(st.teamId), week=S.week;
   if(!tm){ box.innerHTML=''; return; }
   var all=tm.members||[];
-  var mates=all.filter(function(m){ return m.sid!==st.sid; });
+  var mates=all.filter(function(m){ return !isSameSid(m.sid, st.sid); });
   var crits=criteriaOf(S.data['class']);
   var peerTpls=(S.data.templates||[]).filter(function(x){ return x.kind==='peer'; });
   var head='<div class="panel-h"><div><h3>'+esc(t('eval.sheet'))+' · '+esc(weekLabel(week))+'</h3><p class="sub">'+esc(t('ws.evalHint'))+'</p></div></div>';
   var tplBlock = peerTpls.length ? '<div class="sub" style="font-weight:800;margin:2px 0 6px">'+esc(t('tpl.kindPeer'))+'</div><div class="tpllist">'+peerTpls.map(function(x){ return tplCardHTML(x,false); }).join('')+'</div><div class="divider"></div>' : '';
   var critTags='<div class="metrics" style="margin:0 0 10px">'+crits.map(function(c){ return '<span class="metric">'+esc(critLabel(c))+'</span>'; }).join('')+'</div>';
-  if(!mates.length){ box.innerHTML=head+tplBlock+evalRosterHTML()+'<div class="empty" style="margin-top:10px">'+esc(t('eval.noneSelf'))+'</div>'; return; }
+  if(!mates.length){ box.innerHTML=head+tplBlock+'<div class="empty" style="margin-top:10px">'+esc(t('eval.noneSelf'))+'</div>'; return; }
   if(S.evalSubmitted){
     var f=S.evalFile;
-    box.innerHTML=head+tplBlock+evalRosterHTML()+
+    box.innerHTML=head+tplBlock+
       '<div class="empty" style="margin-top:10px">✓ '+esc(t('eval.already'))+'</div>'+
       (f && (f.fileName||f.link) ? '<div class="cmt" style="margin-top:8px">'+(f.fileName?'📎 '+esc(f.fileName)+' ':'')+(f.link?' · <a href="'+esc(safeUrl(f.link))+'" target="_blank" rel="noopener noreferrer">'+esc(f.link)+'</a>':'')+'</div>' : '');
     return;
@@ -1791,7 +1879,7 @@ function renderEvalSection(){
         '<div class="hint" id="evalFileInfo">'+(ev.fileName?'📎 '+esc(ev.fileName):'')+'</div></div>'+
       '<div class="field"><label for="evalLink">'+esc(t('eval.attachLink'))+'</label><input id="evalLink" maxlength="300" value="'+esc(ev.link||'')+'" placeholder="https://..."></div>'+
     '</div>';
-  box.innerHTML=head+tplBlock+evalRosterHTML()+critTags+
+  box.innerHTML=head+tplBlock+critTags+
     '<div class="evalgrid" id="evalCards">'+cards+'</div>'+
     attBlock+
     '<div class="btn-row" style="margin-top:12px"><button type="button" class="btn primary" data-act="eval-submit">'+esc(t('eval.mySubmit'))+'</button></div>';
@@ -1799,7 +1887,7 @@ function renderEvalSection(){
 function submitEval(){
   var st=S.stu, tm=teamById(st.teamId);
   var crits=criteriaOf(S.data['class']);
-  var mates=((tm&&tm.members)||[]).filter(function(m){ return m.sid!==st.sid; });
+  var mates=((tm&&tm.members)||[]).filter(function(m){ return !isSameSid(m.sid, st.sid); });
   $$('#evalCards textarea[data-cmt], #evalCards input[data-cmt]').forEach(function(inp){ var sid=inp.getAttribute('data-cmt'); if(S.ratings[sid]) S.ratings[sid].comment=inp.value; });
   var ratings=mates.map(function(m){
     var r=S.ratings[m.sid]||{scores:{},comment:''};
@@ -2341,6 +2429,29 @@ function bindEvents(){
     if(act==='board-team'){ boardModal(el.getAttribute('data-team')); return; }
     if(act==='close-modal'){ closeModal(); return; }
     if(act==='pick-team'){ pickTeam(el.getAttribute('data-team')); return; }
+    if(act==='quick-join'){
+      var qs=el.getAttribute('data-sid')||'', qn=el.getAttribute('data-name')||'';
+      var si=$('#jSid'), ni=$('#jName'), pi=$('#jPin');
+      if(si) si.value=qs; if(ni) ni.value=qn;
+      $$('#teamPickMates .chip').forEach(function(c){ c.classList.toggle('on', c===el); });
+      if(pi){ pi.value=''; try{ pi.focus(); }catch(e){} }
+      return;
+    }
+    if(act==='join-force'){ closeModal(); doJoin(true); return; }
+    if(act==='del-member'){
+      openModal(t('prof.delMemberTitle'),
+        '<p class="sub">'+esc(el.getAttribute('data-name')||el.getAttribute('data-sid')||'')+' · '+esc(el.getAttribute('data-sid')||'')+'</p>'+
+        '<p class="sub" style="margin-top:6px">'+esc(t('prof.delMemberBody'))+'</p>'+
+        '<div class="btn-row" style="margin-top:14px"><button class="btn danger" data-act="del-member-ok" data-team="'+esc(el.getAttribute('data-team'))+'" data-sid="'+esc(el.getAttribute('data-sid'))+'">'+esc(t('btn.delMember'))+'</button>'+
+        '<button class="btn" data-act="close-modal">'+esc(t('btn.cancel'))+'</button></div>');
+      return;
+    }
+    if(act==='del-member-ok'){
+      api('deleteMember', {code:S.prof.code, pin:S.prof.pin, teamId:el.getAttribute('data-team'), sid:el.getAttribute('data-sid')}).then(function(r){
+        if(r && r.ok){ closeModal(); toast(t('msg.memberDeleted')); loadProf(); }
+        else toast(msgOf(r), true);
+      }); return;
+    }
     if(act==='role'){ el.classList.toggle('on'); return; }
     if(act==='status'){ $$('#statusSeg button').forEach(function(b){ b.classList.remove('on'); }); el.classList.add('on'); return; }
     if(act==='star'){
@@ -2437,20 +2548,7 @@ function bindEvents(){
       return;
     }
     if(f.id==='fFind'){ e.preventDefault(); findClass(); return; }
-    if(f.id==='fJoin'){
-      e.preventDefault();
-      if(!S.joinTeamId){ toast(t('msg.pickTeam'), true); return; }
-      var nm=($('#jName').value||'').trim(), sid=($('#jSid').value||'').trim(), jp=($('#jPin').value||'').trim();
-      if(!nm || !sid || !/^\d{4}$/.test(jp)){ toast(t('msg.needAll'), true); return; }
-      api('join', {code:S.joinCode, teamId:S.joinTeamId, sid:sid, name:nm, pin:jp}).then(function(r){
-        if(!r || !r.ok){ toast(msgOf(r), true); return; }
-        S.stu={code:S.joinCode, teamId:S.joinTeamId, sid:sid, name:r.member?r.member.name:nm, pin:jp};
-        S.week=null; S.ratings={}; S.evalSubmitted=false; S.evalFile=null;
-        S.tab='log'; S.reportWeek=null; S.attach={};
-        sessSave({role:'stu', stu:S.stu}); loadWs();
-      });
-      return;
-    }
+    if(f.id==='fJoin'){ e.preventDefault(); doJoin(false); return; }
     if(f.id==='fLog'){ e.preventDefault(); saveLog(); return; }
     if(f.id==='fReport'){ e.preventDefault(); saveReport(); return; }
     if(f.id==='fDisc'){ e.preventDefault(); addDiscussionUI(); return; }
