@@ -97,6 +97,7 @@ a{color:var(--brand)}
 
 /* ---------- 데모 스트립 ---------- */
 .strip{margin-top:14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 14px; border-radius:14px; border:1px dashed #C9D7F6; background:#F7FAFF}
+.homelinks{display:flex; justify-content:center; margin-top:14px}
 .strip .strip-t{font-size:12.5px; font-weight:800; color:#2B4FC8; display:flex; align-items:center; gap:6px}
 
 /* ---------- 패널 ---------- */
@@ -537,7 +538,10 @@ input:hover,select:hover,textarea:hover{border-color:#B7C6E2}
         <button class="btn sm" data-act="demo-prof" data-i18n="home.demoProf">교수자 데모</button>
         <button class="btn sm" data-act="demo-stu" data-i18n="home.demoStu">학생 데모</button>
       </div>
-      <button class="btn sm" data-act="open-dict" style="margin-left:auto">📖 <span data-i18n="home.dict">대학 팀플 용어 사전</span></button>
+    </div>
+
+    <div class="homelinks">
+      <button class="btn sm" data-act="open-dict">📖 <span data-i18n="home.dict">팀플 용어 사전</span></button>
     </div>
   </section>
 
