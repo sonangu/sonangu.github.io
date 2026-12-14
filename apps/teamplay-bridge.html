@@ -335,6 +335,149 @@ table.roster tr.merow{background:#F4F8FF}
 .print-doc th,.print-doc td{border:1px solid #555; padding:6px 7px; font-size:9.5pt; vertical-align:top}
 .print-doc th{background:#eee; font-weight:700}
 .print-doc .sig{display:flex; justify-content:space-between; margin-top:24px; font-size:10pt}
+
+/* =========================================================================
+   시인성·간결성 개선 (2026-12-14)
+   · 클릭 요소 = 채움/테두리/굵기/그림자로 본문과 확실히 구분
+   · 대주제 = 딥 네이비 + 좌측 포인트 바
+   ========================================================================= */
+:root{
+  --navy:#0C2350; --navy2:#1B3C78;
+  --brand:#2757E0; --brand-deep:#1C43BE;
+  --line:#D9E1EF;
+}
+body{font-size:15.5px; color:#101B2E}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(39,87,224,.42); outline-offset:2px}
+
+/* ---------- 대주제(섹션·패널 제목) ---------- */
+.panel h2,.hero h2{color:var(--navy); font-weight:900; letter-spacing:-.042em}
+.panel h2{font-size:21px}
+.panel-h{align-items:flex-start; margin-bottom:14px}
+.panel-h h3,.panel>h3,.modal-box>h3{
+  position:relative; padding-left:12px; color:var(--navy); font-weight:900; font-size:16.5px; letter-spacing:-.03em;
+}
+.panel-h h3::before,.panel>h3::before,.modal-box>h3::before{
+  content:''; position:absolute; left:0; top:.14em; bottom:.14em; width:4px; border-radius:3px;
+  background:linear-gradient(180deg,#2757E0,#7C97FF);
+}
+.modal-h h3{color:var(--navy); font-weight:900; font-size:17px}
+.sub{font-size:12.8px; color:#5B6B85; margin-top:3px}
+.hint{font-size:12.5px; color:#63718A}
+
+/* ---------- 히어로 ---------- */
+.hero{padding:30px 30px 26px; border:1px solid #DCE5F6; border-radius:22px}
+.hero h2{font-size:clamp(21px,3.3vw,30px); font-weight:900; line-height:1.3; max-width:760px; word-break:keep-all}
+.pills{margin-top:18px}
+.pill{background:var(--brand-soft,#E8EEFF); border:1px solid #D5E1FF; color:#21408F; font-weight:800; font-size:12.5px; padding:7px 12px; box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.pill::before{}
+@media (max-width:560px){ .hero{padding:22px 18px 20px} }
+
+/* ---------- 역할 선택 카드 (클릭 요소) ---------- */
+.grid2{gap:16px; margin-top:16px}
+.choice{border:2px solid #D6E1F7; border-radius:18px; padding:20px; gap:9px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F6F9FF 100%);
+  box-shadow:0 2px 4px rgba(16,24,40,.04), 0 12px 26px rgba(20,40,90,.07)}
+.choice:hover,.choice:focus-visible{border-color:var(--brand); transform:translateY(-3px); box-shadow:0 4px 10px rgba(16,24,40,.06), 0 20px 40px rgba(20,50,120,.16)}
+.choice .ico{width:46px; height:46px; border-radius:13px; font-size:23px; background:linear-gradient(135deg,#E3EBFF,#F3F7FF); box-shadow:inset 0 0 0 1px #D3E0FC}
+.choice.prof .ico{background:linear-gradient(135deg,#D9F2EC,#EFFBF7); box-shadow:inset 0 0 0 1px #BCE6DA}
+.choice h3{font-size:19.5px; font-weight:900; color:var(--navy)}
+.choice .go{margin-top:8px; width:100%; padding:11px 14px; border-radius:11px; font-size:13.5px; font-weight:850; justify-content:space-between;
+  background:linear-gradient(180deg,#3060F0,#2450D6); color:#fff; box-shadow:0 8px 18px rgba(39,87,224,.28)}
+.choice.prof .go{background:linear-gradient(180deg,#0FA891,#0A7A6B); color:#fff; box-shadow:0 8px 18px rgba(14,159,138,.3)}
+
+/* ---------- 데모 스트립 ---------- */
+.strip{border-style:solid; border-color:#D6E1F7; background:linear-gradient(180deg,#F8FAFF,#F2F6FF); padding:12px 14px; gap:10px}
+.strip .strip-t{font-size:12.5px; font-weight:850; color:#1E3F91; background:#E4EBFF; border:1px solid #D2DEFF; border-radius:999px; padding:4px 10px}
+
+/* ---------- 버튼 ---------- */
+.btn{border:1.5px solid #C2D0E8; background:#F1F4FB; color:#1B2C4B; font-weight:850;
+  box-shadow:inset 0 1px 0 #FFF, 0 1px 2px rgba(16,24,40,.06)}
+.btn:hover{border-color:#8FA6D6; background:#E7EDFA; color:#12233F}
+.btn.primary{background:linear-gradient(180deg,#3060F0,#2450D6); border-color:#1E44BF; color:#fff; box-shadow:0 7px 18px rgba(39,87,224,.3), inset 0 1px 0 rgba(255,255,255,.2)}
+.btn.primary:hover{background:linear-gradient(180deg,#2856E8,#1C43BE); border-color:#1A3CAB; color:#fff}
+.btn.teal{background:linear-gradient(180deg,#12AF98,#0C8A78); border-color:#0A7A6B; color:#fff; box-shadow:0 7px 18px rgba(14,159,138,.26), inset 0 1px 0 rgba(255,255,255,.2)}
+.btn.teal:hover{background:linear-gradient(180deg,#0FA48F,#0A7A6B); border-color:#08675B; color:#fff}
+.btn.sm{padding:8px 12px; font-size:12.8px; border-radius:9px}
+.btn.danger{color:#B01F1F; border-color:#EFC5C5; background:#FFF5F5}
+.btn.danger:hover{background:#FFEAEA; border-color:#DE9E9E; color:#971717}
+
+/* ---------- 칩 (역할·조 선택) ---------- */
+.chip{border:1.5px solid #C7D5F2; background:#fff; color:#22355B; font-weight:800; padding:8px 13px;
+  box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.chip:hover{border-color:#8CA6DF; background:#F6F9FF; color:var(--brand-deep)}
+.chip.on{background:linear-gradient(180deg,#3060F0,#2450D6); border-color:#1E44BF; color:#fff; box-shadow:0 5px 14px rgba(39,87,224,.3)}
+.chip.on::before{content:'✓ '; font-weight:900; opacity:.95}
+.qjoin{border:1px solid #D5E1F7; background:#F6F9FF}
+.qjoin .sub{color:#1E3F91; font-weight:850}
+
+/* ---------- 탭 (모바일에서도 버튼임이 보이게) ---------- */
+.tabs{display:flex; gap:6px; margin-top:16px; padding:5px; border:1px solid var(--line); border-radius:14px;
+  background:#fff; box-shadow:var(--shadow); overflow-x:auto; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid transparent; background:transparent; border-radius:10px; padding:10px 15px; font-size:13.5px; font-weight:850; color:#33445F}
+.tab:hover{background:#EFF4FD; color:var(--navy)}
+.tab.on{background:linear-gradient(180deg,#3060F0,#2450D6); border-color:#1E44BF; color:#fff; box-shadow:0 5px 14px rgba(39,87,224,.28)}
+@media (max-width:560px){ .tab{padding:9px 10px; font-size:12.4px; border-radius:9px} .tabs{gap:3px; padding:4px} }
+#tabBody>.panel{margin-top:14px}
+
+/* ---------- 입력 ---------- */
+.field>label{font-size:13px; font-weight:850; color:#243754}
+input,select,textarea{border:1.5px solid #CDD9EC; background:#fff}
+input:hover,select:hover,textarea:hover{border-color:#B7C6E2}
+
+/* ---------- 상태·구분 요소 ---------- */
+.seg{border:1.5px solid #CDD9EC}
+.seg button{font-weight:800; color:#3D4C66; padding:8px 13px}
+.seg button:hover{background:#F1F5FD}
+.seg button.on{background:linear-gradient(180deg,#3060F0,#2450D6); color:#fff}
+.tag{background:#EEF3FB; border:1px solid #D8E1F0; color:#31435F; font-weight:800}
+.stat b{font-size:24px; color:var(--navy)}
+.stat.accent b{color:var(--brand)}
+.stat{border-color:#DEE6F4}
+.team{border-color:#DEE6F4; background:#fff; box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.team.g{box-shadow:inset 4px 0 0 var(--g), 0 1px 2px rgba(16,24,40,.04)}
+.team.y{box-shadow:inset 4px 0 0 var(--y), 0 1px 2px rgba(16,24,40,.04)}
+.team.r{box-shadow:inset 4px 0 0 var(--r), 0 1px 2px rgba(16,24,40,.04)}
+.team h4{font-size:15px; color:var(--navy)}
+.light{width:11px; height:11px}
+.cnt{font-weight:850; background:#EFF3FB; color:#31435F}
+.team footer .btn{font-size:12.8px}
+.entry.me{border-color:#BDD0FA; box-shadow:inset 4px 0 0 var(--brand)}
+.entry .who,.evalrow .who,.evalcard .who{color:var(--navy)}
+.evalcard{border-color:#DEE6F4}
+.evalsum{font-weight:850}
+.star{width:32px; height:32px; font-size:15px; background:#fff; border-color:#CDD9EC}
+.star.on{background:#FFF3D2; border-color:#E8B62C; color:#B87F00; box-shadow:inset 0 0 0 1px #F6DE9E}
+.metric{font-weight:800}
+.dict-item h4{color:var(--navy); font-weight:850; font-size:14.5px}
+.tplcard{background:#F8FAFF; border-color:#DEE6F4}
+.tplcard strong{color:var(--navy)}
+.attachbox{border-color:#C7D5F2; background:#F6F9FF}
+.notice{font-weight:750}
+.disc-date{font-weight:850}
+.disc-h strong{color:var(--navy)}
+
+/* ---------- 첨부 (사진 축소·썸네일·동영상) ---------- */
+.fileprev:empty{display:none}
+.fileprev{margin-top:8px}
+.thumb{display:inline-block; padding:0; border:1.5px solid #CDD9EC; border-radius:12px; overflow:hidden; background:#fff; line-height:0; box-shadow:0 2px 8px rgba(16,24,40,.08)}
+.thumb img{display:block; max-width:220px; max-height:150px; width:auto; height:auto; object-fit:cover}
+.thumb:hover{border-color:var(--brand); box-shadow:0 6px 16px rgba(39,87,224,.18)}
+.thumb:active{transform:translateY(1px)}
+.clip{display:block; max-width:100%; max-height:240px; width:auto; border-radius:10px; background:#0B1526; margin-top:8px}
+.filechip{display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:7px 11px; border-radius:9px;
+  border:1.5px solid #C7D5F2; background:#F2F6FF; color:#1E3F91; font-weight:800; font-size:12.8px; text-decoration:none; max-width:100%; overflow-wrap:anywhere}
+.filechip i{font-style:normal; color:#5B6B85; font-weight:750}
+.filechip:hover{border-color:#8CA6DF; background:#E9EFFF}
+.entry .thumb img,.entry .filechip{max-width:100%}
+.full-img{display:block; width:100%; height:auto; border-radius:12px}
+.filerow{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.filerow input[type=file]{flex:1 1 200px; min-width:0; padding:6px 8px; font-size:12.8px; background:#fff; cursor:pointer}
+.filerow input[type=file]::file-selector-button{margin-right:10px; padding:6px 11px; border-radius:8px; border:1.5px solid #C7D5F2;
+  background:#EEF3FF; color:#1E3F91; font-weight:850; font-size:12.5px; cursor:pointer}
+.filerow input[type=file]::file-selector-button:hover{background:#E2EAFF; border-color:#8CA6DF}
+.attachfield .hint{margin-top:4px}
+.fnote{display:block; margin-top:2px; font-size:12px; font-weight:750; color:#63718A; letter-spacing:0}
 </style>
 </head>
 <body>
@@ -364,7 +507,6 @@ table.roster tr.merow{background:#F4F8FF}
   <section id="v-home" class="view">
     <div class="hero">
       <h2 data-i18n="home.h">팀플은 흩어지고, 유학생은 말이 막힙니다. 한 화면에서 잇습니다.</h2>
-      <p class="lead" data-i18n="home.lead">주차별 진행과 기여를 기록하고, 조별 신호등으로 확인합니다. 유학생은 자기 언어로 쓰고 조원은 번역으로 읽습니다. 설치도 로그인도 없이 링크 하나로.</p>
       <div class="pills">
         <span class="pill">🚦 <span data-i18n="feat.traffic">조별 신호등</span></span>
         <span class="pill">🌏 <span data-i18n="feat.i18n">한·중·베 3개국어</span></span>
@@ -379,49 +521,23 @@ table.roster tr.merow{background:#F4F8FF}
       <button class="choice prof" data-act="go-prof">
         <span class="ico">🎓</span>
         <h3 data-i18n="home.prof.title">교수자</h3>
-        <p data-i18n="home.prof.desc">수업을 열고 조를 만들고, 이번 주 신호등과 조원평가를 한눈에 봅니다.</p>
         <span class="go"><span data-i18n="home.prof.cta">교수자로 시작</span> →</span>
       </button>
       <button class="choice" data-act="go-join">
         <span class="ico">🧑‍🎓</span>
         <h3 data-i18n="home.stu.title">학생</h3>
-        <p data-i18n="home.stu.desc">수업 코드와 조를 고르고 학번+PIN으로 바로 입장합니다.</p>
         <span class="go"><span data-i18n="home.stu.cta">학생으로 입장</span> →</span>
       </button>
     </div>
 
-    <div class="strip">
+    <div class="strip" id="demoStrip">
       <span class="strip-t">🎬 <span data-i18n="home.demo">데모 수업</span></span>
-      <span class="hint" data-i18n="home.demoDesc">샘플 수업 DU2026-A가 들어 있습니다. 학번 20260101 · PIN 1234로 학생 화면도 바로 볼 수 있습니다.</span>
+      <span class="hint" data-i18n="home.demoDesc">DU2026-A · 학번 20260101 · PIN 1234</span>
       <div class="btn-row" id="stripBtns">
         <button class="btn sm" data-act="demo-prof" data-i18n="home.demoProf">교수자 데모</button>
         <button class="btn sm" data-act="demo-stu" data-i18n="home.demoStu">학생 데모</button>
       </div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-h">
-        <h3 data-i18n="home.how">이렇게 씁니다</h3>
-        <button class="btn sm" data-act="open-dict">📖 <span data-i18n="home.dict">대학 팀플 용어 사전</span></button>
-      </div>
-      <div class="row3">
-        <div class="step">
-          <div class="num">1</div>
-          <h4 data-i18n="step1.t">교수: 수업 열기</h4>
-          <p data-i18n="step1.d">수업 코드와 PIN, 주차 수만 넣으면 끝. 초대 링크 한 줄로 배포합니다.</p>
-        </div>
-        <div class="step">
-          <div class="num">2</div>
-          <h4 data-i18n="step2.t">학생: 30초 입장</h4>
-          <p data-i18n="step2.d">코드 → 조 선택 → 학번·이름·PIN. 주차마다 역할과 한 일을 자기 언어로 기록합니다.</p>
-        </div>
-        <div class="step">
-          <div class="num">3</div>
-          <h4 data-i18n="step3.t">함께: 신호등과 평가</h4>
-          <p data-i18n="step3.d">입력이 밀린 조는 노랑·빨강으로 보이고, 평가는 익명 집계로 교수만 봅니다.</p>
-        </div>
-      </div>
-      <div class="step-note" data-i18n="home.note">교수자 화면은 수업 코드+PIN으로, 학생 화면은 학번+PIN으로 보호됩니다. 지금은 이 기기에 저장하는 데모 모드이며, Supabase 주소를 넣으면 여러 명이 실시간으로 함께 씁니다.</div>
+      <button class="btn sm" data-act="open-dict" style="margin-left:auto">📖 <span data-i18n="home.dict">대학 팀플 용어 사전</span></button>
     </div>
   </section>
 
@@ -483,52 +599,52 @@ ko:{
   'btn.submit':'제출','btn.refresh':'새로고침','btn.enter':'입장','btn.find':'조 찾기','btn.logout':'나가기',
   'btn.board':'보드 보기','btn.demoProf':'교수자 데모','btn.demoStu':'학생 데모','btn.dict':'용어사전','me':'나','unit.weekshort':'주',
   'home.h':'팀플은 흩어지고, 유학생은 말이 막힙니다. 한 화면에서 잇습니다.',
-  'home.lead':'주차별 진행과 기여를 기록하고, 조별 신호등으로 확인합니다. 유학생은 자기 언어로 쓰고 조원은 번역으로 읽습니다. 설치도 로그인도 없이 링크 하나로.',
+  
   'feat.traffic':'조별 신호등','feat.i18n':'한·중·베 3개국어','feat.tr':'자동 번역','feat.eval':'조원평가 집계','feat.disc':'토론 기록','feat.deck':'발표 자료',
-  'home.prof.title':'교수자','home.prof.desc':'수업을 열고 조를 만들고, 이번 주 신호등과 조원평가를 한눈에 봅니다.','home.prof.cta':'교수자로 시작',
-  'home.stu.title':'학생','home.stu.desc':'수업 코드와 조를 고르고 학번+PIN으로 바로 입장합니다.','home.stu.cta':'학생으로 입장',
-  'home.demo':'데모 수업','home.demoDesc':'샘플 수업 DU2026-A가 들어 있습니다. 학번 20260101 · PIN 1234로 학생 화면도 바로 볼 수 있습니다.',
-  'home.demoProf':'교수자 데모','home.demoStu':'학생 데모','home.how':'이렇게 씁니다','home.dict':'대학 팀플 용어 사전',
-  'home.note':'교수자 화면은 수업 코드+PIN으로, 학생 화면은 학번+PIN으로 보호됩니다. 지금은 이 기기에 저장하는 데모 모드이며, Supabase 주소를 넣으면 여러 명이 실시간으로 함께 씁니다.',
-  'step1.t':'교수: 수업 열기','step1.d':'수업 코드와 PIN, 주차 수만 넣으면 끝. 초대 링크 한 줄로 배포합니다.',
-  'step2.t':'학생: 30초 입장','step2.d':'코드 → 조 선택 → 학번·이름·PIN. 주차마다 역할과 한 일을 자기 언어로 기록합니다.',
-  'step3.t':'함께: 신호등과 평가','step3.d':'입력이 밀린 조는 노랑·빨강으로 보이고, 평가는 익명 집계로 교수만 봅니다.',
+  'home.prof.title':'교수자','home.prof.cta':'교수자로 시작',
+  'home.stu.title':'학생','home.stu.cta':'학생으로 입장',
+  'home.demo':'데모 수업','home.demoDesc':'DU2026-A · 학번 20260101 · PIN 1234',
+  'home.demoProf':'교수자 데모','home.demoStu':'학생 데모','home.dict':'팀플 용어 사전',
+  
+  
+  
+  
   'foot.tool':'이용승 교수님 수업 도구',
-  'prof.new':'새 수업 열기','prof.newDesc':'수업 코드와 교수 PIN을 정하면 학생 초대 링크가 만들어집니다.',
-  'prof.open':'기존 수업 열기','prof.openDesc':'수업 코드와 교수 PIN으로 들어갑니다.','prof.enter':'열기',
+  'prof.new':'새 수업 열기',
+  'prof.open':'기존 수업 열기','prof.enter':'열기',
   'prof.logout':'교수자 화면 나가기',
   'f.className':'수업명','f.univ':'대학명','f.profName':'담당 교수명','f.semester':'학기','f.weeks':'총 주차 수','f.code':'수업 코드 (자동 추천 · 수정 가능)','f.pin':'교수 PIN (4자리)','f.pin4':'PIN (4자리)',
   'ph.className':'예: 권력·의무·자유 세미나','ph.univ':'예: 대구대학교 (또는 DU)','ph.profName':'예: 이용승 (또는 LYS)','ph.code':'예: DU-LYS-POWER','ph.semester':'예: 2026-1학기',
-  'dash.invite':'학생 초대 링크','dash.linkHint':'이 링크를 보내면 수업 코드가 자동으로 채워집니다.','dash.week':'이번 주차',
+  'dash.invite':'학생 초대 링크','dash.week':'이번 주차',
   'stat.students':'학생','stat.teams':'조','stat.fill':'이번 주 입력','stat.eval':'평가 제출',
-  'dash.traffic':'조별 신호등','dash.trafficHint':'진행이 밀린 조를 한눈에 봅니다. 초록은 전원 완료.','dash.evals':'조원평가 집계',
-  'dash.evalsDesc':'받은 점수의 평균과 비공개 코멘트입니다. 코멘트는 교수만 볼 수 있습니다.','dash.noTeams':'아직 조가 없습니다. 조를 추가해 주세요.',
+  'dash.traffic':'조별 신호등','dash.evals':'조원평가 집계',
+  'dash.evalsDesc':'코멘트는 교수자만 열람합니다.','dash.noTeams':'아직 조가 없습니다. 조를 추가해 주세요.',
   'legend.green':'전원 완료','legend.yellow':'일부 입력','legend.red':'미입력',
   'eval.received':'받은 평가','eval.part':'참여도','eval.resp':'책임감','eval.comm':'소통','eval.avg':'평균','eval.comments':'코멘트','eval.none':'아직 제출 없음',
-  'eval.total':'합계','eval.scoreUnit':'점','eval.fullMark':'만점','eval.xlsTitle':'엑셀 파일 저장','eval.xlsBody':'휴대폰 브라우저에 따라 파일이 바로 저장되지 않을 수 있습니다. 아래에서 공유·저장하거나, 표를 복사해 엑셀에 붙여넣으세요.','eval.xlsShare':'공유·저장','eval.xlsCopy':'표 복사(엑셀 붙여넣기)',
+  'eval.total':'합계','eval.scoreUnit':'점','eval.fullMark':'만점','eval.xlsTitle':'엑셀 파일 저장','eval.xlsBody':'모바일에서는 파일 저장이 막힐 수 있습니다. 공유하거나 표를 복사해 엑셀에 붙여넣으세요.','eval.xlsShare':'공유·저장','eval.xlsCopy':'표 복사(엑셀 붙여넣기)',
   'msg.csvSaved':'엑셀 파일을 저장했습니다','msg.copiedTable':'표를 복사했습니다. 엑셀에서 붙여넣기 하세요.','msg.shareUnsupported':'이 브라우저는 공유 기능을 지원하지 않습니다. 표 복사를 이용해 주세요.','msg.dlFail':'파일을 열지 못했습니다',
   'team.progress':'이번 주','team.weeks':'기록','team.membersCount':'명','team.name':'조 이름','ph.teamName':'예: 5조 · 주제',
   'team.addTitle':'조 추가','team.delTitle':'조를 삭제할까요?','team.delBody':'이 조의 조원·기록·평가가 함께 지워집니다.','team.boardTitle':'보드',
   'join.title':'수업 코드로 입장','join.code':'수업 코드','join.team':'조 선택','join.name':'이름','join.sid':'학번','join.pin':'PIN (4자리)',
-  'join.enterTitle':'입장 정보','join.hint':'처음이면 새로 등록되고, 같은 학번+PIN으로 다시 들어오면 내 기록이 이어집니다.',
+  
   'join.noTeams':'이 수업에는 아직 조가 없습니다. 교수자에게 문의하세요.','join.memberCount':'조원',
-  'join.quick':'기존 조원 빠른 입장','join.quickHint':'이미 들어온 적이 있으면 자기 이름을 누르면 학번이 채워집니다. PIN 4자리만 넣고 입장하세요.','join.quickEmpty':'이 조에는 아직 등록된 조원이 없습니다.','join.newHint':'처음 입장이면 아래에 이름·학번을 새로 입력하세요. 한 번 등록하면 다음부터는 위에서 바로 들어올 수 있습니다.',
+  'join.quick':'기존 조원 빠른 입장','join.quickHint':'이름을 누르면 학번이 채워집니다. PIN만 넣으면 됩니다.','join.quickEmpty':'이 조에는 아직 등록된 조원이 없습니다.',
   'join.nameExistsTitle':'같은 이름의 조원이 이미 있습니다','join.nameExistsBody':'이 조에 같은 이름으로 등록된 조원이 있습니다(학번 끝 {hint}). 같은 사람이면 위의 \'기존 조원 빠른 입장\'에서 들어가 주세요. 정말 다른 사람(동명이인)이면 아래를 눌러 새로 등록합니다.','join.nameExistsGo':'동명이인입니다. 새로 등록',
   'btn.delMember':'조원 삭제','prof.delMemberTitle':'이 조원을 삭제할까요?','prof.delMemberBody':'이 조원의 기록·보고서·평가가 함께 지워집니다. 되돌릴 수 없습니다.','msg.memberDeleted':'조원을 삭제했습니다','msg.member_not_found':'그 조원을 찾을 수 없습니다',
   'ws.week':'주차','ws.mine':'이번 주 내 기록','ws.role':'담당 역할','ws.did':'이번 주 한 일',
   'ph.did':'내 언어로 편하게 적어 주세요. 조원에게는 번역되어 보입니다.','ws.link':'참고 링크·메모','ws.status':'완료 상태',
   'st.done':'완료','st.doing':'진행 중','st.todo':'예정','st.none':'미입력',
-  'ws.auto':'자동 번역','ws.autoHint':'내가 쓴 글을 조원 언어로 함께 보여 줍니다.','ws.target':'번역 언어','ws.targetAuto':'화면 언어로',
-  'ws.board':'우리 조 보드','ws.boardHint':'이번 주 조원들의 기록입니다. 원문과 번역을 함께 봅니다.',
-  'ws.eval':'조원평가','ws.evalHint':'본인을 제외한 조원만 1~5점으로 평가합니다. 항목은 교수님이 수업별로 정합니다. 다른 조원은 내가 준 점수와 자유기술을 절대 볼 수 없으며, 교수자에게만 비공개로 전달됩니다.',
+  'ws.auto':'자동 번역','ws.target':'번역 언어','ws.targetAuto':'화면 언어로',
+  'ws.board':'우리 조 보드',
+  'ws.eval':'조원평가','ws.evalHint':'본인을 제외한 조원만 1~5점으로 평가합니다. 점수와 코멘트는 다른 조원에게 보이지 않고 교수자에게만 전달됩니다.',
   'ws.evalWeek':'평가 주차','eval.submitted':'제출 완료','eval.mySubmit':'내 평가 제출',
   'eval.comment':'자유기술 (교수자만 열람)','ph.comment':'예: 자료 조사를 맡아 꼼꼼히 정리해 줬어요. 잘한 점과 다음에 바랄 점을 편하게 적어 주세요.',
   'eval.already':'이 주차 평가를 이미 제출했습니다.','eval.noneSelf':'평가할 조원이 없습니다.','eval.noEntries':'아직 이번 주 기록이 없습니다.',
   'role.research':'자료조사','role.present':'발표','role.ppt':'PPT','role.stats':'통계','role.summary':'정리','role.plan':'기획','role.trans':'통역·번역',
-  'dict.title':'대학 팀플·학사 용어 사전','dict.desc':'한국 대학에서 자주 쓰는 말을 한국어·중국어·베트남어로 풀었습니다.','dict.search':'용어 검색','dict.none':'검색 결과가 없습니다.',
-  'set.title':'연동 설정','set.desc':'Supabase 프로젝트 주소와 anon 키를 넣으면 이 기기가 아니라 Supabase에 저장되어 여러 명이 실시간으로 함께 씁니다. SQL 파일(teamplay-bridge-supabase.sql)을 먼저 실행해 주세요.',
+  'dict.title':'대학 팀플·학사 용어 사전','dict.search':'용어 검색','dict.none':'검색 결과가 없습니다.',
+  'set.title':'연동 설정','set.desc':'Supabase 주소와 anon 키를 넣으면 여러 명이 실시간으로 함께 씁니다.',
   'set.url':'Supabase URL','set.key':'anon (public) key','set.demo':'데모 모드로 되돌리기','set.connected':'연결됨','set.notConnected':'지금은 데모 모드입니다',
-  'set.hint':'?sb_url=주소&sb_key=키 로도 바로 연결할 수 있습니다.','set.test':'연결 확인',
+  'set.test':'연결 확인',
   'msg.classCreated':'수업을 열었습니다','msg.codeExists':'이미 쓰는 수업 코드입니다','msg.needPin':'4자리 PIN을 입력하세요',
   'msg.needFields':'필수 항목을 채워 주세요','msg.classNotFound':'수업을 찾을 수 없습니다','msg.pinWrong':'PIN이 맞지 않습니다',
   'msg.netErr':'연결에 실패했습니다. 잠시 뒤 다시 시도해 주세요','msg.teamAdded':'조를 추가했습니다','msg.teamDeleted':'조를 삭제했습니다',
@@ -538,35 +654,43 @@ ko:{
   'msg.sbOk':'Supabase에 연결했습니다','msg.invalid':'입력값을 확인해 주세요','msg.evalNeed':'조원을 한 명 이상 평가해 주세요',
   'msg.team_not_found':'조를 찾을 수 없습니다','msg.demoBack':'데모 모드로 돌아왔습니다','msg.no_config':'Supabase 주소와 키를 먼저 넣어 주세요',
   'tab.log':'기록·보드','tab.team':'토론·발표','tab.eval':'조원평가','tab.forms':'양식·보고서',
-  'set.class':'수업 설정','set.classDesc':'평가항목과 평가 양식을 관리합니다. 학생 화면에 바로 반영됩니다.',
-  'crit.title':'조원평가 항목','crit.desc':'1~5점 척도로 평가할 항목입니다. 이름을 고치거나 항목을 더하고 지울 수 있습니다.',
+  'set.class':'수업 설정',
+  'crit.title':'조원평가 항목','crit.desc':'1~5점 척도 · 이름 수정·추가·삭제',
   'crit.add':'항목 추가','crit.placeholder':'새 항목 이름 (예: 문제해결력)','crit.need':'항목을 하나 이상 남겨 주세요',
-  'tpl.section':'평가 양식','tpl.desc':'중간평가 보고서·조원평가 양식을 올려 두면 학생 화면에 나타납니다. 파일(2MB 이하)·링크·텍스트 모두 됩니다.',
+  'tpl.section':'평가 양식','tpl.desc':'파일(2MB 이하)·링크·텍스트로 올리면 학생 화면에 나타납니다.',
   'tpl.empty':'아직 올린 양식이 없습니다.','tpl.kind':'종류','tpl.kindMid':'중간평가 보고서','tpl.kindPeer':'조원평가 양식',
   'tpl.mode':'방식','tpl.modeFile':'파일','tpl.modeLink':'링크','tpl.modeText':'텍스트','tpl.title':'양식 이름',
   'tpl.file':'파일 선택 (2MB 이하)','tpl.link':'링크 주소','tpl.text':'텍스트 내용','tpl.upload':'양식 올리기',
   'tpl.download':'내려받기','tpl.open':'열기','tpl.use':'이 내용으로 쓰기','tpl.saved':'양식을 올렸습니다','tpl.deleted':'양식을 삭제했습니다',
-  'tpl.tooBig':'파일이 너무 큽니다(2MB 이하). 더 큰 파일은 링크로 올려 주세요.','tpl.need':'양식 이름과 내용을 채워 주세요','tpl.pickFile':'파일을 선택하세요',
-  'tpl.noStudent':'교수님이 올린 양식이 아직 없습니다.','tpl.storageHint':'큰 파일은 Supabase Storage나 드라이브 링크로 올리는 것이 좋습니다.',
-  'form.midTitle':'중간평가 보고서','form.midDesc':'양식을 내려받아 작성한 뒤 파일이나 링크로 제출하세요. 내용을 직접 써도 됩니다.',
-  'form.title':'제목','form.content':'내용','form.attach':'첨부','form.file':'파일 첨부 (2MB 이하)','form.link':'링크',
+  'tpl.tooBig':'파일이 2MB를 넘습니다. 한글(HWP)·PPT 등은 PDF로 변환해 용량을 줄이거나, 구글 드라이브·유튜브 링크로 올려 주세요.','tpl.need':'양식 이름과 내용을 채워 주세요','tpl.pickFile':'파일을 선택하세요',
+  'tpl.noStudent':'교수님이 올린 양식이 아직 없습니다.',
+  'form.midTitle':'중간평가 보고서',
+  'form.title':'제목','form.content':'내용','form.attach':'첨부','form.file':'파일 첨부 (2MB 이하)','form.link':'링크 (드라이브·유튜브)',
   'form.submit':'제출','form.resubmit':'다시 제출','form.done':'제출 완료','form.none':'아직 제출한 보고서가 없습니다.',
   'form.week':'제출 주차','form.status':'우리 조 제출 현황','form.filePicked':'파일을 붙였습니다','form.removeFile':'첨부 지우기','form.saved':'보고서를 제출했습니다',
-  'eval.print':'평가서 인쇄','eval.csv':'평가서 엑셀 다운로드','eval.sheet':'조원평가서','eval.attachHint':'평가서 파일이나 근거 링크를 함께 낼 수 있습니다.',
+  'eval.print':'평가서 인쇄','eval.csv':'평가서 엑셀 다운로드','eval.sheet':'조원평가서',
   'eval.forms':'제출된 평가서','eval.noForms':'아직 제출된 평가서가 없습니다.','eval.self':'본인','eval.sign':'확인 서명',
   'eval.printNote':'이 평가서는 교수자에게만 제출됩니다.','eval.attachLink':'평가서 링크 (선택)','eval.attachFile':'평가서 파일 (선택)','eval.commentShort':'코멘트',
   'eval.pdfHint':'인쇄 창에서 “PDF로 저장”을 고르면 PDF 파일로 보관할 수 있습니다.',
   'print.class':'수업','print.team':'조','print.week':'주차','print.evaluator':'작성자','print.date':'작성일',
   'mode.fallback':'데모 모드 · 실시간 연동 준비 필요','mode.fallbackShort':'데모',
-  'notice.live':'Supabase에 연결하지 못했습니다. 지금은 이 기기 저장(데모)으로 동작합니다. SQL 파일을 실행한 뒤 [연동 설정]에서 다시 연결해 주세요.',
-  'prof.tplHint':'개설 후 [수업 설정]에서 평가항목과 평가 양식을 바꿀 수 있습니다.',
-  'disc.title':'토론 기록','disc.desc':'날짜별 회의록을 남기면 조원과 교수님이 타임라인으로 봅니다. 번역도 함께 보입니다.',
+  'notice.live':'Supabase 연결에 실패해 이 기기 저장(데모)으로 동작합니다. [연동 설정]에서 다시 연결해 주세요.',
+  
+  'disc.title':'토론 기록',
   'disc.date':'날짜','disc.topic':'주제','disc.text':'결정사항·진행 내용','disc.ph':'예: 중간발표 역할 나누기, 다음 회의까지 조사할 범위',
   'disc.add':'기록 추가','disc.empty':'아직 토론 기록이 없습니다.','disc.need':'주제와 내용을 적어 주세요','disc.saved':'토론 기록을 남겼습니다','disc.deleted':'기록을 지웠습니다',
-  'deck.title':'발표 자료','deck.desc':'중간·최종 발표본(PPT/PDF)을 올려 두면 조원과 교수님이 바로 열람합니다. 2MB 이하 파일 또는 드라이브·캔바 링크.',
+  'deck.title':'발표 자료',
   'deck.name':'자료 이름','deck.kind':'구분','deck.kindMid':'중간 발표','deck.kindFinal':'최종 발표',
-  'deck.file':'파일 (PPT/PDF, 2MB 이하)','deck.link':'공유 링크 (드라이브·캔바·원드라이브)','deck.upload':'자료 올리기',
+  'deck.file':'파일 (PPT/PDF, 2MB 이하)','deck.link':'공유 링크 (드라이브·유튜브·캔바)','deck.upload':'자료 올리기',
   'deck.empty':'아직 올린 발표 자료가 없습니다.','deck.saved':'발표 자료를 올렸습니다','deck.need':'이름과 파일 또는 링크를 넣어 주세요','deck.deleted':'자료를 지웠습니다',
+  'file.label':'사진·파일 첨부',
+  'file.hint':'사진은 자동으로 줄여 올라갑니다.',
+  'file.photo':'사진',
+  'msg.compressed':'사진을 줄여 첨부했습니다 ({kb})',
+  'msg.tooBigDoc':'파일이 2MB를 넘습니다. 한글(HWP)·PPT 등은 PDF로 변환해 용량을 줄이거나, 구글 드라이브·유튜브 링크로 올려 주세요.',
+  'msg.videoLink':'동영상은 구글 드라이브나 유튜브(일부 공개) 링크로 올려 주세요.',
+  'ph.link':'예: https://drive.google.com/… · https://youtu.be/…',
+  'btn.viewImg':'크게 보기',
 },
 zh:{
   'app.title':'团队项目桥','app.sub':'小组进度·贡献·互评 + 留学生沟通',
@@ -578,52 +702,52 @@ zh:{
   'btn.submit':'提交','btn.refresh':'刷新','btn.enter':'进入','btn.find':'查找小组','btn.logout':'退出',
   'btn.board':'查看看板','btn.demoProf':'教师演示','btn.demoStu':'学生演示','btn.dict':'术语','me':'我','unit.weekshort':'周',
   'home.h':'小组作业散落在各处，留学生又开不了口。一个屏幕把它们连起来。',
-  'home.lead':'按周记录进度与贡献，用小组红绿灯一眼看清。留学生用自己的语言写，组员读翻译。无需安装、无需登录，一个链接就开始。',
+  
   'feat.traffic':'小组红绿灯','feat.i18n':'韩·中·越 三语','feat.tr':'自动翻译','feat.eval':'组员互评汇总','feat.disc':'讨论记录','feat.deck':'发表资料',
-  'home.prof.title':'教师','home.prof.desc':'创建课程与小组，一眼看清本周红绿灯和互评结果。','home.prof.cta':'以教师身份开始',
-  'home.stu.title':'学生','home.stu.desc':'输入课程代码、选择小组，用学号+PIN 直接进入。','home.stu.cta':'学生进入',
-  'home.demo':'演示课程','home.demoDesc':'已内置示例课程 DU2026-A。用学号 20260101 · PIN 1234 可直接体验学生端。',
-  'home.demoProf':'教师演示','home.demoStu':'学生演示','home.how':'使用流程','home.dict':'大学小组项目术语词典',
-  'home.note':'教师端由课程代码+PIN 保护，学生端由学号+PIN 保护。现在是把数据存在本机的演示模式；填入 Supabase 地址后，多人可实时共用。',
-  'step1.t':'教师：创建课程','step1.d':'只需课程代码、PIN 和周数，一行邀请链接即可分发。',
-  'step2.t':'学生：30 秒进入','step2.d':'代码 → 选组 → 学号、姓名、PIN。每周用自己的语言记录角色和完成事项。',
-  'step3.t':'一起：红绿灯与互评','step3.d':'未按时填写的小组显示黄、红；互评匿名汇总，仅教师可见。',
+  'home.prof.title':'教师','home.prof.cta':'以教师身份开始',
+  'home.stu.title':'学生','home.stu.cta':'学生进入',
+  'home.demo':'演示课程','home.demoDesc':'DU2026-A · 学号 20260101 · PIN 1234',
+  'home.demoProf':'教师演示','home.demoStu':'学生演示','home.dict':'术语词典',
+  
+  
+  
+  
   'foot.tool':'李容承教授课堂工具',
-  'prof.new':'新建课程','prof.newDesc':'设定课程代码和教师 PIN 后，会生成学生邀请链接。',
-  'prof.open':'打开已有课程','prof.openDesc':'用课程代码和教师 PIN 进入。','prof.enter':'打开',
+  'prof.new':'新建课程',
+  'prof.open':'打开已有课程','prof.enter':'打开',
   'prof.logout':'退出教师端',
   'f.className':'课程名称','f.univ':'大学名称','f.profName':'授课教师','f.semester':'学期','f.weeks':'总周数','f.code':'课程代码（自动推荐 · 可修改）','f.pin':'教师 PIN（4 位）','f.pin4':'PIN（4 位）',
   'ph.className':'例：自由专业学部研讨会','ph.univ':'例：大邱大学 (DU)','ph.profName':'例：李容承 (LYS)','ph.code':'例：DU-LYS-POWER','ph.semester':'例：2026-1 学期',
-  'dash.invite':'学生邀请链接','dash.linkHint':'发送此链接，课程代码会自动填入。','dash.week':'本周',
+  'dash.invite':'学生邀请链接','dash.week':'本周',
   'stat.students':'学生','stat.teams':'小组','stat.fill':'本周填写','stat.eval':'提交评价',
-  'dash.traffic':'小组红绿灯','dash.trafficHint':'一眼看出进度落后的小组，绿色为全员完成。','dash.evals':'组员互评汇总',
-  'dash.evalsDesc':'收到的平均分与私密评语。评语仅教师可见。','dash.noTeams':'还没有小组，请添加。',
+  'dash.traffic':'小组红绿灯','dash.evals':'组员互评汇总',
+  'dash.evalsDesc':'评语仅教师可见。','dash.noTeams':'还没有小组，请添加。',
   'legend.green':'全员完成','legend.yellow':'部分填写','legend.red':'未填写',
   'eval.received':'收到评价','eval.part':'参与度','eval.resp':'责任感','eval.comm':'沟通','eval.avg':'平均','eval.comments':'评语','eval.none':'暂无提交',
-  'eval.total':'合计','eval.scoreUnit':'分','eval.fullMark':'满分','eval.xlsTitle':'保存 Excel 文件','eval.xlsBody':'部分手机浏览器可能无法直接保存文件。请在下方分享·保存，或复制表格后粘贴到 Excel。','eval.xlsShare':'分享·保存','eval.xlsCopy':'复制表格（粘贴到 Excel）',
+  'eval.total':'合计','eval.scoreUnit':'分','eval.fullMark':'满分','eval.xlsTitle':'保存 Excel 文件','eval.xlsBody':'手机浏览器可能无法直接保存文件。请分享，或复制表格粘贴到 Excel。','eval.xlsShare':'分享·保存','eval.xlsCopy':'复制表格（粘贴到 Excel）',
   'msg.csvSaved':'已保存 Excel 文件','msg.copiedTable':'已复制表格，请在 Excel 中粘贴。','msg.shareUnsupported':'此浏览器不支持分享功能，请使用复制表格。','msg.dlFail':'无法打开文件',
   'team.progress':'本周','team.weeks':'记录','team.membersCount':'人','team.name':'小组名称','ph.teamName':'例：第5组 · 主题',
   'team.addTitle':'添加小组','team.delTitle':'要删除这个小组吗？','team.delBody':'该组的组员、记录与评价会一起删除。','team.boardTitle':'看板',
   'join.title':'用课程代码进入','join.code':'课程代码','join.team':'选择小组','join.name':'姓名','join.sid':'学号','join.pin':'PIN（4 位）',
-  'join.enterTitle':'进入信息','join.hint':'首次进入会自动注册；用同一学号+PIN 再次进入可继续填写。',
+  
   'join.noTeams':'该课程还没有小组，请联系教师。','join.memberCount':'组员',
-  'join.quick':'已登记组员快速进入','join.quickHint':'如果之前进过，点自己的名字会自动填入学号，只需再输 4 位 PIN。','join.quickEmpty':'该组还没有已登记的组员。','join.newHint':'第一次进入时，请在下面填写姓名·学号。登记过一次以后就能在上面直接进入。',
+  'join.quick':'已登记组员快速进入','join.quickHint':'点自己的名字会自动填入学号，只需输入 PIN。','join.quickEmpty':'该组还没有已登记的组员。',
   'join.nameExistsTitle':'已有同名组员','join.nameExistsBody':'该组已有同名的组员（学号末 {hint}）。如果是本人，请用上面的 \'已登记组员快速进入\'；如果确实是同名的另一个人，请点下面重新登记。','join.nameExistsGo':'我是同名的另一个人，重新登记',
   'btn.delMember':'删除组员','prof.delMemberTitle':'要删除这名组员吗？','prof.delMemberBody':'该组员的记录·报告·评价会一并删除，且无法恢复。','msg.memberDeleted':'已删除组员','msg.member_not_found':'找不到该组员',
   'ws.week':'周次','ws.mine':'本周我的记录','ws.role':'担任角色','ws.did':'本周做了什么',
   'ph.did':'用你的语言写就好，组员会看到翻译。','ws.link':'参考链接·备注','ws.status':'完成状态',
   'st.done':'完成','st.doing':'进行中','st.todo':'计划中','st.none':'未填写',
-  'ws.auto':'自动翻译','ws.autoHint':'把我写的内容翻译成组员语言一并显示。','ws.target':'翻译语言','ws.targetAuto':'按界面语言',
-  'ws.board':'我们的小组看板','ws.boardHint':'本周组员的记录，可同看原文与翻译。',
-  'ws.eval':'组员互评','ws.evalHint':'只对除自己以外的组员按 1~5 分评分，评分项目由教师按课程设定。其他组员绝对看不到你给的分数与自由描述，这些内容只会非公开地提交给教师。',
+  'ws.auto':'自动翻译','ws.target':'翻译语言','ws.targetAuto':'按界面语言',
+  'ws.board':'我们的小组看板',
+  'ws.eval':'组员互评','ws.evalHint':'只对除自己以外的组员评分（1~5 分）。分数与评语其他组员看不到，只提交给教师。',
   'ws.evalWeek':'评价周次','eval.submitted':'已提交','eval.mySubmit':'提交我的评价',
   'eval.comment':'自由描述（仅教师可见）','ph.comment':'例：负责资料调查，整理得很细致。可以写下做得好的地方和希望改进的地方。',
   'eval.already':'本周评价已提交。','eval.noneSelf':'没有可评价的组员。','eval.noEntries':'本周还没有记录。',
   'role.research':'资料调查','role.present':'发表','role.ppt':'PPT','role.stats':'统计','role.summary':'整理','role.plan':'策划','role.trans':'口译·翻译',
-  'dict.title':'大学小组·学务术语词典','dict.desc':'把韩国大学常用说法用韩语、中文、越南语解释。','dict.search':'搜索术语','dict.none':'没有结果。',
-  'set.title':'连接设置','set.desc':'填入 Supabase 项目地址和 anon 密钥后，数据保存在 Supabase，多人实时共用。请先执行 SQL 文件（teamplay-bridge-supabase.sql）。',
+  'dict.title':'大学小组·学务术语词典','dict.search':'搜索术语','dict.none':'没有结果。',
+  'set.title':'连接设置','set.desc':'填入 Supabase 地址和 anon 密钥后，多人可实时共用。',
   'set.url':'Supabase URL','set.key':'anon (public) key','set.demo':'回到演示模式','set.connected':'已连接','set.notConnected':'当前为演示模式',
-  'set.hint':'也可以用 ?sb_url=地址&sb_key=密钥 直接连接。','set.test':'检查连接',
+  'set.test':'检查连接',
   'msg.classCreated':'课程已创建','msg.codeExists':'该课程代码已被使用','msg.needPin':'请输入 4 位 PIN',
   'msg.needFields':'请填写必填项','msg.classNotFound':'找不到该课程','msg.pinWrong':'PIN 不正确',
   'msg.netErr':'连接失败，请稍后再试','msg.teamAdded':'已添加小组','msg.teamDeleted':'已删除小组',
@@ -633,35 +757,43 @@ zh:{
   'msg.sbOk':'已连接 Supabase','msg.invalid':'请检查输入值','msg.evalNeed':'请至少评价一位组员',
   'msg.team_not_found':'找不到小组','msg.demoBack':'已回到演示模式','msg.no_config':'请先填写 Supabase 地址和密钥',
   'tab.log':'记录·看板','tab.team':'讨论·发表','tab.eval':'组员互评','tab.forms':'表格·报告',
-  'set.class':'课程设置','set.classDesc':'管理评价项目与评价表格，学生端会立即更新。',
-  'crit.title':'互评项目','crit.desc':'按 1~5 分评价的项目。可以改名、添加或删除。',
+  'set.class':'课程设置',
+  'crit.title':'互评项目','crit.desc':'1~5 分项目 · 可改名·添加·删除',
   'crit.add':'添加项目','crit.placeholder':'新项目名称（例：解决问题能力）','crit.need':'请至少保留一个项目',
-  'tpl.section':'评价表格','tpl.desc':'上传中期报告、组员互评表格后会显示在学生端。文件（2MB 以下）、链接、文本均可。',
+  'tpl.section':'评价表格','tpl.desc':'文件（2MB 以下）、链接或文本，上传后显示在学生端。',
   'tpl.empty':'还没有上传表格。','tpl.kind':'类型','tpl.kindMid':'中期评价报告','tpl.kindPeer':'组员互评表格',
   'tpl.mode':'方式','tpl.modeFile':'文件','tpl.modeLink':'链接','tpl.modeText':'文本','tpl.title':'表格名称',
   'tpl.file':'选择文件（2MB 以下）','tpl.link':'链接地址','tpl.text':'文本内容','tpl.upload':'上传表格',
   'tpl.download':'下载','tpl.open':'打开','tpl.use':'用此内容填写','tpl.saved':'已上传表格','tpl.deleted':'已删除表格',
-  'tpl.tooBig':'文件过大（2MB 以下）。更大的文件请用链接。','tpl.need':'请填写名称和内容','tpl.pickFile':'请选择文件',
-  'tpl.noStudent':'教师还没有上传表格。','tpl.storageHint':'大文件建议上传到 Supabase Storage 或用云盘链接。',
-  'form.midTitle':'中期评价报告','form.midDesc':'下载表格填写后用文件或链接提交，也可以直接写内容。',
-  'form.title':'标题','form.content':'内容','form.attach':'附件','form.file':'附件（2MB 以下）','form.link':'链接',
+  'tpl.tooBig':'文件超过 2MB。韩文(HWP)、PPT 等请先转成 PDF 再上传，或改用 Google Drive、YouTube 链接。','tpl.need':'请填写名称和内容','tpl.pickFile':'请选择文件',
+  'tpl.noStudent':'教师还没有上传表格。',
+  'form.midTitle':'中期评价报告',
+  'form.title':'标题','form.content':'内容','form.attach':'附件','form.file':'附件（2MB 以下）','form.link':'链接（Drive·YouTube）',
   'form.submit':'提交','form.resubmit':'重新提交','form.done':'已提交','form.none':'还没有提交报告。',
   'form.week':'提交周次','form.status':'本组提交情况','form.filePicked':'已附加文件','form.removeFile':'清除附件','form.saved':'已提交报告',
-  'eval.print':'打印评价表','eval.csv':'评价表 Excel 下载','eval.sheet':'组员互评表','eval.attachHint':'可同时提交评价表文件或依据链接。',
+  'eval.print':'打印评价表','eval.csv':'评价表 Excel 下载','eval.sheet':'组员互评表',
   'eval.forms':'已提交的评价表','eval.noForms':'还没有提交的评价表。','eval.self':'本人','eval.sign':'确认签名',
   'eval.printNote':'此评价表仅提交给教师。','eval.attachLink':'评价表链接（可选）','eval.attachFile':'评价表文件（可选）','eval.commentShort':'评语',
   'eval.pdfHint':'在打印窗口选择“另存为 PDF”，即可保存为 PDF 文件。',
   'print.class':'课程','print.team':'小组','print.week':'周次','print.evaluator':'填写人','print.date':'日期',
   'mode.fallback':'演示模式 · 需要连接设置','mode.fallbackShort':'演示',
-  'notice.live':'无法连接 Supabase，当前以本机存储（演示）运行。执行 SQL 文件后请在 [连接设置] 中重新连接。',
-  'prof.tplHint':'创建后可在 [课程设置] 中修改评价项目与评价表格。',
-  'disc.title':'讨论记录','disc.desc':'按日期记录会议内容，组员和教师可按时间线查看，并显示翻译。',
+  'notice.live':'未能连接 Supabase，当前以本机存储（演示）运行。请在 [连接设置] 中重新连接。',
+  
+  'disc.title':'讨论记录',
   'disc.date':'日期','disc.topic':'主题','disc.text':'决定事项·进展','disc.ph':'例：分工中期发表，下次会议前的调查范围',
   'disc.add':'添加记录','disc.empty':'还没有讨论记录。','disc.need':'请填写主题和内容','disc.saved':'已添加讨论记录','disc.deleted':'已删除记录',
-  'deck.title':'发表资料','deck.desc':'上传中期/最终发表文件（PPT/PDF），组员和教师可直接查看。2MB 以下文件或 Drive/Canva 链接。',
+  'deck.title':'发表资料',
   'deck.name':'资料名称','deck.kind':'类型','deck.kindMid':'中期发表','deck.kindFinal':'最终发表',
-  'deck.file':'文件（PPT/PDF，2MB 以下）','deck.link':'共享链接（Drive/Canva/OneDrive）','deck.upload':'上传资料',
+  'deck.file':'文件（PPT/PDF，2MB 以下）','deck.link':'共享链接（Drive·YouTube·Canva）','deck.upload':'上传资料',
   'deck.empty':'还没有上传资料。','deck.saved':'已上传资料','deck.need':'请填写名称和文件或链接','deck.deleted':'已删除资料',
+  'file.label':'照片·文件附件',
+  'file.hint':'照片会自动压缩后上传。',
+  'file.photo':'照片',
+  'msg.compressed':'照片已压缩后附加（{kb}）',
+  'msg.tooBigDoc':'文件超过 2MB。韩文(HWP)、PPT 等请先转成 PDF 再上传，或改用 Google Drive、YouTube 链接。',
+  'msg.videoLink':'视频请用 Google Drive 或 YouTube（不公开列出）链接上传。',
+  'ph.link':'例: https://drive.google.com/… · https://youtu.be/…',
+  'btn.viewImg':'查看大图',
 },
 vi:{
   'app.title':'Cầu nối nhóm','app.sub':'Tiến độ · đóng góp · đánh giá + giao tiếp du học sinh',
@@ -673,52 +805,52 @@ vi:{
   'btn.submit':'Gửi','btn.refresh':'Làm mới','btn.enter':'Vào','btn.find':'Tìm nhóm','btn.logout':'Thoát',
   'btn.board':'Xem bảng','btn.demoProf':'Demo giảng viên','btn.demoStu':'Demo sinh viên','btn.dict':'Từ điển','me':'Tôi','unit.weekshort':' tuần',
   'home.h':'Bài tập nhóm bị phân tán, du học sinh bị chặn ngôn ngữ. Một màn hình kết nối tất cả.',
-  'home.lead':'Ghi lại tiến độ và đóng góp từng tuần, nhìn bằng đèn báo của nhóm. Du học sinh viết bằng tiếng của mình, thành viên đọc bản dịch. Không cài đặt, không đăng nhập, chỉ một liên kết.',
+  
   'feat.traffic':'Đèn báo theo nhóm','feat.i18n':'3 ngôn ngữ Hàn–Trung–Việt','feat.tr':'Dịch tự động','feat.eval':'Tổng hợp đánh giá','feat.disc':'Ghi chép thảo luận','feat.deck':'Tài liệu thuyết trình',
-  'home.prof.title':'Giảng viên','home.prof.desc':'Mở lớp, tạo nhóm, xem đèn báo tuần này và tổng hợp đánh giá trong một màn hình.','home.prof.cta':'Bắt đầu với tư cách giảng viên',
-  'home.stu.title':'Sinh viên','home.stu.desc':'Nhập mã lớp, chọn nhóm, vào ngay bằng MSSV + PIN.','home.stu.cta':'Vào với tư cách sinh viên',
-  'home.demo':'Lớp demo','home.demoDesc':'Đã có lớp mẫu DU2026-A. Dùng MSSV 20260101 · PIN 1234 để thử giao diện sinh viên.',
-  'home.demoProf':'Demo giảng viên','home.demoStu':'Demo sinh viên','home.how':'Cách dùng','home.dict':'Từ điển thuật ngữ làm việc nhóm',
-  'home.note':'Giao diện giảng viên được bảo vệ bằng mã lớp + PIN, giao diện sinh viên bằng MSSV + PIN. Hiện là chế độ demo lưu trên máy này; khi nhập địa chỉ Supabase, nhiều người dùng chung theo thời gian thực.',
-  'step1.t':'Giảng viên: mở lớp','step1.d':'Chỉ cần mã lớp, PIN và số tuần. Gửi một liên kết mời là xong.',
-  'step2.t':'Sinh viên: vào trong 30 giây','step2.d':'Mã → chọn nhóm → MSSV, tên, PIN. Mỗi tuần ghi vai trò và việc đã làm bằng tiếng của mình.',
-  'step3.t':'Cùng nhau: đèn báo và đánh giá','step3.d':'Nhóm chậm hiện vàng, đỏ; đánh giá tổng hợp ẩn danh, chỉ giảng viên xem.',
+  'home.prof.title':'Giảng viên','home.prof.cta':'Bắt đầu với tư cách giảng viên',
+  'home.stu.title':'Sinh viên','home.stu.cta':'Vào với tư cách sinh viên',
+  'home.demo':'Lớp demo','home.demoDesc':'DU2026-A · MSSV 20260101 · PIN 1234',
+  'home.demoProf':'Demo giảng viên','home.demoStu':'Demo sinh viên','home.dict':'Từ điển thuật ngữ',
+  
+  
+  
+  
   'foot.tool':'Công cụ lớp học của GS. Lee Yongseung',
-  'prof.new':'Mở lớp mới','prof.newDesc':'Đặt mã lớp và PIN giảng viên để tạo liên kết mời sinh viên.',
-  'prof.open':'Mở lớp đã có','prof.openDesc':'Vào bằng mã lớp và PIN giảng viên.','prof.enter':'Mở',
+  'prof.new':'Mở lớp mới',
+  'prof.open':'Mở lớp đã có','prof.enter':'Mở',
   'prof.logout':'Thoát giao diện giảng viên',
   'f.className':'Tên lớp','f.univ':'Trường đại học','f.profName':'Giảng viên','f.semester':'Học kỳ','f.weeks':'Tổng số tuần','f.code':'Mã lớp (tự gợi ý · có thể sửa)','f.pin':'PIN giảng viên (4 số)','f.pin4':'PIN (4 số)',
   'ph.className':'VD: Seminar Khoa Tự do','ph.univ':'VD: Đại học Daegu (DU)','ph.profName':'VD: Lee Yongseung (LYS)','ph.code':'VD: DU-LYS-POWER','ph.semester':'VD: HK1 2026',
-  'dash.invite':'Liên kết mời sinh viên','dash.linkHint':'Gửi liên kết này, mã lớp sẽ tự điền.','dash.week':'Tuần này',
+  'dash.invite':'Liên kết mời sinh viên','dash.week':'Tuần này',
   'stat.students':'Sinh viên','stat.teams':'Nhóm','stat.fill':'Đã điền tuần này','stat.eval':'Đã gửi đánh giá',
-  'dash.traffic':'Đèn báo theo nhóm','dash.trafficHint':'Thấy ngay nhóm chậm tiến độ. Xanh là đủ cả nhóm.','dash.evals':'Tổng hợp đánh giá đồng đội',
-  'dash.evalsDesc':'Điểm trung bình nhận được và nhận xét riêng. Chỉ giảng viên xem được nhận xét.','dash.noTeams':'Chưa có nhóm, hãy thêm.',
+  'dash.traffic':'Đèn báo theo nhóm','dash.evals':'Tổng hợp đánh giá đồng đội',
+  'dash.evalsDesc':'Nhận xét chỉ giảng viên xem được.','dash.noTeams':'Chưa có nhóm, hãy thêm.',
   'legend.green':'Đủ cả nhóm','legend.yellow':'Một phần','legend.red':'Chưa nhập',
   'eval.received':'Lượt đánh giá','eval.part':'Tham gia','eval.resp':'Trách nhiệm','eval.comm':'Giao tiếp','eval.avg':'TB','eval.comments':'Nhận xét','eval.none':'Chưa có',
-  'eval.total':'Tổng','eval.scoreUnit':'điểm','eval.fullMark':'thang điểm','eval.xlsTitle':'Lưu tệp Excel','eval.xlsBody':'Một số trình duyệt trên điện thoại có thể không lưu được tệp ngay. Hãy chia sẻ·lưu ở dưới, hoặc sao chép bảng rồi dán vào Excel.','eval.xlsShare':'Chia sẻ·Lưu','eval.xlsCopy':'Sao chép bảng (dán vào Excel)',
+  'eval.total':'Tổng','eval.scoreUnit':'điểm','eval.fullMark':'thang điểm','eval.xlsTitle':'Lưu tệp Excel','eval.xlsBody':'Trình duyệt điện thoại có thể không lưu được tệp. Hãy chia sẻ hoặc sao chép bảng rồi dán vào Excel.','eval.xlsShare':'Chia sẻ·Lưu','eval.xlsCopy':'Sao chép bảng (dán vào Excel)',
   'msg.csvSaved':'Đã lưu tệp Excel','msg.copiedTable':'Đã sao chép bảng. Hãy dán vào Excel.','msg.shareUnsupported':'Trình duyệt này không hỗ trợ chia sẻ. Hãy dùng sao chép bảng.','msg.dlFail':'Không mở được tệp',
   'team.progress':'Tuần này','team.weeks':'Ghi','team.membersCount':'người','team.name':'Tên nhóm','ph.teamName':'VD: Nhóm 5 · chủ đề',
   'team.addTitle':'Thêm nhóm','team.delTitle':'Xóa nhóm này?','team.delBody':'Thành viên, ghi chép và đánh giá của nhóm sẽ bị xóa theo.','team.boardTitle':'Bảng',
   'join.title':'Vào bằng mã lớp','join.code':'Mã lớp','join.team':'Chọn nhóm','join.name':'Tên','join.sid':'MSSV','join.pin':'PIN (4 số)',
-  'join.enterTitle':'Thông tin vào lớp','join.hint':'Lần đầu sẽ tự đăng ký; vào lại bằng cùng MSSV + PIN để tiếp tục ghi chép.',
+  
   'join.noTeams':'Lớp chưa có nhóm, hãy liên hệ giảng viên.','join.memberCount':'Thành viên',
-  'join.quick':'Vào nhanh bằng tên đã đăng ký','join.quickHint':'Nếu đã từng vào, bấm tên của mình để tự điền MSSV, chỉ cần nhập 4 số PIN.','join.quickEmpty':'Nhóm này chưa có thành viên nào đã đăng ký.','join.newHint':'Lần đầu vào, hãy điền tên·MSSV ở dưới. Sau khi đăng ký một lần, lần sau có thể vào ngay ở trên.',
+  'join.quick':'Vào nhanh bằng tên đã đăng ký','join.quickHint':'Bấm tên của mình để tự điền MSSV, chỉ cần nhập PIN.','join.quickEmpty':'Nhóm này chưa có thành viên nào đã đăng ký.',
   'join.nameExistsTitle':'Đã có thành viên cùng tên','join.nameExistsBody':'Nhóm này đã có thành viên cùng tên (MSSV kết thúc {hint}). Nếu là bạn, hãy vào bằng \'Vào nhanh bằng tên đã đăng ký\' ở trên. Nếu thực sự là người khác trùng tên, hãy bấm nút dưới để đăng ký mới.','join.nameExistsGo':'Là người khác trùng tên, đăng ký mới',
   'btn.delMember':'Xóa thành viên','prof.delMemberTitle':'Xóa thành viên này?','prof.delMemberBody':'Ghi chép·báo cáo·đánh giá của thành viên này sẽ bị xóa cùng. Không thể hoàn tác.','msg.memberDeleted':'Đã xóa thành viên','msg.member_not_found':'Không tìm thấy thành viên đó',
   'ws.week':'Tuần','ws.mine':'Ghi chép tuần này của tôi','ws.role':'Vai trò','ws.did':'Đã làm gì tuần này',
   'ph.did':'Cứ viết bằng ngôn ngữ của bạn, thành viên sẽ thấy bản dịch.','ws.link':'Liên kết · ghi chú','ws.status':'Trạng thái',
   'st.done':'Xong','st.doing':'Đang làm','st.todo':'Dự kiến','st.none':'Chưa nhập',
-  'ws.auto':'Dịch tự động','ws.autoHint':'Hiện bản dịch bên cạnh nội dung tôi viết.','ws.target':'Ngôn ngữ dịch','ws.targetAuto':'Theo ngôn ngữ giao diện',
-  'ws.board':'Bảng nhóm của tôi','ws.boardHint':'Ghi chép tuần này của nhóm, xem cả bản gốc và bản dịch.',
-  'ws.eval':'Đánh giá đồng đội','ws.evalHint':'Chỉ chấm 1–5 điểm cho các thành viên khác, không gồm bản thân. Tiêu chí do giảng viên đặt cho từng lớp. Các thành viên khác tuyệt đối không thể xem điểm và nhận xét bạn đã cho; nội dung này chỉ được gửi riêng cho giảng viên.',
+  'ws.auto':'Dịch tự động','ws.target':'Ngôn ngữ dịch','ws.targetAuto':'Theo ngôn ngữ giao diện',
+  'ws.board':'Bảng nhóm của tôi',
+  'ws.eval':'Đánh giá đồng đội','ws.evalHint':'Chỉ chấm 1–5 điểm cho thành viên khác. Điểm và nhận xét không hiện cho thành viên khác, chỉ gửi cho giảng viên.',
   'ws.evalWeek':'Tuần đánh giá','eval.submitted':'Đã gửi','eval.mySubmit':'Gửi đánh giá của tôi',
   'eval.comment':'Nhận xét tự do (chỉ GV xem)','ph.comment':'VD: Phụ trách tìm tài liệu và tổng hợp rất kỹ. Hãy ghi cả điểm tốt và điều muốn bạn ấy làm tốt hơn.',
   'eval.already':'Bạn đã gửi đánh giá tuần này.','eval.noneSelf':'Không có thành viên để đánh giá.','eval.noEntries':'Tuần này chưa có ghi chép.',
   'role.research':'Tìm tài liệu','role.present':'Thuyết trình','role.ppt':'PPT','role.stats':'Thống kê','role.summary':'Tổng hợp','role.plan':'Lên kế hoạch','role.trans':'Phiên dịch',
-  'dict.title':'Từ điển thuật ngữ học vụ','dict.desc':'Giải thích các từ thường gặp ở đại học Hàn bằng tiếng Hàn, Trung, Việt.','dict.search':'Tìm thuật ngữ','dict.none':'Không có kết quả.',
-  'set.title':'Cài đặt kết nối','set.desc':'Nhập địa chỉ dự án Supabase và khóa anon để lưu trên Supabase, nhiều người dùng chung thời gian thực. Hãy chạy tệp SQL (teamplay-bridge-supabase.sql) trước.',
+  'dict.title':'Từ điển thuật ngữ học vụ','dict.search':'Tìm thuật ngữ','dict.none':'Không có kết quả.',
+  'set.title':'Cài đặt kết nối','set.desc':'Nhập địa chỉ Supabase và khóa anon để nhiều người dùng chung theo thời gian thực.',
   'set.url':'Supabase URL','set.key':'anon (public) key','set.demo':'Trở về chế độ demo','set.connected':'Đã kết nối','set.notConnected':'Hiện là chế độ demo',
-  'set.hint':'Cũng có thể nối bằng ?sb_url=địa chỉ&sb_key=khóa.','set.test':'Kiểm tra kết nối',
+  'set.test':'Kiểm tra kết nối',
   'msg.classCreated':'Đã mở lớp','msg.codeExists':'Mã lớp đã tồn tại','msg.needPin':'Nhập PIN 4 số',
   'msg.needFields':'Vui lòng điền đủ mục bắt buộc','msg.classNotFound':'Không tìm thấy lớp','msg.pinWrong':'PIN không đúng',
   'msg.netErr':'Kết nối thất bại, thử lại sau','msg.teamAdded':'Đã thêm nhóm','msg.teamDeleted':'Đã xóa nhóm',
@@ -728,35 +860,43 @@ vi:{
   'msg.sbOk':'Đã kết nối Supabase','msg.invalid':'Kiểm tra lại giá trị nhập','msg.evalNeed':'Hãy đánh giá ít nhất một thành viên',
   'msg.team_not_found':'Không tìm thấy nhóm','msg.demoBack':'Đã trở về chế độ demo','msg.no_config':'Hãy nhập địa chỉ và khóa Supabase trước',
   'tab.log':'Ghi chép · Bảng','tab.team':'Thảo luận · Trình bày','tab.eval':'Đánh giá','tab.forms':'Biểu mẫu · Báo cáo',
-  'set.class':'Cài đặt lớp','set.classDesc':'Quản lý tiêu chí đánh giá và biểu mẫu; áp dụng ngay cho sinh viên.',
-  'crit.title':'Tiêu chí đánh giá','crit.desc':'Các tiêu chí chấm 1–5 điểm. Có thể đổi tên, thêm hoặc xóa.',
+  'set.class':'Cài đặt lớp',
+  'crit.title':'Tiêu chí đánh giá','crit.desc':'Thang 1–5 điểm · sửa·thêm·xóa tên',
   'crit.add':'Thêm tiêu chí','crit.placeholder':'Tên tiêu chí mới (VD: Giải quyết vấn đề)','crit.need':'Giữ lại ít nhất một tiêu chí',
-  'tpl.section':'Biểu mẫu đánh giá','tpl.desc':'Tải lên mẫu báo cáo giữa kỳ và đánh giá đồng đội; sẽ hiện ở giao diện sinh viên. Hỗ trợ tệp (≤2MB), liên kết, văn bản.',
+  'tpl.section':'Biểu mẫu đánh giá','tpl.desc':'Tệp (≤2MB), liên kết hoặc văn bản — hiện ngay ở giao diện sinh viên.',
   'tpl.empty':'Chưa có biểu mẫu.','tpl.kind':'Loại','tpl.kindMid':'Báo cáo giữa kỳ','tpl.kindPeer':'Mẫu đánh giá đồng đội',
   'tpl.mode':'Hình thức','tpl.modeFile':'Tệp','tpl.modeLink':'Liên kết','tpl.modeText':'Văn bản','tpl.title':'Tên biểu mẫu',
   'tpl.file':'Chọn tệp (≤2MB)','tpl.link':'Địa chỉ liên kết','tpl.text':'Nội dung văn bản','tpl.upload':'Tải lên',
   'tpl.download':'Tải xuống','tpl.open':'Mở','tpl.use':'Dùng nội dung này','tpl.saved':'Đã tải biểu mẫu','tpl.deleted':'Đã xóa biểu mẫu',
-  'tpl.tooBig':'Tệp quá lớn (≤2MB). Với tệp lớn hơn, hãy dùng liên kết.','tpl.need':'Điền tên và nội dung','tpl.pickFile':'Hãy chọn tệp',
-  'tpl.noStudent':'Giảng viên chưa tải biểu mẫu.','tpl.storageHint':'Tệp lớn nên đưa lên Supabase Storage hoặc dùng liên kết Drive.',
-  'form.midTitle':'Báo cáo giữa kỳ','form.midDesc':'Tải biểu mẫu, điền rồi nộp bằng tệp hoặc liên kết. Cũng có thể viết trực tiếp.',
-  'form.title':'Tiêu đề','form.content':'Nội dung','form.attach':'Đính kèm','form.file':'Tệp đính kèm (≤2MB)','form.link':'Liên kết',
+  'tpl.tooBig':'Tệp vượt quá 2MB. Với HWP·PPT, hãy chuyển sang PDF để giảm dung lượng, hoặc dùng liên kết Google Drive·YouTube.','tpl.need':'Điền tên và nội dung','tpl.pickFile':'Hãy chọn tệp',
+  'tpl.noStudent':'Giảng viên chưa tải biểu mẫu.',
+  'form.midTitle':'Báo cáo giữa kỳ',
+  'form.title':'Tiêu đề','form.content':'Nội dung','form.attach':'Đính kèm','form.file':'Tệp đính kèm (≤2MB)','form.link':'Liên kết (Drive·YouTube)',
   'form.submit':'Nộp','form.resubmit':'Nộp lại','form.done':'Đã nộp','form.none':'Chưa nộp báo cáo.',
   'form.week':'Tuần nộp','form.status':'Tình hình nộp của nhóm','form.filePicked':'Đã đính kèm tệp','form.removeFile':'Bỏ tệp','form.saved':'Đã nộp báo cáo',
-  'eval.print':'In phiếu','eval.csv':'Tải Excel phiếu đánh giá','eval.sheet':'Phiếu đánh giá đồng đội','eval.attachHint':'Có thể nộp kèm tệp phiếu hoặc liên kết.',
+  'eval.print':'In phiếu','eval.csv':'Tải Excel phiếu đánh giá','eval.sheet':'Phiếu đánh giá đồng đội',
   'eval.forms':'Phiếu đã nộp','eval.noForms':'Chưa có phiếu nào.','eval.self':'Bản thân','eval.sign':'Chữ ký xác nhận',
   'eval.printNote':'Phiếu này chỉ gửi cho giảng viên.','eval.attachLink':'Liên kết phiếu (tùy chọn)','eval.attachFile':'Tệp phiếu (tùy chọn)','eval.commentShort':'Nhận xét',
   'eval.pdfHint':'Trong hộp thoại in, chọn “Lưu thành PDF” để lưu tệp PDF.',
   'print.class':'Lớp','print.team':'Nhóm','print.week':'Tuần','print.evaluator':'Người điền','print.date':'Ngày',
   'mode.fallback':'Demo · cần cấu hình kết nối','mode.fallbackShort':'Demo',
-  'notice.live':'Không kết nối được Supabase. Hiện chạy bằng bộ nhớ máy (demo). Hãy chạy tệp SQL rồi kết nối lại trong [Cài đặt kết nối].',
-  'prof.tplHint':'Sau khi tạo, có thể sửa tiêu chí và biểu mẫu trong [Cài đặt lớp].',
-  'disc.title':'Ghi chép thảo luận','disc.desc':'Ghi biên bản theo ngày; thành viên và giảng viên xem theo dòng thời gian, kèm bản dịch.',
+  'notice.live':'Không kết nối được Supabase nên chạy bằng bộ nhớ máy (demo). Hãy kết nối lại trong [Cài đặt kết nối].',
+  
+  'disc.title':'Ghi chép thảo luận',
   'disc.date':'Ngày','disc.topic':'Chủ đề','disc.text':'Nội dung · quyết định','disc.ph':'VD: chia vai trò thuyết trình, phạm vi tìm hiểu cho buổi sau',
   'disc.add':'Thêm ghi chép','disc.empty':'Chưa có ghi chép thảo luận.','disc.need':'Nhập chủ đề và nội dung','disc.saved':'Đã thêm ghi chép','disc.deleted':'Đã xóa ghi chép',
-  'deck.title':'Tài liệu thuyết trình','deck.desc':'Tải lên bản thuyết trình giữa kỳ/cuối kỳ (PPT/PDF); thành viên và giảng viên xem ngay. Tệp ≤2MB hoặc liên kết Drive/Canva.',
+  'deck.title':'Tài liệu thuyết trình',
   'deck.name':'Tên tài liệu','deck.kind':'Loại','deck.kindMid':'Giữa kỳ','deck.kindFinal':'Cuối kỳ',
-  'deck.file':'Tệp (PPT/PDF, ≤2MB)','deck.link':'Liên kết chia sẻ (Drive/Canva/OneDrive)','deck.upload':'Tải lên',
+  'deck.file':'Tệp (PPT/PDF, ≤2MB)','deck.link':'Liên kết chia sẻ (Drive·YouTube·Canva)','deck.upload':'Tải lên',
   'deck.empty':'Chưa có tài liệu.','deck.saved':'Đã tải tài liệu','deck.need':'Nhập tên và tệp hoặc liên kết','deck.deleted':'Đã xóa tài liệu',
+  'file.label':'Ảnh·tệp đính kèm',
+  'file.hint':'Ảnh sẽ được tự động nén khi tải lên.',
+  'file.photo':'Ảnh',
+  'msg.compressed':'Đã nén ảnh và đính kèm ({kb})',
+  'msg.tooBigDoc':'Tệp vượt quá 2MB. Với HWP·PPT, hãy chuyển sang PDF để giảm dung lượng, hoặc dùng liên kết Google Drive·YouTube.',
+  'msg.videoLink':'Video hãy tải lên Google Drive hoặc YouTube (không công khai) rồi dán liên kết.',
+  'ph.link':'VD: https://drive.google.com/… · https://youtu.be/…',
+  'btn.viewImg':'Xem lớn'
 }
 };
 var LANGS = ['ko','zh','vi'];
@@ -965,7 +1105,8 @@ var demo = {
         var wk = Math.max(1, Math.min(c.weeks, +p.week||1));
         var found=null;
         for(i=0;i<d.logs.length;i++){ if(d.logs[i].code===code && d.logs[i].teamId===p.teamId && d.logs[i].sid===p.sid && +d.logs[i].week===wk){ found=d.logs[i]; break; } }
-        var rec = {code:code, teamId:p.teamId, sid:String(p.sid), week:wk, role:(p.role||''), text:(p.text||''), link:(p.link||''), status:(p.status||'doing'), updatedAt:Date.now()};
+        var rec = {code:code, teamId:p.teamId, sid:String(p.sid), week:wk, role:(p.role||''), text:(p.text||''), link:(p.link||''), status:(p.status||'doing'),
+      fileName:(p.fileName||''), mime:(p.mime||''), size:(+p.size||0), dataUrl:(p.dataUrl||''), updatedAt:Date.now()};
         if(found){ for(var k in rec){ found[k]=rec[k]; } } else { d.logs.push(rec); }
         self.save(d);
         return Promise.resolve({ok:true, log:rec});
@@ -1050,7 +1191,8 @@ var demo = {
         if(!p.topic || !p.text) return Promise.resolve(err('invalid'));
         d.discussions.push({id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,4), code:code, teamId:p.teamId,
           date:String(p.date||'').slice(0,10)||new Date().toISOString().slice(0,10), topic:String(p.topic).slice(0,120),
-          text:String(p.text).slice(0,4000), bySid:String(p.sid), byName:m.name, at:Date.now()});
+          text:String(p.text).slice(0,4000), bySid:String(p.sid), byName:m.name,
+          fileName:(p.fileName||''), mime:(p.mime||''), size:(+p.size||0), dataUrl:(p.dataUrl||''), at:Date.now()});
         self.save(d);
         return Promise.resolve({ok:true, discussions:d.discussions.filter(function(x){ return x.code===code; })});
 
@@ -1154,7 +1296,7 @@ var RPC = {
   join:           ['tp_join', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid), p_name:p.name||'', p_pin:String(p.pin), p_force:!!p.force}; }],
   teamMembers:    ['tp_team_members', function(p){ return {p_code:p.code, p_team_id:p.teamId}; }],
   deleteMember:   ['tp_delete_member', function(p){ return {p_code:p.code, p_pin:String(p.pin), p_team_id:p.teamId, p_sid:String(p.sid)}; }],
-  saveLog:        ['tp_save_log', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid), p_pin:String(p.pin), p_week:+p.week||1, p_role:p.role||'', p_text:p.text||'', p_link:p.link||'', p_status:p.status||'doing'}; }],
+  saveLog:        ['tp_save_log', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid), p_pin:String(p.pin), p_week:+p.week||1, p_role:p.role||'', p_text:p.text||'', p_link:p.link||'', p_status:p.status||'doing', p_file_name:p.fileName||'', p_mime:p.mime||'', p_size:+p.size||0, p_data_url:p.dataUrl||''}; }],
   classData:      ['tp_class_data', function(p){ return {p_code:p.code}; }],
   saveEval:       ['tp_save_eval', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_from_sid:String(p.fromSid), p_pin:String(p.pin), p_week:+p.week||1, p_ratings:p.ratings||[], p_attachment:p.attachment||null}; }],
   evals:          ['tp_eval_summary', function(p){ return {p_code:p.code, p_pin:String(p.pin)}; }],
@@ -1162,7 +1304,7 @@ var RPC = {
   saveTemplate:   ['tp_save_template', function(p){ return {p_code:p.code, p_pin:String(p.pin), p_kind:p.kind||'mid', p_title:p.title||'', p_mode:p.mode||'text', p_text:p.text||'', p_link:p.link||'', p_file_name:p.fileName||'', p_mime:p.mime||'', p_size:+p.size||0, p_data_url:p.dataUrl||''}; }],
   deleteTemplate: ['tp_delete_template', function(p){ return {p_code:p.code, p_pin:String(p.pin), p_id:String(p.id)}; }],
   saveReport:     ['tp_save_report', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid), p_pin:String(p.pin), p_week:+p.week||1, p_title:p.title||'', p_text:p.text||'', p_link:p.link||'', p_file_name:p.fileName||'', p_mime:p.mime||'', p_size:+p.size||0, p_data_url:p.dataUrl||''}; }],
-  addDiscussion:  ['tp_add_discussion', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid), p_pin:String(p.pin), p_date:p.date||'', p_topic:p.topic||'', p_text:p.text||''}; }],
+  addDiscussion:  ['tp_add_discussion', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid), p_pin:String(p.pin), p_date:p.date||'', p_topic:p.topic||'', p_text:p.text||'', p_file_name:p.fileName||'', p_mime:p.mime||'', p_size:+p.size||0, p_data_url:p.dataUrl||''}; }],
   deleteDiscussion:['tp_delete_discussion', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid||''), p_pin:String(p.pin||''), p_id:String(p.id)}; }],
   saveDeck:       ['tp_save_deck', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid), p_pin:String(p.pin), p_title:p.title||'', p_kind:p.kind||'mid', p_link:p.link||'', p_file_name:p.fileName||'', p_mime:p.mime||'', p_size:+p.size||0, p_data_url:p.dataUrl||''}; }],
   deleteDeck:     ['tp_delete_deck', function(p){ return {p_code:p.code, p_team_id:p.teamId, p_sid:String(p.sid||''), p_pin:String(p.pin||''), p_id:String(p.id)}; }]
@@ -1350,7 +1492,7 @@ function paintMode(){
   $('#modeLong').textContent = t(ok?'mode.live':fallback?'mode.fallback':'mode.demo');
   $('#modeShort').textContent = t(ok?'mode.liveShort':fallback?'mode.fallbackShort':'mode.demoShort');
   $('#footMode').textContent = ok ? 'Supabase · REST /rest/v1/rpc' : (fallback ? 'localStorage (fallback)' : 'localStorage');
-  var strip=$('#stripBtns'); if(strip) strip.hidden = ok;
+  var strip=$('#demoStrip'); if(strip) strip.hidden = ok;
 }
 function applyI18n(){
   document.documentElement.lang = LANG;
@@ -1414,13 +1556,9 @@ function updateAutoCode(){
 function renderProfGate(){
   showView('prof');
   $('#v-prof').innerHTML = ''+
-  '<div class="panel" style="margin-top:0">'+
-    '<h2>'+esc(t('home.prof.title'))+'</h2>'+
-    '<p class="sub">'+esc(t('home.prof.desc'))+'</p>'+
-  '</div>'+
-  '<div class="grid2" style="align-items:start">'+
+  '<div class="grid2" style="align-items:start;margin-top:0">'+
     '<div class="panel" style="margin-top:0">'+
-      '<h3>'+esc(t('prof.new'))+'</h3><p class="sub">'+esc(t('prof.newDesc'))+'</p>'+
+      '<h3>'+esc(t('prof.new'))+'</h3>'+
       '<form id="fCreate" class="form" style="margin-top:14px">'+
         '<div class="row2">'+
           '<div class="field"><label for="cUniv">'+esc(t('f.univ'))+'</label><input id="cUniv" maxlength="30" placeholder="'+esc(t('ph.univ'))+'"></div>'+
@@ -1436,17 +1574,16 @@ function renderProfGate(){
           '<div class="field"><label for="cPin">'+esc(t('f.pin'))+'</label><input id="cPin" inputmode="numeric" maxlength="4" placeholder="0000"></div>'+
         '</div>'+
         '<button class="btn primary block" type="submit">'+esc(t('btn.create'))+'</button>'+
-        '<p class="hint">'+esc(t('prof.tplHint'))+'</p>'+
       '</form>'+
     '</div>'+
     '<div class="panel" style="margin-top:0">'+
-      '<h3>'+esc(t('prof.open'))+'</h3><p class="sub">'+esc(t('prof.openDesc'))+'</p>'+
+      '<h3>'+esc(t('prof.open'))+'</h3>'+
       '<form id="fOpen" class="form" style="margin-top:14px">'+
         '<div class="field"><label for="oCode">'+esc(t('f.code'))+'</label><input id="oCode" maxlength="20" placeholder="'+esc(t('ph.code'))+'"></div>'+
         '<div class="field"><label for="oPin">'+esc(t('f.pin'))+'</label><input id="oPin" inputmode="numeric" maxlength="4" placeholder="0000"></div>'+
         '<button class="btn block" type="submit">'+esc(t('prof.enter'))+'</button>'+
       '</form>'+
-      (liveMode()?'' : '<p class="hint" style="margin-top:12px">Demo · DU2026-A / 1234</p>')+
+      (liveMode()?'' : '<p class="hint" style="margin-top:12px">'+esc(t('home.demoDesc'))+'</p>')+
     '</div>'+
   '</div>';
 }
@@ -1533,7 +1670,7 @@ function renderProfDash(){
         '<button class="btn sm" data-act="prof-exit">'+esc(t2('prof.logout'))+'</button>'+
       '</div>'+
     '</div>'+
-    '<div class="hint" style="margin-top:6px">'+esc(t2('dash.linkHint'))+' <span style="color:var(--brand);word-break:break-all">'+esc(invite)+'</span></div>'+
+    '<div class="hint" style="margin-top:8px;word-break:break-all"><span style="color:var(--brand);font-weight:750">'+esc(invite)+'</span></div>'+
   '</div>'+
   '<div class="stats">'+
     '<div class="stat"><b>'+members+'</b><span>'+esc(t2('stat.students'))+'</span></div>'+
@@ -1542,7 +1679,7 @@ function renderProfDash(){
     '<div class="stat"><b>'+subs+'/'+members+'</b><span>'+esc(t2('stat.eval'))+'</span></div>'+
   '</div>'+
   '<div class="panel">'+
-    '<div class="panel-h"><div><h3>'+esc(t2('dash.traffic'))+'</h3><p class="sub">'+esc(t2('dash.trafficHint'))+'</p></div>'+
+    '<div class="panel-h"><div><h3>'+esc(t2('dash.traffic'))+'</h3></div>'+
       '<button class="btn sm" data-act="add-team">+ '+esc(t2('btn.addTeam'))+'</button></div>'+
     '<div class="teamgrid">'+teamCards+'</div>'+
     '<div class="legend">'+
@@ -1552,7 +1689,7 @@ function renderProfDash(){
     '</div>'+
   '</div>'+
   '<div class="panel">'+
-    '<div class="panel-h"><div><h3>'+esc(t2('dash.evals'))+'</h3><p class="sub">'+esc(t2('dash.evalsDesc'))+'</p></div>'+
+    '<div class="panel-h"><div><h3>'+esc(t2('dash.evals'))+'</h3></div>'+
       '<div class="btn-row"><button class="btn sm" data-act="print-prof-eval">🖨 '+esc(t2('eval.print'))+'</button>'+
       '<button class="btn sm" data-act="csv-evals">⬇ '+esc(t2('btn.csv'))+'</button></div></div>'+
     '<div class="metrics" style="margin-bottom:12px">'+crits.map(function(cr){ return '<span class="metric">'+esc(critLabel(cr))+'</span>'; }).join('')+'</div>'+
@@ -1578,7 +1715,6 @@ function showJoin(auto){
         '<button class="btn primary" type="submit">'+esc(t('btn.find'))+'</button></div>'+
       '</div>'+
     '</form>'+
-    '<p class="hint" style="margin-top:10px">'+esc(t('join.hint'))+'</p>'+
     '<div id="joinStep2"></div>'+
   '</div>';
   if(auto && S.joinCode) findClass();
@@ -1604,7 +1740,6 @@ function renderJoinTeams(k, teams){
     '</div></div>'+
     '<div id="teamPickMates"></div>'+
     '<form id="fJoin" class="form" style="margin-top:14px">'+
-      '<div class="hint" style="margin-bottom:6px">'+esc(t('join.newHint'))+'</div>'+
       '<div class="row2">'+
         '<div class="field"><label for="jName">'+esc(t('join.name'))+'</label><input id="jName" maxlength="40" autocomplete="name"></div>'+
         '<div class="field"><label for="jSid">'+esc(t('join.sid'))+'</label><input id="jSid" maxlength="20" inputmode="numeric" autocomplete="off"></div>'+
@@ -1688,6 +1823,11 @@ function myLog(week){
 }
 function renderWs(){
   var st=S.stu, k=S.data['class'], tm=teamById(st.teamId);
+  /* 이번 주 기록에 이미 붙인 첨부를 폼에 그대로 보여 준다 */
+  S.attach = S.attach || {};
+  var curLog = myLog(S.week);
+  S.attach.log = (curLog && curLog.dataUrl) ?
+    {fileName:curLog.fileName||'', mime:curLog.mime||'', size:+curLog.size||0, dataUrl:curLog.dataUrl} : null;
   var wkSet={}; (S.data.logs||[]).forEach(function(l){ if(l.teamId===st.teamId && l.sid===st.sid) wkSet[l.week]=1; });
   var myWeeks=Object.keys(wkSet).length;
   var weekOpts=''; for(var w=1; w<=k.weeks; w++){ weekOpts+='<option value="'+w+'"'+(w==S.week?' selected':'')+'>'+esc(weekLabel(w))+'</option>'; }
@@ -1719,6 +1859,7 @@ function renderTab(){
 }
 function logTabHTML(){
   var st=S.stu, week=S.week, log=myLog(week);
+  var att=(S.attach&&S.attach.log)||null;
   var roleKeys=String((log&&log.role)||'').split(',').filter(Boolean);
   var status=(log&&log.status)||'doing';
   var roles=['research','present','ppt','stats','summary','plan','trans'];
@@ -1732,13 +1873,20 @@ function logTabHTML(){
         '</div></div>'+
         '<div class="field"><label for="lText">'+esc(t('ws.did'))+'</label>'+
           '<textarea id="lText" maxlength="1200" placeholder="'+esc(t('ph.did'))+'">'+esc(log?log.text:'')+'</textarea></div>'+
-        '<div class="field"><label for="lLink">'+esc(t('ws.link'))+'</label><input id="lLink" maxlength="200" value="'+esc(log?log.link:'')+'" placeholder="https://..."></div>'+
+        '<div class="field"><label for="lLink">'+esc(t('ws.link'))+'</label><input id="lLink" maxlength="200" value="'+esc(log?log.link:'')+'" placeholder="'+esc(t('ph.link'))+'"></div>'+
+        '<div class="field attachfield"><label for="logFile">'+esc(t('file.label'))+'<span class="fnote">'+esc(t('file.hint'))+'</span></label>'+
+          '<div class="filerow"><input type="file" id="logFile" accept="'+FILE_ACCEPT+'">'+
+            (att?'<button type="button" class="btn sm danger" data-act="clear-attach" data-slot="log">'+esc(t('form.removeFile'))+'</button>':'')+
+          '</div>'+
+          '<div class="hint" id="logFileInfo">'+esc(attachInfoText(att))+'</div>'+
+          '<div class="fileprev" id="logFilePrev">'+attachViewHTML(att)+'</div>'+
+        '</div>'+
         '<div class="field"><label>'+esc(t('ws.status'))+'</label><div class="seg" id="statusSeg">'+
           ['done','doing','todo'].map(function(s){ return '<button type="button" class="'+(status===s?'on':'')+'" data-act="status" data-status="'+s+'">'+esc(t('st.'+s))+'</button>'; }).join('')+
         '</div></div>'+
         '<div class="field" style="gap:8px">'+
           '<label class="switch"><input type="checkbox" id="autoTr"'+(CFG.autoTr?' checked':'')+'> '+esc(t('ws.auto'))+'</label>'+
-          '<div class="inline"><span class="hint" style="flex:1 1 160px">'+esc(t('ws.autoHint'))+'</span>'+
+          '<div class="inline">'+
             '<select id="trLang" style="width:auto;min-width:112px" aria-label="'+esc(t('ws.target'))+'">'+
             '<option value=""'+(!CFG.trLang?' selected':'')+'>'+esc(t('ws.targetAuto'))+'</option>'+
             trTargets.map(function(x){ return '<option value="'+x+'"'+(CFG.trLang===x?' selected':'')+'>'+esc(x==='ko'?'한국어':x==='zh'?'中文':'Tiếng Việt')+'</option>'; }).join('')+'</select></div>'+
@@ -1747,7 +1895,7 @@ function logTabHTML(){
       '</form>'+
     '</div>'+
     '<div class="panel">'+
-      '<div class="panel-h"><div><h3>'+esc(t('ws.board'))+'</h3><p class="sub">'+esc(t('ws.boardHint'))+'</p></div>'+
+      '<div class="panel-h"><div><h3>'+esc(t('ws.board'))+'</h3></div>'+
         '<button class="btn sm" data-act="tr-show">🌐 '+esc(t('btn.translate'))+'</button></div>'+
       '<div class="entries" id="entries"></div>'+
     '</div>'+
@@ -1767,6 +1915,7 @@ function renderBoard(){
         roleLabels(log.role).map(function(r){ return '<span class="role">'+esc(r)+'</span>'; }).join('')+
         '<span class="status '+esc(log.status)+'">'+esc(t('st.'+log.status))+'</span></header>'+
       '<div class="txt">'+esc(log.text)+'</div>'+
+      (log.dataUrl?'<div>'+attachViewHTML(log)+'</div>':'')+
       (log.link?'<div class="meta"><a href="'+esc(safeUrl(log.link))+'" target="_blank" rel="noopener noreferrer">'+esc(log.link)+'</a></div>':'')+
       (target && log.text ? '<div class="trans loading" data-tr-src="'+esc(log.text)+'">…</div>' : '')+
     '</article>';
@@ -1874,10 +2023,10 @@ function renderEvalSection(){
   }).join('');
   var ev=S.attach.eval||{};
   var attBlock='<div class="attachbox">'+
-      '<div class="sub" style="font-weight:800">'+esc(t('form.attach'))+' <span class="hint">· '+esc(t('eval.attachHint'))+'</span></div>'+
-      '<div class="field"><label for="evalFile">'+esc(t('eval.attachFile'))+'</label><input type="file" id="evalFile" accept=".pdf,.hwp,.hwpx,.doc,.docx,.txt,.md,.png,.jpg,.jpeg">'+
+      '<div class="sub" style="font-weight:850">'+esc(t('form.attach'))+'</div>'+
+      '<div class="field"><label for="evalFile">'+esc(t('eval.attachFile'))+'</label><input type="file" id="evalFile" accept="'+FILE_ACCEPT+'">'+
         '<div class="hint" id="evalFileInfo">'+(ev.fileName?'📎 '+esc(ev.fileName):'')+'</div></div>'+
-      '<div class="field"><label for="evalLink">'+esc(t('eval.attachLink'))+'</label><input id="evalLink" maxlength="300" value="'+esc(ev.link||'')+'" placeholder="https://..."></div>'+
+      '<div class="field"><label for="evalLink">'+esc(t('eval.attachLink'))+'</label><input id="evalLink" maxlength="300" value="'+esc(ev.link||'')+'" placeholder="'+esc(t('ph.link'))+'"></div>'+
     '</div>';
   box.innerHTML=head+tplBlock+critTags+
     '<div class="evalgrid" id="evalCards">'+cards+'</div>'+
@@ -1930,7 +2079,7 @@ function renderFormsTab(){
       (r.link?'<a href="'+esc(safeUrl(r.link))+'" target="_blank" rel="noopener noreferrer">🔗 '+esc(r.link)+'</a>':'')+
       '<span>'+esc(dateLabel(r.at))+'</span></div></div>';
   }).join('');
-  box.innerHTML='<div class="panel-h"><div><h3>'+esc(t('form.midTitle'))+'</h3><p class="sub">'+esc(t('form.midDesc'))+'</p></div></div>'+
+  box.innerHTML='<div class="panel-h"><div><h3>'+esc(t('form.midTitle'))+'</h3></div></div>'+
     '<div class="tpllist">'+list+'</div>'+
     '<div class="divider"></div>'+
     '<form id="fReport" class="form">'+
@@ -1938,10 +2087,10 @@ function renderFormsTab(){
         '<div class="field"><label for="repWeek">'+esc(t('form.week'))+'</label><select id="repWeek">'+wkOpts+'</select></div>'+
         '<div class="field"><label for="repTitle">'+esc(t('form.title'))+'</label><input id="repTitle" maxlength="120" value="'+esc(mine?mine.title:t('form.midTitle'))+'"></div>'+
       '</div>'+
-      '<div class="field"><label for="repText">'+esc(t('form.content'))+'</label><textarea id="repText" maxlength="20000" style="min-height:140px" placeholder="'+esc(t('form.midDesc'))+'">'+esc(mine?mine.text:'')+'</textarea></div>'+
-      '<div class="field"><label for="repFile">'+esc(t('form.file'))+'</label><input type="file" id="repFile" accept=".pdf,.hwp,.hwpx,.doc,.docx,.txt,.md,.png,.jpg,.jpeg">'+
+      '<div class="field"><label for="repText">'+esc(t('form.content'))+'</label><textarea id="repText" maxlength="20000" style="min-height:140px">'+esc(mine?mine.text:'')+'</textarea></div>'+
+      '<div class="field"><label for="repFile">'+esc(t('form.file'))+'</label><input type="file" id="repFile" accept="'+FILE_ACCEPT+'">'+
         '<div class="hint" id="repFileInfo">'+(att&&att.fileName?'📎 '+esc(att.fileName):(mine&&mine.fileName?'📎 '+esc(mine.fileName):''))+'</div></div>'+
-      '<div class="field"><label for="repLink">'+esc(t('form.link'))+'</label><input id="repLink" maxlength="300" value="'+esc(mine?mine.link:'')+'" placeholder="https://..."></div>'+
+      '<div class="field"><label for="repLink">'+esc(t('form.link'))+'</label><input id="repLink" maxlength="300" value="'+esc(mine?mine.link:'')+'" placeholder="'+esc(t('ph.link'))+'"></div>'+
       '<button class="btn primary block" type="submit">'+esc(mine?t('form.resubmit'):t('form.submit'))+'</button>'+
     '</form>'+
     '<div class="divider"></div>'+
@@ -1967,20 +2116,109 @@ function saveReport(){
   });
 }
 
-/* ---------- 파일 첨부 ---------- */
+/* ---------- 파일 첨부 (사진은 자동 축소) ---------- */
+var DOC_MAX = 2*1024*1024, IMG_MAX_SIDE = 1280, IMG_TARGET = 300*1024;
+var FILE_ACCEPT = 'image/*,.pdf,.hwp,.hwpx,.doc,.docx,.txt,.md,.ppt,.pptx,.xls,.xlsx';
+function kb(n){ return Math.max(1, Math.round((+n||0)/1024))+'KB'; }
+function isImageFile(f){ return /^image\//i.test(f.type||'') || /\.(png|jpe?g|webp|gif|bmp|heic|heif)$/i.test(f.name||''); }
+function isVideoFile(f){ return /^video\//i.test(f.type||'') || /\.(mp4|m4v|mov|webm|avi|mkv)$/i.test(f.name||''); }
+function imageOf(a){ return !!(a && (/^data:image\//.test(a.dataUrl||'') || /^image\//.test(a.mime||''))); }
+function readDataUrl(f){
+  return new Promise(function(res, rej){
+    var r=new FileReader();
+    r.onload=function(){ res(String(r.result)); };
+    r.onerror=function(){ rej(new Error('read')); };
+    r.readAsDataURL(f);
+  });
+}
+function loadImage(url){
+  return new Promise(function(res, rej){
+    var img=new Image();
+    img.onload=function(){ res(img); };
+    img.onerror=function(){ rej(new Error('decode')); };
+    img.src=url;
+  });
+}
+/* 긴 변 1280px·JPEG 품질 0.82 에서 시작해 300KB 이하로 줄인다. */
+function compressImage(f){
+  return readDataUrl(f).then(loadImage).then(function(img){
+    var w=img.naturalWidth||img.width||0, h=img.naturalHeight||img.height||0;
+    if(!w || !h) throw new Error('size');
+    var scale=Math.min(1, IMG_MAX_SIDE/Math.max(w,h)), q=0.82, best=null;
+    function attempt(){
+      var cw=Math.max(1,Math.round(w*scale)), ch=Math.max(1,Math.round(h*scale));
+      var cv=document.createElement('canvas'); cv.width=cw; cv.height=ch;
+      var ctx=cv.getContext('2d');
+      ctx.fillStyle='#fff'; ctx.fillRect(0,0,cw,ch);   /* 투명 PNG 도 흰 바탕 */
+      ctx.drawImage(img, 0, 0, cw, ch);
+      var url=cv.toDataURL('image/jpeg', q);
+      var comma=url.indexOf(',');
+      best={url:url, size:Math.round((url.length-comma-1)*3/4)};
+      if(best.size>IMG_TARGET && q>0.56){ q-=0.08; return attempt(); }
+      if(best.size>IMG_TARGET && scale>0.45){ scale*=0.82; q=0.72; return attempt(); }
+      return best;
+    }
+    return attempt();
+  }).then(function(o){
+    var base=String(f.name||'photo').replace(/\.[^.]+$/,'') || 'photo';
+    return {fileName:base+'.jpg', mime:'image/jpeg', size:o.size, dataUrl:o.url,
+            originalSize:f.size, compressed:(o.size < (f.size||0))};
+  });
+}
+function attachInfoEl(slot){
+  return $(slot==='report'?'#repFileInfo':slot==='eval'?'#evalFileInfo':slot==='deck'?'#deckFileInfo':
+           slot==='log'?'#logFileInfo':slot==='disc'?'#discFileInfo':'#tplFileInfo');
+}
+function attachInfoText(a){
+  if(!a || (!a.fileName && !a.link)) return '';
+  var s='📎 '+(a.fileName||a.link)+(a.size?' ('+kb(a.size)+')':'');
+  if(a.compressed && a.originalSize) s+=' · '+kb(a.originalSize)+'→'+kb(a.size);
+  return s;
+}
+/* 카드·타임라인에 보여 줄 첨부: 사진은 썸네일(누르면 크게), 문서는 내려받기 링크 */
+function attachViewHTML(a){
+  if(!a) return '';
+  if(imageOf(a) && a.dataUrl){
+    return '<button type="button" class="thumb" data-act="view-img" title="'+esc(t('btn.viewImg'))+'">'+
+      '<img src="'+esc(a.dataUrl)+'" alt="'+esc(a.fileName||'')+'" loading="lazy"></button>';
+  }
+  if(a.dataUrl) return '<a class="filechip" href="'+esc(a.dataUrl)+'" download="'+esc(a.fileName||'file')+'">📎 '+esc(a.fileName||'')+(a.size?' <i>'+kb(a.size)+'</i>':'')+'</a>';
+  if(a.link) return '<a class="filechip" href="'+esc(safeUrl(a.link))+'">🔗 '+esc(a.link)+'</a>';
+  return '';
+}
+function renderAttachPreview(slot, a){
+  var el=$('#'+slot+'FilePrev'); if(el) el.innerHTML=attachViewHTML(a);
+}
+function setAttachInfo(slot, a){
+  var el=attachInfoEl(slot); if(el) el.textContent=attachInfoText(a);
+  renderAttachPreview(slot, a);
+}
 function pickAttachment(input, slot){
   var f=input.files && input.files[0];
   if(!f) return;
-  if(f.size > 2*1024*1024){ toast(t('tpl.tooBig'), true); input.value=''; return; }
-  var r=new FileReader();
-  r.onload=function(){
-    S.attach=S.attach||{};
-    S.attach[slot]={fileName:f.name, mime:f.type||'', size:f.size, dataUrl:String(r.result)};
-    var info=$(slot==='report'?'#repFileInfo':slot==='eval'?'#evalFileInfo':slot==='deck'?'#deckFileInfo':'#tplFileInfo');
-    if(info) info.textContent='📎 '+f.name;
-    toast(t('form.filePicked')+': '+f.name);
-  };
-  r.readAsDataURL(f);
+  /* 동영상은 직접 붙이지 않고 링크로 안내한다 */
+  if(isVideoFile(f)){ toast(t('msg.videoLink'), true); input.value=''; return; }
+  function apply(a){
+    S.attach=S.attach||{}; S.attach[slot]=a;
+    setAttachInfo(slot, a);
+    toast(a.compressed ? String(t('msg.compressed')).replace('{kb}', kb(a.size)) : t('form.filePicked')+': '+a.fileName);
+  }
+  function plain(){
+    if(f.size>DOC_MAX){
+      toast(t('msg.tooBigDoc'), true);
+      input.value=''; return;
+    }
+    readDataUrl(f).then(function(u){ apply({fileName:f.name, mime:f.type||'', size:f.size, dataUrl:u}); })
+      .catch(function(){ toast(t('msg.dlFail'), true); });
+  }
+  if(isImageFile(f)){
+    compressImage(f).then(apply).catch(function(){
+      /* 브라우저가 못 여는 형식(HEIC 등)은 2MB 이하면 원본 그대로 */
+      plain();
+    });
+    return;
+  }
+  plain();
 }
 
 /* ---------- 인쇄 / 엑셀 ---------- */
@@ -2018,8 +2256,6 @@ function classSettingsModal(){
       '<button type="button" class="btn sm danger" data-act="crit-del" aria-label="delete">✕</button></div>';
   }).join('');
   openModal('⚙ '+t('set.class'),
-    '<p class="hint">'+esc(t('set.classDesc'))+'</p>'+
-    '<div class="divider"></div>'+
     '<h3 style="margin-bottom:4px">'+esc(t('crit.title'))+'</h3>'+
     '<p class="hint" style="margin-bottom:8px">'+esc(t('crit.desc'))+'</p>'+
     '<div id="critList">'+critRows+'</div>'+
@@ -2039,12 +2275,11 @@ function classSettingsModal(){
           '<option value="file">'+esc(t('tpl.modeFile'))+'</option><option value="link">'+esc(t('tpl.modeLink'))+'</option><option value="text">'+esc(t('tpl.modeText'))+'</option></select></div>'+
       '</div>'+
       '<div class="field"><label for="tplTitle">'+esc(t('tpl.title'))+'</label><input id="tplTitle" maxlength="80"></div>'+
-      '<div class="field" id="fldFile"><label for="tplFile">'+esc(t('tpl.file'))+'</label><input type="file" id="tplFile" accept=".pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.md,.png,.jpg,.jpeg"><div class="hint" id="tplFileInfo"></div></div>'+
+      '<div class="field" id="fldFile"><label for="tplFile">'+esc(t('tpl.file'))+'</label><input type="file" id="tplFile" accept="'+FILE_ACCEPT+'"><div class="hint" id="tplFileInfo"></div></div>'+
       '<div class="field" id="fldLink" hidden><label for="tplLink">'+esc(t('tpl.link'))+'</label><input id="tplLink" maxlength="400" placeholder="https://..."></div>'+
       '<div class="field" id="fldText" hidden><label for="tplText">'+esc(t('tpl.text'))+'</label><textarea id="tplText" maxlength="20000" style="min-height:120px"></textarea></div>'+
       '<button class="btn primary block" type="submit">'+esc(t('tpl.upload'))+'</button>'+
-    '</form>'+
-    '<p class="hint" style="margin-top:8px">'+esc(t('tpl.storageHint'))+'</p>');
+    '</form>');
 }
 function saveCriteriaUI(){
   var k=S.data['class'], old=criteriaOf(k), oldMap={};
@@ -2083,6 +2318,7 @@ function discItemHTML(x, admin){
   return '<div class="disc"><div class="disc-h"><span class="disc-date">'+esc(x.date||'')+'</span><strong>'+esc(x.topic)+'</strong>'+
     '<span class="hint">'+esc(x.byName||'')+'</span>'+del+'</div>'+
     '<div class="disc-txt">'+esc(x.text)+'</div>'+
+    (x.dataUrl?'<div>'+attachViewHTML(x)+'</div>':'')+
     (CFG.autoTr?'<div class="trans loading" data-tr-src="'+esc(x.text)+'">…</div>':'')+'</div>';
 }
 function deckCardHTML(k, admin){
@@ -2101,27 +2337,35 @@ function renderTeamTab(){
     .sort(function(a,b){ return String(b.date||'').localeCompare(String(a.date||'')) || (b.at-a.at); });
   var decks=(S.data.decks||[]).filter(function(x){ return x.teamId===tm.id; }).sort(function(a,b){ return b.at-a.at; });
   var att=(S.attach&&S.attach.deck)||null;
-  box.innerHTML='<div class="panel-h"><div><h3>'+esc(t('disc.title'))+'</h3><p class="sub">'+esc(t('disc.desc'))+'</p></div></div>'+
+  var datt=(S.attach&&S.attach.disc)||null;
+  box.innerHTML='<div class="panel-h"><div><h3>'+esc(t('disc.title'))+'</h3></div></div>'+
     '<form id="fDisc" class="form">'+
       '<div class="row2">'+
         '<div class="field"><label for="dDate">'+esc(t('disc.date'))+'</label><input type="date" id="dDate" value="'+localToday()+'"></div>'+
         '<div class="field"><label for="dTopic">'+esc(t('disc.topic'))+'</label><input id="dTopic" maxlength="120"></div>'+
       '</div>'+
       '<div class="field"><label for="dText">'+esc(t('disc.text'))+'</label><textarea id="dText" maxlength="4000" placeholder="'+esc(t('disc.ph'))+'" style="min-height:90px"></textarea></div>'+
+      '<div class="field attachfield"><label for="discFile">'+esc(t('file.label'))+'<span class="fnote">'+esc(t('file.hint'))+'</span></label>'+
+        '<div class="filerow"><input type="file" id="discFile" accept="'+FILE_ACCEPT+'">'+
+          (datt?'<button type="button" class="btn sm danger" data-act="clear-attach" data-slot="disc">'+esc(t('form.removeFile'))+'</button>':'')+
+        '</div>'+
+        '<div class="hint" id="discFileInfo">'+esc(attachInfoText(datt))+'</div>'+
+        '<div class="fileprev" id="discFilePrev">'+attachViewHTML(datt)+'</div>'+
+      '</div>'+
       '<button class="btn primary block" type="submit">+ '+esc(t('disc.add'))+'</button>'+
     '</form>'+
     '<div class="timeline" id="discList" style="margin-top:14px">'+
       (discs.length? discs.map(function(x){ return discItemHTML(x,false); }).join('') : '<div class="empty">'+esc(t('disc.empty'))+'</div>')+
     '</div>'+
     '<div class="divider"></div>'+
-    '<div class="panel-h"><div><h3>'+esc(t('deck.title'))+'</h3><p class="sub">'+esc(t('deck.desc'))+'</p></div></div>'+
+    '<div class="panel-h"><div><h3>'+esc(t('deck.title'))+'</h3></div></div>'+
     '<form id="fDeck" class="form">'+
       '<div class="row2">'+
         '<div class="field"><label for="kTitle">'+esc(t('deck.name'))+'</label><input id="kTitle" maxlength="120"></div>'+
         '<div class="field"><label for="kKind">'+esc(t('deck.kind'))+'</label><select id="kKind"><option value="mid">'+esc(t('deck.kindMid'))+'</option><option value="final">'+esc(t('deck.kindFinal'))+'</option></select></div>'+
       '</div>'+
-      '<div class="field"><label for="deckFile">'+esc(t('deck.file'))+'</label><input type="file" id="deckFile" accept=".ppt,.pptx,.pdf,.key,.odp,.hwp,.hwpx"><div class="hint" id="deckFileInfo">'+(att&&att.fileName?'📎 '+esc(att.fileName):'')+'</div></div>'+
-      '<div class="field"><label for="kLink">'+esc(t('deck.link'))+'</label><input id="kLink" maxlength="400" placeholder="https://drive.google.com/..."></div>'+
+      '<div class="field"><label for="deckFile">'+esc(t('deck.file'))+'</label><input type="file" id="deckFile" accept="'+FILE_ACCEPT+'"><div class="hint" id="deckFileInfo">'+(att&&att.fileName?'📎 '+esc(att.fileName):'')+'</div></div>'+
+      '<div class="field"><label for="kLink">'+esc(t('deck.link'))+'</label><input id="kLink" maxlength="400" placeholder="'+esc(t('ph.link'))+'"></div>'+
       '<button class="btn primary block" type="submit">'+esc(t('deck.upload'))+'</button>'+
     '</form>'+
     '<div class="entries" style="margin-top:12px">'+
@@ -2143,9 +2387,12 @@ function reloadWsData(){
 function addDiscussionUI(){
   var st=S.stu;
   var topic=($('#dTopic').value||'').trim(), text=($('#dText').value||'').trim(), date=($('#dDate').value||localToday());
+  var att=(S.attach&&S.attach.disc)||null;
   if(!topic || !text){ toast(t('disc.need'), true); return; }
-  api('addDiscussion', {code:st.code, teamId:st.teamId, sid:st.sid, pin:st.pin, date:date, topic:topic, text:text}).then(function(r){
+  api('addDiscussion', {code:st.code, teamId:st.teamId, sid:st.sid, pin:st.pin, date:date, topic:topic, text:text,
+    fileName:(att&&att.fileName)||'', mime:(att&&att.mime)||'', size:(att&&att.size)||0, dataUrl:(att&&att.dataUrl)||''}).then(function(r){
     if(!r || !r.ok){ toast(msgOf(r), true); return; }
+    S.attach.disc=null;
     reloadWsData(); toast(t('disc.saved'));
   });
 }
@@ -2198,12 +2445,17 @@ function saveLog(){
   var st=S.stu, text=($('#lText').value||'').trim();
   var roles=$$('#roleChips .chip.on').map(function(c){ return c.getAttribute('data-role'); }).join(',');
   var statusEl=$('#statusSeg button.on'); var status=statusEl?statusEl.getAttribute('data-status'):'doing';
+  var att=(S.attach&&S.attach.log)||null;
   if(!text){ $('#lText').focus(); toast(t('msg.invalid'), true); return; }
-  api('saveLog', {code:st.code, teamId:st.teamId, sid:st.sid, pin:st.pin, week:S.week, role:roles, text:text, link:($('#lLink').value||'').trim(), status:status}).then(function(r){
+  api('saveLog', {code:st.code, teamId:st.teamId, sid:st.sid, pin:st.pin, week:S.week, role:roles, text:text, link:($('#lLink').value||'').trim(), status:status,
+    fileName:(att&&att.fileName)||'', mime:(att&&att.mime)||'', size:(att&&att.size)||0, dataUrl:(att&&att.dataUrl)||''}).then(function(r){
     if(!r || !r.ok){ toast(msgOf(r), true); return; }
     var l=myLog(S.week);
-    if(l){ l.role=roles; l.text=text; l.link=($('#lLink').value||'').trim(); l.status=status; l.updatedAt=Date.now(); }
-    else (S.data.logs=S.data.logs||[]).push({teamId:st.teamId, sid:st.sid, week:S.week, role:roles, text:text, link:$('#lLink').value||'', status:status, updatedAt:Date.now()});
+    var file={fileName:(att&&att.fileName)||'', mime:(att&&att.mime)||'', size:(att&&att.size)||0, dataUrl:(att&&att.dataUrl)||''};
+    if(l){ l.role=roles; l.text=text; l.link=($('#lLink').value||'').trim(); l.status=status; l.updatedAt=Date.now();
+           l.fileName=file.fileName; l.mime=file.mime; l.size=file.size; l.dataUrl=file.dataUrl; }
+    else (S.data.logs=S.data.logs||[]).push({teamId:st.teamId, sid:st.sid, week:S.week, role:roles, text:text, link:$('#lLink').value||'', status:status, updatedAt:Date.now(),
+           fileName:file.fileName, mime:file.mime, size:file.size, dataUrl:file.dataUrl});
     renderBoard(); toast(t('msg.saved'));
   });
 }
@@ -2237,6 +2489,8 @@ function boardModal(teamId){
       roleLabels(log.role).map(function(r){ return '<span class="role">'+esc(r)+'</span>'; }).join('')+
       '<span class="status '+esc(log.status)+'">'+esc(t('st.'+log.status))+'</span></header>'+
       '<div class="txt">'+esc(log.text)+'</div>'+
+      (log.dataUrl?'<div>'+attachViewHTML(log)+'</div>':'')+
+      (log.link?'<div class="meta"><a href="'+esc(safeUrl(log.link))+'" target="_blank" rel="noopener noreferrer">'+esc(log.link)+'</a></div>':'')+
       (target && log.text?'<div class="trans loading" data-tr-src="'+esc(log.text)+'">…</div>':'')+'</article>';
   }).join('');
   openModal(tm.name+' · '+weekLabel(week), '<div class="entries">'+(body||'<div class="empty">'+esc(t('eval.noEntries'))+'</div>')+'</div>'+profTeamExtras(teamId));
@@ -2347,8 +2601,7 @@ function openDataUrlOnMobile(u, name){
    모달 — 용어 사전 / 연동 설정
    ========================================================================= */
 function dictModal(){
-  var html='<p class="hint">'+esc(t('dict.desc'))+'</p>'+
-    '<div class="field" style="margin-top:10px"><input id="dictQ" placeholder="'+esc(t('dict.search'))+'" aria-label="'+esc(t('dict.search'))+'"></div>'+
+  var html='<div class="field" style="margin-top:2px"><input id="dictQ" placeholder="'+esc(t('dict.search'))+'" aria-label="'+esc(t('dict.search'))+'"></div>'+
     '<div class="dict" id="dictList" style="margin-top:12px">'+dictItems('')+'</div>';
   openModal('📖 '+t('dict.title'), html);
   var q=$('#dictQ'); if(q){ q.addEventListener('input', function(){ $('#dictList').innerHTML=dictItems(q.value); }); }
@@ -2371,7 +2624,6 @@ function settingsModal(){
     '<div class="form" style="margin-top:12px">'+
       '<div class="field"><label for="sbUrl">'+esc(t('set.url'))+'</label><input id="sbUrl" value="'+esc(CFG.sbUrl||'')+'" placeholder="https://xxxx.supabase.co" autocomplete="off"></div>'+
       '<div class="field"><label for="sbKey">'+esc(t('set.key'))+'</label><input id="sbKey" value="'+esc(CFG.sbKey||'')+'" placeholder="eyJhbGciOiJIUzI1NiIs..." autocomplete="off"></div>'+
-      '<div class="hint">'+esc(t('set.hint'))+'</div>'+
       '<div class="btn-row"><button class="btn primary" data-act="setting-save">'+esc(t('btn.save'))+'</button>'+
       '<button class="btn" data-act="setting-test">'+esc(t('set.test'))+'</button>'+
       '<button class="btn danger" data-act="setting-demo">'+esc(t('set.demo'))+'</button></div>'+
@@ -2468,6 +2720,19 @@ function bindEvents(){
     if(act==='eval-submit'){ submitEval(); return; }
     if(act==='tr-show'){ CFG.autoTr=true; cfgSave(); var cb=$('#autoTr'); if(cb) cb.checked=true; renderBoard(); return; }
     if(act==='open-dict'){ dictModal(); return; }
+    if(act==='view-img'){
+      var im=el.querySelector('img');
+      if(im) openModal(t('btn.viewImg'), '<img class="full-img" alt="" src="'+esc(im.getAttribute('src')||'')+'">');
+      return;
+    }
+    if(act==='clear-attach'){
+      var sl=el.getAttribute('data-slot');
+      S.attach=S.attach||{}; S.attach[sl]=null;
+      setAttachInfo(sl, null);
+      var fi=$('#'+sl+'File'); if(fi) fi.value='';
+      el.remove();
+      return;
+    }
     if(act==='open-settings'){ settingsModal(); return; }
     if(act==='set-tab'){ S.tab=el.getAttribute('data-tab'); renderTab(); return; }
     if(act==='csv-share'){ shareCsv(); return; }
@@ -2610,6 +2875,8 @@ function bindEvents(){
     if(e.target.id==='deckFile'){ pickAttachment(e.target,'deck'); return; }
     if(e.target.id==='repFile'){ pickAttachment(e.target,'report'); return; }
     if(e.target.id==='evalFile'){ pickAttachment(e.target,'eval'); return; }
+    if(e.target.id==='logFile'){ pickAttachment(e.target,'log'); return; }
+    if(e.target.id==='discFile'){ pickAttachment(e.target,'disc'); return; }
     if(e.target.id==='repWeek'){ S.reportWeek=+e.target.value; renderFormsTab(); return; }
   });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !$('#modal').hidden) closeModal(); });

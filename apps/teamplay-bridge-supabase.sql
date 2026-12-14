@@ -85,10 +85,19 @@ create table if not exists public.tp_logs (
   content    text default '',
   link       text default '',
   status     text not null default 'doing' check (status in ('done','doing','todo')),
+  file_name  text default '',
+  mime       text default '',
+  size_bytes int  default 0,
+  data_url   text default '',
   updated_at timestamptz not null default now(),
   unique (team_id, sid, week)
 );
 create index if not exists tp_logs_class_week_idx on public.tp_logs(class_code, week);
+-- 주간 활동 기록에 붙인 사진·문서(2026-12-14 추가)
+alter table public.tp_logs add column if not exists file_name  text default '';
+alter table public.tp_logs add column if not exists mime       text default '';
+alter table public.tp_logs add column if not exists size_bytes int  default 0;
+alter table public.tp_logs add column if not exists data_url   text default '';
 
 create table if not exists public.tp_evaluations (
   id         uuid primary key default gen_random_uuid(),
@@ -181,9 +190,18 @@ create table if not exists public.tp_discussions (
   content         text not null,
   created_by_sid  text not null,
   created_by_name text default '',
+  file_name       text default '',
+  mime            text default '',
+  size_bytes      int  default 0,
+  data_url        text default '',
   created_at      timestamptz not null default now()
 );
 create index if not exists tp_discussions_team_idx on public.tp_discussions(team_id, disc_date desc);
+-- 토론 기록에 붙인 사진·문서(2026-12-14 추가)
+alter table public.tp_discussions add column if not exists file_name  text default '';
+alter table public.tp_discussions add column if not exists mime       text default '';
+alter table public.tp_discussions add column if not exists size_bytes int  default 0;
+alter table public.tp_discussions add column if not exists data_url   text default '';
 
 -- 팀 발표 자료 (중간/최종, 파일 또는 외부 링크)
 create table if not exists public.tp_decks (
@@ -544,9 +562,14 @@ begin
   return jsonb_build_object('ok', true);
 end $$;
 
+-- 5. RPC — 수업 개설 / 입장 / 주간 기록
+-- -----------------------------------------------------------------------------
+--   주간 기록에 첨부(사진·파일) 인자를 더했으므로 예전 시그니처가 남아 있으면 지운다.
+drop function if exists public.tp_save_log(text, text, text, text, int, text, text, text, text);
 create or replace function public.tp_save_log(
   p_code text, p_team_id text, p_sid text, p_pin text, p_week int,
-  p_role text default '', p_text text default '', p_link text default '', p_status text default 'doing')
+  p_role text default '', p_text text default '', p_link text default '', p_status text default 'doing',
+  p_file_name text default '', p_mime text default '', p_size int default 0, p_data_url text default '')
 returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   v_code text := upper(trim(coalesce(p_code,  '')));
@@ -565,13 +588,19 @@ begin
   if not found or m.pin_hash <> public.tp_pin_hash(p_pin) then
     return jsonb_build_object('ok', false, 'error', 'login_fail');
   end if;
+  if coalesce(p_data_url, '') <> '' and length(p_data_url) > 3000000 then
+    return jsonb_build_object('ok', false, 'error', 'invalid');
+  end if;
   v_week := greatest(1, least(c.weeks, coalesce(p_week, 1)));
 
-  insert into public.tp_logs (class_code, team_id, sid, week, role, content, link, status, updated_at)
-  values (v_code, t.id, v_sid, v_week, coalesce(p_role, ''), coalesce(p_text, ''), coalesce(p_link, ''), v_status, now())
+  insert into public.tp_logs (class_code, team_id, sid, week, role, content, link, status,
+                              file_name, mime, size_bytes, data_url, updated_at)
+  values (v_code, t.id, v_sid, v_week, coalesce(p_role, ''), coalesce(p_text, ''), coalesce(p_link, ''), v_status,
+          coalesce(p_file_name, ''), coalesce(p_mime, ''), coalesce(p_size, 0), coalesce(p_data_url, ''), now())
   on conflict (team_id, sid, week) do update
     set role = excluded.role, content = excluded.content, link = excluded.link,
-        status = excluded.status, updated_at = now();
+        status = excluded.status, file_name = excluded.file_name, mime = excluded.mime,
+        size_bytes = excluded.size_bytes, data_url = excluded.data_url, updated_at = now();
 
   return jsonb_build_object('ok', true, 'week', v_week);
 end $$;
@@ -597,6 +626,8 @@ begin
   select coalesce(jsonb_agg(jsonb_build_object(
            'teamId', l.team_id, 'sid', l.sid, 'week', l.week,
            'role', coalesce(l.role, ''), 'text', coalesce(l.content, ''), 'link', coalesce(l.link, ''),
+           'fileName', coalesce(l.file_name, ''), 'mime', coalesce(l.mime, ''),
+           'size', coalesce(l.size_bytes, 0), 'dataUrl', coalesce(l.data_url, ''),
            'status', l.status, 'updatedAt', (extract(epoch from l.updated_at) * 1000)::bigint
          ) order by l.week, l.updated_at), '[]'::jsonb)
     into v_logs from public.tp_logs l where l.class_code = v_code;
@@ -623,6 +654,8 @@ begin
            'id', d.id, 'teamId', d.team_id, 'date', to_char(d.disc_date, 'YYYY-MM-DD'),
            'topic', d.topic, 'text', d.content, 'bySid', d.created_by_sid,
            'byName', coalesce(d.created_by_name, ''),
+           'fileName', coalesce(d.file_name, ''), 'mime', coalesce(d.mime, ''),
+           'size', coalesce(d.size_bytes, 0), 'dataUrl', coalesce(d.data_url, ''),
            'at', (extract(epoch from d.created_at) * 1000)::bigint
          ) order by d.disc_date desc, d.created_at desc), '[]'::jsonb)
     into v_discs from public.tp_discussions d where d.class_code = v_code;
@@ -879,9 +912,11 @@ end $$;
 -- -----------------------------------------------------------------------------
 -- 6b. RPC — 토론 기록 / 발표 자료
 -- -----------------------------------------------------------------------------
+drop function if exists public.tp_add_discussion(text, text, text, text, text, text, text);
 create or replace function public.tp_add_discussion(
   p_code text, p_team_id text, p_sid text, p_pin text,
-  p_date text default '', p_topic text default '', p_text text default '')
+  p_date text default '', p_topic text default '', p_text text default '',
+  p_file_name text default '', p_mime text default '', p_size int default 0, p_data_url text default '')
 returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   v_code text := upper(trim(coalesce(p_code, '')));
@@ -899,10 +934,16 @@ begin
   if trim(coalesce(p_topic, '')) = '' or trim(coalesce(p_text, '')) = '' then
     return jsonb_build_object('ok', false, 'error', 'invalid');
   end if;
+  if coalesce(p_data_url, '') <> '' and length(p_data_url) > 3000000 then
+    return jsonb_build_object('ok', false, 'error', 'invalid');
+  end if;
   v_date := case when coalesce(p_date, '') ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then p_date::date else current_date end;
 
-  insert into public.tp_discussions (class_code, team_id, disc_date, topic, content, created_by_sid, created_by_name)
-  values (v_code, t.id, v_date, left(trim(p_topic), 120), left(p_text, 4000), v_sid, m.name);
+  insert into public.tp_discussions (class_code, team_id, disc_date, topic, content,
+                                     created_by_sid, created_by_name,
+                                     file_name, mime, size_bytes, data_url)
+  values (v_code, t.id, v_date, left(trim(p_topic), 120), left(p_text, 4000), v_sid, m.name,
+          coalesce(p_file_name, ''), coalesce(p_mime, ''), coalesce(p_size, 0), coalesce(p_data_url, ''));
 
   return jsonb_build_object('ok', true);
 end $$;
