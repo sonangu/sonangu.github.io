@@ -934,9 +934,9 @@ var S = {
   'dr.gain': ['마이크 증폭', '麦克风增益', 'Microphone gain', 'Tăng âm micrô', 'マイク増幅'],
   'dr.thr': ['무음 임계값 (이보다 조용하면 무음)', '静音阈值（比这更安静即视为静音）', 'Silence threshold (quieter than this counts as silence)', 'Ngưỡng im lặng (nhỏ hơn mức này coi là im lặng)', '無音のしきい値（これより静かなら無音）'],
   'dr.cal': ['주변 소음 3초 측정', '测量环境噪音 3 秒', 'Measure room noise for 3 s', 'Đo tiếng ồn xung quanh 3 giây', '周囲の騒音を3秒測定'],
-  'dr.sil': ['문단 나누기 — 정지 시간', '分段 — 停顿时间', 'Paragraph break — pause length', 'Tách đoạn — thời gian ngừng', '段落分け — 停止時間'],
+  'dr.sil': ['문단 나누기 — 쉼 감지 시간', '分段 — 停顿检测时间', 'Paragraph break — pause detection', 'Tách đoạn — thời gian phát hiện ngừng', '段落分け — 停止の検出時間'],
   'dr.maxlen': ['쉬지 않고 길게 말할 때 끊는 길이', '不停顿长说时的切分长度', 'Cut length when speaking on without pause', 'Độ dài cắt khi nói liền không nghỉ', '休まず長く話すときに切る長さ'],
-  'dr.sensHint': ['무료·AI 모드 모두 <b>세 문장</b>이 모이면 그때 끊어 번역합니다. 이 값은 세 문장이 모이기 전에 말이 이어질 때 대본을 자르는 안전 한도입니다.', '免费与 AI 模式都在<b>三句</b>集齐时切分翻译。此值是三句尚未集齐、话语持续时的安全切割上限。', 'In both free and AI mode the page cuts and translates when <b>three sentences</b> have gathered. This value is the safety limit that trims the audio while speech continues before three sentences.', 'Ở cả chế độ miễn phí và AI, khi đủ <b>ba câu</b> thì tách và dịch. Giá trị này là giới hạn an toàn để cắt âm thanh khi vẫn nói trước khi đủ ba câu.', '無料・AI モードとも<b>三文</b>がそろった時点で区切って翻訳します。この値は三文がそろう前に話が続くときの安全な上限です。'],
+  'dr.sensHint': ['무료·AI 모드 모두 <b>세 문장</b>이 모이면 바로 끊어 번역하고, 말이 멈추면(위 시간만큼 조용하면) 남은 문장을 기다리지 않고 바로 번역합니다. 방향(화자)을 바꾸면 남아 있던 말을 먼저 옮긴 뒤 새 화자를 듣습니다. 이 값은 그 ‘쉼’으로 보는 시간입니다.', '免费与 AI 模式都在<b>三句</b>集齐时立即切分翻译；话一停（安静达到上面的时间）就不等剩下的句子，马上翻译。切换方向（说话人）时先把剩下的内容译完，再听新的说话人。此值就是判定「停顿」的时间。', 'In both free and AI mode the page cuts and translates as soon as <b>three sentences</b> have gathered, and when speech stops (quiet for the time set above) the rest is translated right away without waiting. Changing direction (speaker) first finishes what was said, then listens to the new speaker. This value is how long a quiet gap counts as a pause.', 'Ở cả hai chế độ, khi đủ <b>ba câu</b> là tách và dịch ngay; khi ngừng nói (im lặng đủ thời gian trên) phần còn lại được dịch ngay, không chờ thêm. Khi đổi hướng (người nói), phần đã nói được dịch xong trước rồi mới nghe người mới. Giá trị này là thời gian coi là ngừng.', '無料・AI モードとも<b>三文</b>がそろうとすぐ区切って翻訳し、話が止まると（上の時間だけ静かになると）残りの文を待たずにすぐ翻訳します。方向（話者）を変えると、残っていた内容を先に訳してから新しい話者を聞きます。この値が「停止」とみなす時間です。'],
   'dr.autoNorm': ['조용한 목소리를 인식에 알맞게 자동 보정', '自动把较小的声音补正到便于识别', 'Automatically boost a quiet voice for recognition', 'Tự động bù âm lượng nhỏ cho dễ nhận dạng', '小さい声を認識しやすいように自動補正'],
   'dr.device': ['마이크 선택', '选择麦克风', 'Choose microphone', 'Chọn micrô', 'マイクの選択'],
   'dr.deviceHint': ['마이크를 한 번 켜야 기기 이름이 나타납니다. 강의실 마이크·무선 핀 마이크를 고르세요.', '先打开一次麦克风才会显示设备名称。请选择教室麦克风或无线领夹麦。', 'Device names appear after the microphone has been turned on once. Choose the classroom or wireless lavalier mic.', 'Tên thiết bị chỉ hiện sau khi bật micrô một lần. Hãy chọn mic giảng đường hoặc mic cài áo không dây.', 'マイクを一度オンにすると機器名が表示されます。教室のマイクやワイヤレスピンマイクを選んでください。'],
@@ -962,15 +962,15 @@ var S = {
   'mode.fineGemini': ['키는 이 브라우저에만 저장되고, 음성은 Google Gemini로만 전송됩니다. 별도 서버를 거치지 않습니다.', '密钥只保存在本浏览器，语音只发送到 Google Gemini。不经过其他服务器。', 'The key is stored only in this browser and audio goes only to Google Gemini. No other server is involved.', 'Khóa chỉ lưu trong trình duyệt này, âm thanh chỉ gửi tới Google Gemini. Không qua máy chủ khác.', 'キーはこのブラウザにのみ保存され、音声は Google Gemini にのみ送信されます。別のサーバーは経由しません。'],
   'mode.fineOpenAI': ['키는 이 브라우저에만 저장되고, 음성은 OpenAI로만 전송됩니다. 별도 서버를 거치지 않습니다.', '密钥只保存在本浏览器，语音只发送到 OpenAI。不经过其他服务器。', 'The key is stored only in this browser and audio goes only to OpenAI. No other server is involved.', 'Khóa chỉ lưu trong trình duyệt này, âm thanh chỉ gửi tới OpenAI. Không qua máy chủ khác.', 'キーはこのブラウザにのみ保存され、音声は OpenAI にのみ送信されます。別のサーバーは経由しません。'],
   'mode.fineNoSR': [' 이 브라우저는 무료 모드의 음성 인식을 지원하지 않아 AI 모드가 필요합니다.', ' 本浏览器不支持免费模式的语音识别，因此需要 AI 模式。', ' This browser does not support speech recognition in free mode, so AI mode is needed.', ' Trình duyệt này không hỗ trợ nhận dạng giọng nói ở chế độ miễn phí, nên cần chế độ AI.', ' このブラウザは無料モードの音声認識に対応していないため、AI モードが必要です。'],
-  'mode.helpFree': ['브라우저 음성 인식(Web Speech)과 무료 공개 번역(MyMemory)을 씁니다. 키도 결제도 필요 없습니다. 길게 말하면 세 문장마다 끊어 번역하고, 말이 멈추면 남은 문장을 마저 번역합니다. 한국어→상대 언어와 상대 언어→한국어 방향을 모두 쓸 수 있고, 방향을 바꾸면 듣는 언어도 바로 바뀝니다. 다만 정확도는 AI 모드보다 낮고, 무료 번역 한도를 넘기면 원문만 표시됩니다.',
-    '使用浏览器语音识别（Web Speech）与免费公开翻译（MyMemory）。无需密钥，也无需付款。话说得长时每三句断开翻译，话停顿时把剩下的句子译完。韩语→对方语言与对方语言→韩语两个方向都可用，切换方向时听取的语言也会立即改变。精度低于 AI 模式，超过免费翻译额度时只显示原文。',
-    'Uses browser speech recognition (Web Speech) and a free public translation service (MyMemory). No key and no payment. Long speech is cut and translated every three sentences, and when speech stops the remaining sentences are finished. Both directions work (Korean→student language and back), and changing direction switches what is listened to. Accuracy is lower than AI mode, and past the free translation quota only the source is shown.',
-    'Dùng nhận dạng giọng nói của trình duyệt (Web Speech) và dịch vụ dịch công khai miễn phí (MyMemory). Không cần khóa, không cần thanh toán. Nói dài thì cứ ba câu tách và dịch, khi ngừng nói sẽ dịch nốt các câu còn lại. Dùng được cả hai chiều (Hàn→ngôn ngữ đối phương và ngược lại), đổi chiều thì ngôn ngữ nghe cũng đổi ngay. Độ chính xác thấp hơn chế độ AI, vượt hạn mức dịch miễn phí thì chỉ hiện nguyên văn.',
-    'ブラウザの音声認識（Web Speech）と無料の公開翻訳（MyMemory）を使います。キーも決済も不要です。長く話すと三文ごとに区切って翻訳し、話が止まると残りの文も訳します。韓国語→相手の言語と相手の言語→韓国語の両方向が使え、方向を変えると聞き取る言語もすぐ変わります。精度は AI モードより低く、無料翻訳の上限を超えると原文だけが表示されます。'],
+  'mode.helpFree': ['브라우저 음성 인식(Web Speech)과 무료 공개 번역(MyMemory)을 씁니다. 키도 결제도 필요 없습니다. 길게 말하면 세 문장마다 끊어 번역하고, 말이 멈추면 세 문장이 차지 않아도 남은 말을 바로바로 번역합니다. 한국어→상대 언어와 상대 언어→한국어 방향을 모두 쓸 수 있고, 방향을 바꾸면 남아 있던 말을 먼저 옮긴 뒤 듣는 언어가 바로 바뀝니다. 다만 정확도는 AI 모드보다 낮고, 무료 번역 한도를 넘기면 원문만 표시됩니다.',
+    '使用浏览器语音识别（Web Speech）与免费公开翻译（MyMemory）。无需密钥，也无需付款。话说得长时每三句断开翻译；话一停，即使不满三句也马上把剩下的译出来。韩语→对方语言与对方语言→韩语两个方向都可用，切换方向时先把剩下的内容译完，再立即改听对方语言。精度低于 AI 模式，超过免费翻译额度时只显示原文。',
+    'Uses browser speech recognition (Web Speech) and a free public translation service (MyMemory). No key and no payment. Long speech is cut and translated every three sentences, and when speech stops the rest is translated right away even before three sentences gather. Both directions work (Korean to student language and back); changing direction first interprets what was left, then switches what is listened to. Accuracy is lower than AI mode, and past the free translation quota only the source is shown.',
+    'Dùng nhận dạng giọng nói của trình duyệt (Web Speech) và dịch vụ dịch công khai miễn phí (MyMemory). Không cần khóa, không cần thanh toán. Nói dài thì cứ ba câu tách và dịch; khi ngừng nói thì dịch ngay phần còn lại dù chưa đủ ba câu. Dùng được cả hai chiều (Hàn sang ngôn ngữ đối phương và ngược lại); đổi chiều thì dịch xong phần còn lại rồi đổi ngôn ngữ nghe ngay. Độ chính xác thấp hơn chế độ AI, vượt hạn mức dịch miễn phí thì chỉ hiện nguyên văn.',
+    'ブラウザの音声認識（Web Speech）と無料の公開翻訳（MyMemory）を使います。キーも決済も不要です。長く話すと三文ごとに区切って翻訳し、話が止まると三文そろわなくても残りをすぐ訳します。韓国語→相手の言語と相手の言語→韓国語の両方向が使え、方向を変えると残っていた内容を先に訳してから聞き取る言語がすぐ変わります。精度は AI モードより低く、無料翻訳の上限を超えると原文だけが表示されます。'],
   'mode.helpGemini': ['Gemini가 음성 인식과 통역을 한 번에 처리합니다(무료 API 키·카드 등록 불필요). ⇄ 양방향 자동을 고르면 말한 언어를 알아서 감지해 한국어↔상대 언어로 서로 통역합니다. AI Studio에서 무료 키를 발급받아 넣으세요.', 'Gemini 一次完成语音识别与翻译（免费 API 密钥，无需绑定银行卡）。选择 ⇄ 双向自动 后会自行识别所说语言，在韩语↔对方语言之间互相翻译。请到 AI Studio 获取免费密钥并填入。', 'Gemini handles speech recognition and interpreting in one step (free API key, no card needed). With ⇄ Auto it detects the spoken language and interprets both ways between Korean and the student language. Get a free key from AI Studio and paste it here.', 'Gemini xử lý nhận dạng và phiên dịch trong một lần (khóa API miễn phí, không cần thẻ). Chọn ⇄ Tự động để tự nhận biết ngôn ngữ và dịch qua lại giữa tiếng Hàn và ngôn ngữ đối phương. Hãy lấy khóa miễn phí ở AI Studio và nhập vào.', 'Gemini が音声認識と通訳を一度に処理します（無料 API キー・カード登録不要）。⇄ 自動 を選ぶと話した言語を判別し、韓国語↔相手の言語で相互に通訳します。AI Studio で無料キーを取得して入れてください。'],
   'mode.helpOpenAI': ['OpenAI의 음성 인식과 번역을 씁니다(정확도 높음). ⇄ 양방향 자동을 고르면 말한 언어를 알아서 감지해 한국어↔상대 언어로 서로 통역합니다. 길게 말한 문단은 세 문장씩 끊어 카드로 만듭니다. OpenAI API 키와 사용료가 필요합니다.', '使用 OpenAI 的语音识别与翻译（精度较高）。选择 ⇄ 双向自动 后会自行识别所说语言，在韩语↔对方语言之间互相翻译。较长的段落每三句切开成卡片。需要 OpenAI API 密钥与使用费。', 'Uses OpenAI speech recognition and translation (higher accuracy). With ⇄ Auto it detects the spoken language and interprets both ways between Korean and the student language. Long paragraphs are cut into cards of three sentences. An OpenAI API key and usage charges are required.', 'Dùng nhận dạng và dịch của OpenAI (chính xác hơn). Chọn ⇄ Tự động để tự nhận biết ngôn ngữ và dịch qua lại giữa tiếng Hàn và ngôn ngữ đối phương. Đoạn dài được tách thành thẻ ba câu. Cần khóa API OpenAI và phí sử dụng.', 'OpenAI の音声認識と翻訳を使います（精度が高い）。⇄ 自動 を選ぶと話した言語を判別し、韓国語↔相手の言語で相互に通訳します。長い段落は三文ずつに区切ってカードにします。OpenAI API キーと利用料が必要です。'],
   'mode.helpNoSR': ['이 브라우저는 무료 모드의 음성 인식(Web Speech)을 지원하지 않습니다. Chrome·Edge 최신 버전에서 동작하며, 지원되지 않으면 AI 고정밀 모드를 쓰세요.', '本浏览器不支持免费模式的语音识别（Web Speech）。请在最新版 Chrome·Edge 中使用；若仍不支持，请使用 AI 高精度模式。', 'This browser does not support speech recognition (Web Speech) in free mode. It works in the latest Chrome or Edge; if unsupported, use AI precision mode.', 'Trình duyệt này không hỗ trợ nhận dạng giọng nói (Web Speech) ở chế độ miễn phí. Hãy dùng Chrome · Edge bản mới; nếu vẫn không được, dùng chế độ AI chính xác cao.', 'このブラウザは無料モードの音声認識（Web Speech）に対応していません。最新の Chrome・Edge で動作します。対応しない場合は AI 高精度モードをお使いください。'],
-  'mode.checkFree': ['① 마이크를 켜고 상태표시가 ‘듣는 중’으로 바뀌는지 봅니다. ② 시연(샘플)으로 글자 크기와 테마를 확인합니다. ③ 길게 말해도 세 문장마다 끊기는지, 말이 멈추면 남은 문장이 이어서 번역되는지 봅니다.', '① 打开麦克风，确认状态显示变为「正在聆听」。② 用演示（示例）确认字号与主题。③ 确认长说时每三句是否断开、停顿后剩下的句子是否接着翻译。', '① Turn on the mic and check that the status changes to “Listening”. ② Use the demo (sample) to check font size and theme. ③ Speak at length and check that it cuts every three sentences and finishes the rest when you pause.', '① Bật micrô và xem trạng thái có chuyển thành “Đang nghe”. ② Dùng bản demo để kiểm tra cỡ chữ và giao diện. ③ Nói dài để xem có tách sau mỗi ba câu và dịch nốt phần còn lại khi ngừng nói không.', '① マイクをオンにし、状態表示が「聞き取り中」に変わるか確認します。② デモ（サンプル）で文字サイズとテーマを確認します。③ 長く話して三文ごとに区切られるか、話が止まったら残りの文が続けて訳されるか見ます。'],
+  'mode.checkFree': ['① 마이크를 켜고 상태표시가 ‘듣는 중’으로 바뀌는지 봅니다. ② 시연(샘플)으로 글자 크기와 테마를 확인합니다. ③ 세 문장을 말해 바로 카드가 뜨는지, 한 문장만 말하고 멈춰도 1~2초 안에 번역이 뜨는지 봅니다.', '① 打开麦克风，确认状态显示变为「正在聆听」。② 用演示（示例）确认字号与主题。③ 说三句看卡片是否立刻出现，只说一句后停顿，看 1~2 秒内是否出译文。', '① Turn on the mic and check that the status changes to “Listening”. ② Use the demo (sample) to check font size and theme. ③ Say three sentences and check that a card appears right away; say just one sentence, pause, and check that the translation appears within 1-2 seconds.', '① Bật micrô và xem trạng thái có chuyển thành “Đang nghe”. ② Dùng bản demo để kiểm tra cỡ chữ và giao diện. ③ Nói ba câu xem thẻ có hiện ngay không; nói một câu rồi ngừng, xem bản dịch có hiện trong 1-2 giây không.', '① マイクをオンにし、状態表示が「聞き取り中」に変わるか確認します。② デモ（サンプル）で文字サイズとテーマを確認します。③ 三文を話してすぐカードが出るか、一文だけ話して止めても1〜2秒で訳が出るか見ます。'],
   'mode.checkAI': ['① 마이크를 켜고 음량 막대가 말할 때 60% 이상 차는지 봅니다. ② 조용히 3초 측정으로 무음 임계값을 맞춥니다. ③ 시연(샘플)으로 글자 크기와 테마를 확인합니다.', '① 打开麦克风，确认说话时音量条达到 60% 以上。② 安静时用 3 秒测量校准静音阈值。③ 用演示（示例）确认字号与主题。', '① Turn on the mic and check that the level bar passes 60% when you speak. ② Run the 3-second quiet measurement to set the silence threshold. ③ Use the demo to check font size and theme.', '① Bật micrô và xem thanh âm lượng có vượt 60% khi nói. ② Đo 3 giây yên tĩnh để chỉnh ngưỡng im lặng. ③ Dùng bản demo để kiểm tra cỡ chữ và giao diện.', '① マイクをオンにし、話すとき音量バーが60%以上になるか見ます。② 静かに3秒測定して無音のしきい値を合わせます。③ デモで文字サイズとテーマを確認します。'],
   'mode.keyNote': ['무료 기본 모드에서는 키 없이 쓸 수 있습니다. AI 고정밀 모드로 바꿈 때만 필요합니다.', '免费基本模式无需密钥。只有在切换到 AI 高精度模式时才需要。', 'Free basic mode needs no key. A key is needed only when you switch to AI precision mode.', 'Chế độ miễn phí cơ bản không cần khóa. Chỉ cần khi chuyển sang chế độ AI chính xác cao.', '無料基本モードではキーなしで使えます。AI 高精度モードに切り替えるときだけ必要です。'],
   'trans.hintFree': ['무료 모드에서는 문맥 없이 무료 공개 번역(MyMemory)으로 문단을 옮기고, 중국어 용어는 용어집을 우선 적용합니다. 방향을 {rev}로 바꾸면 듣는 언어도 상대 언어로 바뀝니다.', '免费模式不结合上下文，用免费公开翻译（MyMemory）翻译段落，中文术语优先采用术语表。把方向切换为 {rev} 时，听取的语言也会变为对方语言。', 'In free mode each paragraph is translated by a free public service (MyMemory) without context, and Chinese terms from the glossary are applied first. Switching direction to {rev} also switches what is listened to.', 'Ở chế độ miễn phí, mỗi đoạn được dịch bằng dịch vụ công khai miễn phí (MyMemory) không kèm ngữ cảnh, thuật ngữ tiếng Trung được ưu tiên. Đổi hướng sang {rev} thì ngôn ngữ nghe cũng đổi theo.', '無料モードでは文脈なしで無料の公開翻訳（MyMemory）で段落を訳し、中国語の用語は用語集を優先します。方向を {rev} に変えると聞き取る言語も相手の言語に変わります。'],
@@ -1035,7 +1035,7 @@ var S = {
   'msg.heroBack': ['첫 화면으로 돌아왔습니다. ', '已返回开始页。', 'Returned to the start screen. ', 'Đã trở về trang đầu. ', '最初の画面に戻りました。'],
   'msg.recordKept': ['기록은 그대로 남아 있습니다.', '记录仍然保留。', 'The records are still kept.', 'Bản ghi vẫn được giữ.', '記録はそのまま残っています。'],
   'msg.autoNeedAI': ['양방향 자동은 AI 고정밀 모드에서 쓸 수 있습니다. 지금은 ‘한국어 → 상대 언어’로 동작합니다.', '双向自动仅在 AI 高精度模式下可用。目前按「韩语 → 对方语言」工作。', 'Automatic two-way is available in AI precision mode. For now it works as Korean → student language.', 'Tự động hai chiều chỉ dùng được ở chế độ AI chính xác cao. Hiện đang chạy theo Hàn → ngôn ngữ đối phương.', '双方向自動は AI 高精度モードで使えます。今は「韓国語 → 相手の言語」で動作します。'],
-  'msg.dirChangedNext': ['방향을 바꿨습니다. 다음 문단부터 {dir}으로 통역합니다.', '已切换方向。从下一段开始按 {dir} 翻译。', 'Direction changed. From the next paragraph it interprets {dir}.', 'Đã đổi hướng. Từ đoạn sau sẽ phiên dịch theo {dir}.', '方向を変えました。次の段落から {dir} で通訳します。'],
+  'msg.dirChangedNext': ['방향을 바꿨습니다. 남아 있던 말은 이전 방향으로 마저 통역하고, 다음 말부터 {dir}으로 통역합니다.', '已切换方向。剩下的内容按之前的方向译完，之后的话按 {dir} 翻译。', 'Direction changed. What was already said is interpreted in the previous direction, and from the next words it interprets {dir}.', 'Đã đổi hướng. Phần đã nói được dịch xong theo hướng trước, từ lời tiếp theo sẽ phiên dịch theo {dir}.', '方向を変えました。残っていた内容は前の方向で訳し終え、次の発話から {dir} で通訳します。'],
   'msg.dirChanged': ['통역 방향: {dir}', '翻译方向：{dir}', 'Interpreting direction: {dir}', 'Hướng phiên dịch: {dir}', '通訳の方向：{dir}'],
   'msg.targetChanged': ['상대 언어: {lang} · {dir}', '对方语言：{lang} · {dir}', 'Student language: {lang} · {dir}', 'Ngôn ngữ đối phương: {lang} · {dir}', '相手の言語：{lang} · {dir}'],
   'msg.noCopy': ['아직 복사할 문단이 없습니다.', '还没有可复制的段落。', 'There is no paragraph to copy yet.', 'Chưa có đoạn nào để sao chép.', 'まだコピーする段落がありません。'],
@@ -1054,8 +1054,8 @@ var S = {
   'msg.listenRev': ['듣고 있습니다 — {lang}로 들어오는 말을 한국어로 통역합니다.', '正在聆听 — 把以{lang}说的话翻译成韩语。', 'Listening — interpreting {lang} into Korean.', 'Đang nghe — phiên dịch {lang} sang tiếng Hàn.', '聞き取っています — {lang} で話される内容を韓国語に通訳します。'],
   'msg.listenAuto': ['듣고 있습니다 — 말한 언어를 알아서 구분해 서로 통역합니다.', '正在聆听 — 自动区分所说语言并互相翻译。', 'Listening — it detects the spoken language and interprets both ways.', 'Đang nghe — tự phân biệt ngôn ngữ và dịch qua lại.', '聞き取っています — 話した言語を判別して相互に通訳します。'],
   'msg.listenFwd': ['듣고 있습니다. 평소처럼 말씀하시면 문단마다 화면에 쌓입니다.', '正在聆听。像平时一样讲就可以，会按段落累积显示在画面上。', 'Listening. Speak as usual and each paragraph stacks up on screen.', 'Đang nghe. Cứ nói như bình thường, từng đoạn sẽ hiện lên màn hình.', '聞き取っています。いつものように話すと段落ごとに画面に積み上がります。'],
-  'msg.listenRev3': ['듣고 있습니다 — {lang}로 들어오는 말을 세 문장씩 끊어 한국어로 통역합니다.', '正在聆听 — 把以{lang}说的话每三句断开翻译成韩语。', 'Listening — {lang} is cut every three sentences and interpreted into Korean.', 'Đang nghe — {lang} được tách mỗi ba câu và phiên dịch sang tiếng Hàn.', '聞き取っています — {lang} で話される内容を三文ごとに区切って韓国語に通訳します。'],
-  'msg.listenFwd3': ['듣고 있습니다. 세 문장이 모이면 바로 끊어 번역하고, 말이 멈추면 남은 문장을 마저 번역해 화면에 쌓습니다.', '正在聆听。集齐三句后立即断开翻译，话停顿时把剩下的句子译完并显示。', 'Listening. It cuts and translates as soon as three sentences gather, and when speech stops the remaining sentences are finished on screen.', 'Đang nghe. Đủ ba câu là tách và dịch ngay; khi ngừng nói sẽ dịch nốt phần còn lại.', '聞き取っています。三文がそろうとすぐ区切って翻訳し、話が止まると残りの文も訳して画面に積みます。'],
+  'msg.listenRev3': ['듣고 있습니다 — {lang}로 들어오는 말을 세 문장씩 끊어 한국어로 통역하고, 말이 멈추면 남은 문장도 바로 통역합니다.', '正在聆听 — 把以{lang}说的话每三句断开译成韩语；话一停，剩下的句子也马上翻译。', 'Listening — {lang} is cut every three sentences and interpreted into Korean, and when speech stops the rest is interpreted right away.', 'Đang nghe — {lang} được tách mỗi ba câu và phiên dịch sang tiếng Hàn; khi ngừng nói, phần còn lại cũng được dịch ngay.', '聞き取っています — {lang} で話される内容を三文ごとに区切って韓国語に通訳し、話が止まれば残りの文もすぐ通訳します。'],
+  'msg.listenFwd3': ['듣고 있습니다. 세 문장이 모이면 바로 끊어 번역하고, 말이 멈추면 남은 문장을 기다리지 않고 바로 번역해 화면에 쌓습니다.', '正在聆听。集齐三句立即断开翻译；话一停就不等剩下的句子，马上翻译并显示。', 'Listening. It cuts and translates as soon as three sentences gather, and when speech stops the rest is translated right away without waiting.', 'Đang nghe. Đủ ba câu là tách và dịch ngay; khi ngừng nói thì dịch ngay phần còn lại, không chờ thêm.', '聞き取っています。三文がそろうとすぐ区切って翻訳し、話が止まると残りの文を待たずにすぐ訳して画面に積みます。'],
   'msg.groupFail': ['이어지는 세 문장을 번역하지 못했습니다. 원문만 표시합니다.', '后续三句翻译失败，只显示原文。', 'Could not translate the following three sentences. Showing the source only.', 'Không dịch được ba câu tiếp theo. Chỉ hiển thị nguyên văn.', '続く三文を翻訳できませんでした。原文のみ表示します。'],
   'msg.noHistory': ['아직 기록이 없습니다.', '还没有记录。', 'There are no records yet.', 'Chưa có bản ghi nào.', 'まだ記録がありません。'],
   'msg.copiedAll': ['대본 전체를 복사했습니다.', '已复制全部文稿。', 'Copied the whole transcript.', 'Đã sao chép toàn bộ bản ghi.', '台本全体をコピーしました。'],
@@ -1792,6 +1792,13 @@ function applyDir(){
   if (tl) tl.value = cfg.target;
   return d;
 }
+/* 화자(방향·언어)가 바뀌기 전에, 지금까지 들은 말을 옛 화자 그대로 마저 통역해 내보낸다.
+   새 화자의 말과 섞이거나 버려지지 않게 하기 위해서다. */
+function flushForSpeakerChange(){
+  if (!state.recording) return;
+  if (currentMode() === 'free') freeFlushPending();
+  else flushAudioSegment();          /* 지금까지 모은 오디오를 옛 방향·언어로 바로 통역 */
+}
 function setDir(d){
   if (d !== 'fwd' && d !== 'rev' && d !== 'auto') return;
   if (d === 'auto' && currentMode() !== 'ai'){
@@ -1800,10 +1807,11 @@ function setDir(d){
   }
   if (d === cfg.dir) return;
   var prev = currentDir();
+  flushForSpeakerChange();          /* 방향을 바꾸기 전에 남은 말을 먼저 내보낸다 */
   cfg.dir = d; saveCfg();
   applyDir();
   if (state.recording){
-    if (currentMode() === 'free') freeSwitchLang();                 // 듣는 언어를 새 방향으로 다시 연다
+    if (currentMode() === 'free') freeRestartLang();                // 듣는 언어를 새 방향으로 다시 연다
     else toast(t('msg.dirChangedNext', { dir: dirLabel(d, true) }));
   }else if (prev !== d){
     toast(t('msg.dirChanged', { dir: dirLabel(d, true) }), 3200);
@@ -1811,9 +1819,10 @@ function setDir(d){
 }
 function setTarget(lang){
   if (!LANGS[lang] || lang === cfg.target) return;
+  flushForSpeakerChange();          /* 옛 언어로 들은 말을 먼저 내보낸다 */
   cfg.target = lang; saveCfg();
   applyDir();
-  if (state.recording && currentMode() === 'free') freeSwitchLang();
+  if (state.recording && currentMode() === 'free') freeRestartLang();
   toast(t('msg.targetChanged', { lang: langName(lang), dir: dirLabel(currentDir(), true) }), 4200);
 }
 
@@ -2071,6 +2080,7 @@ var AUDIO = {
   seg: [], segLen: 0,
   firstVoice: -1, lastVoiceEnd: -1, lastGapEnd: -1, silenceRunStart: -1,
   lvl: 0, peak: 0,
+  noise: 0,            // 방의 상시 소음 바닥(따라가며 갱신) — 소음이 커도 쉼을 알아채기 위해
   chain: Promise.resolve(),
   probe: null,
   raf: 0
@@ -2146,6 +2156,7 @@ async function startAudio(mode){
     return false;
   }
   resetSegment();
+  AUDIO.noise = 0;          // 새로 켤 때 소음 바닥부터 다시 잰다
   startMeterLoop();
   return true;
 }
@@ -2245,12 +2256,21 @@ function onBlock(block){
   AUDIO.lvl = Math.max(rms, AUDIO.lvl * 0.80);
   if (AUDIO.probe){ try{ AUDIO.probe(rms); }catch(e){} }
 
+  /* 방의 상시 소음 바닥을 따라간다. 조용해지면 바로 내려가고, 올라갈 때는 아주 천천히
+     (임계값의 4배까지만) 오른다. 문단이 진행되는 동안에는 오르지 않으므로 말소리를
+     소음으로 착각해 중간에 끊기는 일이 없다. */
+  if (!AUDIO.noise || rms < AUDIO.noise) AUDIO.noise = rms;
+  else if (AUDIO.mode !== 'rec' || AUDIO.firstVoice < 0) AUDIO.noise = Math.min(AUDIO.noise + (rms - AUDIO.noise) * 0.002, c.thr * 4);
+
   if (AUDIO.mode !== 'rec') return;
 
   AUDIO.seg.push(block);
   AUDIO.segLen += n;
   var off = AUDIO.segLen;
-  var voiced = rms >= c.thr;
+  /* 무음 판정은 '방의 소음 바닥'을 기준으로 한다. 웅성거림·에어컨 소리로 rms가 설정 임계값
+     아래로 잘 안 내려가는 강의실에서도, 바닥보다 1.6배 이상 큰 소리를 말소리로 보고
+     그 아래로 떨어지면 쉼으로 본다(예전에는 계속 녹음만 하다 끝났다). */
+  var voiced = rms >= Math.max(c.thr, AUDIO.noise * 1.6);
 
   if (voiced){
     if (AUDIO.firstVoice < 0) AUDIO.firstVoice = off - n;
@@ -2268,17 +2288,18 @@ function onBlock(block){
   var quietMs = AUDIO.silenceRunStart >= 0 ? ((AUDIO.segLen - AUDIO.silenceRunStart) / AUDIO.sr) * 1000 : 0;
 
   // ① 무음이 설정 시간 이상 이어지고, 최소 발화 길이를 넘겼으면 문단 경계
-  if (AUDIO.firstVoice >= 0 && quietMs >= c.silMs && segMs >= c.minMs){
+  if (AUDIO.firstVoice >= 0 && segMs >= c.minMs && quietMs >= c.silMs){
     cutSegment('silence');
     return;
   }
   // ② 쉬지 않고 길게 말하면 최대 길이에서 자른다 (직전 무음 구간이 있으면 그곳에서)
   if (segMs >= c.maxMs){
     cutSegment('max');
+    return;
   }
 }
 
-function cutSegment(reason){
+function cutSegment(reason, minVoiceMs){
   var sr = AUDIO.sr;
   var at;
   if (reason === 'silence'){
@@ -2322,7 +2343,7 @@ function cutSegment(reason){
     }
   }
 
-  if (fv < 0 || voiceDurMs < 900) return;
+  if (fv < 0 || voiceDurMs < (minVoiceMs || 900)) return;
 
   // 앞뒤 무음 다듬기
   var trimStart = Math.max(0, fv - Math.round(0.18 * sr));
@@ -2332,6 +2353,17 @@ function cutSegment(reason){
   segStartWall = Date.now();
   if (!pcm || pcm.length < sr * 0.35) return;
   emitChunk(pcm, sr, t);
+}
+
+/* 지금까지 모은 오디오를 여기서 끊어 바로 통역에 넘긴다.
+   화자·방향 전환, 정지 버튼에서 부른다. 아주 짧게 끊긴 말(예: 학생의 짧은 질문)도 버리지 않는다. */
+function flushAudioSegment(){
+  if (AUDIO.mode !== 'rec' || AUDIO.firstVoice < 0) return false;
+  var end = AUDIO.lastVoiceEnd > AUDIO.firstVoice ? AUDIO.lastVoiceEnd : AUDIO.segLen;
+  var speechMs = (end - AUDIO.firstVoice) / AUDIO.sr * 1000;
+  if (speechMs < 250){ resetSegment(); return false; }
+  cutSegment('silence', 250);        // 250ms 이상 들렸으면 넘긴다
+  return true;
 }
 
 function headTotalLength(head){
@@ -2439,9 +2471,10 @@ function linearResample(floats, inRate, outRate){
 }
 
 function emitChunk(pcm, sr, time){
+  var dir = currentDir(), lang = cfg.target;   /* 이 말을 들은 시점의 화자·방향을 고정한다 */
   AUDIO.chain = AUDIO.chain.then(function(){
     return toWav16k(pcm, sr).then(function(wav){
-      enqueue(wav, time);
+      enqueue(wav, time, dir, lang);
     }).catch(function(e){
       console.warn('WAV 인코딩 실패', e);
     });
@@ -2545,10 +2578,7 @@ function stopRecording(){
   $('#bar').classList.remove('rec');
   // 남은 발화 마무리
   try{
-    if (!SKIP_TAIL && AUDIO.mode === 'rec' && AUDIO.firstVoice >= 0){
-      var tailMs = (AUDIO.segLen - AUDIO.firstVoice) / AUDIO.sr * 1000;
-      if (tailMs >= 900) cutSegment('silence');
-    }
+    if (!SKIP_TAIL) flushAudioSegment();
   }catch(e){}
   stopAudio();
   releaseWake();
@@ -3057,8 +3087,8 @@ async function geminiInterpret(blob, dir, langKey){
    ========================================================= */
 var Q = { items: [], busy: false, pending: 0 };
 
-function enqueue(wav, time){
-  var dir = currentDir(), lang = cfg.target;   // 이 문단을 듣기 시작한 시점의 방향·언어로 처리
+function enqueue(wav, time, dir, lang){
+  dir = dir || currentDir(); lang = lang || cfg.target;   // 말한 시점의 방향·언어로 처리
   var card = makeCard(time, { dir: dir, lang: lang });
   var item = { wav: wav, time: time, card: card, tried: false, dir: dir, lang: lang };
   Q.items.push(item);
@@ -3888,11 +3918,16 @@ var FREE = {
   lastCommitted: '',   // 마지막으로 반영한 확정 조각(누적형 확장 판별)
   lastCommittedAt: 0,
   recent: [],          // 최근 확정 조각 [{t, at}] — 재시작 뒤 같은 문장 반복 방지
-  sent: []             // flushFree로 번역에 넘긴 문단 [{t, at}]
+  sent: [],            // flushFree로 번역에 넘긴 문단 [{t, at}]
+  lastChangeAt: 0,     // 마지막으로 원문(확정·중간)이 바뀐 시각 — 쉼 감지의 기준
+  watchTimer: 0        // 쉼을 알아채는 감시 타이머(말이 들어오지 않아도 돈다)
 };
 
 var FREE_DEDUPE_MS = 6000;   // 같은 확정 조각 재전달을 무시하는 시간
 var FREE_REPEAT_MS = 4000;   // 방금 번역으로 넘긴 문장의 재등장을 무시하는 시간
+var FREE_PAUSE_MIN = 1000;   // 쉼으로 보는 시간의 하한(ms)
+var FREE_PAUSE_MAX = 1500;   // 쉼으로 보는 시간의 상한(ms) — 이보다 길게 기다리지 않는다
+var FREE_WATCH_MS  = 400;    // 쉼 감시 주기(ms)
 
 function freeNorm(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
 function freeEnds(s, suf){
@@ -4241,7 +4276,10 @@ function startFreeRecording(quiet){
   FREE.liveCard = null; FREE.liveAt = 0;
   FREE.finals = {}; FREE.lastCommitted = ''; FREE.lastCommittedAt = 0;
   FREE.recent = []; FREE.sent = [];
-  clearTimeout(FREE.tailTimer);
+  freeTouch();
+  clearTimeout(FREE.tailTimer); clearTimeout(FREE.flushTimer);
+  clearInterval(FREE.watchTimer);
+  FREE.watchTimer = setInterval(freeWatchdog, FREE_WATCH_MS);   // 말이 끊긴 것을 놓치지 않게
 
   rec.onstart = function(){
     FREE.running = true;
@@ -4266,6 +4304,7 @@ function startFreeRecording(quiet){
     var res = (ev && ev.results) || [];
     var from = ev && (ev.resultIndex || 0);
     var itrParts = [];
+    var before = freeNorm(FREE.finalText) + '\u0001' + freeNorm(FREE.interim);
     for (var i = from; i < res.length; i++){
       var r = res[i];
       if (!r) continue;
@@ -4287,6 +4326,9 @@ function startFreeRecording(quiet){
     renderFreeLive();
     armFreeFlush();
     freeSentenceFlush();
+    /* 새 말이 실제로 늘었을 때만 '말이 이어지는 중'으로 본다 —
+       같은 interim이 되풀이돼도 쉼 감지 시간이 계속 미뤄지지 않게 한다. */
+    if ((freeNorm(FREE.finalText) + '\u0001' + freeNorm(FREE.interim)) !== before) freeTouch();
   };
 
   rec.onerror = function(ev){
@@ -4308,6 +4350,9 @@ function startFreeRecording(quiet){
 
   rec.onend = function(){
     if (!FREE.running) return;
+    /* 브라우저가 스스로 인식을 끝냈다 = 침묵으로 판단한 것.
+       남은 말(interim 포함)을 기다리지 않고 바로 번역으로 넘긴다. */
+    if ((freeNorm(FREE.finalText) || freeNorm(FREE.interim)) && freeIdleMs() >= 500) freePauseFlush(true);
     clearTimeout(FREE.restartTimer);
     FREE.restartTimer = setTimeout(function(){
       if (!FREE.running) return;
@@ -4318,6 +4363,7 @@ function startFreeRecording(quiet){
   try{ rec.start(); }
   catch(e){
     FREE.running = false;
+    clearInterval(FREE.watchTimer); FREE.watchTimer = 0;
     setStatus(t('st.idle'));
     toast(t('msg.freeStartFail'), 6000);
     return;
@@ -4335,6 +4381,7 @@ function stopFreeRecording(silent){
   clearTimeout(FREE.restartTimer);
   clearTimeout(FREE.flushTimer);
   clearTimeout(FREE.tailTimer);
+  clearInterval(FREE.watchTimer); FREE.watchTimer = 0;
   if (FREE.rec){ try{ FREE.rec.stop(); }catch(e){} }
   FREE.rec = null;
   state.recording = false;
@@ -4368,38 +4415,71 @@ function renderFreeLive(){
   if (fsModeOn()) fsRefresh(false);
 }
 
+/* --- 무료 모드: 쉼(정지) 감지 → 기다리지 않고 바로 번역 ---
+   브라우저 음성 인식은 마지막 말을 interim으로만 두고 isFinal을 늦게 주거나 아예 주지 않고
+   끝나는 경우가 있다(특히 안드로이드 크롬). 예전에는 interim이 남아 있으면 무음 타이머를
+   계속 다시 걸어 '한참이 지나도 계속 듣기만' 했다. 이제는 시간을 기준으로,
+   새 말이 쉼 시간만큼 없거나 interim이 그대로 멈춰 있으면 멈춘 것으로 보고 그 interim까지
+   확정해 번역으로 넘긴다. 중복은 freeAcceptFinal의 중복 방지가 그대로 걸러 낸다. */
+function freePauseMs(){
+  var v = Math.round((+cfg.sil || 1.2) * 1000);
+  return Math.min(FREE_PAUSE_MAX, Math.max(FREE_PAUSE_MIN, v));
+}
+function freeTouch(){ FREE.lastChangeAt = Date.now(); }
+function freeIdleMs(){ return FREE.lastChangeAt ? (Date.now() - FREE.lastChangeAt) : 0; }
+
+/* interim만 남아 있는 말을 확정으로 넘긴다(중복 방지 처리는 freeAcceptFinal이 그대로 한다) */
+function freeCommitInterim(){
+  var itr = freeNorm(FREE.interim);
+  if (!itr) return false;
+  var before = freeNorm(FREE.finalText);
+  freeAcceptFinal(itr);
+  FREE.interim = '';
+  return freeNorm(FREE.finalText) !== before;
+}
+
+/* 쉼 감지 → 남은 말(확정 + 중간)을 모두 지금 방향·언어로 번역해 카드로 내보낸다.
+   force=true면 쉼 시간을 따지지 않고(멈춤 버튼·방향 전환·인식 종료) 지금 바로 내보낸다. */
+function freePauseFlush(force){
+  if (!FREE.running) return;
+  var hasF = !!freeNorm(FREE.finalText), hasI = !!freeNorm(FREE.interim);
+  if (!hasF && !hasI) return;
+  if (!force && freeIdleMs() < freePauseMs()) return;    // 아직 말이 이어지는 중
+  if (hasI) freeCommitInterim();                         // 멈춘 interim이라도 버리지 않는다
+  clearTimeout(FREE.flushTimer); clearTimeout(FREE.tailTimer);
+  freeTouch();
+  flushFree(false);                                      // 세 문장 묶음부터
+  if (freeNorm(FREE.finalText)) flushFree(true);         // 남은 1~2문장은 곧바로
+}
 function armFreeFlush(){
   clearTimeout(FREE.flushTimer);
   clearTimeout(FREE.tailTimer);   // 새로 말이 들어오면 남은 문장 마무리 타이머는 물린다
-  FREE.flushTimer = setTimeout(function(){
-    if (!FREE.running) return;
-    if (FREE.interim){ armFreeFlush(); return; }   // 아직 말하는 중
-    flushFree(false);                              // 세 문장 묶음부터 먼저 내보낸다
-    freeArmTail();                                 // 남은 1~2문장은 조금 더 기다렸다가
-  }, Math.round((+cfg.sil || 1.2) * 1000));
+  FREE.flushTimer = setTimeout(function(){ freePauseFlush(false); }, freePauseMs());
 }
-/* 세 문장이 안 모인 채 말이 멈추면, 한 숨 더 기다렸다가 남은 문장을 번역한다 */
-function freeArmTail(){
-  clearTimeout(FREE.tailTimer);
-  FREE.tailTimer = setTimeout(function(){
-    if (!FREE.running) return;
-    if (FREE.interim){ freeArmTail(); return; }
-    flushFree(true);
-  }, Math.max(1700, Math.round((+cfg.sil || 1.2) * 1500)));
+/* 예전 이름 유지 */
+function freeArmTail(){ armFreeFlush(); }
+/* 말이 들어오지 않아도 쉼을 알아채도록 도는 감시 타이머 */
+function freeWatchdog(){
+  if (!FREE.running) return;
+  if (!freeNorm(FREE.finalText) && !freeNorm(FREE.interim)) return;
+  if (freeIdleMs() < freePauseMs()) return;
+  freePauseFlush(true);
 }
 /* 세 문장이 모이는 순간, 시간을 기다리지 않고 끊어 번역한다 */
 function freeSentenceFlush(){
   if (!FREE.finalText) return;
   var sents = sentSplit(FREE.finalText);
-  if (sents.length >= 3){ clearTimeout(FREE.tailTimer); flushFree(false); return; }
+  if (sents.length >= 3){ clearTimeout(FREE.flushTimer); clearTimeout(FREE.tailTimer); freeTouch(); flushFree(false); return; }
   /* 문장 부호 없이 아주 길게 이어지는 경우의 안전 조치 */
   var hard = Math.max(420, (+cfg.maxlen || 18) * 24);
-  if (FREE.finalText.length >= hard){ clearTimeout(FREE.tailTimer); flushFree(true); }
+  if (FREE.finalText.length >= hard){ clearTimeout(FREE.flushTimer); clearTimeout(FREE.tailTimer); freeTouch(); flushFree(true); }
 }
 
 /* 확정 원문을 3문장씩 끊어 번역 카드로 내보낸다.
    force=true(정지·긴 침묵)면 남은 1~2문장까지 마저 내보낸다. */
 function flushFree(force){
+  /* 강제로 내보낼 때는 interim에 남은 말까지 확정해 함께 넘긴다(예전에는 버려졌다) */
+  if (force && freeNorm(FREE.interim)) freeCommitInterim();
   var sents = sentSplit(FREE.finalText);
   var groups = [], rest = '';
   if (force){
@@ -4514,21 +4594,28 @@ function freeAddRetry(card, text, at, dir, lang){
   card.appendChild(b);
 }
 
-/* 녹음 중에 방향·언어를 바꾸면: 지금까지 들린 말을 먼저 번역하고, 인식을 새 언어로 다시 시작한다 */
-function freeSwitchLang(){
+/* 방향·언어를 바꾸기 전에 남아 있던 말(확정+중간)을 옛 화자·옛 방향으로 먼저 번역해 내보낸다 */
+function freeFlushPending(){
   if (!state.recording || currentMode() !== 'free') return;
-  if ((FREE.finalText || '').trim() || (FREE.interim || '').trim()) flushFree(true);
+  if (freeNorm(FREE.finalText) || freeNorm(FREE.interim)) flushFree(true);
+}
+/* 새 방향·언어로 음성 인식을 다시 시작한다(이미 들은 말은 freeFlushPending이 먼저 내보낸다) */
+function freeRestartLang(){
+  if (!state.recording || currentMode() !== 'free') return;
   FREE.finals = {}; FREE.lastCommitted = ''; FREE.lastCommittedAt = 0;
   FREE.recent = []; FREE.sent = [];
+  freeTouch();
   var rec = FREE.rec;
   if (!rec) return;
   var nl = freeSrcLang();
-  if (rec.lang === nl) return;                       // 듣는 언어가 그대로면 재시작하지 않는다
+  if (rec.lang === nl){ setStatus(t('st.listeningDir', { dir: dirLabel(currentDir()) }), 'busy'); return; }   // 듣는 언어가 그대로면 재시작하지 않는다
   rec.lang = nl;
   setStatus(t('st.listeningDir', { dir: dirLabel(currentDir()) }), 'busy');
   try{ rec.stop(); }catch(e){ /* 다시 시작은 onend가 한다 */ }
   toast(t('msg.langSwitched', { dir: dirLabel(currentDir(), true) }), 4200);
 }
+/* 녹음 중에 방향·언어를 바꾸면: 지금까지 들린 말을 먼저 번역하고, 인식을 새 언어로 다시 시작한다 */
+function freeSwitchLang(){ freeFlushPending(); freeRestartLang(); }
 
 /* =========================================================
    확장 기능 — 카드 음성 읽기(TTS) · 전체화면 자막 · 원문 수정
@@ -5409,6 +5496,10 @@ init();
 /* 테스트·디버그용 최소 노출 (읽기 전용 성격의 내부 함수) */
 window.LectureTranslator = {
   cfg: cfg, state: state, audio: AUDIO, free: FREE,
+  start: function(q){ return startRecording(q); }, stop: function(){ return stopRecording(); },
+  freeFlush: function(f){ return flushFree(f); }, freePause: function(f){ return freePauseFlush(f); },
+  freeCommit: freeCommitInterim, freePauseMs: freePauseMs, freeLastChange: function(){ return FREE.lastChangeAt; },
+  audioFlush: function(){ return flushAudioSegment(); },
   t: t, setUiLang: setUiLang, uiLang: function(){ return uiLang; }, applyUiStrings: applyUiStrings,
   langName: langName, shortOf: shortOf, dirBadge: dirBadge,
   demo: runDemo, stopDemo: stopDemo,
