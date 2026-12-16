@@ -60,6 +60,7 @@ GUIDES = [
     ("guides/us-local-immigration.html", "0.8"),     # 2026-12-11
     ("guides/migrant-suffrage.html", "0.8"),         # 2026-12-11
     ("guides/multicultural-receptivity.html", "0.8"),  # 2026-12-11
+    ("guides/column-2026-12-16-contribution-stay.html", "0.8"),   # 2026-12-16 칼럼(한국어판만)
     ("guides/fake-news-en.html", "0.8"),             # 2026-12-11 영문판
     ("guides/poly-convivialism-en.html", "0.8"),
     ("guides/relational-citizenship-en.html", "0.8"),
