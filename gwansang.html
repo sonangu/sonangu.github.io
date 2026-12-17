@@ -1847,6 +1847,21 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     return new Promise(function (resolve) { setTimeout(resolve, ms); });
   }
 
+  /* 모델별로 어떤 옵션을 받아 주는지 이 기기에 기억해 둔다. 한 번 거절당한 옵션을
+     다음 호출에서도 또 보내면 요청만 한 번 더 나가므로, 그 모델에서는 건너뛴다. */
+  var K_CAPS = 'yslee.gwansang.caps';
+  function capsLoad() {
+    try { var v = JSON.parse(localStorage.getItem(K_CAPS) || '{}'); return (v && typeof v === 'object') ? v : {}; }
+    catch (e) { return {}; }
+  }
+  function capsSave(model, opt) {
+    try {
+      var c = capsLoad();
+      c[model] = { s: !!opt.schema, t: !!opt.thinking, h: !!opt.temp1 };
+      localStorage.setItem(K_CAPS, JSON.stringify(c));
+    } catch (e) {}
+  }
+
   function geminiCall(key, model, prompt) {
     var parts = [{ text: prompt }];
     if (S.front) parts.push({ inline_data: { mime_type: S.front.mime || 'image/jpeg', data: S.front.b64 } });
@@ -1888,7 +1903,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
        thinkingConfig를 받지 않는 모델이면 thinking만 빠지고 스키마는 남는다.
        400·500이면 다음 조합으로, 일시 오류(503·429·끊김)면 2.5초 뒤 같은 조합으로 한 번 더. */
     function attemptModel(m) {
-      var opt = { schema: true, thinking: true, temp1: false };
+      var caps = capsLoad()[m] || {};
+      var opt = { schema: caps.s !== false, thinking: caps.t !== false, temp1: caps.h === true };
       var tried = {}, retried = false;
       function keyOf(o) { return (o.schema ? 'S' : '-') + (o.thinking ? 'T' : '-') + (o.temp1 ? 'H' : '-'); }
 
@@ -1905,7 +1921,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
           /* 온도값을 받지 않는 모델은 1.0으로 한 번 더 */
           if (err && err.status === 400 && /temperature/i.test(String(err.raw || '')) && !opt.temp1) {
             opt = { schema: opt.schema, thinking: opt.thinking, temp1: true };
-            if (!tried[keyOf(opt)]) return tryOnce();
+            if (!tried[keyOf(opt)]) { capsSave(m, opt); return tryOnce(); }
           }
           var next = null;
           if (isThinkingError(err) && opt.thinking) {
@@ -1915,7 +1931,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
           } else if (err && (err.status === 400 || err.status === 500)) {
             next = { schema: false, thinking: false, temp1: opt.temp1 };
           }
-          if (next && !tried[keyOf(next)]) { opt = next; return tryOnce(); }
+          if (next && !tried[keyOf(next)]) { opt = next; capsSave(m, opt); return tryOnce(); }
           throw err;
         });
       }
