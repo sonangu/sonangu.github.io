@@ -638,7 +638,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   /* ================= 상태 ================= */
   var S = {
     token: '', adminUnlocked: false, result: null, model: DEFAULT_MODEL, mode: 'general',
-    front: null, side: null, running: false, timer: null, startedAt: 0
+    front: null, side: null, running: false, timer: null, startedAt: 0, busyNote: ''
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -806,6 +806,11 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   }
   function closeSettings() { $('settingsModal').hidden = true; }
 
+  function busyNote(text) {
+    S.busyNote = text || '';
+    if (S.running && $('busyText')) $('busyText').textContent = S.busyNote || '판독 중…';
+  }
+
   function keyErrorText(status, payload, raw) {
     var msg = (payload && payload.error && payload.error.message) || '';
     if (status === 400) {
@@ -818,7 +823,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     if (status === 403) return '이 키로는 호출할 수 없습니다(권한·리전 제한). 새 키를 만들어 보세요.';
     if (status === 404) return '모델을 찾지 못했습니다. 설정에서 모델을 바꿔 보세요.';
     if (status === 429) return '무료 사용 한도에 걸렸습니다. 1분쯤 뒤에 다시 해 주세요.';
-    if (status >= 500) return 'Google 쪽에서 응답하지 않습니다. 잠시 뒤 다시 해 주세요.';
+    if (status === 503) return 'Google 서버가 일시적으로 혼잡합니다(503). 잠시 뒤 다시 해 주세요.';
+    if (status >= 500) return 'Google 쪽 일시 오류입니다(' + status + '). 잠시 뒤 다시 해 주세요.';
     return msg || '키를 확인하지 못했습니다.';
   }
 
@@ -1216,11 +1222,33 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     });
   }
 
+  /* 일시 오류(혼잡 5xx·한도 429·끊김)는 일정 시간 뒤 같은 모델로 한 번 더,
+     그래도 안 되면 아래 순서의 다른 모델로 넘어가 판독한다. */
+  var FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-latest'];
+  var RETRY_DELAY_MS = 1800;
+  var RETRY_DEADLINE_MS = 240000;
+
+  function isTransient(err) {
+    if (!err) return false;
+    if (err.code === 'timeout' || err.code === 'network') return true;
+    return err.status === 429 || err.status === 500 || err.status === 502 || err.status === 503 || err.status === 504;
+  }
+  function isSchemaError(err) {
+    var raw = String((err && err.raw) || '');
+    return !!err && (err.status === 400 || err.status === 500) &&
+      /schema|payload|Unknown name|Invalid value|invalid argument/i.test(raw);
+  }
+  function delayMs(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
   function geminiCall(key, model, prompt) {
     var parts = [{ text: prompt }];
     parts.push({ inline_data: { mime_type: S.front.mime || 'image/jpeg', data: S.front.b64 } });
     if (S.side) parts.push({ inline_data: { mime_type: S.side.mime || 'image/jpeg', data: S.side.b64 } });
-    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+    function urlOf(m) {
+      return 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent';
+    }
     function makeBody(useSchema) {
       var gc = { temperature: 0.55, topP: 0.95, maxOutputTokens: 16384, responseMimeType: 'application/json' };
       if (useSchema) gc.responseSchema = SCHEMA;
@@ -1235,14 +1263,45 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         ]
       };
     }
-    return geminiPost(key, url, makeBody(true)).catch(function (err) {
-      /* 서버가 응답 스키마를 받아들이지 않으면 스키마 없이 한 번 더 보낸다 */
-      var raw = String((err && err.raw) || '');
-      if (err && err.status === 400 && /schema|payload|Unknown name|Invalid value|invalid argument/i.test(raw)) {
-        return geminiPost(key, url, makeBody(false));
-      }
-      throw err;
-    });
+
+    var order = [model];
+    FALLBACK_MODELS.forEach(function (m) { if (order.indexOf(m) < 0) order.push(m); });
+    var startAt = Date.now();
+
+    /* 한 모델에서: 스키마 → (스키마 탓일 수 있는 400·500이면) 스키마 없이 → (일시 오류면) 1.8초 뒤 한 번 더 */
+    function attemptModel(m) {
+      return geminiPost(key, urlOf(m), makeBody(true)).catch(function (err) {
+        if (isSchemaError(err) || (err && err.status === 500)) {
+          return geminiPost(key, urlOf(m), makeBody(false));
+        }
+        throw err;
+      }).catch(function (err) {
+        if (!isTransient(err)) throw err;
+        if (Date.now() - startAt > RETRY_DEADLINE_MS) throw err;
+        busyNote('서버가 잠시 혼잡합니다 · 같은 모델로 다시 시도 중…');
+        return delayMs(RETRY_DELAY_MS).then(function () {
+          return geminiPost(key, urlOf(m), makeBody(true));
+        });
+      });
+    }
+
+    function chain(idx) {
+      var m = order[idx];
+      return attemptModel(m).then(function (d) {
+        busyNote('');
+        return { data: d, model: m };
+      }).catch(function (err) {
+        /* 키 오류·권한 오류처럼 다시 해도 소용없는 오류는 곧바로 실패 */
+        var canMoveOn = isTransient(err) || (err && err.status === 404);
+        if (!canMoveOn) throw err;
+        if (Date.now() - startAt > RETRY_DEADLINE_MS) throw err;
+        if (idx + 1 >= order.length) throw err;
+        busyNote('서버 혼잡 · 다른 모델(' + order[idx + 1] + ')로 다시 시도 중…');
+        return chain(idx + 1);
+      });
+    }
+
+    return chain(0);
   }
 
   function readCandidate(d) {
@@ -1275,11 +1334,15 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     clearInterval(S.timer);
     if (on) {
       S.startedAt = Date.now();
+      S.busyNote = '';
       $('busyText').textContent = '판독 중… 0초';
       S.timer = setInterval(function () {
         var s = Math.round((Date.now() - S.startedAt) / 1000);
-        $('busyText').textContent = '판독 중… ' + s + '초' + (s > 25 ? ' (pro 모델은 1분 안팎 걸립니다)' : '');
+        var base = '판독 중… ' + s + '초' + (s > 25 ? ' (pro 모델은 1분 안팎 걸립니다)' : '');
+        $('busyText').textContent = S.busyNote ? S.busyNote + ' · ' + s + '초' : base;
       }, 1000);
+    } else {
+      S.busyNote = '';
     }
   }
 
@@ -1294,16 +1357,18 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     var t0 = Date.now();
     var prompt;
     try { prompt = buildPrompt(); } catch (e) { busy(false); setMsg('요청을 만들지 못했습니다.'); return; }
-    geminiCall(key, model, prompt).then(function (d) {
-      var got = readCandidate(d);
+    geminiCall(key, model, prompt).then(function (out) {
+      var got = readCandidate(out.data);
+      var used = out.model || model;   /* 혼잡으로 다른 모델로 넘어갔을 수 있다 */
       var secs = Math.round((Date.now() - t0) / 1000);
       S.result = got.data;
       S.usage = got.usage;
       S.ranAt = new Date();
-      S.ranModel = model;
+      S.ranModel = used;
       S.secs = secs;
-      renderResult(got.data, got.usage, model, secs, got.truncated);
+      renderResult(got.data, got.usage, used, secs, got.truncated);
       if (got.truncated) toast('길이 한도에 걸려 일부가 잘렸습니다.');
+      else if (used !== model) toast('서버 혼잡으로 ' + used + ' 모델로 판독했습니다.');
     }).catch(function (err) {
       S.result = null;
       setMsg((err && err.message) || '판독하지 못했습니다.');
