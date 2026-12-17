@@ -60,14 +60,7 @@ button{font:inherit}
 .dot.ok{background:#6E9B75}
 .dot.bad{background:#B4674D}
 
-/* 로그인 */
-.login{min-height:calc(100vh - 56px); min-height:calc(100dvh - 56px); display:flex; align-items:center; justify-content:center; padding:30px 16px 56px}
-.login-card{width:100%; max-width:400px; background:var(--surface); border:1px solid var(--line); border-radius:22px;
-  box-shadow:var(--shadow); padding:32px 24px 24px; text-align:center}
-.lock{width:58px; height:58px; margin:0 auto 14px; border-radius:18px; background:var(--sage-soft); border:1px solid #DCE5DC;
-  display:flex; align-items:center; justify-content:center; font-size:26px; line-height:1}
-.login-card h1{font-size:22px; margin-bottom:6px}
-.login-card .sub{margin:0 0 20px; font-size:13px; color:var(--muted); line-height:1.65}
+/* 관리자 잠금 */
 .field{display:grid; gap:6px; text-align:left}
 .field > span{font-size:11.5px; letter-spacing:.05em; color:var(--muted); font-weight:500}
 input[type=text],input[type=password],input[type=number],select,textarea{
@@ -98,7 +91,6 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .msg{margin:12px 0 0; font-size:12.5px; line-height:1.6; min-height:1px; color:var(--terra)}
 .msg.ok{color:var(--sage)}
 .msg:empty{display:none}
-.login-foot{margin:16px 0 0; font-size:11.5px; color:var(--muted); line-height:1.65}
 
 /* 본문 */
 .wrap{max-width:var(--max); margin:0 auto; padding:0 16px}
@@ -193,6 +185,14 @@ main{padding-bottom:56px}
 .part-row .rd{margin:2px 0 0; font-size:13px; line-height:1.68; color:var(--ink-2); word-break:keep-all}
 .blunt{border:1px solid #E9D2C4; background:#FDF6F1; border-radius:13px; padding:12px 14px; font-size:13.5px; line-height:1.72; color:#7C4227; word-break:keep-all}
 .blunt b{display:block; font-size:11px; letter-spacing:.05em; color:#A9613F; margin-bottom:3px}
+.lock-pane{display:grid; justify-items:center; gap:7px; text-align:center; padding:24px 14px 20px; border:1px dashed #DCD3C4;
+  border-radius:14px; background:#FCFAF6}
+.lock-pane .ico{font-size:24px; line-height:1}
+.lock-pane b{font-size:14px}
+.lock-pane span{font-size:12px; color:var(--muted); line-height:1.62; word-break:keep-all}
+.lock-pane .btn{margin-top:4px}
+#adminLock{color:var(--terra)}
+#adminLock:hover{background:var(--terra-soft); color:#8E4F32}
 
 /* 한계 */
 .limits{background:#F6F4EF; border:1px solid var(--line-soft); border-radius:14px; padding:13px 14px; margin-top:6px}
@@ -267,41 +267,18 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       <span class="dot" id="connDot" title="연결 상태"></span>
       <a href="admin.html">작업실</a>
       <button type="button" id="gearTop" hidden aria-label="API 설정">설정</button>
-      <button type="button" id="logoutTop" hidden>로그아웃</button>
+      <button type="button" id="adminLock" hidden>🔒 관리자 잠금</button>
     </div>
   </div>
 </header>
 
 <main>
-  <!-- ================= 로그인 ================= -->
-  <section id="loginView" class="login">
-    <div class="login-card">
-      <div class="lock" aria-hidden="true">🔮</div>
-      <h1>관상 분석실</h1>
-      <p class="sub">이용승 교수님 전용 앱입니다.<br>작업실과 같은 비밀번호를 넣어 주세요.</p>
-      <form id="loginForm" novalidate>
-        <label class="field" for="pw">
-          <span>비밀번호</span>
-          <span class="pw-wrap">
-            <input type="password" id="pw" name="pw" autocomplete="current-password" enterkeyhint="go" spellcheck="false" required>
-            <button type="button" class="pw-eye" id="pwEye" aria-label="비밀번호 보기" aria-pressed="false">
-              <svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
-            </button>
-          </span>
-        </label>
-        <button type="submit" class="btn primary block" id="loginBtn">들어가기</button>
-      </form>
-      <p class="msg" id="loginMsg" role="alert" aria-live="polite"></p>
-      <p class="login-foot">이 주소는 검색에 나오지 않습니다. 비밀번호를 잊으셨다면 몽몽에게 말씀해 주세요.</p>
-    </div>
-  </section>
-
   <!-- ================= 앱 ================= -->
-  <section id="appView" hidden>
+  <section id="appView">
     <div class="wrap">
       <div class="hero">
         <h1>🔮 관상 분석실</h1>
-        <p class="sub">사진 한 장으로 <b>일반용(조언·개운)</b>과 <b>관리자용(직설 분석)</b>을 한 번에 냅니다. 두 결과는 탭으로 바꿔 봅니다.</p>
+        <p class="sub">사진 한 장으로 <b>일반용(조언·개운)</b>과 <b>관리자용(직설 분석)</b>을 한 번에 냅니다. 두 결과는 탭으로 바꿔 보고, <b>관리자용은 비밀번호로</b> 엽니다.</p>
       </div>
 
       <div class="card notice" id="setupNotice" hidden>
@@ -437,6 +414,30 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       키 발급: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey ↗</a><br>
       Google 계정으로 로그인 → <b>Create API key</b> → 나온 문자열(<b>AIza…</b>)을 붙여 넣습니다. 무료 등급은 하루 사용량 한도가 있고, 넘으면 잠시 뒤 다시 됩니다.
     </p>
+  </div>
+</div>
+
+<!-- ================= 관리자용 잠금 해제 ================= -->
+<div class="modal" id="adminModal" hidden>
+  <div class="modal-veil" data-admin-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="admTitle">
+    <button type="button" class="modal-x" data-admin-close="1" aria-label="닫기">×</button>
+    <h2 id="admTitle">🔒 관리자용 (직설 분석)</h2>
+    <p class="hint">작업실(admin.html)과 같은 비밀번호로 엽니다. 한 번 열면 이 브라우저에 남아 다음에 바로 보입니다.</p>
+    <form id="adminForm" novalidate>
+      <label class="field" for="admPw">
+        <span>비밀번호</span>
+        <span class="pw-wrap">
+          <input type="password" id="admPw" name="admPw" autocomplete="current-password" enterkeyhint="go" spellcheck="false">
+          <button type="button" class="pw-eye" id="admEye" aria-label="비밀번호 보기" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </span>
+      </label>
+      <button type="submit" class="btn primary block" id="admBtn">열기</button>
+    </form>
+    <p class="msg" id="admMsg" role="alert" aria-live="polite"></p>
+    <p class="key-note">일반용 결과는 그대로 보입니다. 다시 잠그려면 상단의 <b>관리자 잠금</b>을 누르세요.</p>
   </div>
 </div>
 
@@ -634,7 +635,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
 
   /* ================= 상태 ================= */
   var S = {
-    token: '', result: null, model: DEFAULT_MODEL, mode: 'general',
+    token: '', adminUnlocked: false, result: null, model: DEFAULT_MODEL, mode: 'general',
     front: null, side: null, running: false, timer: null, startedAt: 0
   };
 
@@ -692,11 +693,11 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     });
   }
 
-  /* ================= 로그인 ================= */
-  function loginMsg(text, ok) {
-    var m = $('loginMsg');
+  /* ================= 관리자 세션 (관리자용만 잠금) ================= */
+  function adminMsg(text) {
+    var m = $('admMsg');
     m.textContent = text || '';
-    m.className = 'msg' + (ok ? ' ok' : '');
+    m.className = 'msg';
   }
 
   /** 같은 토큰으로 세션이 살아 있는지 확인한다.
@@ -710,73 +711,81 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     });
   }
 
-  function doLogin(pw) {
-    var btn = $('loginBtn');
-    if (!pw) { loginMsg('비밀번호를 입력해 주세요.'); return; }
+  /** 잠금 상태를 화면에 반영한다(탭 안내·상단 잠금 버튼) */
+  function syncAdminLock() {
+    $('adminLock').hidden = !S.adminUnlocked;
+    $('gearTop').hidden = false;
+    var tag = $('modeAdmin').querySelector('.tag');
+    if (tag) tag.textContent = S.adminUnlocked ? '직설 분석' : '직설 분석 · 잠금';
+  }
+
+  function openAdminModal() {
+    $('admPw').value = '';
+    adminMsg('');
+    $('adminModal').hidden = false;
+    setTimeout(function () { try { $('admPw').focus(); } catch (e) {} }, 50);
+  }
+
+  function closeAdminModal() {
+    $('adminModal').hidden = true;
+    $('admPw').value = '';
+    adminMsg('');
+  }
+
+  /** 비밀번호 길이는 따지지 않는다(작업실과 같은 값이면 된다). 빈 값만 막고 그대로 보낸다. */
+  function unlockAdmin(pw) {
+    var v = String(pw == null ? '' : pw);
+    if (!v) { adminMsg('비밀번호를 입력해 주세요.'); return; }
+    var btn = $('admBtn');
     btn.disabled = true;
-    btn.textContent = '들어가는 중…';
-    loginMsg('');
-    api('admin_login', { password: pw }).then(function (d) {
+    btn.textContent = '여는 중…';
+    adminMsg('');
+    api('admin_login', { password: v }).then(function (d) {
       if (!d || !d.token) throw { code: 'no_token' };
       return verifyToken(d.token).then(function () {
         S.token = d.token;
+        S.adminUnlocked = true;
         lsSet(TOKEN_KEY, d.token);
-        $('pw').value = '';
-        enterApp(true);
+        closeAdminModal();
+        syncAdminLock();
+        conn('ok');
+        if (S.result && S.result.admin) { renderAdmin(S.result.admin); setMode('admin'); }
+        toast('관리자용을 열었습니다.');
       });
     }).catch(function (err) {
       var c = (err && err.code) || '';
       if (c === 'bad_password') {
-        loginMsg('비밀번호가 맞지 않습니다.');
-        $('pw').value = '';
-        $('pw').focus();
+        adminMsg('비밀번호가 맞지 않습니다.');
+        $('admPw').value = '';
+        $('admPw').focus();
       } else if (c === 'too_many_attempts') {
         var mins = Math.ceil(((err.data && err.data.retry_after_ms) || 300000) / 60000);
-        loginMsg('시도가 너무 많습니다. 약 ' + mins + '분 뒤 다시 해 주세요.');
+        adminMsg('시도가 너무 많습니다. 약 ' + mins + '분 뒤 다시 해 주세요.');
       } else if (c === 'no_password') {
-        loginMsg('비밀번호를 입력해 주세요.');
+        adminMsg('비밀번호를 입력해 주세요.');
       } else if (c === 'unknown_action') {
-        loginMsg('관리자 기능이 아직 켜지지 않았습니다. 작업실(admin.html)에서 안내를 확인해 주세요.');
+        adminMsg('관리자 기능이 아직 켜지지 않았습니다. 작업실(admin.html)에서 확인해 주세요.');
       } else {
-        loginMsg((err && err.message) || '들어가지 못했습니다. 잠시 뒤 다시 해 주세요.');
+        adminMsg((err && err.message) || '열지 못했습니다. 잠시 뒤 다시 해 주세요.');
       }
     }).then(function () {
       btn.disabled = false;
-      btn.textContent = '들어가기';
+      btn.textContent = '열기';
     });
   }
 
-  function enterApp(fresh) {
-    $('loginView').hidden = true;
-    $('appView').hidden = false;
-    $('logoutTop').hidden = false;
-    $('gearTop').hidden = false;
-    conn('ok');
-    refreshKeyNotice();
-    if (fresh) toast('들어왔습니다.');
-    window.scrollTo(0, 0);
-  }
-
-  function leaveApp(reason) {
-    S.token = '';
-    S.running = false;
-    lsDel(TOKEN_KEY);
-    $('appView').hidden = true;
-    $('loginView').hidden = false;
-    $('logoutTop').hidden = true;
-    $('gearTop').hidden = true;
-    conn('');
-    $('settingsModal').hidden = true;
-    if (reason) loginMsg(reason);
-    try { $('pw').focus(); } catch (e) {}
-  }
-
-  function logout() {
+  /** 관리자용만 다시 잠근다. 일반용 화면과 입력은 그대로 둔다. */
+  function lockAdmin() {
     var t = S.token;
-    S.token = t;
-    api('admin_logout', {}).catch(function () {}).then(function () {
-      leaveApp('로그아웃했습니다.');
-    });
+    S.adminUnlocked = false;
+    S.token = '';
+    lsDel(TOKEN_KEY);
+    if (t) api('admin_logout', { token: t }).catch(function () {});
+    syncAdminLock();
+    closeAdminModal();
+    conn('');
+    if (S.result && S.result.admin) { renderAdminLock(); setMode('general'); }
+    toast('관리자용을 잠갔습니다.');
   }
 
   /* ================= 설정 ================= */
@@ -1378,6 +1387,21 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     return 'jung';
   }
 
+  /* 잠긴 상태의 관리자용 탭 — 직설 분석 내용은 DOM에 넣지 않는다 */
+  function renderAdminLock() {
+    var pane = $('paneAdmin');
+    pane.innerHTML = '';
+    var w = el('div', 'lock-pane');
+    w.appendChild(el('div', 'ico', '🔒'));
+    w.appendChild(el('b', '', '관리자용은 비밀번호로 엽니다'));
+    w.appendChild(el('span', '', '작업실과 같은 비밀번호를 넣으면 직설 분석이 열립니다. 일반용 결과는 그대로 보실 수 있습니다.'));
+    var b = el('button', 'btn primary sm', '비밀번호 넣기');
+    b.type = 'button';
+    b.addEventListener('click', openAdminModal);
+    w.appendChild(b);
+    pane.appendChild(w);
+  }
+
   function renderAdmin(a) {
     var pane = $('paneAdmin');
     pane.innerHTML = '';
@@ -1517,8 +1541,9 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     $('modeGeneral').parentNode.hidden = !canJudge;
     if (canJudge) {
       renderGeneral(r.general);
-      renderAdmin(r.admin);
-      setMode(S.mode || 'general');
+      if (S.adminUnlocked) renderAdmin(r.admin);
+      else renderAdminLock();
+      setMode(S.mode === 'admin' && S.adminUnlocked ? 'admin' : 'general');
     } else {
       $('paneGeneral').innerHTML = '';
       $('paneAdmin').innerHTML = '';
@@ -1530,6 +1555,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   }
 
   function setMode(m) {
+    if (m === 'admin' && !S.adminUnlocked) { openAdminModal(); return; }
     S.mode = m;
     var gen = m === 'general';
     $('modeGeneral').setAttribute('aria-selected', gen ? 'true' : 'false');
@@ -1548,7 +1574,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     if (face.quality) L.push(face.quality);
     if (face.subject) L.push('대상: ' + face.subject);
     L.push('');
-    if (S.mode === 'admin' && r.admin) {
+    if (S.mode === 'admin' && r.admin && S.adminUnlocked) {
       var a = r.admin;
       L.push('[관리자용 — 직설]');
       if (a.verdict) L.push(a.verdict);
@@ -1622,17 +1648,20 @@ footer.foot b{color:var(--ink-2); font-weight:500}
 
   /* ================= 이벤트 ================= */
   function bind() {
-    $('loginForm').addEventListener('submit', function (e) {
+    $('adminForm').addEventListener('submit', function (e) {
       e.preventDefault();
-      doLogin($('pw').value);
+      unlockAdmin($('admPw').value);
     });
-    $('pwEye').addEventListener('click', function () {
-      var i = $('pw'), on = i.type === 'password';
+    $('admEye').addEventListener('click', function () {
+      var i = $('admPw'), on = i.type === 'password';
       i.type = on ? 'text' : 'password';
       this.setAttribute('aria-pressed', on ? 'true' : 'false');
       i.focus();
     });
-    $('logoutTop').addEventListener('click', logout);
+    $('adminLock').addEventListener('click', lockAdmin);
+    document.querySelectorAll('#adminModal [data-admin-close]').forEach(function (n) {
+      n.addEventListener('click', closeAdminModal);
+    });
     $('gearTop').addEventListener('click', openSettings);
     $('openSettings').addEventListener('click', openSettings);
     $('noticeSetup').addEventListener('click', openSettings);
@@ -1677,7 +1706,9 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !$('settingsModal').hidden) closeSettings();
+      if (e.key !== 'Escape') return;
+      if (!$('settingsModal').hidden) closeSettings();
+      if (!$('adminModal').hidden) closeAdminModal();
     });
   }
 
@@ -1706,19 +1737,23 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     S.model = lsGet(K_MODEL, DEFAULT_MODEL);
     if (['gemini-2.5-flash', 'gemini-2.5-pro'].indexOf(S.model) < 0) S.model = DEFAULT_MODEL;
     $('modelSelect').value = S.model;
+    syncAdminLock();
+    refreshKeyNotice();
 
+    /* 로그인 화면 없이 바로 연다. 관리자용은 저장된 세션이 살아 있을 때만 미리 열어 둔다. */
     var saved = lsGet(TOKEN_KEY, '');
     if (!saved) { conn(''); return; }
     S.token = saved;
     verifyToken(saved).then(function () {
-      enterApp(false);
-    }).catch(function (err) {
+      S.adminUnlocked = true;
+      syncAdminLock();
+      conn('ok');
+    }).catch(function () {
       S.token = '';
+      S.adminUnlocked = false;
       lsDel(TOKEN_KEY);
+      syncAdminLock();
       conn('');
-      if (err && err.code === 'session_expired') loginMsg('로그인이 만료되었습니다. 다시 넣어 주세요.');
-      else if (err && err.code === 'unknown_action') loginMsg('관리자 기능이 아직 켜지지 않았습니다. 작업실에서 안내를 확인해 주세요.');
-      else loginMsg('');
     });
   }
 
