@@ -346,12 +346,11 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     <div class="wrap">
       <div class="hero">
         <h1>🔮 관상 분석실</h1>
-        <p class="sub">사진 한 장으로 <b>일반용(조언·개운)</b>과 <b>관리자용(직설 분석)</b>을 한 번에 냅니다. 두 결과는 탭으로 바꿔 보고, <b>관리자용은 비밀번호로</b> 엽니다(상단 <b>🔓 관리자</b>).</p>
+        <p class="sub">사진 한 장으로 일반용·관리자용 판독을 함께 냅니다.</p>
       </div>
 
       <div class="card notice" id="setupNotice" hidden>
-        <p><b>사진 판독을 켜려면 Gemini API 키를 한 번 넣어 주세요.</b><br>
-        Google AI Studio에서 무료로 발급받은 키를 이 기기 브라우저에만 저장합니다(서버에 두지 않습니다).</p>
+        <p><b>사진 판독을 켜려면 Gemini API 키를 한 번 넣어 주세요.</b></p>
         <button type="button" class="btn primary sm" id="noticeSetup">API 키 넣기</button>
       </div>
 
@@ -388,9 +387,9 @@ footer.foot b{color:var(--ink-2); font-weight:500}
 
         <div class="video-box" id="videoBox">
           <div class="video-head">
-            <h3>🎬 동영상 <span class="opt">선택 · 고개를 천천히 돌린 5~15초</span></h3>
+            <h3>🎬 동영상 <span class="opt">선택 · 5~15초</span></h3>
           </div>
-          <p class="hint">고개를 정면에서 좌우로 천천히 돌린 짧은 영상을 넣으면 측면 윤곽·턱선·귀 모양을 함께 봅니다. 동영상은 이 기기 브라우저에서 장면 4장으로 뽑아 보내고, 동영상 파일 자체는 어디에도 올리지 않습니다.</p>
+          <p class="hint">5~15초 영상이면 장면 4장을 자동으로 뽑아 함께 봅니다.</p>
           <div class="vgrid" id="vgrid" hidden></div>
           <div class="shot-actions">
             <button type="button" class="chip-btn" id="pickVideoBtn">파일 고르기</button>
@@ -471,21 +470,17 @@ footer.foot b{color:var(--ink-2); font-weight:500}
           <span class="hist-n" id="histCount"></span>
           <button type="button" class="btn sm" id="histBackup">백업</button>
         </div>
-        <p class="hint">관리자용으로 본 판독을 이 기기에만 남깁니다(최대 100건). 사진은 작은 썸네일로만 저장하고, 항목을 누르면 그때의 결과를 그대로 다시 얼립니다.</p>
+        <p class="hint">관리자용 판독 기록 · 최대 100건</p>
         <div class="hist-list" id="histList"></div>
       </div>
 
       <details class="card dict" id="dictCard">
         <summary>📖 판독 기준 사전</summary>
-        <p class="hint">앱이 판독할 때 쓰는 기준입니다. 삼정·오악부터 점 도표·가인칠살까지, 사진에서 그 부위가 보이면 이 기준대로 읽습니다.</p>
+        <p class="hint">앱이 판독에 쓰는 전통 관상 기준입니다.</p>
         <div class="dict-body" id="dictBody"></div>
       </details>
 
-      <footer class="foot">
-        <b>사진은 이 기기에서 줄여서 Google Gemini API로 보내 판독합니다.</b> 동영상은 이 브라우저에서 장면 4장으로 뽑아 보내고, 동영상 파일 자체는 올리지 않습니다. 앱 서버에는 사진을 저장하지 않고, 결과도 브라우저에 남기지 않습니다(새로 고치면 사라집니다).
-        다만 관리자용으로 본 판독은 <b>이 기기의 기록 보관함</b>(최대 100건)에 남고, 상단 <b>🔒 관리자 잠금</b>을 누르면 목록째 감쳐집니다.
-        API 키는 이 브라우저의 localStorage에만 있습니다. 공용 기기에서는 쓰신 뒤 <b>설정 → 키 삭제</b>를 눌러 주세요.
-      </footer>
+      <footer class="foot">사진은 이 기기에서 줄여 Gemini API로 보냅니다.</footer>
     </div>
   </section>
 </main>
@@ -496,7 +491,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
     <button type="button" class="modal-x" data-close="1" aria-label="닫기">×</button>
     <h2 id="setTitle">API 설정</h2>
-    <p class="hint">Gemini API 키를 넣으면 사진·동영상 판독이 켜집니다. 키는 이 브라우저에만 저장되고 GitHub·홈페이지에는 올라가지 않습니다.</p>
+    <p class="hint">Gemini API 키는 이 브라우저에만 저장됩니다.</p>
     <label class="field"><span>Gemini API 키</span>
       <span class="pw-wrap">
         <input type="password" id="keyInput" autocomplete="off" spellcheck="false" placeholder="AIza…">
@@ -520,8 +515,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       <button type="button" class="btn danger" id="clearKeyBtn">키 삭제</button>
     </div>
     <p class="key-note">
-      키 발급: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey ↗</a><br>
-      Google 계정으로 로그인 → <b>Create API key</b> → 나온 문자열(<b>AIza…</b>)을 붙여 넣습니다. 무료 등급은 하루 사용량 한도가 있고, 넘으면 잠시 뒤 다시 됩니다.
+      키 발급: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey ↗</a>
     </p>
   </div>
 </div>
@@ -671,9 +665,10 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       html:
         '<p>몸이 천 냥이면 눈이 구백 냥. 가늘고 길며 물결치듯 깊고 눈동자가 검고(흑칠) 맑아야 지혜와 재복이 크다. <b>정기</b>는 물기가 있고 따뜻하며 강하고, <b>살기</b>는 물기가 없고 차가운 빛이 밖으로 넘친다.</p>' +
         '<p>눈이 길면 심사숙고·지혜·신중(비밀이 많음), 짧고 동그라면 순발력·직관은 좋으나 조급. 올라간 눈꼬리는 양성·추진·체력, 내려온 눈꼬리는 음성·동정심·대인 원만(이성 문제 주의). 뾰족한 눈꼬리는 고난, 각진 눈은 집착(귀가 좋으면 덕으로 승화).</p>' +
-        '<p><b>은근함이 귀격</b> — 노골적인 사백안은 타인을 해치는 기운, 삼백안은 일생 질고(병·고생), <b>이백안</b>(눈동자 위아래를 눈꺼풀이 은근히 감싸 여의주를 품은 듯한 눈)은 부귀의 기본을 갖춘 귀격 중의 귀격이다.</p>' +
+        '<p><b>은근함이 귀격</b> — 눈은 신(神)이 드러나는 자리라, 검은자가 안정되고 신이 안으로 모이면 길하고, 흰자가 지나치게 드러나고 검은자가 치우치면 신이 밖으로 새어 불안정하다. 노골적인 사백안은 타인을 해치는 기운, <b>삼백안</b>은 일생 질고(병·고생)이며, 《상리형진》의 "上白多必奸, 下白多必刑"대로 <b>상삼백안</b>(위쪽 흰자)은 간사함을, <b>하삼백안</b>(아래쪽 흰자)은 뜻밖의 충돌·재난·다침(형액 刑厄)을 경계한다. <b>이백안</b>(눈동자 위아래를 눈꺼풀이 은근히 감싸 여의주를 품은 듯한 눈)은 부귀의 기본을 갖춘 귀격 중의 귀격이다.</p>' +
         '<p><b>삼각안</b> — 뾰족함이 곧 귀(권력·명성)이자 살(제압 능력·자기 해침). 상파·하파가 단단하고 좌우대칭(짝눈이면 권력 상실)이며 눈끝이 위나 옆을 향해야 하고 흑백이 선명하며 초점이 집중되어야 한다. 어미(눈꼬리) 주름이 너무 많으면 이성 관계가 복잡.</p>' +
         '<p><b>눈 돌출과 목극토</b> — 눈은 목(간), 코는 토(나)이므로 안구가 사납게 돌출되고 흰동자가 반을 차지하면 목극토의 상학적 자살행위로 전답을 다 팔아 없애고 와석종신(제명대로 편안히 임종)이 어렵다.</p>' +
+        '<p><b>상안(象眼, 《신상전편》)</b> — 이름과 달리 큰 눈이 아니라 가늘고 길며 눈 위아래 선이 수려한 눈이다. 부귀와 장수뿐 아니라 오래도록 평안하게 누리는 복이 있는 길한 상.</p>' +
         '<p><b>특수형</b> — <b>용눈</b>(위엄 있고 흑백이 분명)=최고 귀격. <b>봉안</b>(길고 눈꼬리가 위로, 오묘한 광채)=부귀총명·대귀지존이며 위기마다 결정적으로 돕는 귀인의 힘으로 대업을 이룬다. <b>구안</b>(거북이눈)=일생 질고가 많으나 결국 수(장수)와 복을 누린다. 순수 도화안은 단독으로 흉이나, 사슴눈(형체)+원앙(정태)+대도화(광채)로 섞이면 복량이 남다르고 자식복·문무 겸비·주체적 성정을 보인다(지나치면 색정 주의).</p>' +
         '<p><b>눈밑(전택궁)</b>이 두터우면 부동산·인덕이 있으나 지나치면 욕심. 애교살(와잠·남녀궁)이 도톰하면 자식 복·인연이 좋고, 어둡고 꺼지면 과로·정력 소진. 눈 주위가 깊이 꺼지고 어둡고 퀭하면 소화기·장 질환 등 만성 병고나 건강 악화 신호로 본다.</p>' +
         '<p><b>눈꼬리(간문·처첩궁)</b>가 깊거나 길게 뻗으면 연인·부부 인연에 사연과 굴곡이 많고 슬픈 이별을 겪기 쉽다(가인박명). 눈 옆 잔주름 개수는 인연의 수를 반영한다. 눈꼬리가 아래로 처지면 인연이 올라설 때마다 폭포 아래로 떨어지듯 아프거나 이별·만혼으로 이어지며, 술과 산만한 생활을 줄이고 학문(깊은 공부·연구)에 몰두하면 상당 부분 상쇄된다.</p>' +
@@ -702,6 +697,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         '<p>입은 모든 물길이 모이는 바다, 입술은 바닷물을 가두는 제방(학문의 종결판·식복). 두툼하고 곡선미 있으며 네모진 듯하고 입꼬리가 올라간 붉은 입술(앙월구)이 학문·관운·복록의 귀격.</p>' +
         '<p>양쪽 눈 안쪽 수직선보다 입이 작으면 옹졸하다. 특히 얼굴·눈·코가 큰데 입만 작으면(가인칠살 제2살) 가정의 식록과 재물을 담는 힘이 약해 살림·자식 근심이 따른다. 입은 마음의 문호이므로 <b>원하는 것과 싫은 것을 짧고 분명하게 그때그때 표현하면 막힌 구기가 열려 운이 트인다.</b></p>' +
         '<p>아랫입술 아래가 말려 들어가거나 오그라들면 직업 변동이 잦다 → 의식적으로 입술을 펴 준다. 얇고 일직선인 입은 냉정하고 물불을 가리지 않는다. 입꼬리가 처진 복주구·촛불 부듯 뾰족히 튀어나온 취화구는 고독·불만·말년 쓸쓸함.</p>' +
+        '<p><b>복선구(覆船口)</b> — 입을 다물면 바다에 배가 엎어진 듯 입꼬리가 아래로 꺾인 입. 입은 바다, 입술은 그 바닷물을 가두는 성곽인데 배가 엎어진 형국이므로, 항상 의식해 입꼬리를 펴지 않으면 평생 끝을 이루지 못한다. 의식적인 입꼬리 펴기가 필수 보완.</p>' +
         '<p>입(수)이 코(토)를 향해 대빨 튀어나오면 넘치는 물이 흙을 쓸어가는 <b>수극토</b>의 상학적 자살행위다. 입은 이마·인당·산근의 액을 막는 마지막 보루라 입이 튼튼하면 흉을 넘길 수 있으나, 코에 비해 입이 작고 튀어나오며 표정이 흔들리면 보완이 되지 않는다.</p>' +
         '<p><b>인중</b> — 위는 좁고 아래는 넓은 사다리꼴이어야 자손이 창성하고 재물이 모인다(최고 길상). 좁거나 없으면 자손이 어렵고, 구불구불하면 인생 굴곡, 가로주름은 주의.</p>' +
         '<p><b>치아</b> — 희고 고르며 많고 튼튼할수록 의지력과 건강이 강하다. 옥수수알처럼 고르고 단단한 금석아는 부귀와 복록. <b>수염</b>이 입을 가릴 만큼 많고 지저분하면 운기를 막고 고독·답답함을 키우므로 깔끔히 정돈한다.</p>'
@@ -739,12 +735,14 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         '<p>점은 크기보다 <b>정확한 위치(벡터)</b>가 핵심이며, 기의 혈분이 드러난 자리로 본인이 지닌 성향에 +5점 정도 기운을 보태는 표식이다. 얼굴 정중선(이마 중앙~인당~산근~코~인중~입~턱 중앙)은 극성이 강해 점이 있으면 안 되고 깨끗해야 한다. 점은 없는 것이 좋으나, 제거했을 때 흉터(죽은 땅)가 지면 차라리 두는 편이 낫다.</p>' +
         '<p><b>남자 눈밑 11곳</b> — 오른쪽(바깥→안쪽): 파(성사될 일을 깨뜨림)·방자(아들 운 방해·만혼)·방녀(딸 운)·방부(부친·윗사람)·흉. 왼쪽(안쪽→바깥): 흉·방남·방처(배우자 운)·소녀·길·색난·지혜.</p>' +
         '<p><b>여자 눈밑 10곳</b> — 오른쪽(바깥→안쪽): 겁도(도난·재물 손실)·장길(오래가는 길점)·호간·소자·화액(불·화재). 왼쪽(안쪽→바깥): 흉·방자·곡부(남편 때문에 울 일, 정이 많은 성정)·호색(성적 어필·음기 강함)·색난·지혜.</p>' +
+        '<p><b>호간(好奸, 여자 오른쪽 눈밑 3번)</b> — 고전에서는 요부·음녀로 경계했다. 현대적으로는 기다리지 않고 스스로 운명을 뚫고 나가는 주체성·실천력·높은 안목을 뜻한다. 다만 바로 살아도 없던 구설이 만들어지는 자리이므로 구설 주의가 필수.</p>' +
         '<p><b>여자 눈윗점 10곳+</b> — 오른쪽(바깥→안쪽): 길(양면)·부리(재물·일에 불리)·의부(남편과 화합)·옥(형살·구설·송사). 왼쪽(안쪽→바깥): 의잠(생활력·재주로 집안을 일으킴)·의자(자녀 복)·귀부(평강공주 자리)·방부(한 끗 비켜나면 남편을 극함)·장명. 중앙: 방주(미간)·액(콧등).</p>' +
         '<p><b>남자 눈윗점 11곳</b> — 3번(관·출세)·5번(돈)·8번(대관)·9번(의관)만 두고 나머지는 빼는 편이 좋다.</p>' +
         '<p><b>여자 우측 이마</b> — 상단·측면: 군왕부(귀한 배우자)·구부(배우자 변동)·방부모·소노·극모·귀부인·백호(상해·혈광·분쟁). 눈썹 위(안→바깥): 귀처(독수공방 우려)·부인(돈이 많으나 액과 큰 기복)·거부(큰 부자이나 다부).</p>' +
         '<p><b>여자 좌측 이마</b> — 재가(재혼)·방부·객사·손부/음탕·산액(임신·출산)·불입산(이동 액)·해친(친족)·고독.</p>' +
         '<p><b>남자 좌측 이마 끝 3등분</b> — 상단 단명·중단 극사·하단 흉. 이마는 양이 융성한 부위라 남자는 우측에서 좌측으로 갈수록 양기가 세지고 극에 달해 꺾이는 좌측 끝의 점이 강하게 흉으로 작용한다.</p>' +
         '<p><b>그 밖</b> — 우측 이마 바깥 상단=대부(큰 부자). 좌측 눈썹 안쪽 아래=남자 대관(크게 출세)·여자 의잠(손재주·생활력으로 집안을 일으킴). 여성 산근 점=방부(코뿌리는 남편의 뿌리), 남성 산근 점=관귀(벼락출세 뒤 기본 액과 색난으로 추락하는 양면). 목 정면 중앙=살부(남편에게 해). 콧등 중앙=수액(물 사고)·색난. 코 주변 6곳: 산근 양옆 방부(29·41세), 우 콧방울 위 도액, 좌 콧방울 위 파재, 양 콧방울 옆 전(재산). 코 연상=관귀와 관화의 양면. 입꼬리 주변=복록이면서 성적 대상화의 곤혹. 여자 우측 턱=자진. 여자 우측 귀 아래 턱선=내면의 깊은 고통·난치병·자해 기운. 여자 좌측 뺨=경부(남편을 공경하나 관계의 질에 따라 갈림).</p>' +
+        '<p><b>귀 앞 명문(命門)을 가로막는 점 — 반드시 제거</b> — 귀 앞쪽 돌기(명문, 명줄로 들어가는 문) 바로 앞·아래 경계, 생명을 가로지르는 뼈의 끝에 나는 점이다. 나(코)로부터 이어지는 기를 완전히 막아 난치병·큰 고생 전에 주로 나타나는 최흉점(죽는 점)이므로 반드시 제거한다.</p>' +
         '<p>턱의 큰 점·사마귀는 재산·부하 운이 길흉을 반복하고 자식 문제로 곤혹을 치르기 쉬우며 물 관련 업종은 금기다. 위치가 한 끗만 달라도 길흉이 갈리므로 애매하면 단정하지 않는다.</p>'
     },
     {
@@ -1781,7 +1779,12 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     return null;
   }
 
-  function geminiPost(key, url, body) {
+  /* 요청 한 번의 상한. 응답 없는 모델에 오래 묶이지 않게 짧게 두고, 설정에서 3.8-flash를
+     직접 고른 경우만 60초까지 기다린다. */
+  var TIMEOUT_MS = 35000;
+  var TIMEOUT_SLOW_MS = 60000;
+
+  function geminiPost(key, url, body, timeoutMs) {
     var ctrl = null, timer = null;
     var init = {
       method: 'POST',
@@ -1792,7 +1795,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     if (window.AbortController) {
       ctrl = new AbortController();
       init.signal = ctrl.signal;
-      timer = setTimeout(function () { ctrl.abort(); }, 180000);
+      timer = setTimeout(function () { ctrl.abort(); }, timeoutMs || TIMEOUT_MS);
     }
     return fetch(url, init).then(function (res) {
       return res.text().then(function (t) { return { s: res.status, t: t }; });
@@ -1818,10 +1821,12 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     });
   }
 
-  /* 일시 오류(혼잡 5xx·한도 429·끊김)는 일정 시간 뒤 같은 모델로 한 번 더,
-     그래도 안 되면 아래 순서의 다른 모델로 넘어가 판독한다. */
+  /* 혼잡(503·429)·끊김·응답 없음이면 그 모델은 포기하고 대기 없이 곧바로 다음 모델로 넘어간다.
+     아래 순서로 한 바퀴 다 실패했을 때만 1.5초 쉬고 한 번 더 돈다. 직전에 성공한 모델은
+     그 순서의 앞쪽으로 당겨 다음 판독에서 헛시도가 줄게 한다. */
   var FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-flash-latest'];
-  var RETRY_DELAY_MS = 2500;
+  var K_LASTOK = 'yslee.gwansang.lastOkModel';
+  var SECOND_PASS_DELAY_MS = 1500;
   var RETRY_DEADLINE_MS = 240000;
 
   function isTransient(err) {
@@ -1873,7 +1878,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       return 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent';
     }
     /* thinkingConfig·responseSchema·temperature은 모델·API 버전에 따라 거절될 수 있어
-       조합을 바꿔 가며 다시 보낸다(아래 tryVariant). */
+       조합을 바꿔 가며 다시 보낸다(아래 tryOnce). */
     function makeBody(opt) {
       var gc = {
         temperature: opt.temp1 ? 1 : 0.55,
@@ -1895,29 +1900,34 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       };
     }
 
+    /* 직전에 성공한 모델을 폴백 순서의 앞쪽으로 당긴다(고른 모델 다음 자리). */
     var order = [model];
-    FALLBACK_MODELS.forEach(function (m) { if (order.indexOf(m) < 0) order.push(m); });
+    (function () {
+      var last = lsGet(K_LASTOK, '');
+      if (last && last !== model && FALLBACK_MODELS.indexOf(last) >= 0) order.push(last);
+      FALLBACK_MODELS.forEach(function (m) { if (order.indexOf(m) < 0) order.push(m); });
+    })();
+    var slowModel = (model === 'gemini-3.8-flash') ? model : '';
     var startAt = Date.now();
+    var lastErr = null;
+    var tries = 0;
+    var secondPass = false;
+
+    function timeoutFor(m) { return (slowModel && m === slowModel) ? TIMEOUT_SLOW_MS : TIMEOUT_MS; }
 
     /* 한 모델에서: (스키마+thinking)으로 시작해, 거절당한 요소만 하나씩 끄고 다시 보낸다.
        thinkingConfig를 받지 않는 모델이면 thinking만 빠지고 스키마는 남는다.
-       400·500이면 다음 조합으로, 일시 오류(503·429·끊김)면 2.5초 뒤 같은 조합으로 한 번 더. */
+       400이면 다음 조합으로, 503·429·끊김·응답 없음이면 대기 없이 이 모델을 접는다. */
     function attemptModel(m) {
       var caps = capsLoad()[m] || {};
       var opt = { schema: caps.s !== false, thinking: caps.t !== false, temp1: caps.h === true };
-      var tried = {}, retried = false;
+      var tried = {};
       function keyOf(o) { return (o.schema ? 'S' : '-') + (o.thinking ? 'T' : '-') + (o.temp1 ? 'H' : '-'); }
 
       function tryOnce() {
         tried[keyOf(opt)] = true;
-        return geminiPost(key, urlOf(m), makeBody(opt)).catch(function (err) {
+        return geminiPost(key, urlOf(m), makeBody(opt), timeoutFor(m)).catch(function (err) {
           if (isKeyError(err)) throw err;
-          if (isTransient(err) && !retried) {
-            if (Date.now() - startAt > RETRY_DEADLINE_MS) throw err;
-            retried = true;
-            busyNote('서버가 잠시 혼잡합니다 · 같은 모델로 다시 시도 중…');
-            return delayMs(RETRY_DELAY_MS).then(tryOnce);
-          }
           /* 온도값을 받지 않는 모델은 1.0으로 한 번 더 */
           if (err && err.status === 400 && /temperature/i.test(String(err.raw || '')) && !opt.temp1) {
             opt = { schema: opt.schema, thinking: opt.thinking, temp1: true };
@@ -1928,7 +1938,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
             next = { schema: opt.schema, thinking: false, temp1: opt.temp1 };
           } else if (isSchemaError(err) && opt.schema) {
             next = { schema: false, thinking: opt.thinking, temp1: opt.temp1 };
-          } else if (err && (err.status === 400 || err.status === 500)) {
+          } else if (err && err.status === 400) {
             next = { schema: false, thinking: false, temp1: opt.temp1 };
           }
           if (next && !tried[keyOf(next)]) { opt = next; capsSave(m, opt); return tryOnce(); }
@@ -1939,17 +1949,28 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     }
 
     function chain(idx) {
+      if (idx >= order.length) {
+        /* 한 바퀴 다 실패했다. 혼잡이었다면 1.5초 쉬고 딱 한 번 더 돈다. */
+        if (!lastErr) return Promise.reject({ code: 'empty', message: '판독하지 못했습니다.' });
+        if (secondPass || !isTransient(lastErr)) return Promise.reject(lastErr);
+        if (Date.now() - startAt > RETRY_DEADLINE_MS) return Promise.reject(lastErr);
+        secondPass = true;
+        busyNote('혼잡 지속 · 잠시 뒤 다시 시도 중…');
+        return delayMs(SECOND_PASS_DELAY_MS).then(function () { return chain(0); });
+      }
       var m = order[idx];
+      tries++;
+      if (tries > 1) busyNote(m + ' 연결 중…');
       return attemptModel(m).then(function (d) {
+        lsSet(K_LASTOK, m);
         busyNote('');
         return { data: d, model: m };
       }).catch(function (err) {
         /* 키 오류·권한 오류처럼 다시 해도 소용없는 오류는 곧바로 실패 */
         var canMoveOn = isTransient(err) || (err && err.status === 404);
         if (!canMoveOn) throw err;
+        lastErr = err;
         if (Date.now() - startAt > RETRY_DEADLINE_MS) throw err;
-        if (idx + 1 >= order.length) throw err;
-        busyNote('서버 혼잡 · 다른 모델(' + order[idx + 1] + ')로 다시 시도 중…');
         return chain(idx + 1);
       });
     }
@@ -1961,12 +1982,12 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     var cand = d.candidates && d.candidates[0];
     if (!cand) {
       var blk = d.promptFeedback && d.promptFeedback.blockReason;
-      if (blk) throw { code: 'blocked', message: '사진이 안전 필터에 걸렸습니다(' + blk + '). 다른 사진으로 해 보시고, 계속되면 설정에서 pro 모델로 바꿔 보세요.' };
+      if (blk) throw { code: 'blocked', message: '사진이 안전 필터에 걸렸습니다(' + blk + '). 다른 사진으로 해 보시고, 계속되면 설정에서 다른 모델로 바꿔 보세요.' };
       throw { code: 'empty', message: '판독 결과가 비어 있습니다. 다시 시도해 주세요.' };
     }
     var finish = cand.finishReason || '';
     if (finish === 'SAFETY' || finish === 'PROHIBITED_CONTENT') {
-      throw { code: 'blocked', message: '안전 필터로 결과가 막혔습니다. 사진을 바꾸거나 pro 모델로 다시 시도해 주세요.' };
+      throw { code: 'blocked', message: '안전 필터로 결과가 막혔습니다. 사진을 바꾸거나 설정에서 다른 모델로 다시 시도해 주세요.' };
     }
     var txt = '';
     var ps = (cand.content && cand.content.parts) || [];
@@ -1991,7 +2012,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       $('busyText').textContent = '판독 중… 0초';
       S.timer = setInterval(function () {
         var s = Math.round((Date.now() - S.startedAt) / 1000);
-        var base = '판독 중… ' + s + '초' + (s > 25 ? ' (pro 모델은 1분 안팎 걸립니다)' : '');
+        var base = '판독 중… ' + s + '초' + (s > 25 ? ' (혼잡하면 다른 모델로 넘어갑니다)' : '');
         $('busyText').textContent = S.busyNote ? S.busyNote + ' · ' + s + '초' : base;
       }, 1000);
     } else {
