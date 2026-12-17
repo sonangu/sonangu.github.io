@@ -146,7 +146,34 @@ main{padding-bottom:56px}
 #resultCard{scroll-margin-top:70px}
 #dictCard{scroll-margin-top:70px}
 .res-head h2{font-size:17px}
-.res-tools{margin-left:auto; display:flex; gap:6px}
+.res-tools{margin-left:auto; display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
+.pdf-sheet{position:fixed; left:-10000px; top:0; width:760px; background:#fff; padding:34px 38px 30px;
+  color:#2C2A26; font-family:inherit; line-height:1.7}
+.pdf-sheet .pdf-head{border-bottom:2px solid #5F7767; padding-bottom:10px; margin-bottom:14px}
+.pdf-sheet .pdf-head h1{font-size:21px; margin:0 0 4px; letter-spacing:-.01em}
+.pdf-sheet .pdf-meta{font-size:11.5px; color:#7C766C; margin:0}
+.pdf-sheet .pdf-quality{font-size:12px; color:#5A554D; margin:6px 0 0}
+.pdf-sheet .pdf-body{margin-top:14px; display:grid; gap:12px}
+.pdf-sheet .pdf-body .lead{font-size:13.5px}
+.pdf-sheet .pdf-body .item,.pdf-sheet .pdf-body .verdict,.pdf-sheet .pdf-body .blunt{break-inside:avoid}
+.pdf-sheet .pdf-limits{margin-top:16px; border-top:1px solid #E4E1D9; padding-top:10px; font-size:11.5px; color:#5A554D}
+.pdf-sheet .pdf-limits h3{font-size:12px; margin:0 0 4px; font-family:inherit}
+.pdf-sheet .pdf-limits .cols{display:block}
+.pdf-sheet .pdf-limits .bullets{font-size:11.5px; line-height:1.6}
+.pdf-sheet .pdf-limits .mini-h{font-size:10.5px; color:#8A847A}
+.pdf-sheet .pdf-foot{margin-top:18px; font-size:10.5px; color:#8A847A; text-align:right}
+@media print{
+  body.print-only-result *{visibility:hidden !important}
+  body.print-only-result #resultCard,
+  body.print-only-result #resultCard *{visibility:visible !important}
+  body.print-only-result #resultCard{position:absolute; left:0; top:0; width:100%; border:0; border-radius:0;
+    box-shadow:none; padding:0; background:#fff}
+  body.print-only-result #resultCard .res-tools,
+  body.print-only-result #resultCard .savebar,
+  body.print-only-result #resultCard .modes,
+  body.print-only-result #resultCard .usage{display:none !important}
+  @page{margin:12mm}
+}
 .res-meta{margin:4px 0 0; font-size:11.5px; color:var(--muted); line-height:1.55}
 .face-line{background:#F7F5F0; border:1px solid var(--line-soft); border-radius:12px; padding:11px 13px; font-size:12.5px;
   color:var(--ink-2); line-height:1.66; word-break:keep-all}
@@ -438,6 +465,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
             <p class="res-meta" id="resMeta"></p>
           </div>
           <div class="res-tools">
+            <button type="button" class="btn sm" id="pdfBtn">📄 PDF 저장</button>
+            <button type="button" class="btn sm" id="shareBtn">📤 공유하기</button>
             <button type="button" class="btn sm" id="copyBtn">복사</button>
             <button type="button" class="btn sm" id="againBtn">새로</button>
           </div>
@@ -596,7 +625,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   var K_HIST = 'ys_gwansang_history_v1';        // 관리자용 관상 기록(이 기기 localStorage)
   var HIST_MAX = 100;
   var DEFAULT_MODEL = 'gemini-3.5-flash-lite';
-  var MAX_SIDE = 1024;
+  var MAX_SIDE = 896;                       /* 사진 긴 변(px) — 비전 입력 토큰과 업로드 시간을 줄인다 */
 
   /* ================= 판독 기준 (화면 사전 + 프롬프트) ================= */
   var CRITERIA = [
@@ -1262,7 +1291,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   var IMG_EXT_RE = /\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i;
   var VIDEO_EXT_RE = /\.(mp4|m4v|mov|webm|mkv|3gp|3gpp|ogv|avi)$/i;
   var VIDEO_MAX_MB = 100;
-  var FRAME_MAX_SIDE = 960;                 /* 동영상에서 뽑는 장면 한 장의 긴 변(px) */
+  var FRAME_MAX_SIDE = 640;                 /* 동영상에서 뽑는 장면 한 장의 긴 변(px) */
   var VIDEO_FRACTIONS = [0.12, 0.37, 0.63, 0.88];  /* 영상 길이에서 장면을 뽑을 지점 */
 
   function pickPhoto(target, useCamera) {
@@ -1334,7 +1363,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         var cx = cv.getContext('2d');
         cx.drawImage(img, 0, 0, cw, ch);
         var dataUrl;
-        try { dataUrl = cv.toDataURL('image/jpeg', 0.86); } catch (e) { dataUrl = String(reader.result); }
+        try { dataUrl = cv.toDataURL('image/jpeg', 0.78); } catch (e) { dataUrl = String(reader.result); }
         var b64 = dataUrl.indexOf(',') > -1 ? dataUrl.split(',')[1] : '';
         if (!b64) { setMsg('사진을 처리하지 못했습니다. 다른 사진으로 해 주세요.'); return; }
         S[target] = { b64: b64, mime: 'image/jpeg', preview: dataUrl };
@@ -1480,7 +1509,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
           var cv = document.createElement('canvas');
           cv.width = cw; cv.height = ch;
           cv.getContext('2d').drawImage(v, 0, 0, cw, ch);
-          var dataUrl = cv.toDataURL('image/jpeg', 0.82);
+          var dataUrl = cv.toDataURL('image/jpeg', 0.72);
           var b64 = dataUrl.indexOf(',') > -1 ? dataUrl.split(',')[1] : '';
           if (!b64) return null;
           var out = { frame: { b64: b64, mime: 'image/jpeg', preview: dataUrl }, thumb: null };
@@ -1711,6 +1740,95 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     return CRITERIA.map(function (c) { return '## ' + c.t + '\n' + htmlToText(c.html); }).join('\n\n');
   }
 
+  /* AI에게 보내는 판독 기준 — 화면의 사전(CRITERIA) 전체를 매번 보내면 15,000자가 넘어
+     입력 처리와 응답이 그만큼 느려지므로, 사전에 담긴 용어·판독 좌표·길흉·시기만 남기고
+     설명과 예시는 걷어낸 압축본(약 8,000자)을 보낸다. 사전 화면은 CRITERIA 그대로다. */
+  var CRITERIA_PROMPT = [
+    '## 0. 대원칙 · 상학 5복',
+    '오악·삼정·사독 균형이 먼저, 한 곳으로 단정 금지. 미추와 빈부·선악은 별개(성형은 복이 머물 자리를 깎음). 각(角)은 살 — 날카로움=집착·고독·풍파, 살집·둥글·밝음=복. 기색(찰색)과 마음이 형태보다 운을 바꾼다 — 심즉형·심즉음: 음성 맑고 부드러움=복, 탁하고 음침함=흉. 사주 위 관상, 관상 위 심상 — 어두운 마음엔 대운도 복을 못 담는다. 보는 순서 골격→음성→체상→이목구비, 능가하는 것은 눈빛. 언상(말과 말투)이 관상보다 중요. 부위: 두상 위=조상, 이마=신·부모·(여성)배우자, 눈썹=형제, 눈=마음, 눈밑=자녀, 코=나·배우자, 광대=인덕, 턱=부하·자식·배우자. 5복=수·부·강녕·유호덕·고종명.',
+    '',
+    '## 1. 체형 · 삼정 · 오악 · 오행 · 말상',
+    '삼정 1:1:1 — 상정(이마,~30세)·중정(눈썹~코끝,31~50세)·하정(인중~턱,51세~). 탈모는 눈썹 위 3~4손가락 높이의 원래 발제선으로 보정. 좁은 시기는 승부를 미루고 강한 시기에 맞춤(하정 길면 대기만성). 상정 좁음=초년 복 약, 이마만 넓고 코 짧으면 성급.',
+    '오악: 코(중악·임금) 중심에 이마(남)·턱(북)·광대(동서)가 받침. 코보다 다른 산이 높거나 같으면 빈대코(줏대 약), 광대 과고=고집.',
+    '오행 5체형: 목형(갸름·학자)·화형(뾰족·예술)·토형(원만·부귀)·금형(사각·무인)·수형(둥글·수재), 편중이 흉(신경질·조급·게으름·완고).',
+    '말상(긴 얼굴, 면장자 다신고): 역마(해외), 40세 무렵 힘들고 중년 내내 신고, 독신·만혼. 정격=폭·육 받친 장방형·맑은 신·신광 큰 눈·수렴된 입·받치는 코·광대·방정한 하정·깊고 힘찬 음성 → 큰 무대·말년 현역의 귀격. 파격=좁고 뾰족·마름·탁한 신·삼각·노출·습 눈·당나귀입술·얇은 하정·가늘고 쉰 음성 → 남는 것 없음. 비혼·만혼 4대 복합=방자점+깊은 처첩궁+이반+말상.',
+    '',
+    '## 2. 이마 · 미간(명궁)',
+    '이마=하늘(초년·부모·학문). 넓고 깨끗=학문, 좁으면 ~30세 승부 못 봄(중정·하정 좋으면 30대 이후). 여성 이마는 남편 — 둥그스름·적당히 넓으면 좋은 남편.',
+    '5개 기둥: 역마·호골(우 눈썹 위)·복서골(정중앙)·용골(좌 눈썹 위) — 고르면 두각·출세, 복서골 솟으면 연구·전문직·시험에 강.',
+    '일월각(눈썹 위 양쪽 뼈) 발달=명민·관운·윗사람 인연. 여성 일월각이 솟으면 36·38세 남편 극함(이혼 위기), 만혼·자녀·음덕(음덕1=양덕100)으로 이김.',
+    '역마뼈(눈썹 바깥 끝→이마 상단)=해외·행사·비즈니스 재물·공무원 영전, 깊으면 외교력·지도자, 약하면 내수·은둔형.',
+    '이마 구역: 천양기·경양기·구양기·용양기·태양기(부모의 주택·풍수)·화양기(관자, 꺼지면 내조 어려움). 두각=이마 양옆 모서리 솟음.',
+    '천지인 삼문(가로주름): 천문(윗사람)·인문(자기)·지문(아랫사람·상속) — 균형=귀격, 인문만 깊으면 자수성가, 천문 끊기면 윗사람 불화, 인문 끊기면 파탄, 지문 끊기면 집안 우환·상속 유출.',
+    '용각골(이마의 뿔)=재상·큰 부자·은근할수록 귀골·3대 조상복, 쌍봉골(ㅜ자)=봉귀득귀·중상급 관직. 두상 양옆 꽉 차면 2대 조상복, 깎이면 양자·스승·멘토로 새 기반을 만들면 흥한다.',
+    '산림(29~30세): 헤어라인→인당→콧대의 Y자 — 어지럽고 탁하면 29~30세 탈진·결혼 고비. 흉터·까짐=죽은 땅(초년 출세 막힘), 여성 3흉형=벗겨짐·절벽처럼 가파름·튀어나옴, 천창·변성(관자 위 돈 창고) 도톰=거부의 바탕.',
+    '미간(인당·명궁·명당): 제3의 눈, 운명의 척도. 평평·둥글·윤택, 검지 1.5~2개 폭, 앞머리 금지. 홍황하게 윤택=남편이 과거 급제하는 여인상.',
+    '현침문(곧게 꽂히는 세로주름)=40대 이혼·공황·방황, ) (처럼 휘면 장인(대가). 사안추(思案皺)=비근정맥(간기)이 모이는 인당의 고민 주름 — 고생·신경질·윗사람 극함, 세 개면 팔자가 끝난 흉문. 인당 함몰=재물 손실·25세 액, 과한 눈썹이 인당을 위협하면 31~32세 액.',
+    '',
+    '## 3. 눈썹(형제궁)',
+    '눈썹=수명·인기·후원자·형제. 처마처럼 눈보다 길고 끊기지 않아야(짧으면 궁핍).',
+    '길: 청장신월미=무인 기상·부귀·귀격, 살비듬=어질고 대귀, 신월미=극품대길(인기 많으나 외로움), 유룡미(황제의 눈썹)=총명·수완·용감·과단, 천창을 찌르는 눈썹=조상복 돈창고에 빨대를 꽂은 귀격, 사자눈썹(사자미: ㄱ자로 눈 옆 처첩궁을 향함)=대부대귀·충직한 장군·보좌관(사자눈과 어울리면 왕의 보좌, 학안과 어울리면 참모·전략), 눈썹 속 점=총명, 아지랑이 털·흰털=재물·귀인(뽑지 않음).',
+    '흉: 육해미(간단·조농·난잡·선라)=무정, 농탁=독재적, 많고 지저분=고독, 옅고 가늘=탐욕·변덕, 중구난방=감정 기복·불화, ∧자로 꺾이면 팔자가 꺾임, 역모(거슬러 난 털)=속 좁고 폭언·폭력, 오독미(앞머리 뾰족·끝 위로·흩어짐)=사납고 독단·무정.',
+    '올라간 눈썹=무인·추진, 내려온 눈썹=문인·온화, 미릉골(눈썹 아래 뼈) 뚜렷=자존감·추진력, 눈썹 높이=귀 높이면 지성.',
+    '',
+    '## 4. 눈·눈밑(전택궁·처첩궁·자녀궁)',
+    '몸이 천 냥이면 눈이 구백 냥 — 가늘고 길며 물결치듯 깊고 눈동자가 검고(흑칠) 맑아야 지혜·재복. 정기는 물기 있고 따뜻하고 살기는 차갑다. 눈꼬리 올라감=양성·추진·체력, 내려옴=음성·동정심·대인 원만(이성 주의), 뾰족한 눈꼬리=고난, 각진 눈=집착. 신이 안으로 모이고 검은자가 안정하면 길, 흰자가 드러나면 불안정.',
+    '길: 이백안(여의주를 품은 눈)=귀격 중 귀격, 용눈=최고 귀격, 봉안=부귀총명·대귀지존·귀인의 힘으로 대업, 구안(거북 눈)=질고 뒤에 수·복, 상안(象眼: 위아래 선이 수려)=부귀·장수·평안, 사슴눈+원앙(정태)+대도화(광채)=복량 남다름·자식복·문무 겸비.',
+    '흉: 사백안=타인을 해치는 기운, 삼백안=일생 질고, 상삼백안(위 흰자)=간사(上白多必奸), 하삼백안(아래 흰자)=충돌·재난·다침(형액, 下白多必刑), 뱀눈(붉고 작고 눈망울이 솟음)=공격성·충동·하극상, 눈 돌출·목극토(흰동자가 반)=전답을 다 팔고 와석종신 어려움, 순수 도화안 단독=흉, 짝눈=영특하나 불안.',
+    '삼백안의 양면=도화 — 순정·순수·순진(세 가지 순백)으로 사랑에 몸을 던지고 앞선 감각 때문에 풍파를 겪는 매력. 삼각안: 뾰족함이 곧 귀(권력)이자 살(제압·자기 해침) — 상파·하파 단단·좌우대칭(짝눈이면 권력 상실)·흑백 선명, 어미(눈꼬리) 주름 많으면 이성 관계 복잡.',
+    '눈밑(전택궁) 두터우면 부동산·인덕, 애교살(와잠·남녀궁) 도톰=자식 복·인연, 어둡고 꺼짐=과로, 깊이 꺼지고 퀭하면 소화기·장 질환.',
+    '눈꼬리(간문·처첩궁) 깊거나 길게 뻗음=인연의 굴곡·슬픈 이별(가인박명), 잔주름 수=인연의 수. 과하게 처지면 음기추락 — 배우자·집안 여성 인연이 꺾이거나 아프고 이별·만혼(비혼)으로 이어지며, 눈밑 바깥 아래로 뻗는 살(죽일살)이 있으면 집안 여성이 아픈 기운(학문에 몰두하면 상쇄). 거무스름한 기색=공사임신(관청·법적 사건)·인연 약화. 처첩궁에 암흑색·창백한 백색이 눈썹 끝으로 올라가면 기가 역행.',
+    '',
+    '## 5. 코·광대·산근(재백궁·질액궁)',
+    '코는 나(심보)·오악의 임금·재물 창고·배우자. 높이보다 면적·두께 — 낮고 넓으며 콧방울(정위·난대=창고)이 두툼하면 재물 그릇이 크다(납작코·복코).',
+    '길: 현담비=떼부자, 성랑비=과거급제·시험 합격·공명, 용코=제왕·큰 인물, 우비(소 코)=부귀·배우자 복, 녹비(사슴코)=인의 넓고 복록이 느는 대부대귀, 콧구멍(아궁이) 적당히 큼=포용력.',
+    '흉: 너무 높고 뾰족하거나 살 없이 굽은 코·칼등코·계단코·너무 긴 코=고독·재복 박함, 코끝(준두)이 처져 인중을 가리면 이성 욕구 강함, 들창코=재물·운이 샘, 반음살·복음살=멸망·요절·고독·평생 통곡. 연상·수상(연수)은 반듯하고 곧아야 길.',
+    '산근(질액궁): 이마·콧대가 단차 없이 매끄럽고 두터우면 용맥이 살아 건강·재복·운기 좋다. 함몰=조상복이 끊겨 잘나가다 답이 없어짐, 흑기색=죽을병이나 아내에게 해, 청기색까지 보태면 36일 내 중병 사망 위험.',
+    '산근 가로주름: 깊고 뚜렷=29·41세 중대한 액(극귀상일수록 치명적), 옅음=남을 돕느라 본인이 고단, 41세 이후 옅게 생기면 자식이 부모 품을 떠나는 때, 코에 주름=병·수술·마음의 병(공황·우울). 버니라인(웃을 때 콧등·코 옆 주름)=부부 불화·별리·남편의 건강·사업에 불리(41세, 안전하게는 44세 이후 만혼이면 풀림).',
+    '광대: 코보다 낮으면서 풍요롭게 받치면 인덕·세력·배짱, 없으면 매정·무세력, 코보다 높으면 고집으로 타협 어려움. 용령골(광대가 위로 치켜 올라감)=천자를 지근거리에서 보좌하는 지위이나 가족 비극의 양면.',
+    '',
+    '## 6. 입 · 인중 · 치아(출납관)',
+    '입은 물길이 모이는 바다, 입술은 물을 가두는 제방(학문의 종결판·식복). 두툼하고 곡선미 있고 입꼬리가 올라간 붉은 입술(앙월구)=학문·관운·복록의 귀격.',
+    '흉: 눈 안쪽 수직선보다 작은 입=옹졸, 얼굴·눈·코가 큰데 입만 작음(가인칠살 제2살)=식록·재물 담는 힘 약해 살림·자식 근심, 아랫입술 아래가 말려 들어가거나 오그라듦=직업 변동 잦음, 얇고 일직선=냉정, 복주구(입꼬리 처짐)·취화구=고독·불만·말년 쓸쓸함, 복선구(覆船口: 입꼬리가 아래로 꺾임)=입꼬리를 펴지 않으면 평생 끝을 이루지 못함, 입(수)이 코(토)로 튀어나오면 수극토.',
+    '입술 색 — 죽은 보라색(탁한 암자색): 생기 없이 죽은 보라·검붉은 보라빛이면(특히 남성) 이성 절제가 무너져 색욕·구설에 휩쓸리기 쉬운 경계 상이고, 혈행·순환기 건강 신호이므로 몸을 돌보는 것이 근본 대비다.',
+    '입은 마음의 문호 — 싫은 것을 짧고 분명히 표현하면 구기가 열리고, 이마·인당·산근의 액을 막는 마지막 보루다.',
+    '인중: 위 좁고 아래 넓은 사다리꼴=자손 창성·재물(최고 길상), 좁거나 없으면 자손 어려움, 구불구불=굴곡, 가로주름=주의. 치아는 희고 고르고 많고 튼튼할수록 의지·건강 강(고른 금석아=부귀·복록). 수염이 입을 가리면 운기를 막고 고독.',
+    '',
+    '## 7. 법령선·턱·귀(노복궁·채청관)',
+    '법령선=원칙·사회적 권위, 50대 중반. 양쪽 대칭으로 입 옆을 여유 있게 감싸면 길하고, 끊기거나 입 안으로 말려 들어가면(등사입구) 50대 중반 중대 액(전통적으로 사망, 현대적으로는 큰 병·사업 위기) — 다시 바깥으로 뻗으면 대귀·대부. 입 아래에서 안으로 꺾이면 관재·구설·재산 손실, 광대에서 턱 아래로 깎여 내려가는 선=객사(타지의 큰 사고).',
+    '턱: 중앙은 지각(대장), 양옆은 지고(돈·복·탈것·자식·노복) — 지고가 풍성·두툼=자수성가 거부·큰 조직의 장. 살짝 들리는 추천(趨天)=오래 왕성, 국자처럼 튀어나온 턱=뒤에서 실속 챙기는 응큼함. 넓고 둥글며 살집=사람이 모이고 말년이 편함, 이중턱=운이 열리는 중, 뒤에서 턱뼈(악)가 직각=부귀의 바탕, 턱볼이 과하게 뻗음=탐욕·집념. 사각턱=눈이 맑으면 원리원칙, 탁하면 탐욕. 깎이거나 뾰족·뒤로 빠진 무턱=수명이 짧거나 말년 실패(눈이 선하면 상쇄).',
+    '귀=콩팥·지혜의 뿌리, 초년~노년 건강. 둥글고 크고 두터우며 밝아야 복·장수. 작아도 두꺼우면 전문성, 작고 얇으면 패가망신 우려. 작으면 초년 복 약, 윗부분이 얇으면 유년기(8세 전후) 병고. 칼귀(귓불 얇고 뾰족)=금융·분석 적성, 쥐귀(윤곽이 뒤집히거나 모호·귓볼 없음)=남의 것을 탐해 송사·구속, 수조(턱선·귀 아래) 뚜렷=100세 장수.',
+    '정면에서 은근히 누운 귀(첩면이)에 수주(귓불)가 입을 감싸는 상=높은 지위의 귀격, 안 보일 만큼 누운 귀=무당(영감)의 상. 과하게 벌어지거나 안바퀴가 뒤집히면(이반·반이·개화이)=독립심·주관이 강해 육친 인연이 박하고 외로우며 남성은 장가가 늦거나 어렵고 여성은 남편을 형(刑)해 이별·부부 갈등. 귀 윗부분이 눈썹 높이=높은 학문, 위 뾰족=잔인, 아래 뾰족=변덕.',
+    '',
+    '## 8. 피부 · 찰색(8대 기색)',
+    '얼굴은 오장육부의 빛 — 눈밑·코끝·인당의 찰색이 어둡고 탁하면 운이 막힌 것, 맑고 윤기 돌면 풀리는 신호. 귤피 피부=뒤늦게 귀한 자식을 낳음.',
+    '8대 기색 — 장관·대발탁 기색(황색 빛): 발탁 100일 전부터 빛이 나오나 인당에 흰 기운이 서리면 친구로 인한 시비. 천창 흑기=조상 불길·도로·물 사고 징조, 청기=걱정·급병·가택 불길(개운법은 상식과 기본). 천중 흑기=관리는 직장 우려, 일반인은 시비구설·관재. 해각(입꼬리) 청기=익사 위험·독성 중상. 지각(턱 중앙) 적기=구설·겁재. 명문(귀 앞) 세로 흑기=시운이 막힘. 법령선 동전 모양 흑기=수명 단축·부하의 배신. 승장(입술 밑 턱) 적기=악인의 모략으로 근심·번민.',
+    '찰색은 조명·화장·필터에 흔들리니 사진 확신도가 낮다 — 결과에 밝힌다.',
+    '',
+    '## 9. 점 · 반점(위치·벡터)',
+    '점은 위치(벡터)가 핵심 — 성향에 +5점 기운의 표식. 정중선(이마 중앙~인당~산근~코~인중~입~턱)은 점이 없어야 깨끗하다. 점은 없는 것이 좋으나 제거 흉터(죽은 땅)가 지면 두는 편이 낫다.',
+    '눈밑·눈윗점 — 남자 눈밑 11곳 우(파·방자·방녀·방부·흉) 좌(흉·방남·방처·소녀·길·색난·지혜), 여자 눈밑 10곳 우(겁도·장길·호간·소자·화액) 좌(흉·방자·곡부·호색·색난·지혜), 여자 눈윗점 10곳+ 우(길·부리·의부·옥) 좌(의잠·의자·귀부·방부·장명) 중앙(방주·액), 남자 눈윗점 11곳은 3번(관)·5번(돈)·8번(대관)·9번(의관)만 둔다.',
+    '이마 점 — 여자 우측(상단·측면: 군왕부·구부·방부모·소노·극모·귀부인·백호 / 눈썹 위: 귀처·부인·거부), 여자 좌측(재가·방부·객사·손부/음탕·산액·불입산·해친·고독), 남자 좌측 끝 3등분(상단 단명·중단 극사·하단 흉), 우 이마 바깥 상단=대부, 좌 눈썹 아래=대관·의잠.',
+    '그 밖 — 여성 산근 점=방부(코뿌리는 남편의 뿌리), 남성 산근 점=관귀(벼락출세 뒤 추락의 양면), 목 정면 중앙=살부(남편에게 해), 콧등 중앙=수액·색난, 코 주변 6곳: 산근 양옆 방부(29·41세)·우 콧방울 위 도액·좌 콧방울 위 파재·양 콧방울 옆 전, 코 연상=관귀와 관화, 여자 우측 턱=자진, 여자 우측 귀 아래 턱선=내면의 고통·난치병·자해, 여자 좌측 뺨=경부.',
+    '귀 앞 명문(命門)을 가로막는 점 — 반드시 제거: 명줄로 들어가는 문 앞·아래, 생명을 가로지르는 뼈 끝의 점. 기를 막아 난치병·큰 고생 전에 나타나는 최흉점(죽는 점).',
+    '턱 바깥 경계 도로(道路) 점 — 도화겁(桃花劫): 눈썹 끝 기준 안쪽은 양(陽), 바깥은 음(陰)이며 양에서 음으로 나가는 턱의 문 앞이 도로 — 연애·색정 분쟁(도화겁)·삼각관계·억울한 구설을 부르니 경계를 그어야 한다. 턱 큰 점·사마귀=재산·부하 운의 길흉 반복·자식 문제·물 업종 금기(애매하면 단정하지 않는다).',
+    '',
+    '## 10. 신체·기모·후두부',
+    '팔꿈치 위(용골)가 아래(호골)보다 길어야 귀격, 기모(아지랑이 털)=실행력·무사 직군, 눈썹·다리 기모=재물·귀인·이동수. 후두부 천양기·후양기·화양기·영양기·주양기(7대 이상 조상·풍수)가 두툼하고 목과 단차 없이 매끄러우면 좋은 땅.',
+    '',
+    '## 11. 좌우 비대칭',
+    '육안으로 뚜렷한 비대칭만 반영. 이마=부모·초년 불안정, 짝눈=마음의 불안, 귀=초년 운·부모 지원 부족, 코=재물·배우자·중년 불안정, 입=언행 불일치, 턱=부부·자식·말년 기반의 이상, 어깨=고집, 골반=재물 지속성·말년 안정.',
+    '',
+    '## 12. 가인칠살(佳人七殺)',
+    '① 눈동자가 누렇게 떴다=일생 한 번 크게 상하고 부부 관계 불안정(눈은 목인데 토가 들어 상생이 어긋남 — 푸른 옷·소품·숲 산책으로 목 기운 보강). ② 얼굴·눈·코가 큰데 입이 작다=식록·재물 담는 힘이 약해 살림·자식 근심. ③ 콧등·코 한가운데 주름(버니라인)=부부 불화·별리(41~44세 이후 만혼이면 완화). ④ 귀가 뒤집히고 귓바퀴가 약하다=친정·시가 뒷받침이 어려워 가정의 자리가 불안. ⑤ 얼굴빛이 은빛=부부운·가정운 약함. ⑥ 머리칼 검고 눈썹이 약하다=인연이 짧고 자식복이 약해 말년 고독. ⑦ 눈이 크고 눈썹이 거칠다=기세가 남편의 운을 누름.',
+    '',
+    '## 13. 자녀운 · 전체 형상 특수 기준',
+    '나한상·판관상 — 마의상법: 형상이 나한처럼 생기면 자식운이 늦고 판관처럼 생긴 사람은 자식이 더욱 늦다(골격이 도드라지고 고괴·엄숙한 형상). 자녀운은 눈밑(자녀궁)·인중·지고와 함께 보고, 다른 부위가 받쳐 주면 늦을 뿐 없는 것은 아니므로 한 곳만으로 단정하지 않는다.',
+    ''
+  ].join('\n');
+
+  function criteriaPromptText() { return CRITERIA_PROMPT; }
+
   var PROMPT_HEAD =
     '너는 이용승 교수님이 쓰는 관상 판독 보조다. 아래 [판독 기준]은 전통 관상학(삼정·오악·십이궁)과 허영만 《꼴》, 신기원 《꼴 관상학》, 교수님이 축적한 자료를 정리한 것이다. 이 기준을 그대로 적용해 사진 속 인물을 읽는다.\n' +
     '\n[읽는 원칙 — 가장 중요]\n' +
@@ -1766,7 +1884,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     var lines = [];
     lines.push(PROMPT_HEAD);
     lines.push('[판독 기준]');
-    lines.push(criteriaText());
+    lines.push(criteriaPromptText());
     lines.push('');
     lines.push('[이 사람]');
     lines.push('성별: ' + (g || '적지 않음 (사진에서 보이는 대로)'));
@@ -1888,9 +2006,10 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   }
 
   /* 요청 한 번의 상한. 응답 없는 모델에 오래 묶이지 않게 짧게 두고, 설정에서 3.8-flash를
-     직접 고른 경우만 60초까지 기다린다. */
-  var TIMEOUT_MS = 35000;
-  var TIMEOUT_SLOW_MS = 60000;
+     직접 고른 경우만 조금 더 기다린다. 첫 응답이 이 시간 안에 오지 않으면 그 모델은 접고
+     곧바로 다음 모델로 넘어간다. */
+  var TIMEOUT_MS = 22000;
+  var TIMEOUT_SLOW_MS = 28000;
 
   function geminiPost(key, url, body, timeoutMs) {
     var ctrl = null, timer = null;
@@ -1935,7 +2054,11 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   var FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-flash-latest'];
   var K_LASTOK = 'yslee.gwansang.lastOkModel';
   var SECOND_PASS_DELAY_MS = 1500;
-  var RETRY_DEADLINE_MS = 240000;
+  /* 판독 한 번의 전체 마감. 이 시간을 넘기면 아직 남은 모델이 있어도 그만두고 알린다.
+     (모델 4개 × 22초 = 88초까지 늘어질 수 있어 마감을 짧게 잡는다.) */
+  var RETRY_DEADLINE_MS = 75000;
+  /* 2바퀴째는 여기까지만 쓴 경우에 허용한다 — 이미 오래 걸렸으면 한 바퀴 더 돌지 않는다. */
+  var SECOND_ROUND_LIMIT_MS = 45000;
 
   function isTransient(err) {
     if (!err) return false;
@@ -2021,8 +2144,29 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     var tries = 0;
     var secondPass = false;
     var usedOpt = { schema: false, thinking: false, temp1: false };   /* 실제로 먹힌 조합(로그용) */
+    var lastReason = '';   /* 직전 모델을 접은 이유(진행 문구용) */
 
     function timeoutFor(m) { return (slowModel && m === slowModel) ? TIMEOUT_SLOW_MS : TIMEOUT_MS; }
+    /* 전체 마감까지 남은 시간보다 오래 기다리지 않는다 — 마지막 모델에서 마감을 넘겨
+       한참 더 기다리는 일을 막는다. */
+    function timeoutLeft(m) {
+      var left = RETRY_DEADLINE_MS - (Date.now() - startAt);
+      var t = timeoutFor(m);
+      if (left < t) t = left;
+      return Math.max(6000, t);
+    }
+    /* 어느 모델이 왜 넘어갔는지 진행 문구에 짧게 붙인다. */
+    function reasonText(err) {
+      if (!err) return '';
+      if (err.code === 'timeout') return '응답 지연';
+      if (err.code === 'network') return '연결 끊김';
+      if (err.code === 'parse') return '형식 오류';
+      if (err.code === 'empty') return '빈 응답';
+      if (err.status === 429) return '요청 한도';
+      if (err.status === 404) return '모델 없음';
+      if (err.status === 500 || err.status === 502 || err.status === 503 || err.status === 504) return '서버 혼잡';
+      return '응답 지연';
+    }
 
     /* 한 모델에서: (스키마+thinking)으로 시작해, 거절당한 요소만 하나씩 끄고 다시 보낸다.
        thinkingConfig를 받지 않는 모델이면 thinking만 빠지고 스키마는 남는다.
@@ -2036,7 +2180,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       function tryOnce() {
         tried[keyOf(opt)] = true;
         var sent = opt;
-        return geminiPost(key, urlOf(m), makeBody(sent), timeoutFor(m)).then(function (d) {
+        return geminiPost(key, urlOf(m), makeBody(sent), timeoutLeft(m)).then(function (d) {
           usedOpt = sent;
           return d;
         }).catch(function (err) {
@@ -2066,14 +2210,14 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         /* 한 바퀴 다 실패했다. 혼잡이었다면 1.5초 쉬고 딱 한 번 더 돈다. */
         if (!lastErr) return Promise.reject({ code: 'empty', message: '판독하지 못했습니다.' });
         if (secondPass || !isTransient(lastErr)) return Promise.reject(lastErr);
-        if (Date.now() - startAt > RETRY_DEADLINE_MS) return Promise.reject(lastErr);
+        if (Date.now() - startAt > SECOND_ROUND_LIMIT_MS) return Promise.reject(lastErr);
         secondPass = true;
         busyNote('혼잡 지속 · 잠시 뒤 다시 시도 중…');
         return delayMs(SECOND_PASS_DELAY_MS).then(function () { return chain(0); });
       }
       var m = order[idx];
       tries++;
-      if (tries > 1) busyNote(m + ' 연결 중…');
+      if (tries > 1) busyNote(m + ' 연결 중…' + (lastReason ? ' (이전: ' + lastReason + ')' : ''));
       return attemptModel(m).then(function (d) {
         /* 결과 읽기(JSON 파싱)까지 여기서 한다. parse·empty면 아래 catch에서 다음 모델로 넘어간다. */
         var got = readCandidate(d, m);
@@ -2092,6 +2236,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
           (err && (err.code === 'parse' || err.code === 'empty'));
         if (!canMoveOn) throw err;
         lastErr = err;
+        lastReason = reasonText(err);
         if (Date.now() - startAt > RETRY_DEADLINE_MS) throw err;
         return chain(idx + 1);
       });
@@ -2552,6 +2697,221 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     }
   }
 
+  /* ================= PDF 저장 · 공유 ================= */
+  var PDF_LIBS = null;        /* CDN 라이브러리 로드는 한 번만 시도한다 */
+  var lastPdfBlob = null;     /* 방금 만든 PDF — 공유할 때 파일로 함께 보낸다 */
+
+  function loadScriptOnce(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src; s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('load failed: ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  /* html2canvas + jsPDF는 필요할 때만 CDN에서 받아 온다(첫 화면을 무겁게 하지 않는다). */
+  function ensurePdfLibs() {
+    if (window.html2canvas && window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
+    if (!PDF_LIBS) {
+      PDF_LIBS = loadScriptOnce('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js')
+        .then(function () { return loadScriptOnce('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js'); })
+        .then(function () {
+          if (!window.html2canvas || !window.jspdf || !window.jspdf.jsPDF) throw new Error('libs missing');
+        })
+        .catch(function (e) { PDF_LIBS = null; throw e; });
+    }
+    return PDF_LIBS;
+  }
+
+  function reportMode() { return (S.mode === 'admin' && S.adminUnlocked) ? 'admin' : 'general'; }
+  function reportPerson() {
+    var n = String(($('saveName') && $('saveName').value) || '').trim();
+    return n || '이름없음';
+  }
+  function fileSafe(s) {
+    return String(s).replace(/[\\/:*?"<>|\s]+/g, '').slice(0, 40) || '이름없음';
+  }
+  function pdfFileName() { return '관상판독_' + fileSafe(reportPerson()) + '_' + todayStr() + '.pdf'; }
+
+  /* 지금 열려 있는 모드(일반용 또는 관리자용)만 담은 A4 리포트 조각. */
+  function buildReportSheet() {
+    var r = S.result || {};
+    var face = r.face || {};
+    var box = el('div', 'pdf-sheet');
+    var head = el('div', 'pdf-head');
+    head.appendChild(el('h1', '', '관상 판독 결과'));
+    var meta = [];
+    if (S.ranAt) meta.push(S.ranAt.toLocaleString('ko-KR'));
+    meta.push(reportMode() === 'admin' ? '관리자용 · 직설 분석' : '일반용 · 조언·개운');
+    if (S.ranModel) meta.push(S.ranModel);
+    head.appendChild(el('p', 'pdf-meta', meta.join(' · ')));
+    box.appendChild(head);
+    if (face.subject) box.appendChild(el('p', 'pdf-quality', '대상: ' + face.subject));
+    if (face.quality) box.appendChild(el('p', 'pdf-quality', face.quality));
+    var body = el('div', 'pdf-body');
+    var pane = reportMode() === 'admin' ? $('paneAdmin') : $('paneGeneral');
+    if (pane) body.innerHTML = pane.innerHTML;
+    box.appendChild(body);
+    var lim = $('limitsBox');
+    if (lim && (lim.textContent || '').trim()) {
+      var lb = el('div', 'pdf-limits');
+      lb.innerHTML = lim.innerHTML;      /* 점·본 것/못 본 것 표를 그대로 옮긴다 */
+      box.appendChild(lb);
+    }
+    box.appendChild(el('p', 'pdf-foot', '이용승 교수님 관상 분석실 · yslee.pe.kr/gwansang.html'));
+    return box;
+  }
+
+  /* A4 한 장에 들어가는 높이(내용 폭 192mm·높이 279mm 기준)를 CSS 픽셀로 환산해,
+     카드·문단이 페이지 경계에서 잘리지 않도록 나눌 자리를 고른다. */
+  function pageCuts(sheet, canvas) {
+    var rect = sheet.getBoundingClientRect();
+    var cssW = rect.width || 760;
+    var totalCss = Math.max(1, sheet.scrollHeight);
+    var pageCss = 279 * cssW / 192;
+    var blocks = [];
+    function push(n) {
+      if (!n || !n.getBoundingClientRect) return;
+      var r = n.getBoundingClientRect();
+      var top = r.top - rect.top, bottom = r.bottom - rect.top;
+      if (bottom - top > 1) blocks.push({ top: top, bottom: bottom });
+    }
+    for (var i = 0; i < sheet.children.length; i++) push(sheet.children[i]);
+    var body = sheet.querySelector('.pdf-body');
+    if (body) for (var j = 0; j < body.children.length; j++) push(body.children[j]);
+    var scaleY = canvas.height / totalCss;
+    var cuts = [], start = 0, guard = 0;
+    while (start + pageCss < totalCss - 1 && guard++ < 40) {
+      var target = start + pageCss;
+      var best = 0;
+      for (var k = 0; k < blocks.length; k++) {
+        var b = blocks[k];
+        if (b.top > start + pageCss * 0.3 && b.top <= target && b.top > best) best = b.top;
+      }
+      var cut = best || target;
+      cuts.push(Math.max(1, Math.round(cut * scaleY)));
+      start = cut;
+    }
+    return cuts;
+  }
+
+  /* 캡처한 긴 그림을 A4 여러 장으로 나눠 담는다. */
+  function renderPdf(canvas, cuts) {
+    var jsPDF = window.jspdf.jsPDF;
+    var pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+    var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+    var margin = 9;
+    var imgW = pw - margin * 2;
+    var pxPerMm = canvas.width / imgW;
+    var marks = [0].concat(cuts || [], [canvas.height]).sort(function (a, b) { return a - b; });
+    for (var i = 0; i < marks.length - 1; i++) {
+      var top = marks[i], hgt = marks[i + 1] - top;
+      if (hgt < 2) continue;
+      var c2 = document.createElement('canvas');
+      c2.width = canvas.width; c2.height = hgt;
+      var g = c2.getContext('2d');
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, c2.width, c2.height);
+      g.drawImage(canvas, 0, -top);
+      if (i > 0) pdf.addPage();
+      pdf.addImage(c2.toDataURL('image/jpeg', 0.92), 'JPEG', margin, margin, imgW, hgt / pxPerMm);
+    }
+    return pdf;
+  }
+
+  /* 라이브러리를 못 받았을 때(오프라인·차단)는 인쇄 화면으로 대신한다. */
+  function printFallback() {
+    document.body.classList.add('print-only-result');
+    toast('PDF 도구를 불러오지 못해 인쇄 화면으로 엽니다.');
+    setTimeout(function () {
+      try { window.print(); } catch (e) {}
+      setTimeout(function () { document.body.classList.remove('print-only-result'); }, 1500);
+    }, 120);
+  }
+
+  function savePdf() {
+    if (!S.result) return;
+    var btn = $('pdfBtn');
+    if (btn.disabled) return;
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'PDF 만드는 중…';
+    var sheet = null;
+    function drop() { if (sheet && sheet.parentNode) sheet.parentNode.removeChild(sheet); }
+    ensurePdfLibs().then(function () {
+      sheet = buildReportSheet();
+      document.body.appendChild(sheet);
+      return window.html2canvas(sheet, { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false });
+    }).then(function (canvas) {
+      var cuts = pageCuts(sheet, canvas);
+      drop();
+      var pdf = renderPdf(canvas, cuts);
+      pdf.save(pdfFileName());
+      try { lastPdfBlob = pdf.output('blob'); } catch (e) { lastPdfBlob = null; }
+      toast('PDF로 저장했습니다.');
+    }).catch(function (err) {
+      drop();
+      if (window.console && console.warn) console.warn('[gwansang] PDF 생성 실패', err);
+      printFallback();
+    }).then(function () {
+      btn.disabled = false; btn.textContent = label;
+    });
+  }
+
+  /* 공유용 요약 — 카톡·문자에 붙기 좋게 짧게 줄인다. */
+  function shareText() {
+    var r = S.result; if (!r) return '';
+    var L = [];
+    L.push('🔮 관상 판독 결과' + (S.ranAt ? ' (' + S.ranAt.toLocaleDateString('ko-KR') + ')' : ''));
+    if (reportMode() === 'admin' && r.admin) {
+      var a = r.admin;
+      if (a.verdict) L.push(a.verdict);
+      if (a.gil && a.gil.length) L.push('길: ' + a.gil.slice(0, 2).join(' / '));
+      if (a.hyung && a.hyung.length) L.push('흉: ' + a.hyung.slice(0, 2).join(' / '));
+    } else if (r.general) {
+      var g = r.general;
+      if (g.headline) L.push(g.headline);
+      if (g.strengths && g.strengths.length) L.push('좋은 점: ' + g.strengths.slice(0, 2).join(' / '));
+      if (g.gaeun && g.gaeun.length) L.push('개운: ' + g.gaeun.slice(0, 2).map(function (x) { return x.title; }).join(' / '));
+    }
+    L.push('— yslee.pe.kr/gwansang.html');
+    return L.join('\n');
+  }
+
+  function copyShareFallback(txt) {
+    function done() { toast('공유를 지원하지 않아 결과 요약을 복사했습니다. 붙여넣어 보내세요.'); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('복사하지 못했습니다.'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(fallback);
+    } else fallback();
+  }
+
+  function shareResult() {
+    if (!S.result) return;
+    var txt = shareText();
+    var payload = { title: '관상 판독 결과', text: txt };
+    if (navigator.share) {
+      try {
+        if (lastPdfBlob && navigator.canShare && window.File) {
+          var f = new File([lastPdfBlob], pdfFileName(), { type: 'application/pdf' });
+          if (navigator.canShare({ files: [f] })) payload.files = [f];
+        }
+      } catch (e) {}
+      navigator.share(payload).catch(function (err) {
+        if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return;
+        copyShareFallback(txt);
+      });
+      return;
+    }
+    copyShareFallback(txt);
+  }
+
   /* ================= 사전 ================= */
   function renderDict() {
     var box = $('dictBody');
@@ -2639,6 +2999,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     $('modeGeneral').addEventListener('click', function () { setMode('general'); });
     $('modeAdmin').addEventListener('click', function () { setMode('admin'); });
     $('copyBtn').addEventListener('click', copyResult);
+    $('pdfBtn').addEventListener('click', savePdf);
+    $('shareBtn').addEventListener('click', shareResult);
     $('againBtn').addEventListener('click', function () {
       resetInputs();
       /* 사진을 올리는 자리로 돌아가 다음 사람을 바로 넣을 수 있게 */
