@@ -1,7 +1,51 @@
 {
   "schema": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-17",
   "items": [
+    {
+      "id": "2026-12-17-who-is-refugee-guide",
+      "date": "2026-12-17",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "난민은 누구인가 — 난민법의 정의, 인정률, 그리고 우리의 태도",
+        "en": "Who Is a Refugee? — South Korea’s Refugee Act, the Recognition Rate, and Our Attitude",
+        "zh": "何谓难民——难民法定义、认定率与我们的态度"
+      },
+      "url": "guides/who-is-refugee.html",
+      "urlEn": "guides/who-is-refugee-en.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "난민법 제2조의 정의, 2017년까지 누적 인정률 2.4%·보호율 7%, 2018년 제주 예멘 난민 논쟁에서 드러난 혐오의 구조, 수용의 근거 세 가지와 그 한계, 2025년 누적 인정률 2.7%까지 5분으로 풀었습니다.",
+        "en": "The Refugee Act’s definition, a cumulative recognition rate of 2.4 per cent and protection rate of 7 per cent up to 2017, the structure of hostility in the 2018 Jeju Yemeni affair, three grounds for receiving refugees and their limits, and the 2.7 per cent cumulative rate of 2025 — in five minutes.",
+        "zh": "难民法第二条的定义、截至2017年的累计认定率2.4%与保护率7%、2018年济州也门难民争论中显露的厌恶结构、接纳难民的三种依据及其局限，以及2025年累计认定率2.7%——用五分钟梳理。"
+      },
+      "tags": [
+        {
+          "ko": "난민",
+          "en": "Refugees",
+          "zh": "难民"
+        },
+        {
+          "ko": "난민법",
+          "en": "Refugee Act",
+          "zh": "难民法"
+        },
+        {
+          "ko": "난민 인정률",
+          "en": "Refugee recognition rate",
+          "zh": "难民认定率"
+        }
+      ]
+    },
     {
       "id": "2026-12-11-migrant-suffrage-guide",
       "date": "2026-12-11",

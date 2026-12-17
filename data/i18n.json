@@ -266,7 +266,11 @@
   "curation.g6.k": "새 해설 글 · 5분 읽기",
   "curation.g6.t": "다문화 수용성은 왜, 어떻게 높여야 할까",
   "curation.g6.d": "53.95점이라는 숫자에서 출발하는 이야기 — 논문을 쉽게 풀어쓴 5분 해설입니다.",
-  "curation.g6.btn": "해설 읽기 →"
+  "curation.g6.btn": "해설 읽기 →",
+  "curation.g7.k": "새 해설 글 · 5분 읽기",
+  "curation.g7.t": "난민은 누구인가 — 난민법의 정의, 인정률, 우리의 태도",
+  "curation.g7.d": "난민법 제2조의 정의부터 제주 예멘 난민 논쟁, 2025년 통계까지 — 논문을 쉽게 풀어쓴 5분 해설입니다.",
+  "curation.g7.btn": "해설 읽기 →"
  },
  "en": {
   "nav.label": "Section shortcuts",
@@ -535,7 +539,11 @@
   "curation.g6.k": "New guide · 5 min read",
   "curation.g6.t": "Why and How Should We Raise Multicultural Acceptance?",
   "curation.g6.d": "A plain-language guide (in Korean): starting from 53.95 points.",
-  "curation.g6.btn": "Read the guide →"
+  "curation.g6.btn": "Read the guide →",
+  "curation.g7.k": "New guide · 5 min read",
+  "curation.g7.t": "Who Is a Refugee? — Korea’s Refugee Act, the Recognition Rate, and Our Attitude",
+  "curation.g7.d": "A plain-language guide (in Korean): from Article 2 of the Refugee Act to the Jeju Yemeni arrivals and the 2025 statistics.",
+  "curation.g7.btn": "Read the guide →"
  },
  "zh": {
   "nav.label": "章节快捷链接",
@@ -804,6 +812,10 @@
   "curation.g6.k": "新解说 · 5分钟阅读",
   "curation.g6.t": "多元文化接受性为何、如何提升",
   "curation.g6.d": "以浅白语言解说（韩文）：从53.95分说起。",
-  "curation.g6.btn": "阅读解说 →"
+  "curation.g6.btn": "阅读解说 →",
+  "curation.g7.k": "新解说 · 5分钟阅读",
+  "curation.g7.t": "何谓难民——难民法定义、认定率与我们的态度",
+  "curation.g7.d": "以浅白语言解说（韩文）：从难民法第二条到济州也门难民争论与2025年统计。",
+  "curation.g7.btn": "阅读解说 →"
  }
 }

@@ -80,6 +80,15 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yslee.pe.kr/guides/who-is-refugee.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/who-is-refugee.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/who-is-refugee-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/who-is-refugee.html"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yslee.pe.kr/guides/fake-news-en.html</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/fake-news.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/fake-news-en.html"/>
@@ -129,6 +138,15 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/multicultural-receptivity.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/multicultural-receptivity-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/multicultural-receptivity.html"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/guides/who-is-refugee-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/who-is-refugee.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/who-is-refugee-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/who-is-refugee.html"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

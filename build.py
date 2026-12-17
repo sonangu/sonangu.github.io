@@ -60,6 +60,7 @@ GUIDES = [
     ("guides/us-local-immigration.html", "0.8"),     # 2026-12-11
     ("guides/migrant-suffrage.html", "0.8"),         # 2026-12-11
     ("guides/multicultural-receptivity.html", "0.8"),  # 2026-12-11
+    ("guides/who-is-refugee.html", "0.8"),           # 2026-12-17
     # 2026-12-16 칼럼(한국어판만) — 2026-12-17 교수님 지시로 비노출. 다시 올릴 때 이 줄과
     # guides/column-2026-12-16-contribution-stay.html, data/curations.json 항목을 함께 되살린다.
     # ("guides/column-2026-12-16-contribution-stay.html", "0.8"),
@@ -69,11 +70,13 @@ GUIDES = [
     ("guides/us-local-immigration-en.html", "0.8"),
     ("guides/migrant-suffrage-en.html", "0.8"),
     ("guides/multicultural-receptivity-en.html", "0.8"),
+    ("guides/who-is-refugee-en.html", "0.8"),        # 2026-12-17 영문판
 ]
 
 # 한국어판 ↔ 영문판 짝 — 사이트맵 xhtml:link(hreflang)과 영문 홈 카드 링크에 쓴다.
 GUIDE_SLUGS = ["fake-news", "poly-convivialism", "relational-citizenship",
-               "us-local-immigration", "migrant-suffrage", "multicultural-receptivity"]
+               "us-local-immigration", "migrant-suffrage", "multicultural-receptivity",
+               "who-is-refugee"]
 GUIDE_ALTERNATES = {}
 for _slug in GUIDE_SLUGS:
     GUIDE_ALTERNATES["guides/%s.html" % _slug] = "guides/%s-en.html" % _slug
@@ -1189,9 +1192,12 @@ LLMS_GUIDES = [
     ("가짜뉴스는 왜 팩트체크를 해도 사라지지 않을까? — ‘외국인 건보 먹튀’ 사례로 본 확산의 메커니즘",
      "/guides/fake-news.html",
      "건강보험 외국인 수지 흑자 통계와 행위자-네트워크 이론(ANT)으로 가짜뉴스 확산의 메커니즘을 5분으로 풀어 쓴 글"),
+    ("난민은 누구인가 — 난민법의 정의, 인정률, 그리고 우리의 태도",
+     "/guides/who-is-refugee.html",
+     "난민법 제2조의 정의와 심사 기준, 2%대에 머무는 인정률과 그 이유, 제주 예멘 난민 논쟁에서 드러난 혐오의 구조, 수용의 근거 세 가지와 한계, 2025년 통계를 5분으로 풀어 쓴 글"),
 ]
 
-# 영문 해설 글 — 영어권 검색 유입·AI 인용을 위한 같은 여섯 편의 영문판(2026-12-11).
+# 영문 해설 글 — 영어권 검색 유입·AI 인용을 위한 같은 일곱 편의 영문판(2026-12-11, 2026-12-17).
 LLMS_GUIDES_EN = [
     ("What Is Poly-convivialism? — Coexisting with Neighbours That ‘Multiculturalism’ Alone Cannot Hold",
      "/guides/poly-convivialism-en.html",
@@ -1211,6 +1217,9 @@ LLMS_GUIDES_EN = [
     ("Why and How Should We Raise Multicultural Acceptance? — Starting from 53.95 Points",
      "/guides/multicultural-receptivity-en.html",
      "Multicultural receptivity in South Korea — fact, ought, interest and rightness as four justifications, plus discourse, education and policy alternatives"),
+    ("Who Is a Refugee? — South Korea’s Refugee Act, the Jeju Yemeni Arrivals, and What Our Attitude Should Be",
+     "/guides/who-is-refugee-en.html",
+     "The Refugee Act’s definition and screening criteria, a recognition rate stuck near two per cent, the structure of hostility behind the 2018 Jeju arrivals, and three grounds for receiving refugees — with the 2025 statistics"),
 ]
 
 
@@ -1268,7 +1277,7 @@ def llms_txt(items):
     for title, path, note in LLMS_GUIDES:
         a("- [%s](%s%s): %s" % (title, SITE, path, note))
     a("")
-    a("### English explainers (same six guides, in English)")
+    a("### English explainers (same seven guides, in English)")
     a("")
     for title, path, note in LLMS_GUIDES_EN:
         a("- [%s](%s%s): %s" % (title, SITE, path, note))
