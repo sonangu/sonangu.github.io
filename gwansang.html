@@ -115,6 +115,7 @@ main{padding-bottom:56px}
 .shot-frame{position:relative; aspect-ratio:3/4; border:1.5px dashed #DCD3C4; border-radius:14px; background:#FCFAF6;
   display:flex; align-items:center; justify-content:center; overflow:hidden}
 .shot-frame.filled{border-style:solid; border-color:var(--line)}
+.shot-frame:not(.filled){cursor:pointer}
 .shot-frame img{width:100%; height:100%; object-fit:cover; display:block}
 .shot-empty{display:grid; justify-items:center; gap:2px; color:var(--muted); text-align:center; padding:8px}
 .shot-empty .plus{font-size:22px; color:#B9AE9C; line-height:1}
@@ -871,11 +872,21 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   }
 
   /* ================= 사진 ================= */
+  /* 앨범 판에서 받을 확장자. 구체 확장자만 적으면 안드로이드(삼성 인터넷)가
+     camera 인텐트를 붙이지 않고 파일/갤러리 선택기를 바로 연다. */
+  var ALBUM_ACCEPT = '.jpg,.jpeg,.png,.webp,.heic,.heif,.gif,.bmp';
+  var IMG_EXT_RE = /\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i;
+
   function pickPhoto(target, useCamera) {
     var inp = document.createElement('input');
     inp.type = 'file';
-    inp.accept = 'image/*';
-    if (useCamera) inp.setAttribute('capture', 'user');
+    if (useCamera) {
+      inp.accept = 'image/*';
+      inp.setAttribute('capture', 'user');
+    } else {
+      inp.accept = ALBUM_ACCEPT;
+      inp.removeAttribute('capture');
+    }
     inp.style.display = 'none';
     document.body.appendChild(inp);
     inp.addEventListener('change', function () {
@@ -886,8 +897,14 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     inp.click();
   }
 
+  function isImageFile(file) {
+    if (!file) return false;
+    /* 안드로이드 파일 선택기에서 type이 빈 문자열로 오는 경우가 있어 확장자로도 판별한다. */
+    return /^image\//.test(file.type || '') || IMG_EXT_RE.test(file.name || '');
+  }
+
   function loadPhoto(target, file) {
-    if (!/^image\//.test(file.type || '')) { setMsg('사진 파일만 넣을 수 있습니다.'); return; }
+    if (!isImageFile(file)) { setMsg('사진 파일만 넣을 수 있습니다.'); return; }
     if (file.size > 25 * 1024 * 1024) { setMsg('사진이 너무 큽니다. 25MB 이하로 넣어 주세요.'); return; }
     setMsg('');
     var reader = new FileReader();
@@ -1684,6 +1701,15 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     document.querySelectorAll('[data-pick]').forEach(function (b) {
       b.addEventListener('click', function () {
         pickPhoto(b.getAttribute('data-pick'), b.getAttribute('data-src') === 'camera');
+      });
+    });
+
+    /* 빈 사진 틀을 눌러도 앨범(파일) 선택기가 열린다 — 사진이 들어 있으면 그대로 둔다. */
+    ['front', 'side'].forEach(function (t) {
+      var frame = $(t + 'Frame');
+      if (!frame) return;
+      frame.addEventListener('click', function () {
+        if (!S[t]) pickPhoto(t, false);
       });
     });
     document.querySelectorAll('[data-clear]').forEach(function (b) {
