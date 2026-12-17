@@ -783,7 +783,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   function refreshKeyNotice() {
     var key = lsGet(K_API, '');
     $('setupNotice').hidden = !!key;
-    $('goBtn').disabled = !key || S.running;
+    $('goBtn').disabled = S.running;
   }
   function openSettings() {
     $('keyInput').value = lsGet(K_API, '');
@@ -1228,7 +1228,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
 
   function busy(on) {
     S.running = on;
-    $('goBtn').disabled = on || !lsGet(K_API, '');
+    $('goBtn').disabled = on;
     $('busyLine').hidden = !on;
     clearInterval(S.timer);
     if (on) {
@@ -1244,8 +1244,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   function analyze() {
     if (S.running) return;
     var key = lsGet(K_API, '');
-    if (!S.front) { setMsg('정면 사진을 먼저 넣어 주세요.'); return; }
     if (!key) { setMsg('API 키를 먼저 넣어 주세요.'); openSettings(); return; }
+    if (!S.front) { setMsg('정면 사진을 먼저 넣어 주세요.'); return; }
     setMsg('');
     busy(true);
     var model = S.model || DEFAULT_MODEL;
