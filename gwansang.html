@@ -125,6 +125,16 @@ main{padding-bottom:56px}
 .shot-actions .btn{flex:1 1 0; min-height:38px; padding:6px 4px; font-size:12px}
 .chip-btn{border:1px solid var(--line); background:#fff; border-radius:999px; min-height:38px; padding:6px 8px; font-size:12px; color:var(--ink-2); cursor:pointer}
 .chip-btn:hover{border-color:var(--sage-2); background:var(--sage-soft); color:var(--sage)}
+.video-box{margin-top:14px; border:1.5px dashed #DCD3C4; border-radius:14px; background:#FCFAF6; padding:12px 12px 10px}
+.video-box.filled{border-style:solid; border-color:var(--line)}
+.video-head{display:flex; align-items:center; gap:8px; margin:0 0 4px}
+.video-head h3{font-size:14px; font-weight:600; color:var(--ink-2)}
+.video-head .opt{font-weight:400; font-size:12px; color:var(--muted)}
+.video-box .hint{margin:2px 0 9px}
+.vgrid{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:0 0 9px}
+.vgrid[hidden]{display:none}
+.vgrid img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:9px; background:#EFEBE3; display:block}
+.vstatus{margin:7px 2px 0; font-size:11.5px; line-height:1.55; color:var(--muted)}
 
 .meta-grid{display:grid; gap:10px; margin-top:14px}
 @media (min-width:560px){ .meta-grid{grid-template-columns:1fr 1fr} .meta-grid .wide{grid-column:1 / -1}
@@ -347,10 +357,10 @@ footer.foot b{color:var(--ink-2); font-weight:500}
 
       <div class="card">
         <div class="card-head">
-          <h2>사진</h2>
+          <h2>사진 · 동영상</h2>
           <button type="button" class="btn sm" id="openSettings">API 설정</button>
         </div>
-        <p class="hint">정면 사진은 이마 끝(발제)까지, 눈·코·입이 가려지지 않게. 측면 사진은 있으면 넣어 주세요(콧대·턱선·귀에 도움이 됩니다).</p>
+        <p class="hint">정면 사진은 이마 끝(발제)까지, 눈·코·입이 가려지지 않게. 측면 사진은 있으면 넣어 주세요(콧대·턱선·귀에 도움이 됩니다). 아래 동영상 칸은 사진 없이 이것만 넣어도 됩니다.</p>
         <div class="shots">
           <div class="shot">
             <div class="shot-frame" id="frontFrame">
@@ -374,6 +384,20 @@ footer.foot b{color:var(--ink-2); font-weight:500}
               <button type="button" class="chip-btn" data-clear="side" hidden>지움</button>
             </div>
           </div>
+        </div>
+
+        <div class="video-box" id="videoBox">
+          <div class="video-head">
+            <h3>🎬 동영상 <span class="opt">선택 · 고개를 천천히 돌린 5~15초</span></h3>
+          </div>
+          <p class="hint">고개를 정면에서 좌우로 천천히 돌린 짧은 영상을 넣으면 측면 윤곽·턱선·귀 모양을 함께 봅니다. 동영상은 이 기기 브라우저에서 장면 4장으로 뽑아 보내고, 동영상 파일 자체는 어디에도 올리지 않습니다.</p>
+          <div class="vgrid" id="vgrid" hidden></div>
+          <div class="shot-actions">
+            <button type="button" class="chip-btn" id="pickVideoBtn">파일 고르기</button>
+            <button type="button" class="chip-btn" id="shootVideoBtn">촬영</button>
+            <button type="button" class="chip-btn" data-clear="video" hidden>지움</button>
+          </div>
+          <div class="vstatus" id="vstatus"></div>
         </div>
 
         <div class="meta-grid">
@@ -403,7 +427,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
           </label>
         </div>
 
-        <button type="button" class="btn primary block" id="goBtn">사진 분석하기</button>
+        <button type="button" class="btn primary block" id="goBtn">관상 판독하기</button>
         <div class="busy" id="busyLine" hidden><span class="spinner" aria-hidden="true"></span><span id="busyText">분석 중…</span></div>
         <p class="msg" id="runMsg" role="alert" aria-live="polite"></p>
       </div>
@@ -458,7 +482,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       </details>
 
       <footer class="foot">
-        <b>사진은 이 기기에서 줄여서 Google Gemini API로 보내 판독합니다.</b> 앱 서버에는 사진을 저장하지 않고, 결과도 브라우저에 남기지 않습니다(새로 고치면 사라집니다).
+        <b>사진은 이 기기에서 줄여서 Google Gemini API로 보내 판독합니다.</b> 동영상은 이 브라우저에서 장면 4장으로 뽑아 보내고, 동영상 파일 자체는 올리지 않습니다. 앱 서버에는 사진을 저장하지 않고, 결과도 브라우저에 남기지 않습니다(새로 고치면 사라집니다).
         다만 관리자용으로 본 판독은 <b>이 기기의 기록 보관함</b>(최대 100건)에 남고, 상단 <b>🔒 관리자 잠금</b>을 누르면 목록째 감쳐집니다.
         API 키는 이 브라우저의 localStorage에만 있습니다. 공용 기기에서는 쓰신 뒤 <b>설정 → 키 삭제</b>를 눌러 주세요.
       </footer>
@@ -472,7 +496,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
     <button type="button" class="modal-x" data-close="1" aria-label="닫기">×</button>
     <h2 id="setTitle">API 설정</h2>
-    <p class="hint">Gemini API 키를 넣으면 사진 판독이 켜집니다. 키는 이 브라우저에만 저장되고 GitHub·홈페이지에는 올라가지 않습니다.</p>
+    <p class="hint">Gemini API 키를 넣으면 사진·동영상 판독이 켜집니다. 키는 이 브라우저에만 저장되고 GitHub·홈페이지에는 올라가지 않습니다.</p>
     <label class="field"><span>Gemini API 키</span>
       <span class="pw-wrap">
         <input type="password" id="keyInput" autocomplete="off" spellcheck="false" placeholder="AIza…">
@@ -485,6 +509,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       <select id="modelSelect">
         <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite — 기본 (빠르고 안정적)</option>
         <option value="gemini-3.5-flash">gemini-3.5-flash — 정밀 (느리고 상세함)</option>
+        <option value="gemini-3.8-flash">gemini-3.8-flash — 가장 깊게 (느림)</option>
         <option value="gemini-flash-latest">gemini-flash-latest — 최신 Flash</option>
       </select>
     </label>
@@ -577,7 +602,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   var K_HIST = 'ys_gwansang_history_v1';        // 관리자용 관상 기록(이 기기 localStorage)
   var HIST_MAX = 100;
   var DEFAULT_MODEL = 'gemini-3.5-flash-lite';
-  var MAX_SIDE = 1280;
+  var MAX_SIDE = 1024;
 
   /* ================= 판독 기준 (화면 사전 + 프롬프트) ================= */
   var CRITERIA = [
@@ -759,7 +784,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   /* ================= 상태 ================= */
   var S = {
     token: '', adminUnlocked: false, result: null, model: DEFAULT_MODEL, mode: 'general',
-    front: null, side: null, running: false, timer: null, startedAt: 0, busyNote: '',
+    front: null, side: null, videoFrames: null, videoThumb: '', videoInfo: null, videoBusy: false,
+    running: false, timer: null, startedAt: 0, busyNote: '',
     recordId: '', recordThumb: ''
   };
 
@@ -954,11 +980,11 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     return keep;
   }
 
-  /** 정면 사진을 가로 160px 이하 JPEG로 줄인 썸네일(기록 용량 절약) */
+  /** 정면 사진(없으면 동영상 첫 장면)을 가로 160px 이하 JPEG로 줄인 썸네일(기록 용량 절약) */
   function makeThumb() {
     try {
       var img = $('frontImg');
-      if (!img || !img.src || !img.naturalWidth) return '';
+      if (!img || !img.src || !img.naturalWidth) return S.videoThumb || '';
       var w = Math.min(160, img.naturalWidth);
       var h = Math.max(1, Math.round(img.naturalHeight * (w / img.naturalWidth)));
       var cv = document.createElement('canvas');
@@ -1185,9 +1211,11 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         return;
       }
       var names = ((d && d.models) || []).map(function (m) { return (m.name || '').replace('models/', ''); });
-      var hasLite = names.indexOf('gemini-3.5-flash-lite') >= 0;
-      var hasFlash = names.indexOf('gemini-3.5-flash') >= 0 || names.indexOf('gemini-flash-latest') >= 0;
-      st.textContent = '키가 확인되었습니다 · ' + (hasLite ? '3.5-flash-lite' : '') + (hasLite && hasFlash ? ' · ' : '') + (hasFlash ? '3.5-flash' : '') + ' 사용 가능';
+      var pool = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.8-flash'];
+      var have = pool.filter(function (n) { return names.indexOf(n) >= 0; });
+      st.textContent = have.length
+        ? '키가 확인되었습니다 · ' + have.map(function (n) { return n.replace('gemini-', ''); }).join(' · ') + ' 사용 가능'
+        : '키는 살아 있지만 쓸 Flash 모델을 찾지 못했습니다. 설정에서 모델을 바꿔 보세요.';
       st.className = 'key-state ok';
     }).catch(function () {
       st.textContent = '확인하지 못했습니다. 연결을 확인해 주세요.';
@@ -1215,10 +1243,16 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   }
 
   /* ================= 사진 ================= */
-  /* 앨범 판에서 받을 확장자. 구체 확장자만 적으면 안드로이드(삼성 인터넷)가
-     camera 인텐트를 붙이지 않고 파일/갤러리 선택기를 바로 연다. */
-  var ALBUM_ACCEPT = '.jpg,.jpeg,.png,.webp,.heic,.heif,.gif,.bmp';
+  /* 앨범(파일 고르기) 단추는 accept를 와일드카드로 둔다. 구체 확장자나 image 타입을 쓰면
+     안드로이드(삼성 인터넷)가 갤러리·파일 선택기와 함께 카메라·캠코더 인텐트를 띄워
+     "앨범을 눌렀는데 촬영 화면이 나오는" 일이 생긴다. 받은 파일이 사진인지 동영상인지는
+     loadPhoto·loadVideo에서 확장자와 MIME으로 가른다. */
+  var ALBUM_ACCEPT = '*/*';
   var IMG_EXT_RE = /\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i;
+  var VIDEO_EXT_RE = /\.(mp4|m4v|mov|webm|mkv|3gp|3gpp|ogv|avi)$/i;
+  var VIDEO_MAX_MB = 100;
+  var FRAME_MAX_SIDE = 960;                 /* 동영상에서 뽑는 장면 한 장의 긴 변(px) */
+  var VIDEO_FRACTIONS = [0.12, 0.37, 0.63, 0.88];  /* 영상 길이에서 장면을 뽑을 지점 */
 
   function pickPhoto(target, useCamera) {
     var inp = document.createElement('input');
@@ -1234,7 +1268,12 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     document.body.appendChild(inp);
     inp.addEventListener('change', function () {
       var f = inp.files && inp.files[0];
-      if (f) loadPhoto(target, f);
+      /* 앨범에서 동영상을 고르면 동영상 칸으로 넣고 장면을 뽑는다. */
+      if (f) {
+        if (isImageFile(f)) loadPhoto(target, f);
+        else if (isVideoFile(f)) loadVideo(f);
+        else setMsg('사진이나 동영상 파일만 넣을 수 있습니다.');
+      }
       setTimeout(function () { if (inp.parentNode) inp.parentNode.removeChild(inp); }, 200);
     });
     inp.click();
@@ -1249,7 +1288,14 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   /* type이 비어 있으면 data URL의 MIME이 application/octet-stream이 되어 미리보기가 안 뜰 수 있으므로
      확장자로 MIME을 정해 다시 감싼다. */
   var MIME_BY_EXT = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
-    gif: 'image/gif', bmp: 'image/bmp', heic: 'image/heic', heif: 'image/heif' };
+    gif: 'image/gif', bmp: 'image/bmp', heic: 'image/heic', heif: 'image/heif',
+    mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm',
+    mkv: 'video/x-matroska', '3gp': 'video/3gpp', '3gpp': 'video/3gpp', ogv: 'video/ogg', avi: 'video/x-msvideo' };
+
+  function isVideoFile(file) {
+    if (!file) return false;
+    return /^video\//.test(file.type || '') || VIDEO_EXT_RE.test(file.name || '');
+  }
 
   function imageMime(file) {
     if (/^image\//.test((file && file.type) || '')) return file.type;
@@ -1309,6 +1355,212 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       frame.classList.remove('filled');
       if (clearBtn) clearBtn.hidden = true;
     }
+  }
+
+  /* ================= 동영상 ================= */
+  /* 동영상은 이 기기 브라우저 안에서만 읽는다. 영상을 서버로 올리는 것으로 하지 않고,
+     숨김 <video>에 담아 몇 지점으로 옮겨 다니며 <canvas>로 장면 4장만 뽑아 JPEG로 보낸다. */
+  function setVStatus(text) {
+    var s = $('vstatus');
+    if (s) s.textContent = text || '';
+  }
+
+  function pickVideo(useCamera) {
+    if (S.videoBusy) { setMsg('동영상을 아직 처리하고 있습니다. 잠시만 기다려 주세요.'); return; }
+    var inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = useCamera ? 'video/*' : '*/*';
+    if (useCamera) inp.setAttribute('capture', 'camcorder');
+    else inp.removeAttribute('capture');
+    inp.style.display = 'none';
+    document.body.appendChild(inp);
+    inp.addEventListener('change', function () {
+      var f = inp.files && inp.files[0];
+      if (f) {
+        if (isVideoFile(f)) loadVideo(f);
+        else if (isImageFile(f)) setMsg('동영상 칸입니다. 사진은 위 정면·측면 칸에 넣어 주세요.');
+        else setMsg('동영상 파일만 넣을 수 있습니다(mp4·mov·webm 등).');
+      }
+      setTimeout(function () { if (inp.parentNode) inp.parentNode.removeChild(inp); }, 200);
+    });
+    inp.click();
+  }
+
+  function loadVideo(file) {
+    if (S.videoBusy) { setMsg('동영상을 아직 처리하고 있습니다. 잠시만 기다려 주세요.'); return; }
+    if (!isVideoFile(file)) { setMsg('동영상 파일만 넣을 수 있습니다(mp4·mov·webm 등).'); return; }
+    if (file.size > VIDEO_MAX_MB * 1024 * 1024) {
+      setMsg('동영상이 너무 큽니다. ' + VIDEO_MAX_MB + 'MB 이하로 넣어 주세요.'); return;
+    }
+    setMsg('');
+    S.videoBusy = true;
+    S.videoFrames = null; S.videoThumb = ''; S.videoInfo = null;
+    drawVideo();
+    setVStatus('동영상에서 장면을 뽑는 중…');
+    $('goBtn').disabled = true;
+    extractFrames(file).then(function (out) {
+      S.videoBusy = false;
+      if (!out.frames.length) throw new Error('동영상에서 장면을 뽑지 못했습니다. 다른 파일로 해 주세요.');
+      S.videoFrames = out.frames;
+      S.videoThumb = out.thumb || out.frames[0].preview;
+      S.videoInfo = { name: file.name || '동영상', secs: out.secs };
+      drawVideo();
+      $('goBtn').disabled = S.running;
+    }).catch(function (err) {
+      S.videoBusy = false;
+      S.videoFrames = null; S.videoThumb = ''; S.videoInfo = null;
+      drawVideo();
+      $('goBtn').disabled = S.running;
+      setMsg((err && err.message) || '동영상을 읽지 못했습니다. 다른 파일로 해 주세요.');
+    });
+  }
+
+  /** 동영상 파일 → 장면 4장(JPEG b64) + 기록용 썸네일. 실패한 장면은 건너뛴다. */
+  function extractFrames(file) {
+    return new Promise(function (resolve, reject) {
+      var url = '';
+      try { url = URL.createObjectURL(file); } catch (e) { reject(new Error('동영상을 열지 못했습니다.')); return; }
+      var v = document.createElement('video');
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+      v.setAttribute('muted', '');
+      v.preload = 'auto';
+      v.style.cssText = 'position:fixed; left:-9999px; top:0; width:2px; height:2px; opacity:0; pointer-events:none';
+      var settled = false, guard = null, seekTimer = null;
+
+      function cleanup() {
+        clearTimeout(guard); clearTimeout(seekTimer);
+        try { v.pause(); } catch (e) {}
+        try { v.removeAttribute('src'); v.load(); } catch (e) {}
+        if (v.parentNode) v.parentNode.removeChild(v);
+        if (url) { try { URL.revokeObjectURL(url); } catch (e) {} }
+      }
+      function fail(msg) {
+        if (settled) return;
+        settled = true; cleanup();
+        reject(new Error(msg || '동영상을 읽지 못했습니다. 다른 파일로 해 주세요.'));
+      }
+      function finish(res) {
+        if (settled) return;
+        settled = true; cleanup();
+        resolve(res);
+      }
+
+      function seekTo(t) {
+        return new Promise(function (res, rej) {
+          var done = false;
+          function ok() { if (done) return; done = true; v.removeEventListener('seeked', ok); clearTimeout(seekTimer); res(); }
+          function no() { if (done) return; done = true; v.removeEventListener('seeked', ok); clearTimeout(seekTimer); rej(new Error('seek')); }
+          v.addEventListener('seeked', ok);
+          seekTimer = setTimeout(no, 6000);   /* 이동이 안 끝나면 그 장면은 건너뛴다 */
+          try { v.currentTime = t; } catch (e) { no(); }
+        });
+      }
+
+      function grab(withThumb) {
+        try {
+          var w = v.videoWidth || 0, h = v.videoHeight || 0;
+          if (!w || !h) return null;
+          var scale = Math.min(1, FRAME_MAX_SIDE / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          cv.getContext('2d').drawImage(v, 0, 0, cw, ch);
+          var dataUrl = cv.toDataURL('image/jpeg', 0.82);
+          var b64 = dataUrl.indexOf(',') > -1 ? dataUrl.split(',')[1] : '';
+          if (!b64) return null;
+          var out = { frame: { b64: b64, mime: 'image/jpeg', preview: dataUrl }, thumb: null };
+          if (withThumb) {
+            var tw = Math.min(160, cw);
+            var th = Math.max(1, Math.round(ch * (tw / cw)));
+            var tc = document.createElement('canvas');
+            tc.width = tw; tc.height = th;
+            tc.getContext('2d').drawImage(cv, 0, 0, tw, th);
+            out.thumb = tc.toDataURL('image/jpeg', 0.6);
+          }
+          return out;
+        } catch (e) { return null; }
+      }
+
+      function withDuration(dur) {
+        var d = isFinite(dur) && dur > 0 ? dur : 0;
+        var times = VIDEO_FRACTIONS.map(function (f) {
+          if (!d) return 0;
+          return Math.min(Math.max(d * f, 0.05), Math.max(d - 0.12, 0.05));
+        });
+        var frames = [], thumb = '', i = 0;
+        function next() {
+          if (i >= times.length) { finish({ frames: frames, thumb: thumb, secs: d }); return; }
+          var at = i;
+          seekTo(times[at]).then(function () {
+            var got = grab(at === 0);
+            if (got) {
+              frames.push(got.frame);
+              if (got.thumb) thumb = got.thumb;
+            }
+            i++; next();
+          }).catch(function () { i++; next(); });
+        }
+        next();
+      }
+
+      function onDur() {
+        if (isFinite(v.duration) && v.duration > 0) {
+          v.removeEventListener('durationchange', onDur);
+          clearTimeout(guard);
+          withDuration(v.duration);
+        }
+      }
+
+      v.addEventListener('loadedmetadata', function () {
+        if (isFinite(v.duration) && v.duration > 0) { withDuration(v.duration); return; }
+        /* 일부 webm(MediaRecorder 녹화)은 길이가 Infinity로 온다 — 끝으로 한 번 보내 길이를 확정시킨다. */
+        v.addEventListener('durationchange', onDur);
+        try { v.currentTime = 1e101; } catch (e) { fail('동영상 길이를 읽지 못했습니다. 다른 파일로 해 주세요.'); }
+      });
+      v.addEventListener('error', function () {
+        fail('이 브라우저에서 읽지 못하는 동영상입니다. mp4로 다시 해 보세요.');
+      });
+      guard = setTimeout(function () {
+        fail('동영상을 읽는 데 너무 오래 걸렸습니다. 짧은 mp4로 다시 해 보세요.');
+      }, 60000);
+
+      document.body.appendChild(v);
+      v.src = url;
+      try { v.load(); } catch (e) { fail('동영상을 열지 못했습니다.'); }
+    });
+  }
+
+  function drawVideo() {
+    var box = $('videoBox'), grid = $('vgrid');
+    var clearBtn = document.querySelector('[data-clear="video"]');
+    var frames = S.videoFrames || [];
+    if (box) box.classList.toggle('filled', frames.length > 0);
+    if (grid) {
+      grid.innerHTML = '';
+      grid.hidden = frames.length === 0;
+      frames.forEach(function (fr, i) {
+        var im = document.createElement('img');
+        im.src = fr.preview;
+        im.alt = '동영상 장면 ' + (i + 1);
+        grid.appendChild(im);
+      });
+    }
+    if (clearBtn) clearBtn.hidden = !(frames.length || S.videoBusy);
+    if (frames.length && S.videoInfo) {
+      var s = Math.round(S.videoInfo.secs || 0);
+      setVStatus('동영상 ' + (s ? s + '초' : '') + ' · 장면 ' + frames.length + '장을 뽑았습니다. 이 장면들이 판독에 함께 들어갑니다.');
+    } else if (!S.videoBusy) {
+      setVStatus('');
+    }
+  }
+
+  function clearVideo() {
+    S.videoFrames = null; S.videoThumb = ''; S.videoInfo = null;
+    drawVideo();
   }
 
   /* ================= 판독 ================= */
@@ -1452,15 +1704,15 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     '너는 이용승 교수님이 쓰는 관상 판독 보조다. 아래 [판독 기준]은 전통 관상학(삼정·오악·십이궁)과 허영만 《꼴》, 신기원 《꼴 관상학》, 교수님이 축적한 자료를 정리한 것이다. 이 기준을 그대로 적용해 사진 속 인물을 읽는다.\n' +
     '\n[읽는 원칙 — 가장 중요]\n' +
     '1. 사진에서 실제로 보이는 것만 판독한다. 각도·조명·머리카락·화장·수염·필터로 가려진 부위를 추측으로 채우지 않는다.\n' +
-    '2. 다음은 정면 사진으로 확인이 어려운 영역이다: 음성상(목소리·말투·말의 속도), 뒤에서 본 하악각과 두상 양옆, 귀가 뒤집혔는지(개화이·이반)와 귀 뒤쪽, 이마의 원래 발제선(탈모·앞머리), 찰색(기색)의 정확한 색, 점·반점의 정확한 좌표(좌우·안쪽/바깥쪽), 눈썹 털의 결, 치아와 잇몸, 인중의 깊이, 목·어깨·골반·팔꿈치.\n' +
+    '2. 다음은 정면 사진만으로는 확인이 어려운 영역이다: 음성상(목소리·말투·말의 속도), 뒤에서 본 하악각과 두상 양옆, 귀가 뒤집혔는지(개화이·이반)와 귀 뒤쪽, 이마의 원래 발제선(탈모·앞머리), 찰색(기색)의 정확한 색, 점·반점의 정확한 좌표(좌우·안쪽/바깥쪽), 눈썹 털의 결, 치아와 잇몸, 인중의 깊이, 목·어깨·골반·팔꿈치. 다만 동영상 장면이 함께 실려 와 그 장면에서 실제로 보이는 것은 이 목록에서 빼고 판독한다.\n' +
     '3. 위 영역은 limits.unseen에 넣고, 항목마다 왜 사진으로 알 수 없는지와 무엇을 물어보거나 어떤 사진(측면·뒤통수·자연광·무화장)을 받으면 되는지 적는다. 억지로 판독하지 않는다.\n' +
     '4. 탈모가 있거나 이마가 넓어 보이면 현재 모발선이 아니라 눈썹 위 손가락 3~4개 높이의 원래 발제선을 가정해 상정을 잡고, 그 가정을 밝힌다. 탈모로 드러난 이마를 "상정이 넓다"고 읽지 않는다.\n' +
     '5. 사진 상태(정면 여부, 흐림, 역광, 마스크·선글라스·앞머리, 필터 의심)를 face.quality에 적고, 판독 신뢰도가 낮으면 그 이유를 밝힌다. 얼굴이 없거나 판독이 불가능하면 face.detected를 false로 두고 화면에 보일 안내 문구만 quality에 적는다.\n' +
-    '6. 정면과 측면 사진이 모두 있으면 서로 다른 부위를 본 것으로 구분해 활용한다(측면=콧대·턱선·귀·이마 경사). 두 사진이 다른 사람으로 보이면 판독하지 않고 quality에 그 사실을 적는다.\n';
+    '6. 정면·측면 사진과 동영상 장면이 여러 장 오면 모두 같은 사람으로 보고 부위별로 나누어 쓴다(정면=이목구비 비율, 측면=콧대·턱선·귀·이마 경사, 동영상 장면=고개 각도에 따른 윤곽 변화·귀 뒤집힘·목과 어깨). 서로 다른 사람으로 보이면 판독하지 않고 quality에 그 사실을 적는다.\n';
 
   var PROMPT_TAIL =
     '\n[요청]\n' +
-    '사진과 위 기준으로 판독해 JSON 하나로만 답한다. JSON 밖에 인사말이나 설명을 쓰지 않는다.\n' +
+    '사진·동영상 장면과 위 기준으로 판독해 JSON 하나로만 답한다. JSON 밖에 인사말이나 설명을 쓰지 않는다.\n' +
     '\n1) face\n' +
     '- detected: 얼굴을 판독할 수 있으면 true.\n' +
     '- quality: 사진 상태와 판독 신뢰도를 두 문장 이내로.\n' +
@@ -1495,7 +1747,11 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     var g = $('mGender').value;
     var a = $('mAge').value;
     var notes = $('mNotes').value.trim();
-    var shots = '정면 1장' + (S.side ? ', 측면 1장' : '');
+    var frames = S.videoFrames || [];
+    var shots = [];
+    if (S.front) shots.push('정면 사진 1장');
+    if (S.side) shots.push('측면 사진 1장');
+    if (frames.length) shots.push('동영상 장면 ' + frames.length + '장(고개를 돌린 과정)');
     var lines = [];
     lines.push(PROMPT_HEAD);
     lines.push('[판독 기준]');
@@ -1505,7 +1761,10 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     lines.push('성별: ' + (g || '적지 않음 (사진에서 보이는 대로)'));
     lines.push('나이대: ' + (a || '적지 않음'));
     lines.push('교수님이 적어 준 특이사항: ' + (notes || '없음'));
-    lines.push('사진: ' + shots);
+    lines.push('사진: ' + (shots.length ? shots.join(' + ') : '없음'));
+    if (frames.length) {
+      lines.push('동영상 장면은 영상 길이의 12%·37%·63%·88% 지점을 차례로 뽑은 것이다. 장면마다 고개 각도가 달라 측면·반측면 설곽(콧대·턱선·하악각·광대 높이), 귀의 모양과 뒤집힘(개화이), 목·어깨 기울기를 이 장면들에서 직접 확인하고, 확인한 것은 limits.unseen에서 뺀다. 모두 같은 사람의 장면이므로 서로 다른 사람으로 보지 않는다.');
+    }
     lines.push(PROMPT_TAIL);
     return lines.join('\n');
   }
@@ -1561,8 +1820,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
 
   /* 일시 오류(혼잡 5xx·한도 429·끊김)는 일정 시간 뒤 같은 모델로 한 번 더,
      그래도 안 되면 아래 순서의 다른 모델로 넘어가 판독한다. */
-  var FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-latest'];
-  var RETRY_DELAY_MS = 1800;
+  var FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-flash-latest'];
+  var RETRY_DELAY_MS = 2500;
   var RETRY_DEADLINE_MS = 240000;
 
   function isTransient(err) {
@@ -1575,20 +1834,40 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     return !!err && (err.status === 400 || err.status === 500) &&
       /schema|payload|Unknown name|Invalid value|invalid argument/i.test(raw);
   }
+  function isThinkingError(err) {
+    var raw = String((err && err.raw) || '');
+    return !!err && err.status === 400 && /thinking/i.test(raw);
+  }
+  function isKeyError(err) {
+    var raw = String((err && err.raw) || '') + ' ' + String((err && err.message) || '');
+    return !!err && (err.status === 401 || err.status === 403 ||
+      /API key|API_KEY|PERMISSION_DENIED|API key not valid/i.test(raw));
+  }
   function delayMs(ms) {
     return new Promise(function (resolve) { setTimeout(resolve, ms); });
   }
 
   function geminiCall(key, model, prompt) {
     var parts = [{ text: prompt }];
-    parts.push({ inline_data: { mime_type: S.front.mime || 'image/jpeg', data: S.front.b64 } });
+    if (S.front) parts.push({ inline_data: { mime_type: S.front.mime || 'image/jpeg', data: S.front.b64 } });
     if (S.side) parts.push({ inline_data: { mime_type: S.side.mime || 'image/jpeg', data: S.side.b64 } });
+    (S.videoFrames || []).forEach(function (fr) {
+      if (fr && fr.b64) parts.push({ inline_data: { mime_type: fr.mime || 'image/jpeg', data: fr.b64 } });
+    });
     function urlOf(m) {
       return 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent';
     }
-    function makeBody(useSchema) {
-      var gc = { temperature: 0.55, topP: 0.95, maxOutputTokens: 16384, responseMimeType: 'application/json' };
-      if (useSchema) gc.responseSchema = SCHEMA;
+    /* thinkingConfig·responseSchema·temperature은 모델·API 버전에 따라 거절될 수 있어
+       조합을 바꿔 가며 다시 보낸다(아래 tryVariant). */
+    function makeBody(opt) {
+      var gc = {
+        temperature: opt.temp1 ? 1 : 0.55,
+        topP: 0.95,
+        maxOutputTokens: 8192,
+        responseMimeType: 'application/json'
+      };
+      if (opt.schema) gc.responseSchema = SCHEMA;
+      if (opt.thinking) gc.thinkingConfig = { thinkingBudget: 0 };
       return {
         contents: [{ role: 'user', parts: parts }],
         generationConfig: gc,
@@ -1605,21 +1884,42 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     FALLBACK_MODELS.forEach(function (m) { if (order.indexOf(m) < 0) order.push(m); });
     var startAt = Date.now();
 
-    /* 한 모델에서: 스키마 → (스키마 탓일 수 있는 400·500이면) 스키마 없이 → (일시 오류면) 1.8초 뒤 한 번 더 */
+    /* 한 모델에서: (스키마+thinking)으로 시작해, 거절당한 요소만 하나씩 끄고 다시 보낸다.
+       thinkingConfig를 받지 않는 모델이면 thinking만 빠지고 스키마는 남는다.
+       400·500이면 다음 조합으로, 일시 오류(503·429·끊김)면 2.5초 뒤 같은 조합으로 한 번 더. */
     function attemptModel(m) {
-      return geminiPost(key, urlOf(m), makeBody(true)).catch(function (err) {
-        if (isSchemaError(err) || (err && err.status === 500)) {
-          return geminiPost(key, urlOf(m), makeBody(false));
-        }
-        throw err;
-      }).catch(function (err) {
-        if (!isTransient(err)) throw err;
-        if (Date.now() - startAt > RETRY_DEADLINE_MS) throw err;
-        busyNote('서버가 잠시 혼잡합니다 · 같은 모델로 다시 시도 중…');
-        return delayMs(RETRY_DELAY_MS).then(function () {
-          return geminiPost(key, urlOf(m), makeBody(true));
+      var opt = { schema: true, thinking: true, temp1: false };
+      var tried = {}, retried = false;
+      function keyOf(o) { return (o.schema ? 'S' : '-') + (o.thinking ? 'T' : '-') + (o.temp1 ? 'H' : '-'); }
+
+      function tryOnce() {
+        tried[keyOf(opt)] = true;
+        return geminiPost(key, urlOf(m), makeBody(opt)).catch(function (err) {
+          if (isKeyError(err)) throw err;
+          if (isTransient(err) && !retried) {
+            if (Date.now() - startAt > RETRY_DEADLINE_MS) throw err;
+            retried = true;
+            busyNote('서버가 잠시 혼잡합니다 · 같은 모델로 다시 시도 중…');
+            return delayMs(RETRY_DELAY_MS).then(tryOnce);
+          }
+          /* 온도값을 받지 않는 모델은 1.0으로 한 번 더 */
+          if (err && err.status === 400 && /temperature/i.test(String(err.raw || '')) && !opt.temp1) {
+            opt = { schema: opt.schema, thinking: opt.thinking, temp1: true };
+            if (!tried[keyOf(opt)]) return tryOnce();
+          }
+          var next = null;
+          if (isThinkingError(err) && opt.thinking) {
+            next = { schema: opt.schema, thinking: false, temp1: opt.temp1 };
+          } else if (isSchemaError(err) && opt.schema) {
+            next = { schema: false, thinking: opt.thinking, temp1: opt.temp1 };
+          } else if (err && (err.status === 400 || err.status === 500)) {
+            next = { schema: false, thinking: false, temp1: opt.temp1 };
+          }
+          if (next && !tried[keyOf(next)]) { opt = next; return tryOnce(); }
+          throw err;
         });
-      });
+      }
+      return tryOnce();
     }
 
     function chain(idx) {
@@ -1687,7 +1987,10 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     if (S.running) return;
     var key = lsGet(K_API, '');
     if (!key) { setMsg('API 키를 먼저 넣어 주세요.'); openSettings(); return; }
-    if (!S.front) { setMsg('정면 사진을 먼저 넣어 주세요.'); return; }
+    if (S.videoBusy) { setMsg('동영상에서 장면을 뽑고 있습니다. 끝나면 바로 넣어 주세요.'); return; }
+    if (!S.front && !(S.videoFrames && S.videoFrames.length)) {
+      setMsg('정면 사진이나 동영상 중 하나는 넣어 주세요.'); return;
+    }
     setMsg('');
     busy(true);
     var model = S.model || DEFAULT_MODEL;
@@ -2131,6 +2434,10 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       });
     });
 
+    /* 동영상 칸 — 파일 고르기(카메라 없이)와 촬영을 따로 둔다. */
+    if ($('pickVideoBtn')) $('pickVideoBtn').addEventListener('click', function () { pickVideo(false); });
+    if ($('shootVideoBtn')) $('shootVideoBtn').addEventListener('click', function () { pickVideo(true); });
+
     /* 빈 사진 틀을 눌러도 앨범(파일) 선택기가 열린다 — 사진이 들어 있으면 그대로 둔다. */
     ['front', 'side'].forEach(function (t) {
       var frame = $(t + 'Frame');
@@ -2142,6 +2449,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     document.querySelectorAll('[data-clear]').forEach(function (b) {
       b.addEventListener('click', function () {
         var t = b.getAttribute('data-clear');
+        if (t === 'video') { clearVideo(); return; }
         S[t] = null;
         drawShot(t);
       });
@@ -2284,7 +2592,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     setupInstall();
     registerWorker();
     S.model = lsGet(K_MODEL, DEFAULT_MODEL);
-    if (['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-latest'].indexOf(S.model) < 0) S.model = DEFAULT_MODEL;
+    if (['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-flash-latest'].indexOf(S.model) < 0) S.model = DEFAULT_MODEL;
     $('modelSelect').value = S.model;
     $('saveDate').value = todayStr();
     syncAdminLock();
