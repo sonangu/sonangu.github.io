@@ -21,6 +21,13 @@
  *   admin_files_delete { token, id }                                 → { ok, id, drive_removed }
  *   admin_status       { token? }                                    → { ok, admin, files, server_time }
  *
+ * 관상 분석실(/gwansang.html) 서버 프록시 — Gemini API 키를 코드·브라우저에 두지 않고 대행한다.
+ *   gwansangStatus     {}                                            → { ok, key_set, key_masked?, daily_limit, used_today, remaining, date }
+ *   gwansangSetKey     { token | password, key | remove, daily_limit? } → { ok, key_set, key_masked? }
+ *   gwansangAnalyze    { models?, contents | (prompt+images), generationConfig?, safetySettings? }
+ *                                                                    → { ok, model, text, finishReason, usage, tried, used_today, remaining }
+ *   (키는 PropertiesService 스크립트 속성 GEMINI_API_KEY 에만 둔다. 일일 한도는 기본 50회, Asia/Seoul 날짜 기준.)
+ *
  * 시트 탭
  *   Counters · DailyLog   방문·다운로드 통계 (2026-11-21부터 사용, 이번 개편에서 손대지 않음)
  *   AdminConfig           key · value · updated_at   (pw_hash · files_folder_id 등)
@@ -231,7 +238,10 @@ function adminDispatch_(action, p) {
     admin_files_list: adminFilesList_,
     admin_files_upload: adminFilesUpload_,
     admin_files_delete: adminFilesDelete_,
-    admin_status: adminStatus_
+    admin_status: adminStatus_,
+    gwansangStatus: gwansangStatus_,
+    gwansangSetKey: gwansangSetKey_,
+    gwansangAnalyze: gwansangAnalyze_
   };
   var fn = table[action];
   if (!fn) return null;
@@ -832,4 +842,534 @@ function adminStatus_(p) {
   var all = props_().getProperties();
   for (var k in all) if (k.indexOf('session:') === 0) out.sessions++;
   return out;
+}
+
+/* ====================================================================
+ * 관상 분석실 — Gemini 서버 프록시 (2026-12-18 추가)
+ *   방문자는 Gemini API 키 없이도 gwansangAnalyze 로 판독을 돌린다.
+ *   키는 PropertiesService 스크립트 속성(GEMINI_API_KEY)에만 저장하고 응답에 절대 싣지 않는다.
+ *   하루 호출 한도(기본 50회, Asia/Seoul 날짜)는 스크립트 속성 GWANSANG_USAGE 에 적는다.
+ * ==================================================================== */
+
+var GWANSANG_KEY_PROP = 'GEMINI_API_KEY';
+var GWANSANG_KEY_AT_PROP = 'GEMINI_API_KEY_SET_AT';
+var GWANSANG_USAGE_PROP = 'GWANSANG_USAGE';
+var GWANSANG_LIMIT_PROP = 'GWANSANG_DAILY_LIMIT';
+var GWANSANG_DAILY_LIMIT_DEFAULT = 50;          // 하루 공용 판독 횟수 상한(관리자가 GWANSANG_DAILY_LIMIT 또는 gwansangSetKey.daily_limit 으로 바꿀 수 있다)
+var GWANSANG_DAILY_LIMIT_MAX = 500;
+var GWANSANG_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-flash-latest'];
+var GWANSANG_MAX_MODELS = 6;
+var GWANSANG_MAX_BODY_CHARS = 20 * 1024 * 1024;  // 사진 포함 요청 본문 상한(20MB)
+var GWANSANG_DEADLINE_MS = 66000;                // 한 번의 대행 실행에서 Gemini 호출에 쓰는 전체 마감(앱의 75초 상한 안쪽)
+var GWANSANG_SECOND_PASS_BEFORE_MS = 40000;      // 한 바퀴 실패 뒤 혼잡 재시도는 이 시간 전에만
+var GWANSANG_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+var GWANSANG_DEFAULT_SAFETY = [
+  { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' },
+  { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+  { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_ONLY_HIGH' },
+  { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_ONLY_HIGH' }
+];
+
+function gwansangToday_() {
+  return Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+}
+
+function gwansangMaskKey_(key) {
+  var k = String(key || '');
+  if (k.length <= 8) return k ? '••••' : '';
+  return k.slice(0, 4) + '…' + k.slice(-4);
+}
+
+function gwansangLimit_() {
+  var n = Number(props_().getProperty(GWANSANG_LIMIT_PROP) || 0);
+  if (!n || n < 1) n = GWANSANG_DAILY_LIMIT_DEFAULT;
+  if (n > GWANSANG_DAILY_LIMIT_MAX) n = GWANSANG_DAILY_LIMIT_MAX;
+  return Math.round(n);
+}
+
+function gwansangUsage_() {
+  var today = gwansangToday_();
+  var raw = props_().getProperty(GWANSANG_USAGE_PROP);
+  var u = null;
+  try { u = JSON.parse(raw || 'null'); } catch (err) { u = null; }
+  if (!u || u.date !== today) return { date: today, count: 0 };
+  return { date: today, count: Math.max(0, Math.floor(Number(u.count) || 0)) };
+}
+
+/** LockService 안에서 오늘 사용량을 1 늘린다. 한도를 넘으면 늘리지 않고 거절한다. */
+function gwansangTake_(limit) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var today = gwansangToday_();
+    var raw = props_().getProperty(GWANSANG_USAGE_PROP);
+    var u = null;
+    try { u = JSON.parse(raw || 'null'); } catch (err) { u = null; }
+    if (!u || u.date !== today) u = { date: today, count: 0 };
+    u.count = Math.max(0, Math.floor(Number(u.count) || 0));
+    if (u.count >= limit) return { ok: false, date: today, used: u.count, limit: limit };
+    u.count = u.count + 1;
+    props_().setProperty(GWANSANG_USAGE_PROP, JSON.stringify({ date: today, count: u.count }));
+    return { ok: true, date: today, used: u.count, limit: limit };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** 실패로 끝난 호출은 오늘 사용량에서 하나 돌려준다(오늘 날짜이고 0보다 클 때만). */
+function gwansangRefund_() {
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+    var today = gwansangToday_();
+    var raw = props_().getProperty(GWANSANG_USAGE_PROP);
+    var u = null;
+    try { u = JSON.parse(raw || 'null'); } catch (err) { u = null; }
+    if (u && u.date === today) {
+      u.count = Math.max(0, (Math.floor(Number(u.count) || 0)) - 1);
+      props_().setProperty(GWANSANG_USAGE_PROP, JSON.stringify({ date: today, count: u.count }));
+    }
+  } catch (err) {
+  } finally {
+    try { lock.releaseLock(); } catch (err2) {}
+  }
+}
+
+/* ---------- 상태 · 키 등록 ---------- */
+
+function gwansangStatus_(p) {
+  var ps = props_();
+  var key = String(ps.getProperty(GWANSANG_KEY_PROP) || '').trim();
+  var limit = gwansangLimit_();
+  var u = gwansangUsage_();
+  var out = {
+    ok: true, action: 'gwansangStatus',
+    key_set: !!key,
+    daily_limit: limit,
+    used_today: u.count,
+    remaining: Math.max(0, limit - u.count),
+    date: u.date,
+    models: GWANSANG_MODELS.slice(),
+    server_time: stamp()
+  };
+  /* 관리자 토큰이 살아 있으면 마스킹된 키와 설정 시각을 덧붙인다(키 원문은 어느 경우에도 싣지 않는다). */
+  var t = String((p && p.token) || '').trim();
+  if (t && !needToken_({ token: t })) {
+    out.admin = true;
+    out.limit_default = GWANSANG_DAILY_LIMIT_DEFAULT;
+    out.limit_max = GWANSANG_DAILY_LIMIT_MAX;
+    out.key_updated_at = String(ps.getProperty(GWANSANG_KEY_AT_PROP) || '');
+    if (key) out.key_masked = gwansangMaskKey_(key);
+  }
+  return out;
+}
+
+function gwansangSetKey_(p) {
+  p = p || {};
+  var authed = false;
+
+  var t = String(p.token || '').trim();
+  if (t) {
+    if (needToken_({ token: t })) {
+      return { ok: false, error: 'unauthorized', message: '관리자 로그인이 필요합니다. 다시 로그인해 주세요.' };
+    }
+    authed = true;
+  } else if (p.password !== undefined && p.password !== null) {
+    var pw = String(p.password);
+    if (!pw) return { ok: false, error: 'no_password', message: '비밀번호를 입력해 주세요.' };
+    var gate = failState_();
+    if (gate.blocked) {
+      return {
+        ok: false, error: 'too_many_attempts',
+        retry_after_ms: Math.max(0, gate.until - Date.now()),
+        message: '시도가 너무 많습니다. 잠시 뒤 다시 시도해 주세요.'
+      };
+    }
+    if (sha256_(pw) !== pwHash_()) {
+      noteFail_();
+      return { ok: false, error: 'bad_password', message: '비밀번호가 맞지 않습니다.' };
+    }
+    clearFails_();
+    authed = true;
+  }
+  if (!authed) {
+    return { ok: false, error: 'unauthorized', message: '관리자 로그인이 필요합니다.' };
+  }
+
+  var ps = props_();
+  var now = stamp();
+
+  /* 지우기 */
+  if (p.remove === true || p.clear === true || String(p.mode || '') === 'clear') {
+    ps.deleteProperty(GWANSANG_KEY_PROP);
+    ps.deleteProperty(GWANSANG_KEY_AT_PROP);
+    return { ok: true, action: 'gwansangSetKey', key_set: false, removed: true, updated_at: now };
+  }
+
+  var key = String(p.key == null ? '' : p.key).replace(/\s+/g, '');
+  if (!key) return { ok: false, error: 'no_key', message: '저장할 Gemini API 키를 입력해 주세요.' };
+  if (key.length < 20 || key.length > 200 || !/^[A-Za-z0-9_\-]+$/.test(key)) {
+    return { ok: false, error: 'bad_key', message: 'Gemini API 키 형식이 아닙니다. AI Studio에서 복사한 키(AIza… 로 시작)를 넣어 주세요.' };
+  }
+  if (/^AIza/i.test(key) === false && key.length < 30) {
+    return { ok: false, error: 'bad_key', message: 'Gemini API 키 형식이 아닙니다. AI Studio에서 복사한 키(AIza… 로 시작)를 넣어 주세요.' };
+  }
+
+  ps.setProperty(GWANSANG_KEY_PROP, key);
+  ps.setProperty(GWANSANG_KEY_AT_PROP, now);
+
+  if (p.daily_limit !== undefined && p.daily_limit !== null && p.daily_limit !== '') {
+    var lim = Math.round(Number(p.daily_limit));
+    if (!(lim >= 1 && lim <= GWANSANG_DAILY_LIMIT_MAX)) {
+      return { ok: false, error: 'bad_limit', message: '하루 한도는 1~' + GWANSANG_DAILY_LIMIT_MAX + '회 사이로 정해 주세요.' };
+    }
+    ps.setProperty(GWANSANG_LIMIT_PROP, String(lim));
+  }
+
+  return {
+    ok: true, action: 'gwansangSetKey', key_set: true,
+    key_masked: gwansangMaskKey_(key), updated_at: now, daily_limit: gwansangLimit_()
+  };
+}
+
+/* ---------- 대행 판독 ---------- */
+
+function gwansangJson_(text) {
+  try { var v = JSON.parse(String(text || '')); return (v && typeof v === 'object') ? v : null; } catch (err) { return null; }
+}
+
+function gwansangModelList_(asked) {
+  var list = [];
+  if (asked instanceof Array) {
+    for (var i = 0; i < asked.length; i++) {
+      var m = String(asked[i] || '').trim();
+      if (!m || m.length > 60) continue;
+      if (!/^[A-Za-z0-9._\-]+$/.test(m)) continue;
+      if (list.indexOf(m) < 0) list.push(m);
+    }
+  } else if (typeof asked === 'string' && asked) {
+    return gwansangModelList_([asked]);
+  }
+  if (!list.length) list = GWANSANG_MODELS.slice();
+  return list.slice(0, GWANSANG_MAX_MODELS);
+}
+
+/** 프론트에서 받은 contents(또는 prompt+images)를 Gemini 요청 모양으로 정리한다. */
+function gwansangContents_(p) {
+  var out = [];
+  if (p.contents instanceof Array && p.contents.length) {
+    for (var i = 0; i < p.contents.length && i < 4; i++) {
+      var c = p.contents[i] || {};
+      var src = c.parts instanceof Array ? c.parts : [];
+      var parts = [];
+      for (var j = 0; j < src.length && parts.length < 12; j++) {
+        var pt = src[j] || {};
+        if (typeof pt.text === 'string' && pt.text) {
+          parts.push({ text: pt.text });
+        } else if (pt.inline_data && pt.inline_data.data) {
+          var d = String(pt.inline_data.data).replace(/\s+/g, '');
+          if (d) parts.push({ inline_data: { mime_type: String(pt.inline_data.mime_type || 'image/jpeg'), data: d } });
+        }
+      }
+      if (parts.length) out.push({ role: c.role === 'model' ? 'model' : 'user', parts: parts });
+    }
+    return out;
+  }
+  if (typeof p.prompt === 'string' && p.prompt) {
+    var parts2 = [{ text: p.prompt }];
+    var imgs = p.images instanceof Array ? p.images : [];
+    for (var k = 0; k < imgs.length && k < 8; k++) {
+      if (imgs[k] && imgs[k].data) {
+        var dd = String(imgs[k].data).replace(/\s+/g, '');
+        if (dd) parts2.push({ inline_data: { mime_type: String(imgs[k].mime || imgs[k].mime_type || 'image/jpeg'), data: dd } });
+      }
+    }
+    out.push({ role: 'user', parts: parts2 });
+  }
+  return out;
+}
+
+function gwansangHasImage_(contents) {
+  for (var i = 0; i < contents.length; i++) {
+    var ps = (contents[i] && contents[i].parts) || [];
+    for (var j = 0; j < ps.length; j++) {
+      if (ps[j] && ps[j].inline_data && ps[j].inline_data.data) return true;
+    }
+  }
+  return false;
+}
+
+function gwansangGenConfig_(p) {
+  var src = (p.generationConfig && typeof p.generationConfig === 'object') ? p.generationConfig : {};
+  var gc = {};
+  var allow = ['temperature', 'topP', 'topK', 'candidateCount', 'maxOutputTokens', 'responseMimeType', 'responseSchema', 'thinkingConfig', 'stopSequences'];
+  for (var i = 0; i < allow.length; i++) {
+    var k = allow[i];
+    if (src[k] !== undefined && src[k] !== null) gc[k] = src[k];
+  }
+  if (!gc.temperature && gc.temperature !== 0) gc.temperature = 0.55;
+  if (!gc.topP) gc.topP = 0.95;
+  if (!gc.maxOutputTokens) gc.maxOutputTokens = 8192;
+  if (Number(gc.maxOutputTokens) > 16384) gc.maxOutputTokens = 16384;
+  if (!gc.responseMimeType) gc.responseMimeType = 'application/json';
+  return gc;
+}
+
+function gwansangSafety_(p) {
+  var src = (p.safetySettings instanceof Array) ? p.safetySettings : null;
+  if (!src || !src.length) return GWANSANG_DEFAULT_SAFETY;
+  var out = [];
+  for (var i = 0; i < src.length && i < 8; i++) {
+    var s = src[i] || {};
+    if (s.category && s.threshold) out.push({ category: String(s.category), threshold: String(s.threshold) });
+  }
+  return out.length ? out : GWANSANG_DEFAULT_SAFETY;
+}
+
+function gwansangCapsGet_(model) {
+  try {
+    if (typeof CacheService === 'undefined') return {};
+    var raw = CacheService.getScriptCache().get('gwansang:cap:' + model);
+    if (!raw) return {};
+    var o = JSON.parse(raw);
+    return (o && typeof o === 'object') ? o : {};
+  } catch (err) { return {}; }
+}
+
+function gwansangCapsSet_(model, opt) {
+  try {
+    if (typeof CacheService === 'undefined') return;
+    CacheService.getScriptCache().put('gwansang:cap:' + model,
+      JSON.stringify({ s: !!opt.schema, t: !!opt.thinking, h: !!opt.temp1 }), 21600);
+  } catch (err) {}
+}
+
+function gwansangPost_(key, model, body) {
+  var url = GWANSANG_API_BASE + encodeURIComponent(model) + ':generateContent';
+  try {
+    var res = UrlFetchApp.fetch(url, {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { 'x-goog-api-key': key },
+      payload: JSON.stringify(body),
+      muteHttpExceptions: true,
+      followRedirects: true
+    });
+    var code = 0, text = '';
+    try { code = Number(res.getResponseCode()) || 0; } catch (err) { code = 0; }
+    try { text = String(res.getContentText() || ''); } catch (err) { text = ''; }
+    return { status: code, text: text };
+  } catch (err) {
+    return { status: 0, text: '', error: String((err && err.message) || err) };
+  }
+}
+
+function gwansangBodyWith_(base, opt) {
+  var gc = {};
+  for (var k in base.gc) gc[k] = base.gc[k];
+  if (opt.temp1) gc.temperature = 1;
+  if (!opt.schema) delete gc.responseSchema;
+  if (!opt.thinking) delete gc.thinkingConfig;
+  var body = { contents: base.contents, generationConfig: gc };
+  if (base.safety && base.safety.length) body.safetySettings = base.safety;
+  return body;
+}
+
+function gwansangCandidateText_(cand) {
+  if (!cand || !cand.content || !(cand.content.parts instanceof Array)) return '';
+  var txt = '';
+  for (var i = 0; i < cand.content.parts.length; i++) {
+    var pt = cand.content.parts[i];
+    if (!pt || pt.thought === true) continue;
+    if (typeof pt.text === 'string' && pt.text) txt += pt.text;
+  }
+  return txt;
+}
+
+/**
+ * 모델 하나를 시도한다. 400이 오면 거절당한 옵션(thinkingConfig·responseSchema·temperature)을
+ * 하나씩 떼고 다시 보내고, 503·429·끊김·빈 응답은 그 모델을 접고 다음 모델로 넘긴다.
+ */
+function gwansangTryModel_(key, model, base, started) {
+  var caps = gwansangCapsGet_(model);
+  var opt = { schema: caps.s !== false, thinking: caps.t !== false, temp1: caps.h === true };
+  var seen = {};
+  var out = { model: model, status: 0, reason: '', error: '', attempts: 0 };
+  for (var round = 0; round < 5; round++) {
+    if (Date.now() - started > GWANSANG_DEADLINE_MS) { out.reason = out.reason || 'deadline'; return out; }
+    var tag = (opt.schema ? 'S' : '-') + (opt.thinking ? 'T' : '-') + (opt.temp1 ? 'H' : '-');
+    if (seen[tag]) break;
+    seen[tag] = true;
+    out.attempts++;
+    var r = gwansangPost_(key, model, gwansangBodyWith_(base, opt));
+    out.status = r.status;
+
+    if (r.status === 200) {
+      var d = gwansangJson_(r.text);
+      if (!d) { out.reason = 'bad_response'; out.error = '응답을 읽지 못했습니다.'; return out; }
+      var blockReason = d.promptFeedback && d.promptFeedback.blockReason ? String(d.promptFeedback.blockReason) : '';
+      var cand = d.candidates && d.candidates[0];
+      if (blockReason && !cand) { out.reason = 'blocked'; out.blocked = blockReason; return out; }
+      var finish = cand && cand.finishReason ? String(cand.finishReason) : '';
+      if (finish === 'SAFETY' || finish === 'PROHIBITED_CONTENT') { out.reason = 'blocked'; out.blocked = finish; return out; }
+      var txt = gwansangCandidateText_(cand);
+      if (!txt.trim()) { out.reason = 'empty'; out.error = '빈 응답'; return out; }
+      out.reason = 'ok';
+      out.text = txt;
+      out.finishReason = finish;
+      out.usage = d.usageMetadata || null;
+      out.opt = opt;
+      gwansangCapsSet_(model, opt);
+      return out;
+    }
+
+    if (r.status === 0) { out.reason = 'network'; out.error = r.error || '연결하지 못했습니다.'; return out; }
+
+    var ed = gwansangJson_(r.text);
+    var emsg = String((ed && ed.error && ed.error.message) || r.text || '').slice(0, 400);
+    out.error = emsg;
+
+    if (r.status === 401 || r.status === 403 ||
+        /API_KEY_INVALID|API key not valid|API key expired|API key is invalid|PERMISSION_DENIED/i.test(emsg)) {
+      out.reason = 'key';
+      return out;
+    }
+    if (r.status === 400) {
+      var next = null;
+      if (/thinking/i.test(emsg) && opt.thinking) {
+        next = { schema: opt.schema, thinking: false, temp1: opt.temp1 };
+      } else if (/schema|payload|Unknown name|Invalid value|invalid argument/i.test(emsg) && opt.schema) {
+        next = { schema: false, thinking: opt.thinking, temp1: opt.temp1 };
+      } else if (/temperature/i.test(emsg) && !opt.temp1) {
+        next = { schema: opt.schema, thinking: opt.thinking, temp1: true };
+      } else if (opt.schema || opt.thinking) {
+        next = { schema: false, thinking: false, temp1: opt.temp1 };
+      }
+      if (next) {
+        var ntag = (next.schema ? 'S' : '-') + (next.thinking ? 'T' : '-') + (next.temp1 ? 'H' : '-');
+        if (!seen[ntag]) {
+          opt = next;
+          gwansangCapsSet_(model, opt);
+          continue;
+        }
+      }
+      out.reason = 'bad_request';
+      return out;
+    }
+    if (r.status === 404) { out.reason = 'not_found'; return out; }
+    if (r.status === 429) { out.reason = 'rate_limit'; return out; }
+    if (r.status >= 500) { out.reason = 'server_busy'; return out; }
+    out.reason = 'http_' + r.status;
+    return out;
+  }
+  out.reason = out.reason || 'failed';
+  return out;
+}
+
+function gwansangAnalyze_(p) {
+  p = p || {};
+  var key = String(props_().getProperty(GWANSANG_KEY_PROP) || '').trim();
+  if (!key) {
+    return {
+      ok: false, error: 'no_server_key',
+      message: '서버 공용 키가 아직 등록되지 않았습니다. 관리자가 공용 키를 등록하거나, 아래에 본인 Gemini 키를 입력해 주세요.'
+    };
+  }
+
+  var contents = gwansangContents_(p);
+  if (!contents.length) return { ok: false, error: 'no_input', message: '판독할 사진과 내용이 비어 있습니다.' };
+  if (!gwansangHasImage_(contents)) return { ok: false, error: 'no_image', message: '판독할 사진이 없습니다. 정면 사진이나 동영상을 넣어 주세요.' };
+
+  var base = {
+    contents: contents,
+    gc: gwansangGenConfig_(p),
+    safety: gwansangSafety_(p)
+  };
+  try {
+    if (JSON.stringify(base).length > GWANSANG_MAX_BODY_CHARS) {
+      return { ok: false, error: 'too_large', message: '사진 용량이 너무 큽니다. 사진 수를 줄여 다시 시도해 주세요.' };
+    }
+  } catch (err) {}
+
+  var models = gwansangModelList_(p.models);
+  var limit = gwansangLimit_();
+  var q = gwansangTake_(limit);
+  if (!q.ok) {
+    return {
+      ok: false, error: 'daily_limit',
+      message: '오늘의 공용 판독 한도(' + limit + '회)를 다 썼습니다. 내일 다시 이용하시거나, 설정에서 본인 Gemini API 키를 넣어 사용해 주세요.',
+      daily_limit: limit, used_today: q.used, remaining: 0, date: q.date
+    };
+  }
+
+  var started = Date.now();
+  var tried = [];
+  var pass = 0;
+  var hard = null, blocked = null, last = null, transient = false;
+
+  while (pass < 2) {
+    var anyTransient = false;
+    for (var i = 0; i < models.length; i++) {
+      if (Date.now() - started > GWANSANG_DEADLINE_MS) break;
+      var m = models[i];
+      var t = gwansangTryModel_(key, m, base, started);
+      if (t.reason === 'ok') {
+        return {
+          ok: true, action: 'gwansangAnalyze',
+          model: m, text: t.text,
+          finishReason: t.finishReason || '',
+          truncated: t.finishReason === 'MAX_TOKENS',
+          usage: t.usage || null,
+          used: { schema: !!t.opt.schema, thinking: !!t.opt.thinking, temp1: !!t.opt.temp1 },
+          tried: tried, elapsed_ms: Date.now() - started,
+          daily_limit: limit, used_today: q.used, remaining: Math.max(0, limit - q.used), date: q.date
+        };
+      }
+      tried.push({ model: m, status: t.status, reason: t.reason });
+      if (t.reason === 'key') { hard = t; break; }
+      if (t.reason === 'blocked') { blocked = t; break; }
+      if (t.reason === 'network' || t.reason === 'rate_limit' || t.reason === 'server_busy' ||
+          t.reason === 'empty' || t.reason === 'bad_response' || t.reason === 'deadline') {
+        anyTransient = true;
+        transient = true;
+      }
+      last = t;
+      if (t.reason === 'deadline') break;
+    }
+    if (hard || blocked) break;
+    if (pass === 0 && anyTransient && (Date.now() - started) < GWANSANG_SECOND_PASS_BEFORE_MS) {
+      pass++;
+      try { Utilities.sleep(1200); } catch (errSleep) {}
+      continue;
+    }
+    break;
+  }
+
+  /* 실패로 끝나면 오늘 사용량을 돌려준다. */
+  gwansangRefund_();
+  var q2 = gwansangUsage_();
+
+  if (hard) {
+    return {
+      ok: false, error: 'server_key_invalid',
+      message: '서버에 저장된 공용 Gemini 키가 올바르지 않습니다. 관리자가 새 키를 등록해 주세요.',
+      tried: tried, daily_limit: limit, used_today: q2.count, remaining: Math.max(0, limit - q2.count)
+    };
+  }
+  if (blocked) {
+    return {
+      ok: false, error: 'blocked',
+      message: '사진이 안전 필터에 걸렸습니다(' + (blocked.blocked || 'SAFETY') + '). 다른 사진으로 해 보시고, 계속되면 설정에서 다른 모델로 바꿔 보세요.',
+      tried: tried, daily_limit: limit, used_today: q2.count, remaining: Math.max(0, limit - q2.count)
+    };
+  }
+  var detail = '';
+  try { detail = String((last && last.error) || '').slice(0, 200); } catch (errDetail) { detail = ''; }
+  return {
+    ok: false, error: 'upstream_failed',
+    message: '지금 Gemini 응답이 원활하지 않습니다. 잠시 뒤 다시 시도해 주세요.',
+    detail: detail,
+    tried: tried, elapsed_ms: Date.now() - started,
+    daily_limit: limit, used_today: q2.count, remaining: Math.max(0, limit - q2.count)
+  };
 }

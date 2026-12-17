@@ -325,6 +325,17 @@ main{padding-bottom:56px}
 .key-state{font-size:12px; margin-top:8px; min-height:1px}
 .key-state.ok{color:var(--sage)}
 .key-state.bad{color:var(--terra)}
+/* 서버 공용 키 상자 */
+.srv-box{margin-top:16px; padding:12px 13px; border:1px solid #DCE5DC; background:#F7FAF6; border-radius:13px}
+.srv-head{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink)}
+.srv-head b{font-family:"Noto Serif KR",Georgia,serif; font-size:14px}
+.srv-tag{margin-left:auto; font-size:11px; border-radius:999px; padding:2px 8px; border:1px solid var(--line); background:#fff; color:var(--muted); white-space:nowrap}
+.srv-tag.ok{color:#3F6B4C; border-color:#D6E6D9; background:#EDF4EE}
+.srv-tag.bad{color:#8E4F32; border-color:#EBD5C8; background:var(--terra-soft)}
+.srv-line{margin:6px 0 0; font-size:12.5px; line-height:1.62; color:var(--ink-2); word-break:keep-all}
+.srv-box .sheet-actions{margin-top:10px}
+.srv-box .btn{font-size:12.5px; min-height:38px}
+.srv-box .msg{margin-top:8px}
 
 /* 진행 */
 .busy{display:flex; align-items:center; gap:9px; font-size:13px; color:var(--ink-2); margin-top:12px}
@@ -377,7 +388,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       </div>
 
       <div class="card notice" id="setupNotice" hidden>
-        <p><b>사진 판독을 켜려면 Gemini API 키를 한 번 넣어 주세요.</b></p>
+        <p id="setupNoticeText"><b>사진 판독을 켜려면 Gemini API 키를 한 번 넣어 주세요.</b></p>
         <button type="button" class="btn primary sm" id="noticeSetup">API 키 넣기</button>
       </div>
 
@@ -509,7 +520,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         <div class="dict-body" id="dictBody"></div>
       </details>
 
-      <footer class="foot">사진은 이 기기에서 줄여 Gemini API로 보냅니다.</footer>
+      <footer class="foot">사진은 이 기기에서 줄여 Gemini API로 보냅니다. 개인 키를 비워 두면 서버 공용 키로 판독합니다.</footer>
     </div>
   </section>
 </main>
@@ -520,7 +531,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
     <button type="button" class="modal-x" data-close="1" aria-label="닫기">×</button>
     <h2 id="setTitle">API 설정</h2>
-    <p class="hint">Gemini API 키는 이 브라우저에만 저장됩니다.</p>
+    <p class="hint">내 Gemini API 키를 넣으면 이 브라우저에서 바로 판독하고, 비워 두면 서버 공용 키로 판독합니다. 여기 넣은 개인 키는 이 브라우저에만 저장됩니다.</p>
     <label class="field"><span>Gemini API 키</span>
       <span class="pw-wrap">
         <input type="password" id="keyInput" autocomplete="off" spellcheck="false" placeholder="AIza…">
@@ -546,6 +557,18 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     <p class="key-note">
       키 발급: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey ↗</a>
     </p>
+    <div class="srv-box" id="srvBox">
+      <div class="srv-head"><b>서버 공용 키</b><span class="srv-tag" id="srvTag">확인 중…</span></div>
+      <p class="srv-line" id="srvStatus">서버 상태를 확인하고 있습니다.</p>
+      <p class="srv-line" id="srvUsage"></p>
+      <div class="sheet-actions" id="srvAdminRow" hidden>
+        <button type="button" class="btn sm" id="srvRefreshBtn">상태 새로고침</button>
+        <button type="button" class="btn sm primary" id="srvSaveKeyBtn">현재 키를 서버 공용 키로 저장</button>
+        <button type="button" class="btn sm danger" id="srvClearKeyBtn">서버 키 지우기</button>
+      </div>
+      <p class="msg" id="srvMsg" role="alert" aria-live="polite"></p>
+      <p class="key-note" id="srvNote">관리자로 로그인하면 위 칸의 키를 서버 공용 키로 저장·교체할 수 있습니다.</p>
+    </div>
   </div>
 </div>
 
@@ -617,7 +640,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   'use strict';
 
   /* ================= 설정 ================= */
-  var API = 'https://script.google.com/macros/s/AKfycbwlbVkWp7bvusaxoPKDwKhcPy60jMCJdYJckjJzIIs96UgjEZZMu4ZRg68uqQgHNY5O/exec';
+  var WORKROOM_API = 'https://script.google.com/macros/s/AKfycbwlbVkWp7bvusaxoPKDwKhcPy60jMCJdYJckjJzIIs96UgjEZZMu4ZRg68uqQgHNY5O/exec';
+  var API = WORKROOM_API;                       // 작업실(admin.html) API 겸 관상 공용 키 대행(gwansangAnalyze) 주소
   var TOKEN_KEY = 'yslee.admin.token';          // admin.html과 같은 열쇠 — 한 번 로그인하면 둘 다 열린다
   var K_API = 'yslee.gwansang.geminiKey';
   var K_MODEL = 'yslee.gwansang.model';
@@ -826,7 +850,9 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     token: '', adminUnlocked: false, result: null, model: DEFAULT_MODEL, mode: 'general',
     front: null, side: null, videoFrames: null, videoThumb: '', videoInfo: null, videoBusy: false,
     running: false, timer: null, startedAt: 0, busyNote: '',
-    recordId: '', recordThumb: ''
+    recordId: '', recordThumb: '',
+    server: null, serverAt: 0,             /* 서버 공용 키 상태(gwansangStatus 응답 요약) */
+    serverDown: false                      /* 새 Code.gs가 아직 배포되지 않음(unknown_action) */
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -908,6 +934,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     $('gearTop').hidden = false;
     $('saveBar').hidden = !S.adminUnlocked;
     renderHistory();
+    renderServerBox();
     var tag = $('modeAdmin').querySelector('.tag');
     if (tag) tag.textContent = S.adminUnlocked ? '직설 분석' : '직설 분석 · 잠금';
   }
@@ -942,6 +969,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         closeAdminModal();
         syncAdminLock();
         conn('ok');
+        loadServerStatus();
         if (S.result && S.result.admin) { renderAdmin(S.result.admin); setMode('admin'); }
         toast('관리자용을 열었습니다.');
       });
@@ -977,6 +1005,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     syncAdminLock();
     closeAdminModal();
     conn('');
+    loadServerStatus();
     if (S.result && S.result.admin) { renderAdminLock(); setMode('general'); }
     toast('관리자용을 잠갔습니다.');
   }
@@ -1196,15 +1225,145 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   /* ================= 설정 ================= */
   function refreshKeyNotice() {
     var key = lsGet(K_API, '');
-    $('setupNotice').hidden = !!key;
+    var srv = S.server;
+    /* 개인 키도 없고, 서버 공용 키도 없다는 것을 확인했을 때만 안내를 띄운다. */
+    var show = !key && ((!!srv && !srv.key_set) || S.serverDown);
+    $('setupNotice').hidden = !show;
+    if (show) {
+      $('setupNoticeText').innerHTML = S.serverDown
+        ? '<b>공용 키 기능이 아직 준비되지 않았습니다.</b> 관리자가 새 Code.gs를 배포하거나, 본인 Gemini API 키를 한 번 넣어 주세요.'
+        : '<b>공용 키가 아직 준비되지 않았습니다.</b> 관리자가 공용 키를 등록하거나, 본인 Gemini API 키를 한 번 넣어 주세요.';
+    }
     $('goBtn').disabled = S.running;
   }
+
+  /* 서버 공용 키 상태(gwansangStatus) — 키 원문은 서버가 보내지 않는다. */
+  function loadServerStatus() {
+    return api('gwansangStatus', {}).then(function (d) {
+      S.serverDown = false;
+      S.server = {
+        key_set: !!d.key_set,
+        key_masked: d.key_masked || '',
+        daily_limit: Number(d.daily_limit) || 0,
+        used_today: Number(d.used_today) || 0,
+        remaining: Number(d.remaining) || 0,
+        date: d.date || '',
+        admin: !!d.admin,
+        key_updated_at: d.key_updated_at || ''
+      };
+      S.serverAt = Date.now();
+      renderServerBox();
+      refreshKeyNotice();
+      return S.server;
+    }).catch(function (err) {
+      S.server = null;
+      /* 아직 Code.gs 새 버전을 배포하지 않아 unknown_action 이 오는 경우와, 단순 연결 실패를 가른다. */
+      var old = !!(err && err.code === 'unknown_action');
+      S.serverDown = old;
+      renderServerBox(old ? 'old' : true);
+      refreshKeyNotice();
+      return null;
+    });
+  }
+
+  function srvMsg(text, ok) {
+    var m = $('srvMsg');
+    if (!m) return;
+    m.textContent = text || '';
+    m.className = 'msg' + (ok ? ' ok' : '');
+  }
+
+  /** 설정 모달의 '서버 공용 키' 상자를 현재 상태로 다시 그린다. */
+  function renderServerBox(failed) {
+    var box = $('srvBox');
+    if (!box) return;
+    var tag = $('srvTag'), st = $('srvStatus'), us = $('srvUsage');
+    var row = $('srvAdminRow'), note = $('srvNote');
+    row.hidden = !S.adminUnlocked;
+    note.hidden = S.adminUnlocked;
+    if (failed === 'old') {
+      tag.textContent = '배포 대기';
+      tag.className = 'srv-tag bad';
+      st.textContent = '작업실 서버에 공용 키 기능이 아직 배포되지 않았습니다. 관리자가 새 Code.gs를 배포하면 바로 켜집니다.';
+      us.textContent = '';
+      return;
+    }
+    if (failed) {
+      tag.textContent = '확인 실패';
+      tag.className = 'srv-tag bad';
+      st.textContent = '서버 상태를 불러오지 못했습니다. 연결을 확인한 뒤 다시 눌러 주세요.';
+      us.textContent = '';
+      return;
+    }
+    var s = S.server;
+    if (!s) {
+      tag.textContent = '확인 중…';
+      tag.className = 'srv-tag';
+      st.textContent = '서버 상태를 확인하고 있습니다.';
+      us.textContent = '';
+      return;
+    }
+    if (s.key_set) {
+      tag.textContent = '등록됨';
+      tag.className = 'srv-tag ok';
+      st.textContent = '서버 공용 키가 등록되어 있어, 방문자는 키 입력 없이 바로 판독합니다.'
+        + (S.adminUnlocked && s.key_masked ? ' (' + s.key_masked + ')' : '');
+    } else {
+      tag.textContent = '미등록';
+      tag.className = 'srv-tag bad';
+      st.textContent = S.adminUnlocked
+        ? '서버에 공용 키가 아직 없습니다. 위 칸에 Gemini API 키를 넣고 저장해 주세요.'
+        : '서버 공용 키가 아직 등록되지 않았습니다. 관리자가 등록하거나, 본인 Gemini API 키를 넣어 주세요.';
+    }
+    us.textContent = '오늘 사용 ' + s.used_today + ' / ' + s.daily_limit + '회 · 남은 ' + s.remaining + '회'
+      + (s.date ? ' (' + s.date + ' 기준)' : '');
+  }
+
+  /** 관리자: 키 입력 칸의 키를 서버 공용 키로 저장(또는 교체)한다. */
+  function saveServerKey() {
+    if (!S.adminUnlocked) { srvMsg('관리자로 로그인해 주세요.'); return; }
+    var key = $('keyInput').value.trim();
+    if (!key) { srvMsg('위의 Gemini API 키 칸에 저장할 키를 먼저 넣어 주세요.'); return; }
+    var btn = $('srvSaveKeyBtn');
+    btn.disabled = true;
+    srvMsg('서버에 저장하는 중…', true);
+    api('gwansangSetKey', { key: key }).then(function (d) {
+      srvMsg('서버 공용 키를 저장했습니다.' + (d.key_masked ? ' (' + d.key_masked + ')' : ''), true);
+      toast('서버 공용 키를 저장했습니다.');
+      return loadServerStatus();
+    }).catch(function (err) {
+      var c = (err && err.code) || '';
+      if (c === 'bad_key') srvMsg((err && err.message) || '키 형식이 올바르지 않습니다.');
+      else if (c === 'unauthorized') srvMsg('관리자 로그인이 만료되었습니다. 다시 로그인해 주세요.');
+      else srvMsg((err && err.message) || '서버에 저장하지 못했습니다. 잠시 뒤 다시 해 주세요.');
+    }).then(function () { btn.disabled = false; });
+  }
+
+  /** 관리자: 서버 공용 키를 지운다. */
+  function clearServerKey() {
+    if (!S.adminUnlocked) { srvMsg('관리자로 로그인해 주세요.'); return; }
+    if (!window.confirm('서버에 저장된 공용 Gemini 키를 지울까요? 지우면 방문자는 키 없이 판독할 수 없습니다.')) return;
+    var btn = $('srvClearKeyBtn');
+    btn.disabled = true;
+    srvMsg('서버 키를 지우는 중…', true);
+    api('gwansangSetKey', { remove: true }).then(function () {
+      srvMsg('서버 공용 키를 지웠습니다.', true);
+      toast('서버 공용 키를 지웠습니다.');
+      return loadServerStatus();
+    }).catch(function (err) {
+      srvMsg((err && err.message) || '서버 키를 지우지 못했습니다. 잠시 뒤 다시 해 주세요.');
+    }).then(function () { btn.disabled = false; });
+  }
+
   function openSettings() {
     $('keyInput').value = lsGet(K_API, '');
     $('modelSelect').value = S.model;
     $('keyState').textContent = '';
     $('keyState').className = 'key-state';
+    srvMsg('');
+    renderServerBox();
     $('settingsModal').hidden = false;
+    loadServerStatus();
     setTimeout(function () { try { $('keyInput').focus(); } catch (e) {} }, 50);
   }
   function closeSettings() { $('settingsModal').hidden = true; }
@@ -2098,13 +2257,36 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     } catch (e) {}
   }
 
-  function geminiCall(key, model, prompt) {
+  function buildParts(prompt) {
     var parts = [{ text: prompt }];
     if (S.front) parts.push({ inline_data: { mime_type: S.front.mime || 'image/jpeg', data: S.front.b64 } });
     if (S.side) parts.push({ inline_data: { mime_type: S.side.mime || 'image/jpeg', data: S.side.b64 } });
     (S.videoFrames || []).forEach(function (fr) {
       if (fr && fr.b64) parts.push({ inline_data: { mime_type: fr.mime || 'image/jpeg', data: fr.b64 } });
     });
+    return parts;
+  }
+
+  function safetySettingsList() {
+    return [
+      { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' },
+      { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+      { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_ONLY_HIGH' },
+      { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_ONLY_HIGH' }
+    ];
+  }
+
+  /** 고른 모델 → 직전에 성공한 모델 → 기본 폴백 순서. */
+  function modelOrder(model) {
+    var order = [model];
+    var last = lsGet(K_LASTOK, '');
+    if (last && last !== model && FALLBACK_MODELS.indexOf(last) >= 0) order.push(last);
+    FALLBACK_MODELS.forEach(function (m) { if (order.indexOf(m) < 0) order.push(m); });
+    return order;
+  }
+
+  function geminiCall(key, model, prompt) {
+    var parts = buildParts(prompt);
     function urlOf(m) {
       return 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent';
     }
@@ -2122,22 +2304,12 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       return {
         contents: [{ role: 'user', parts: parts }],
         generationConfig: gc,
-        safetySettings: [
-          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' },
-          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
-          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_ONLY_HIGH' },
-          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_ONLY_HIGH' }
-        ]
+        safetySettings: safetySettingsList()
       };
     }
 
     /* 직전에 성공한 모델을 폴백 순서의 앞쪽으로 당긴다(고른 모델 다음 자리). */
-    var order = [model];
-    (function () {
-      var last = lsGet(K_LASTOK, '');
-      if (last && last !== model && FALLBACK_MODELS.indexOf(last) >= 0) order.push(last);
-      FALLBACK_MODELS.forEach(function (m) { if (order.indexOf(m) < 0) order.push(m); });
-    })();
+    var order = modelOrder(model);
     var slowModel = (model === 'gemini-3.8-flash') ? model : '';
     var startAt = Date.now();
     var lastErr = null;
@@ -2294,10 +2466,116 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     }
   }
 
+  /* ================= 공용 키 모드 (작업실 서버 대행) =================
+     개인 Gemini 키가 비어 있으면 작업실 서버(Code.gs)의 gwansangAnalyze로 판독한다.
+     서버가 모델 폴백·400 옵션 조정·혼잡 재시도를 맡고, 브라우저는 전체 75초 상한만 건다. */
+  function readServerCandidate(d) {
+    var finish = String((d && d.finishReason) || '');
+    if (d && d.blocked) {
+      throw { code: 'blocked', message: '사진이 안전 필터에 걸렸습니다(' + d.blocked + '). 다른 사진으로 해 보시고, 계속되면 설정에서 다른 모델로 바꿔 보세요.' };
+    }
+    var txt = String((d && d.text) || '');
+    if (!txt.trim()) throw { code: 'empty', message: '판독 결과가 비어 있습니다. 다시 시도해 주세요.' };
+    var data = extractJson(txt);
+    if (!data) {
+      if (window.console && console.warn) {
+        console.warn('[gwansang] JSON 파싱 실패 · 모델 ' + ((d && d.model) || '?') + ' · finishReason ' + (finish || '(없음)')
+          + ' · 길이 ' + txt.length + ' · 앞 120자: ' + txt.slice(0, 120).replace(/\s+/g, ' '));
+      }
+      throw { code: 'parse', message: '결과 형식을 읽지 못했습니다' + (finish === 'MAX_TOKENS' ? '(길이 한도에 걸림)' : '') + '. 다시 시도해 주세요.', model: (d && d.model) || '' };
+    }
+    return { data: data, usage: (d && d.usage) || null, truncated: finish === 'MAX_TOKENS' };
+  }
+
+  function serverPost(payload, timeoutMs) {
+    var ctrl = null, timer = null;
+    var init = {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow',
+      cache: 'no-store'
+    };
+    if (window.AbortController) {
+      ctrl = new AbortController();
+      init.signal = ctrl.signal;
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, Math.max(4000, timeoutMs || RETRY_DEADLINE_MS));
+    }
+    return fetch(WORKROOM_API, init).then(function (res) {
+      return res.text().then(function (t) { return { s: res.status, t: t }; });
+    }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      var d = null;
+      try { d = JSON.parse(r.t); } catch (e) { d = null; }
+      if (!d || typeof d !== 'object') throw { code: 'bad_response', message: '서버 응답을 읽지 못했습니다. 잠시 뒤 다시 시도해 주세요.' };
+      if (d.ok === false) throw { code: d.error || 'server_error', message: d.message || '', data: d };
+      return d;
+    }).catch(function (err) {
+      if (timer) clearTimeout(timer);
+      if (err && err.name === 'AbortError') throw { code: 'timeout', message: '응답이 너무 늦습니다. 잠시 뒤 다시 해 주세요.' };
+      if (err && err.code) throw err;
+      throw { code: 'network', message: '서버에 연결하지 못했습니다. 연결을 확인해 주세요.' };
+    });
+  }
+
+  function serverAnalyze(model, prompt) {
+    var startAt = Date.now();
+    var order = modelOrder(model);
+    var gc = {
+      temperature: 0.55, topP: 0.95, maxOutputTokens: 8192,
+      responseMimeType: 'application/json', responseSchema: SCHEMA,
+      thinkingConfig: { thinkingBudget: 0 }
+    };
+    var contents = [{ role: 'user', parts: buildParts(prompt) }];
+    var safety = safetySettingsList();
+    var deadline = RETRY_DEADLINE_MS;
+
+    function attempt(models) {
+      var left = Math.max(5000, deadline - (Date.now() - startAt));
+      return serverPost({
+        action: 'gwansangAnalyze', models: models, contents: contents,
+        generationConfig: gc, safetySettings: safety
+      }, left).then(function (d) {
+        try {
+          var got = readServerCandidate(d);
+          var usedModel = d.model || models[0];
+          lsSet(K_LASTOK, usedModel);
+          /* 서버가 돌려준 오늘 사용량을 화면 상태에도 반영한다. */
+          if (d.used_today != null || d.daily_limit != null) {
+            if (!S.server) S.server = { key_set: true, key_masked: '', daily_limit: 0, used_today: 0, remaining: 0, date: '', admin: false, key_updated_at: '' };
+            S.server.key_set = true;
+            if (d.daily_limit != null) S.server.daily_limit = Number(d.daily_limit) || S.server.daily_limit;
+            if (d.used_today != null) S.server.used_today = Number(d.used_today) || 0;
+            if (d.remaining != null) S.server.remaining = Number(d.remaining) || 0;
+            if (d.date) S.server.date = d.date;
+            renderServerBox();
+            refreshKeyNotice();
+          }
+          if (window.console && console.info) {
+            console.info('[gwansang] 서버 대행 ' + usedModel + ' 응답 ' + Math.round((Date.now() - startAt) / 1000) + '초'
+              + (d.used ? (' · thinking ' + (d.used.thinking ? '사용' : '뺌') + ' · schema ' + (d.used.schema ? '사용' : '뺌')) : ''));
+          }
+          return { data: got, model: usedModel };
+        } catch (err) {
+          /* 결과 형식이 깨졌으면 그 모델을 빼고 남은 모델로 한 번 더 서버에 맡긴다. */
+          if (err && (err.code === 'parse' || err.code === 'empty')) {
+            var skip = [d.model].concat((d.tried || []).map(function (t) { return t && t.model; }));
+            var rest = models.filter(function (m) { return skip.indexOf(m) < 0; });
+            if (rest.length && (Date.now() - startAt) < 55000) {
+              busyNote('결과 형식을 다시 받는 중…');
+              return attempt(rest);
+            }
+          }
+          throw err;
+        }
+      });
+    }
+    return attempt(order);
+  }
+
   function analyze() {
     if (S.running) return;
     var key = lsGet(K_API, '');
-    if (!key) { setMsg('API 키를 먼저 넣어 주세요.'); openSettings(); return; }
     if (S.videoBusy) { setMsg('동영상에서 장면을 뽑고 있습니다. 끝나면 바로 넣어 주세요.'); return; }
     if (!S.front && !(S.videoFrames && S.videoFrames.length)) {
       setMsg('정면 사진이나 동영상 중 하나는 넣어 주세요.'); return;
@@ -2308,8 +2586,12 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     var t0 = Date.now();
     var prompt;
     try { prompt = buildPrompt(); } catch (e) { busy(false); setMsg('요청을 만들지 못했습니다.'); return; }
-    geminiCall(key, model, prompt).then(function (out) {
-      var got = out.data;               /* geminiCall 이 결과 읽기까지 마쳤다 */
+    /* 개인 키가 있으면 예전처럼 브라우저에서 직접 호출하고, 없으면 서버 공용 키로 판독한다. */
+    var viaServer = !key;
+    if (viaServer) busyNote('서버 공용 키로 판독 중…');
+    var job = viaServer ? serverAnalyze(model, prompt) : geminiCall(key, model, prompt);
+    job.then(function (out) {
+      var got = out.data;               /* 결과 읽기(JSON 파싱)까지 마쳤다 */
       var used = out.model || model;   /* 혼잡·형식 오류로 다른 모델로 넘어갔을 수 있다 */
       var secs = Math.round((Date.now() - t0) / 1000);
       S.result = got.data;
@@ -2330,7 +2612,32 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       }
     }).catch(function (err) {
       S.result = null;
-      setMsg((err && err.message) || '판독하지 못했습니다.');
+      var c = (err && err.code) || '';
+      if (c === 'no_server_key') {
+        if (!S.server) S.server = { key_set: false, key_masked: '', daily_limit: 0, used_today: 0, remaining: 0, date: '', admin: false, key_updated_at: '' };
+        S.server.key_set = false;
+        renderServerBox();
+        refreshKeyNotice();
+        setMsg('관리자가 공용 키를 등록하거나, 아래에 본인 Gemini 키를 입력해 주세요.');
+        openSettings();
+      } else if (c === 'unknown_action') {
+        S.serverDown = true;
+        renderServerBox('old');
+        refreshKeyNotice();
+        setMsg('서버 공용 키 기능이 아직 켜지지 않았습니다. 관리자가 Code.gs를 새 버전으로 배포하면 바로 쓸 수 있습니다. 지금은 설정에서 본인 Gemini API 키를 넣어 사용해 주세요.');
+        openSettings();
+      } else if (c === 'daily_limit') {
+        var ed = (err && err.data) || {};
+        if (S.server) {
+          if (ed.daily_limit != null) S.server.daily_limit = Number(ed.daily_limit) || S.server.daily_limit;
+          if (ed.used_today != null) S.server.used_today = Number(ed.used_today) || 0;
+          S.server.remaining = 0;
+        }
+        renderServerBox();
+        setMsg((err && err.message) || '오늘의 공용 판독 한도를 다 썼습니다. 내일 다시 이용해 주세요.');
+      } else {
+        setMsg((err && err.message) || '판독하지 못했습니다.');
+      }
     }).then(function () {
       busy(false);
     });
@@ -2960,6 +3267,9 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     $('verifyBtn').addEventListener('click', verifyKey);
     $('saveKeyBtn').addEventListener('click', saveKey);
     $('clearKeyBtn').addEventListener('click', clearKey);
+    if ($('srvRefreshBtn')) $('srvRefreshBtn').addEventListener('click', function () { srvMsg(''); loadServerStatus(); });
+    if ($('srvSaveKeyBtn')) $('srvSaveKeyBtn').addEventListener('click', saveServerKey);
+    if ($('srvClearKeyBtn')) $('srvClearKeyBtn').addEventListener('click', clearServerKey);
     $('modelSelect').addEventListener('change', function () {
       S.model = this.value;
       lsSet(K_MODEL, S.model);
@@ -3145,6 +3455,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     $('saveDate').value = todayStr();
     syncAdminLock();
     refreshKeyNotice();
+    loadServerStatus();
 
     /* 로그인 화면 없이 바로 연다. 관리자용은 저장된 세션이 살아 있을 때만 미리 열어 둔다. */
     var saved = lsGet(TOKEN_KEY, '');
@@ -3154,6 +3465,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       S.adminUnlocked = true;
       syncAdminLock();
       conn('ok');
+      loadServerStatus();
     }).catch(function () {
       S.token = '';
       S.adminUnlocked = false;
