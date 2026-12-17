@@ -592,7 +592,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   var TOKEN_KEY = 'yslee.admin.token';          // admin.html과 같은 열쇠 — 한 번 로그인하면 둘 다 열린다
   var K_API = 'yslee.gwansang.geminiKey';
   var K_MODEL = 'yslee.gwansang.model';
-  var K_META = 'yslee.gwansang.meta';
+  var K_META = 'yslee.gwansang.meta';           // 예전 버전이 이름·성별·나이대·특이사항을 저장해 둔 자리 — 지우기만 한다
   var K_HIST = 'ys_gwansang_history_v1';        // 관리자용 관상 기록(이 기기 localStorage)
   var HIST_MAX = 100;
   var DEFAULT_MODEL = 'gemini-3.5-flash-lite';
@@ -1737,14 +1737,14 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     '- talk: 이 관상을 소재로 학생과 대화를 여는 질문 2~3개. 가볍고 호기심을 끄는 말.\n' +
     '\n3) admin (관리자용 — 직설 분석)\n' +
     '- verdict: 가감 없는 총평 3~5문장. 좋은 점보다 실제로 문제가 되는 구조를 먼저.\n' +
-    '- parts: 부위별 6~10개. part=부위(삼정·오악·이마·눈썹·눈·코·산근·입·법령선·턱·귀·찰색·점 등), mark=길/중/흉/양면 중 하나, basis=근거가 된 원전 용어, reading=직설적 해석. 같은 사실을 일반용보다 날카롭게.\n' +
-    '- gil: 결정적으로 좋은 구조 3~6개.\n' +
-    '- hyung: 흉으로 작용하는 구조 3~6개. 전통 상법이 말하는 시기와 부위를 함께.\n' +
-    '- money, love, health, late: 재물·배우자·건강·말년을 각각 2~3문장. 근거 부위를 함께.\n' +
+    '- parts: 부위별 5~7개(핵심 부위 위주). part=부위(삼정·오악·이마·눈썹·눈·코·산근·입·법령선·턱·귀·찰색·점 등), mark=길/중/흉/양면 중 하나, basis=근거가 된 원전 용어, reading=직설적 해석. 같은 사실을 일반용보다 날카롭게.\n' +
+    '- gil: 결정적으로 좋은 구조 3~4개.\n' +
+    '- hyung: 흉으로 작용하는 구조 3~4개. 전통 상법이 말하는 시기와 부위를 함께.\n' +
+    '- money, love, health, late: 재물·배우자·건강·말년을 각각 2문장 이내. 근거 부위를 함께.\n' +
     '- blunt: 이 사람이 가장 듣기 싫어할 핵심 한두 문장. 인신공격·외모 비하는 금지.\n' +
     '\n4) limits\n' +
     '- seen: 사진에서 실제로 확인한 부위·요소 목록.\n' +
-    '- unseen: 사진으로 판단할 수 없어 넘긴 항목 4~7개. what=항목, why=왜 사진으로 알 수 없는지, ask=무엇을 물어보거나 어떤 사진을 받으면 되는지.\n' +
+    '- unseen: 사진으로 판단할 수 없어 넘긴 항목 3~5개. what=항목, why=왜 사진으로 알 수 없는지, ask=무엇을 물어보거나 어떤 사진을 받으면 되는지.\n' +
     '\n5) dots\n' +
     '- 사진에서 점·반점이 보이면 where(위치)·meaning(의미)·mode(일반/관리자/공통)로 2~6개. 위치가 애매하면 넣지 않는다. 없으면 빈 배열.\n' +
     '\n[지키는 것]\n' +
@@ -1752,7 +1752,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     '- 일반용과 관리자용은 같은 판독에서 나온 것이어야 하고 서로 모순되지 않는다.\n' +
     '- 의학적 진단, 사망 시기·질병명의 단정은 하지 않는다. 전통 상법의 표현은 "전통 상법에서는 ~로 본다"로 적는다.\n' +
     '- 미신적 단정 대신 근거 부위를 밝힌다.\n' +
-    '- 한국어로 쓴다. 번역투 대신 담백한 문장으로, 문장은 짧게. 전체 2,500자 안팎.\n';
+    '- 한국어로 쓴다. 번역투 대신 담백한 문장으로, 문장은 짧게. 전체 1,600~2,000자 안팎, 항목마다 1~2문장으로 핵심만.\n';
 
   function buildPrompt() {
     var g = $('mGender').value;
@@ -1780,14 +1780,109 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     return lines.join('\n');
   }
 
+  /* 모델은 responseMimeType: application/json으로 답해도 길이 한도에서 잘리거나,
+     문자열 안에 raw 줄바꿈·탭을 넣거나, 트레일링 콤마를 남기기도 한다. 하나만 어긋나도
+     JSON.parse가 통째로 실패하므로, 제어문자 이스케이프 → 트레일링 콤마 제거 → 잘린
+     괄호 닫기 순으로 여러 후보를 만들어 읽어 낸다. */
+
+  /* 문자 단위로 훑어 문자열 안의 raw 제어문자를 이스케이프하고, 밖에 열린 괄호와
+     쉼표 위치를 기록한다. */
+  function jsonScan(src) {
+    var out = '';
+    var stack = [];
+    var commas = [];
+    var inStr = false, esc = false;
+    for (var i = 0; i < src.length; i++) {
+      var c = src.charAt(i);
+      if (inStr) {
+        if (esc) { out += c; esc = false; continue; }
+        if (c === '\\') { out += c; esc = true; continue; }
+        if (c === '"') { out += c; inStr = false; continue; }
+        var code = src.charCodeAt(i);
+        if (c === '\n') { out += '\\n'; continue; }
+        if (c === '\r') { out += '\\r'; continue; }
+        if (c === '\t') { out += '\\t'; continue; }
+        if (code < 0x20) { out += '\\u' + ('0000' + code.toString(16)).slice(-4); continue; }
+        out += c;
+        continue;
+      }
+      if (c === '"') { inStr = true; out += c; continue; }
+      if (c === '{') { stack.push('}'); out += c; continue; }
+      if (c === '[') { stack.push(']'); out += c; continue; }
+      if (c === '}' || c === ']') { stack.pop(); out += c; continue; }
+      if (c === ',') commas.push({ i: out.length, d: stack.length });
+      out += c;
+    }
+    return { text: out, stack: stack, inStr: inStr, esc: esc, commas: commas };
+  }
+
+  /* 열린 문자열·괄호를 닫아 본다(잘린 JSON 복구). */
+  function jsonClose(sc) {
+    var t = sc.text;
+    if (sc.esc) t = t.slice(0, -1);
+    if (sc.inStr) t += '"';
+    for (var i = sc.stack.length - 1; i >= 0; i--) t += sc.stack[i];
+    return t;
+  }
+
+  /* 문자열 밖에서 바로 괄호가 오는 쉼표(트레일링 콤마)를 지운다. */
+  function jsonDropCommas(s) {
+    var out = '', inStr = false, esc = false;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      if (inStr) {
+        out += c;
+        if (esc) esc = false;
+        else if (c === '\\') esc = true;
+        else if (c === '"') inStr = false;
+        continue;
+      }
+      if (c === '"') { inStr = true; out += c; continue; }
+      if (c === ',') {
+        var j = i + 1;
+        while (j < s.length && /\s/.test(s.charAt(j))) j++;
+        var n = s.charAt(j);
+        if (n === '}' || n === ']') continue;
+      }
+      out += c;
+    }
+    return out;
+  }
+
+  /* 판독 결과로 볼 수 있는 모양인가 — general·admin 중 하나가 있거나, 얼굴을 못 찾은
+     결과(face.detected=false)면 받아들인다. */
+  function looksLikeResult(v) {
+    if (!v || typeof v !== 'object' || v instanceof Array) return false;
+    if (v.general || v.admin) return true;
+    return !!(v.face && v.face.detected === false);
+  }
+
   function extractJson(text) {
-    var t = String(text || '').trim();
-    t = t.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
-    try { return JSON.parse(t); } catch (e) {}
-    var a = t.indexOf('{'), b = t.lastIndexOf('}');
-    if (a > -1 && b > a) {
-      var cut = t.slice(a, b + 1);
-      try { return JSON.parse(cut); } catch (e2) {}
+    var raw = String(text == null ? '' : text).trim();
+    if (!raw) return null;
+    /* 마크다운 펜스와 앞뒤 설명을 걷어내고 첫 '{'부터 본다. */
+    var body = raw.replace(/```[a-zA-Z]*\s*/g, ' ');
+    var a = body.indexOf('{');
+    if (a < 0) return null;
+    body = body.slice(a);
+
+    var cands = [];
+    var last = body.lastIndexOf('}');
+    if (last > 0) cands.push(body.slice(0, last + 1));   /* 정상 종료된 JSON */
+    cands.push(body);
+    var sc = jsonScan(body);
+    cands.push(jsonClose(sc));                            /* 잘린 괄호·문자열 닫기 */
+    /* 잘린 자리가 key·값 중간이면 마지막 쉼표 지점까지 되돌린 뒤 닫아 본다(최근 것부터 몇 개). */
+    for (var k = sc.commas.length - 1; k >= 0 && k >= sc.commas.length - 8; k--) {
+      cands.push(jsonClose(jsonScan(body.slice(0, sc.commas[k].i))));
+    }
+
+    for (var i = 0; i < cands.length; i++) {
+      var v = null;
+      try { v = JSON.parse(jsonDropCommas(cands[i])); } catch (e) {
+        try { v = JSON.parse(jsonDropCommas(jsonScan(cands[i]).text)); } catch (e2) { v = null; }
+      }
+      if (looksLikeResult(v)) return v;
     }
     return null;
   }
@@ -1925,6 +2020,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     var lastErr = null;
     var tries = 0;
     var secondPass = false;
+    var usedOpt = { schema: false, thinking: false, temp1: false };   /* 실제로 먹힌 조합(로그용) */
 
     function timeoutFor(m) { return (slowModel && m === slowModel) ? TIMEOUT_SLOW_MS : TIMEOUT_MS; }
 
@@ -1939,7 +2035,11 @@ footer.foot b{color:var(--ink-2); font-weight:500}
 
       function tryOnce() {
         tried[keyOf(opt)] = true;
-        return geminiPost(key, urlOf(m), makeBody(opt), timeoutFor(m)).catch(function (err) {
+        var sent = opt;
+        return geminiPost(key, urlOf(m), makeBody(sent), timeoutFor(m)).then(function (d) {
+          usedOpt = sent;
+          return d;
+        }).catch(function (err) {
           if (isKeyError(err)) throw err;
           /* 온도값을 받지 않는 모델은 1.0으로 한 번 더 */
           if (err && err.status === 400 && /temperature/i.test(String(err.raw || '')) && !opt.temp1) {
@@ -1975,12 +2075,21 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       tries++;
       if (tries > 1) busyNote(m + ' 연결 중…');
       return attemptModel(m).then(function (d) {
+        /* 결과 읽기(JSON 파싱)까지 여기서 한다. parse·empty면 아래 catch에서 다음 모델로 넘어간다. */
+        var got = readCandidate(d, m);
         lsSet(K_LASTOK, m);
         busyNote('');
-        return { data: d, model: m };
+        if (window.console && console.info) {
+          console.info('[gwansang] ' + m + ' 응답 ' + Math.round((Date.now() - startAt) / 1000) + '초 · thinkingConfig '
+            + (usedOpt.thinking ? '사용' : '뺌') + ' · schema ' + (usedOpt.schema ? '사용' : '뺌')
+            + ' · temp ' + (usedOpt.temp1 ? '1' : '0.55'));
+        }
+        return { data: got, model: m };
       }).catch(function (err) {
-        /* 키 오류·권한 오류처럼 다시 해도 소용없는 오류는 곧바로 실패 */
-        var canMoveOn = isTransient(err) || (err && err.status === 404);
+        /* 키 오류·권한 오류처럼 다시 해도 소용없는 오류는 곧바로 실패.
+           혼잡·끊김·404는 물론, 결과 JSON을 읽지 못한 경우(parse·empty)도 다음 모델로 넘어간다. */
+        var canMoveOn = isTransient(err) || (err && err.status === 404) ||
+          (err && (err.code === 'parse' || err.code === 'empty'));
         if (!canMoveOn) throw err;
         lastErr = err;
         if (Date.now() - startAt > RETRY_DEADLINE_MS) throw err;
@@ -1991,7 +2100,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     return chain(0);
   }
 
-  function readCandidate(d) {
+  function readCandidate(d, model) {
     var cand = d.candidates && d.candidates[0];
     if (!cand) {
       var blk = d.promptFeedback && d.promptFeedback.blockReason;
@@ -2010,7 +2119,14 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     }
     if (!txt.trim()) throw { code: 'empty', message: '판독 결과가 비어 있습니다. 다시 시도해 주세요.' };
     var data = extractJson(txt);
-    if (!data) throw { code: 'parse', message: '결과 형식을 읽지 못했습니다' + (finish === 'MAX_TOKENS' ? '(길이 한도에 걸림)' : '') + '. 다시 시도해 주세요.' };
+    if (!data) {
+      /* 무슨 일로 깨졌는지 개발자 콘솔에 남긴다(모델·끝납김·원문 앞부분). */
+      if (window.console && console.warn) {
+        console.warn('[gwansang] JSON 파싱 실패 · 모델 ' + (model || '?') + ' · finishReason ' + (finish || '(없음)')
+          + ' · 길이 ' + txt.length + ' · 앞 120자: ' + txt.slice(0, 120).replace(/\s+/g, ' '));
+      }
+      throw { code: 'parse', message: '결과 형식을 읽지 못했습니다' + (finish === 'MAX_TOKENS' ? '(길이 한도에 걸림)' : '') + '. 다시 시도해 주세요.' };
+    }
     return { data: data, usage: d.usageMetadata || null, truncated: finish === 'MAX_TOKENS' };
   }
 
@@ -2048,8 +2164,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     var prompt;
     try { prompt = buildPrompt(); } catch (e) { busy(false); setMsg('요청을 만들지 못했습니다.'); return; }
     geminiCall(key, model, prompt).then(function (out) {
-      var got = readCandidate(out.data);
-      var used = out.model || model;   /* 혼잡으로 다른 모델로 넘어갔을 수 있다 */
+      var got = out.data;               /* geminiCall 이 결과 읽기까지 마쳤다 */
+      var used = out.model || model;   /* 혼잡·형식 오류로 다른 모델로 넘어갔을 수 있다 */
       var secs = Math.round((Date.now() - t0) / 1000);
       S.result = got.data;
       S.usage = got.usage;
@@ -2058,7 +2174,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       S.secs = secs;
       renderResult(got.data, got.usage, used, secs, got.truncated);
       if (got.truncated) toast('길이 한도에 걸려 일부가 잘렸습니다.');
-      else if (used !== model) toast('서버 혼잡으로 ' + used + ' 모델로 판독했습니다.');
+      else if (used !== model) toast(used + ' 모델로 판독했습니다.');
       /* 관리자용을 연 상태면 한 건 자동으로 기록에 넣는다 — 이름은 기본정보의 '이름', 날자는 오늘. */
       if (S.adminUnlocked) {
         S.recordId = '';
@@ -2201,7 +2317,10 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   function renderAdmin(a) {
     var pane = $('paneAdmin');
     pane.innerHTML = '';
-    if (!a) return;
+    if (!a) {
+      pane.appendChild(el('p', 'five-note', '이번 응답에서 관리자용 내용이 잘려 나갔습니다. 다시 판독해 주세요.'));
+      return;
+    }
     if (a.verdict) {
       var v = el('div', 'verdict', a.verdict);
       pane.appendChild(v);
@@ -2334,11 +2453,19 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       }
     }
 
-    var canJudge = face.detected !== false && r.general && r.admin;
+    /* 길이 한도에 걸려 한쪽이 잘려 나가도 있는 쪽은 보여 준다(전부 빈 화면보다 낫다). */
+    var canJudge = face.detected !== false && (r.general || r.admin);
     $('modeGeneral').parentNode.hidden = !canJudge;
     if (canJudge) {
-      renderGeneral(r.general);
-      if (S.adminUnlocked) renderAdmin(r.admin);
+      if (r.general) renderGeneral(r.general);
+      else {
+        $('paneGeneral').innerHTML = '';
+        $('paneGeneral').appendChild(el('p', 'five-note', '이번 응답에서 일반용 내용이 잘려 나갔습니다. 다시 판독해 주세요.'));
+      }
+      if (!r.admin) {
+        if (S.adminUnlocked) renderAdmin(null);
+        else renderAdminLock();
+      } else if (S.adminUnlocked) renderAdmin(r.admin);
       else renderAdminLock();
       setMode(S.mode === 'admin' && S.adminUnlocked ? 'admin' : 'general');
     } else {
@@ -2505,10 +2632,6 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       });
     });
 
-    $('mGender').addEventListener('change', saveMeta);
-    $('mAge').addEventListener('change', saveMeta);
-    $('mNotes').addEventListener('change', saveMeta);
-    $('mName').addEventListener('change', saveMeta);
     $('saveBtn').addEventListener('click', function () { histSaveCurrent(); });
     $('histBackup').addEventListener('click', histBackup);
 
@@ -2517,6 +2640,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     $('modeAdmin').addEventListener('click', function () { setMode('admin'); });
     $('copyBtn').addEventListener('click', copyResult);
     $('againBtn').addEventListener('click', function () {
+      resetInputs();
       $('goBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
@@ -2616,29 +2740,39 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     }).catch(function () {});
   }
 
-  function saveMeta() {
-    try {
-      localStorage.setItem(K_META, JSON.stringify({
-        nm: $('mName').value, g: $('mGender').value, a: $('mAge').value, n: $('mNotes').value
-      }));
-    } catch (e) {}
+  /* 이름·성별·나이대·특이사항은 저장하지 않는다. 새로고침하면 늘 빈 칸으로 시작하고,
+     예전 버전이 이 기기에 남긴 값도 boot에서 지운다(다른 사람 얼굴을 연달아 볼 때
+     앞사람의 입력이 남아 있으면 안 된다). */
+  function clearStoredMeta() {
+    try { localStorage.removeItem(K_META); } catch (e) {}
   }
 
-  function loadMeta() {
-    var m = null;
-    try { m = JSON.parse(localStorage.getItem(K_META) || 'null'); } catch (e) { m = null; }
-    if (!m) return;
-    if (m.nm) $('mName').value = m.nm;
-    if (m.g) $('mGender').value = m.g;
-    if (m.a) $('mAge').value = m.a;
-    if (m.n) $('mNotes').value = m.n;
+  /* '새로' — 다음 사람을 넣을 수 있게 사진·동영상·입력값·지난 결과를 비운다. */
+  function resetInputs() {
+    S.front = null;
+    S.side = null;
+    S.result = null;
+    S.recordId = '';
+    S.recordThumb = '';
+    drawShot('front');
+    drawShot('side');
+    clearVideo();
+    $('mName').value = '';
+    $('mGender').value = '';
+    $('mAge').value = '';
+    $('mNotes').value = '';
+    $('saveName').value = '';
+    $('saveDate').value = todayStr();
+    $('resultCard').hidden = true;
+    setMsg('');
+    clearStoredMeta();
   }
 
   /* ================= 시작 ================= */
   function boot() {
     renderDict();
     bind();
-    loadMeta();
+    clearStoredMeta();
     setupInstall();
     registerWorker();
     S.model = lsGet(K_MODEL, DEFAULT_MODEL);
