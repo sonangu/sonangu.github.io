@@ -797,8 +797,12 @@ footer.foot b{color:var(--ink-2); font-weight:500}
 
   function keyErrorText(status, payload, raw) {
     var msg = (payload && payload.error && payload.error.message) || '';
-    if (status === 400 && /API key not valid|INVALID_ARGUMENT/i.test(msg)) {
-      return '키가 올바르지 않습니다. AI Studio에서 다시 복사해 주세요.';
+    if (status === 400) {
+      if (/API key not valid|API_KEY_INVALID|API key expired|API key is invalid/i.test(msg)) {
+        return '키가 올바르지 않습니다. AI Studio에서 다시 복사해 주세요.';
+      }
+      if (/quota|billing/i.test(msg)) return '사용 한도나 결제 설정에 걸렸습니다. ' + msg;
+      return msg ? '요청을 처리하지 못했습니다 — ' + msg : '요청을 처리하지 못했습니다. 잠시 뒤 다시 해 주세요.';
     }
     if (status === 403) return '이 키로는 호출할 수 없습니다(권한·리전 제한). 새 키를 만들어 보세요.';
     if (status === 404) return '모델을 찾지 못했습니다. 설정에서 모델을 바꿔 보세요.';
@@ -1133,27 +1137,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     return null;
   }
 
-  function geminiCall(key, model, prompt) {
-    var parts = [{ text: prompt }];
-    parts.push({ inline_data: { mime_type: S.front.mime || 'image/jpeg', data: S.front.b64 } });
-    if (S.side) parts.push({ inline_data: { mime_type: S.side.mime || 'image/jpeg', data: S.side.b64 } });
-    var body = {
-      contents: [{ role: 'user', parts: parts }],
-      generationConfig: {
-        temperature: 0.55,
-        topP: 0.95,
-        maxOutputTokens: 16384,
-        responseMimeType: 'application/json',
-        responseSchema: SCHEMA
-      },
-      safetySettings: [
-        { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' },
-        { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
-        { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_ONLY_HIGH' },
-        { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_ONLY_HIGH' }
-      ]
-    };
-    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+  function geminiPost(key, url, body) {
     var ctrl = null, timer = null;
     var init = {
       method: 'POST',
@@ -1172,7 +1156,14 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       if (timer) clearTimeout(timer);
       var d = null;
       try { d = JSON.parse(r.t); } catch (e) { d = null; }
-      if (r.s !== 200) throw { code: 'api', message: keyErrorText(r.s, d, r.t), status: r.s };
+      if (r.s !== 200) {
+        throw {
+          code: 'api',
+          message: keyErrorText(r.s, d, r.t),
+          status: r.s,
+          raw: String((d && d.error && d.error.message) || '')
+        };
+      }
       if (!d) throw { code: 'api', message: '응답을 읽지 못했습니다.' };
       return d;
     }).catch(function (err) {
@@ -1180,6 +1171,35 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       if (err && err.name === 'AbortError') throw { code: 'timeout', message: '응답이 너무 늦습니다. 잠시 뒤 다시 해 주세요.' };
       if (err && err.code) throw err;
       throw { code: 'network', message: 'Google API에 연결하지 못했습니다. 연결을 확인해 주세요.' };
+    });
+  }
+
+  function geminiCall(key, model, prompt) {
+    var parts = [{ text: prompt }];
+    parts.push({ inline_data: { mime_type: S.front.mime || 'image/jpeg', data: S.front.b64 } });
+    if (S.side) parts.push({ inline_data: { mime_type: S.side.mime || 'image/jpeg', data: S.side.b64 } });
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+    function makeBody(useSchema) {
+      var gc = { temperature: 0.55, topP: 0.95, maxOutputTokens: 16384, responseMimeType: 'application/json' };
+      if (useSchema) gc.responseSchema = SCHEMA;
+      return {
+        contents: [{ role: 'user', parts: parts }],
+        generationConfig: gc,
+        safetySettings: [
+          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' },
+          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_ONLY_HIGH' },
+          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_ONLY_HIGH' }
+        ]
+      };
+    }
+    return geminiPost(key, url, makeBody(true)).catch(function (err) {
+      /* 서버가 응답 스키마를 받아들이지 않으면 스키마 없이 한 번 더 보낸다 */
+      var raw = String((err && err.raw) || '');
+      if (err && err.status === 400 && /schema|payload|Unknown name|Invalid value|invalid argument/i.test(raw)) {
+        return geminiPost(key, url, makeBody(false));
+      }
+      throw err;
     });
   }
 
