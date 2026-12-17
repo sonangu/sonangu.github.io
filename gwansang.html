@@ -400,8 +400,9 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     </label>
     <label class="field" style="margin-top:10px"><span>모델</span>
       <select id="modelSelect">
-        <option value="gemini-2.5-flash">gemini-2.5-flash — 기본 (빠르고 저렴)</option>
-        <option value="gemini-2.5-pro">gemini-2.5-pro — 정밀 (느리고 비쌈)</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite — 기본 (빠르고 안정적)</option>
+        <option value="gemini-3.5-flash">gemini-3.5-flash — 정밀 (느리고 상세함)</option>
+        <option value="gemini-flash-latest">gemini-flash-latest — 최신 Flash</option>
       </select>
     </label>
     <p class="key-state" id="keyState" role="status" aria-live="polite"></p>
@@ -453,7 +454,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   var K_API = 'yslee.gwansang.geminiKey';
   var K_MODEL = 'yslee.gwansang.model';
   var K_META = 'yslee.gwansang.meta';
-  var DEFAULT_MODEL = 'gemini-2.5-flash';
+  var DEFAULT_MODEL = 'gemini-3.5-flash-lite';
   var MAX_SIDE = 1280;
 
   /* ================= 판독 기준 (화면 사전 + 프롬프트) ================= */
@@ -840,9 +841,9 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         return;
       }
       var names = ((d && d.models) || []).map(function (m) { return (m.name || '').replace('models/', ''); });
-      var hasFlash = names.indexOf('gemini-2.5-flash') >= 0;
-      var hasPro = names.indexOf('gemini-2.5-pro') >= 0;
-      st.textContent = '키가 확인되었습니다 · ' + (hasFlash ? 'flash' : '') + (hasFlash && hasPro ? ' · ' : '') + (hasPro ? 'pro' : '') + ' 사용 가능';
+      var hasLite = names.indexOf('gemini-3.5-flash-lite') >= 0;
+      var hasFlash = names.indexOf('gemini-3.5-flash') >= 0 || names.indexOf('gemini-flash-latest') >= 0;
+      st.textContent = '키가 확인되었습니다 · ' + (hasLite ? '3.5-flash-lite' : '') + (hasLite && hasFlash ? ' · ' : '') + (hasFlash ? '3.5-flash' : '') + ' 사용 가능';
       st.className = 'key-state ok';
     }).catch(function () {
       st.textContent = '확인하지 못했습니다. 연결을 확인해 주세요.';
@@ -1735,7 +1736,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     bind();
     loadMeta();
     S.model = lsGet(K_MODEL, DEFAULT_MODEL);
-    if (['gemini-2.5-flash', 'gemini-2.5-pro'].indexOf(S.model) < 0) S.model = DEFAULT_MODEL;
+    if (['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-latest'].indexOf(S.model) < 0) S.model = DEFAULT_MODEL;
     $('modelSelect').value = S.model;
     syncAdminLock();
     refreshKeyNotice();
