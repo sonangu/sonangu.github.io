@@ -2120,7 +2120,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     if (!txt.trim()) throw { code: 'empty', message: '판독 결과가 비어 있습니다. 다시 시도해 주세요.' };
     var data = extractJson(txt);
     if (!data) {
-      /* 무슨 일로 깨졌는지 개발자 콘솔에 남긴다(모델·끝납김·원문 앞부분). */
+      /* 무슨 일로 깨졌는지 개발자 콘솔에 남긴다(모델·finishReason·원문 앞부분). */
       if (window.console && console.warn) {
         console.warn('[gwansang] JSON 파싱 실패 · 모델 ' + (model || '?') + ' · finishReason ' + (finish || '(없음)')
           + ' · 길이 ' + txt.length + ' · 앞 120자: ' + txt.slice(0, 120).replace(/\s+/g, ' '));
@@ -2641,7 +2641,9 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     $('copyBtn').addEventListener('click', copyResult);
     $('againBtn').addEventListener('click', function () {
       resetInputs();
-      $('goBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      /* 사진을 올리는 자리로 돌아가 다음 사람을 바로 넣을 수 있게 */
+      var t = $('frontFrame') || $('goBtn');
+      t.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
     document.addEventListener('keydown', function (e) {
