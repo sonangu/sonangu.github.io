@@ -903,10 +903,25 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     return /^image\//.test(file.type || '') || IMG_EXT_RE.test(file.name || '');
   }
 
+  /* type이 비어 있으면 data URL의 MIME이 application/octet-stream이 되어 미리보기가 안 뜰 수 있으므로
+     확장자로 MIME을 정해 다시 감싼다. */
+  var MIME_BY_EXT = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
+    gif: 'image/gif', bmp: 'image/bmp', heic: 'image/heic', heif: 'image/heif' };
+
+  function imageMime(file) {
+    if (/^image\//.test((file && file.type) || '')) return file.type;
+    var m = /\.([a-z0-9]+)$/i.exec((file && file.name) || '');
+    return (m && MIME_BY_EXT[m[1].toLowerCase()]) || 'image/jpeg';
+  }
+
   function loadPhoto(target, file) {
     if (!isImageFile(file)) { setMsg('사진 파일만 넣을 수 있습니다.'); return; }
     if (file.size > 25 * 1024 * 1024) { setMsg('사진이 너무 큽니다. 25MB 이하로 넣어 주세요.'); return; }
     setMsg('');
+    var blob = file;
+    if (!/^image\//.test(file.type || '')) {
+      try { blob = new Blob([file], { type: imageMime(file) }); } catch (e) { blob = file; }
+    }
     var reader = new FileReader();
     reader.onload = function () {
       var img = new Image();
@@ -929,7 +944,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       img.src = String(reader.result);
     };
     reader.onerror = function () { setMsg('사진을 읽지 못했습니다.'); };
-    reader.readAsDataURL(file);
+    reader.readAsDataURL(blob);
   }
 
   function drawShot(target) {
