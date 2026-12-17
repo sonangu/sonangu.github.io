@@ -63,7 +63,7 @@ button{font:inherit}
 /* 관리자 잠금 */
 .field{display:grid; gap:6px; text-align:left}
 .field > span{font-size:11.5px; letter-spacing:.05em; color:var(--muted); font-weight:500}
-input[type=text],input[type=password],input[type=number],select,textarea{
+input[type=text],input[type=password],input[type=number],input[type=date],select,textarea{
   width:100%; font:inherit; font-size:15px; color:var(--ink); background:#fff;
   border:1px solid var(--line); border-radius:11px; padding:11px 13px; min-height:46px;
   -webkit-appearance:none; appearance:none; transition:border-color .15s ease, box-shadow .15s ease}
@@ -194,6 +194,52 @@ main{padding-bottom:56px}
 .lock-pane .btn{margin-top:4px}
 #adminLock{color:var(--terra)}
 #adminLock:hover{background:var(--terra-soft); color:#8E4F32}
+#adminLogin{color:var(--sage); border:1px solid #DCE5DC}
+#adminLogin:hover{background:var(--sage-soft); color:#3F5548}
+
+/* 앱 설치 안내 */
+.installbar{background:var(--sage-soft); border-bottom:1px solid #DEE7DE}
+.installbar-in{max-width:var(--max); margin:0 auto; padding:7px 14px; display:flex; align-items:center; gap:7px;
+  font-size:12px; color:var(--ink-2)}
+.installbar .txt{flex:1 1 auto; min-width:0; line-height:1.45; word-break:keep-all}
+.installbar .txt b{color:#3F5548; font-weight:600}
+.installbar .btn{flex:none; min-height:32px; padding:4px 11px; font-size:12px}
+.installbar .x{flex:none; border:0; background:transparent; color:var(--muted); font-size:17px; line-height:1;
+  padding:3px 5px; border-radius:8px; cursor:pointer}
+.installbar .x:hover{background:#fff; color:var(--ink)}
+@media (max-width:480px){ .installbar .txt .long{display:none} }
+.inst-steps{display:grid; gap:10px}
+.inst-steps .step{border:1px solid var(--line-soft); background:#FDFCFA; border-radius:13px; padding:11px 13px}
+.inst-steps .step > b{display:block; font-size:12.5px; color:var(--sage); margin-bottom:4px}
+.inst-steps ol{margin:0; padding-left:18px; font-size:12.5px; line-height:1.72; color:var(--ink-2); word-break:keep-all}
+.inst-steps li{margin:2px 0}
+.inst-steps b{color:var(--ink-2)}
+
+/* 기록 저장·보관함 */
+.savebar{display:grid; gap:8px; margin:0 0 14px; padding:11px 12px; background:var(--sage-soft);
+  border:1px solid #DCE5DC; border-radius:13px}
+.savebar .fields{display:grid; gap:8px; grid-template-columns:1fr 1fr}
+@media (max-width:460px){ .savebar .fields{grid-template-columns:1fr} }
+.savebar .field > span{font-size:11px; letter-spacing:.04em; color:#4F6A57}
+.savebar input{min-height:40px; padding:8px 11px; font-size:14px; border-color:#CBD8CD}
+.savebar .btn{min-height:38px; padding:8px 14px; font-size:13px}
+.hist-n{font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums; margin-left:2px}
+.hist-list{display:grid; gap:8px}
+.hist-empty{margin:0; font-size:12px; color:var(--muted); line-height:1.62}
+.hist-row{display:flex; align-items:center; gap:10px; border:1px solid var(--line-soft); background:#FDFCFA;
+  border-radius:13px; padding:8px 10px; cursor:pointer; text-align:left}
+.hist-row:hover,.hist-row:focus-visible{border-color:var(--sage-2); background:#FAFCF9; outline:none}
+.hist-th{flex:none; width:44px; height:44px; border-radius:10px; overflow:hidden; background:#EFEBE3;
+  display:flex; align-items:center; justify-content:center; font-size:15px; color:#B9AE9C}
+.hist-th img{width:100%; height:100%; object-fit:cover; display:block}
+.hist-main{min-width:0; flex:1 1 auto; display:grid; gap:1px}
+.hist-main b{font-size:13px; font-weight:600; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.hist-date{font-size:10.5px; color:var(--muted); font-variant-numeric:tabular-nums}
+.hist-sum{font-size:11.5px; color:var(--ink-2); line-height:1.5; display:-webkit-box; -webkit-line-clamp:2;
+  -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all}
+.hist-del{flex:none; border:1px solid var(--line); background:#fff; color:var(--terra); font-size:11.5px;
+  border-radius:999px; padding:5px 9px; cursor:pointer; min-height:30px}
+.hist-del:hover{border-color:#EBD5C8; background:var(--terra-soft)}
 
 /* 한계 */
 .limits{background:#F6F4EF; border:1px solid var(--line-soft); border-radius:14px; padding:13px 14px; margin-top:6px}
@@ -268,10 +314,21 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       <span class="dot" id="connDot" title="연결 상태"></span>
       <a href="admin.html">작업실</a>
       <button type="button" id="gearTop" hidden aria-label="API 설정">설정</button>
+      <button type="button" id="adminLogin" title="관리자용 로그인">🔓 관리자</button>
       <button type="button" id="adminLock" hidden>🔒 관리자 잠금</button>
     </div>
   </div>
 </header>
+
+<!-- 앱 설치 안내 (standalone으로 실행 중이면 숨김) -->
+<div class="installbar" id="installBar" hidden>
+  <div class="installbar-in">
+    <span class="txt">📲 <b>앱으로 설치</b><span class="long">하면 주소창 없이 홈 화면에서 바로 열립니다</span></span>
+    <button type="button" class="btn sm primary" id="installGo">설치</button>
+    <button type="button" class="btn sm" id="installHelp">방법</button>
+    <button type="button" class="x" id="installClose" aria-label="설치 안내 닫기">×</button>
+  </div>
+</div>
 
 <main>
   <!-- ================= 앱 ================= -->
@@ -279,7 +336,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     <div class="wrap">
       <div class="hero">
         <h1>🔮 관상 분석실</h1>
-        <p class="sub">사진 한 장으로 <b>일반용(조언·개운)</b>과 <b>관리자용(직설 분석)</b>을 한 번에 냅니다. 두 결과는 탭으로 바꿔 보고, <b>관리자용은 비밀번호로</b> 엽니다.</p>
+        <p class="sub">사진 한 장으로 <b>일반용(조언·개운)</b>과 <b>관리자용(직설 분석)</b>을 한 번에 냅니다. 두 결과는 탭으로 바꿔 보고, <b>관리자용은 비밀번호로</b> 엽니다(상단 <b>🔓 관리자</b>).</p>
       </div>
 
       <div class="card notice" id="setupNotice" hidden>
@@ -320,6 +377,9 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         </div>
 
         <div class="meta-grid">
+          <label class="field"><span>이름 (기록용, 선택)</span>
+            <input type="text" id="mName" maxlength="40" autocomplete="off" spellcheck="false" placeholder="예: 김○○">
+          </label>
           <label class="field"><span>성별</span>
             <select id="mGender">
               <option value="">적지 않음 (사진대로)</option>
@@ -359,6 +419,17 @@ footer.foot b{color:var(--ink-2); font-weight:500}
             <button type="button" class="btn sm" id="againBtn">새로</button>
           </div>
         </div>
+        <div class="savebar" id="saveBar" hidden>
+          <div class="fields">
+            <label class="field"><span>이름 (기록용)</span>
+              <input type="text" id="saveName" maxlength="40" autocomplete="off" spellcheck="false" placeholder="예: 김○○">
+            </label>
+            <label class="field"><span>감별 날짜</span>
+              <input type="date" id="saveDate">
+            </label>
+          </div>
+          <button type="button" class="btn primary sm" id="saveBtn">💾 기록 저장</button>
+        </div>
         <div class="face-line" id="faceLine"></div>
         <div class="modes" role="tablist" aria-label="판독 모드">
           <button type="button" role="tab" id="modeGeneral" aria-selected="true" aria-controls="paneGeneral">🌿 일반용<span class="tag">조언·개운</span></button>
@@ -370,6 +441,16 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         <p class="usage" id="usageLine"></p>
       </div>
 
+      <div class="card" id="historyCard" hidden>
+        <div class="card-head">
+          <h2>🗂 관상 기록</h2>
+          <span class="hist-n" id="histCount"></span>
+          <button type="button" class="btn sm" id="histBackup">백업</button>
+        </div>
+        <p class="hint">관리자용으로 본 판독을 이 기기에만 남깁니다(최대 100건). 사진은 작은 썸네일로만 저장하고, 항목을 누르면 그때의 결과를 그대로 다시 얼립니다.</p>
+        <div class="hist-list" id="histList"></div>
+      </div>
+
       <details class="card dict" id="dictCard">
         <summary>📖 판독 기준 사전</summary>
         <p class="hint">앱이 판독할 때 쓰는 기준입니다. 삼정·오악부터 점 도표·가인칠살까지, 사진에서 그 부위가 보이면 이 기준대로 읽습니다.</p>
@@ -378,6 +459,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
 
       <footer class="foot">
         <b>사진은 이 기기에서 줄여서 Google Gemini API로 보내 판독합니다.</b> 앱 서버에는 사진을 저장하지 않고, 결과도 브라우저에 남기지 않습니다(새로 고치면 사라집니다).
+        다만 관리자용으로 본 판독은 <b>이 기기의 기록 보관함</b>(최대 100건)에 남고, 상단 <b>🔒 관리자 잠금</b>을 누르면 목록째 감쳐집니다.
         API 키는 이 브라우저의 localStorage에만 있습니다. 공용 기기에서는 쓰신 뒤 <b>설정 → 키 삭제</b>를 눌러 주세요.
       </footer>
     </div>
@@ -445,6 +527,43 @@ footer.foot b{color:var(--ink-2); font-weight:500}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- ================= 앱 설치 방법 ================= -->
+<div class="modal" id="installModal" hidden>
+  <div class="modal-veil" data-install-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="instTitle">
+    <button type="button" class="modal-x" data-install-close="1" aria-label="닫기">×</button>
+    <h2 id="instTitle">📲 홈 화면에 앱으로 설치</h2>
+    <p class="hint">한 번 설치하면 주소창 없이 전체 화면으로 열리고, 홈 화면 아이콘(<b>관상</b>)을 눌러 바로 들어옵니다. 인터넷이 끊겨도 마지막에 받아 둔 화면은 열립니다.</p>
+    <div class="inst-steps">
+      <div class="step">
+        <b>삼성 인터넷</b>
+        <ol>
+          <li>오른쪽 아래 <b>≡</b> 메뉴를 누릅니다.</li>
+          <li><b>현재 페이지 추가</b> → <b>홈 화면</b>을 고릅니다.</li>
+          <li><b>추가</b>를 누르면 홈 화면에 <b>관상</b> 아이콘이 생깁니다.</li>
+        </ol>
+      </div>
+      <div class="step">
+        <b>크롬(Chrome)</b>
+        <ol>
+          <li>오른쪽 위 <b>⋮</b> 메뉴를 누릅니다.</li>
+          <li><b>앱 설치</b>(또는 <b>홈 화면에 추가</b>)를 고릅니다.</li>
+          <li><b>설치</b>를 누릅니다.</li>
+        </ol>
+      </div>
+      <div class="step">
+        <b>아이폰(Safari)</b>
+        <ol>
+          <li>아래 <b>공유</b> 버튼을 누릅니다.</li>
+          <li><b>홈 화면에 추가</b>를 고릅니다.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="key-note">설치 버튼이 바로 작동하지 않으면 페이지를 한 번 새로 고친 뒤 다시 눌러 보세요. 브라우저가 설치를 준비하는 데 잠깐 걸릴 수 있습니다.</p>
+    <div class="sheet-actions"><button type="button" class="btn" data-install-close="1">닫기</button></div>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -455,6 +574,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   var K_API = 'yslee.gwansang.geminiKey';
   var K_MODEL = 'yslee.gwansang.model';
   var K_META = 'yslee.gwansang.meta';
+  var K_HIST = 'ys_gwansang_history_v1';        // 관리자용 관상 기록(이 기기 localStorage)
+  var HIST_MAX = 100;
   var DEFAULT_MODEL = 'gemini-3.5-flash-lite';
   var MAX_SIDE = 1280;
 
@@ -638,7 +759,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   /* ================= 상태 ================= */
   var S = {
     token: '', adminUnlocked: false, result: null, model: DEFAULT_MODEL, mode: 'general',
-    front: null, side: null, running: false, timer: null, startedAt: 0, busyNote: ''
+    front: null, side: null, running: false, timer: null, startedAt: 0, busyNote: '',
+    recordId: '', recordThumb: ''
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -713,10 +835,13 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     });
   }
 
-  /** 잠금 상태를 화면에 반영한다(탭 안내·상단 잠금 버튼) */
+  /** 잠금 상태를 화면에 반영한다(탭 안내·상단 로그인/잠금 버튼) */
   function syncAdminLock() {
     $('adminLock').hidden = !S.adminUnlocked;
+    $('adminLogin').hidden = S.adminUnlocked;
     $('gearTop').hidden = false;
+    $('saveBar').hidden = !S.adminUnlocked;
+    renderHistory();
     var tag = $('modeAdmin').querySelector('.tag');
     if (tag) tag.textContent = S.adminUnlocked ? '직설 분석' : '직설 분석 · 잠금';
   }
@@ -788,6 +913,218 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     conn('');
     if (S.result && S.result.admin) { renderAdminLock(); setMode('general'); }
     toast('관리자용을 잠갔습니다.');
+  }
+
+  /* ================= 관상 기록 (관리자용 전용·이 기기 localStorage) ================= */
+  function todayStr() {
+    var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
+  }
+
+  function histLoad() {
+    var arr = null;
+    try { arr = JSON.parse(localStorage.getItem(K_HIST) || 'null'); } catch (e) { arr = null; }
+    if (!arr || typeof arr.length !== 'number') return [];
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] && arr[i].id && arr[i].result) out.push(arr[i]);
+    }
+    return out;
+  }
+
+  function histTrySet(list) {
+    try { localStorage.setItem(K_HIST, JSON.stringify(list)); return true; } catch (e) { return false; }
+  }
+
+  /** 최대 100건만 남긴다. 저장 공간이 모자라면 오래된 기록의 썸네일 → 오래된 기록 순으로 정리한다. */
+  function histCommit(list) {
+    var keep = list.slice(0, HIST_MAX);
+    if (histTrySet(keep)) return keep;
+    for (var i = keep.length - 1; i >= 0; i--) {
+      if (keep[i].thumb) {
+        keep[i].thumb = '';
+        if (histTrySet(keep)) { toast('저장 공간이 모자라 오래된 썸네일을 정리했습니다.'); return keep; }
+      }
+    }
+    while (keep.length > 1) {
+      keep.pop();
+      if (histTrySet(keep)) { toast('저장 공간이 모자라 오래된 기록을 지웠습니다.'); return keep; }
+    }
+    toast('저장 공간이 부족해 기록을 남기지 못했습니다.');
+    return keep;
+  }
+
+  /** 정면 사진을 가로 160px 이하 JPEG로 줄인 썸네일(기록 용량 절약) */
+  function makeThumb() {
+    try {
+      var img = $('frontImg');
+      if (!img || !img.src || !img.naturalWidth) return '';
+      var w = Math.min(160, img.naturalWidth);
+      var h = Math.max(1, Math.round(img.naturalHeight * (w / img.naturalWidth)));
+      var cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      return cv.toDataURL('image/jpeg', 0.6);
+    } catch (e) { return ''; }
+  }
+
+  /** 지금 결과를 기록에 저장한다. 이름·날자만 고쳐 다시 누르면 같은 기록이 업데이트된다. */
+  function histSaveCurrent(opts) {
+    if (!S.adminUnlocked) { openAdminModal(); return; }
+    if (!S.result) return;
+    var silent = !!(opts && opts.silent);
+    var name = String($('saveName').value || '').trim().slice(0, 40);
+    var date = String($('saveDate').value || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = todayStr();
+    $('saveDate').value = date;
+
+    var arr = histLoad();
+    var idx = -1;
+    for (var i = 0; i < arr.length; i++) { if (arr[i].id === S.recordId) { idx = i; break; } }
+    var old = idx > -1 ? arr[idx] : null;
+    var thumb = makeThumb() || (old ? (old.thumb || '') : (S.recordThumb || ''));
+    var rec = {
+      id: old ? old.id : ('g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+      name: name,
+      date: date,
+      createdAt: old && old.createdAt ? old.createdAt : new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      model: S.ranModel || S.model || '',
+      meta: { gender: $('mGender').value, age: $('mAge').value, notes: $('mNotes').value },
+      thumb: thumb,
+      result: S.result
+    };
+    if (old) arr.splice(idx, 1);
+    arr.unshift(rec);
+    var kept = histCommit(arr);
+
+    var keptIt = false;
+    for (var j = 0; j < kept.length; j++) { if (kept[j].id === rec.id) keptIt = true; }
+    if (!keptIt) { S.recordId = ''; renderHistory(); return; }
+
+    S.recordId = rec.id;
+    S.recordThumb = rec.thumb;
+    renderHistory();
+    if (old) toast(silent ? '기록을 업데이트했습니다.' : '기록을 고쳤습니다.');
+    else toast(silent ? '관리자 기록에 저장했습니다.' : '기록에 저장했습니다.');
+  }
+
+  function histDelete(id) {
+    if (!S.adminUnlocked) { openAdminModal(); return; }
+    var arr = histLoad(), out = [], target = null;
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i].id === id) target = arr[i]; else out.push(arr[i]);
+    }
+    if (!target) { toast('기록을 찾지 못했습니다.'); return; }
+    if (!window.confirm('이 기록을 지울까요?\n' + (target.name || '이름 없음') + ' · ' + (target.date || ''))) return;
+    histCommit(out);
+    if (S.recordId === id) { S.recordId = ''; S.recordThumb = ''; }
+    renderHistory();
+    toast('기록을 지웠습니다.');
+  }
+
+  function histBackup() {
+    if (!S.adminUnlocked) { openAdminModal(); return; }
+    var arr = histLoad();
+    if (!arr.length) { toast('백업할 기록이 없습니다.'); return; }
+    var data = JSON.stringify({ app: 'gwansang', savedAt: new Date().toISOString(), count: arr.length, records: arr }, null, 2);
+    var blob = new Blob([data], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'gwansang-history-' + todayStr() + '.json';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      try { URL.revokeObjectURL(a.href); } catch (e) {}
+      if (a.parentNode) a.parentNode.removeChild(a);
+    }, 1500);
+    toast('백업 파일을 내려받습니다.');
+  }
+
+  function histSummary(rec) {
+    var r = rec.result || {};
+    var t = (r.admin && r.admin.verdict) || (r.general && r.general.headline) || (r.face && r.face.quality) || '';
+    t = String(t).replace(/\s+/g, ' ').trim();
+    return t.length > 90 ? t.slice(0, 90) + '…' : t;
+  }
+
+  function histRow(rec) {
+    var row = el('div', 'hist-row');
+    row.setAttribute('role', 'button');
+    row.tabIndex = 0;
+    var th = el('div', 'hist-th');
+    if (rec.thumb) {
+      var im = document.createElement('img');
+      im.src = rec.thumb;
+      im.alt = '';
+      im.loading = 'lazy';
+      th.appendChild(im);
+    } else {
+      th.appendChild(document.createTextNode('🔮'));
+    }
+    row.appendChild(th);
+    var main = el('div', 'hist-main');
+    main.appendChild(el('b', '', rec.name || '이름 없음'));
+    main.appendChild(el('span', 'hist-date', rec.date || ''));
+    main.appendChild(el('span', 'hist-sum', histSummary(rec)));
+    row.appendChild(main);
+    var del = el('button', 'hist-del', '삭제');
+    del.type = 'button';
+    del.setAttribute('aria-label', '이 기록 지우기');
+    del.addEventListener('click', function (e) { e.stopPropagation(); histDelete(rec.id); });
+    row.appendChild(del);
+    row.addEventListener('click', function () { openRecord(rec.id); });
+    row.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRecord(rec.id); }
+    });
+    return row;
+  }
+
+  /** 기록 보관함 — 관리자 잠금이 풀렸을 때만 목록을 그린다. 잠그면 목록을 비운다. */
+  function renderHistory() {
+    var card = $('historyCard'), list = $('histList');
+    if (!card || !list) return;
+    if (!S.adminUnlocked) {
+      list.innerHTML = '';
+      $('histCount').textContent = '';
+      card.hidden = true;
+      return;
+    }
+    card.hidden = false;
+    var arr = histLoad();
+    $('histCount').textContent = arr.length ? arr.length + '건' : '';
+    list.innerHTML = '';
+    if (!arr.length) {
+      list.appendChild(el('p', 'hist-empty', '아직 기록이 없습니다. 관리자용을 연 상태에서 판독하면 한 건씩 자동으로 쌓입니다.'));
+      return;
+    }
+    for (var i = 0; i < arr.length; i++) list.appendChild(histRow(arr[i]));
+  }
+
+  /** 기록 하나를 열어 그때의 판독(일반용+관리자용)을 결과 카드에 복원한다. */
+  function openRecord(id) {
+    if (!S.adminUnlocked) { openAdminModal(); return; }
+    var arr = histLoad(), rec = null;
+    for (var i = 0; i < arr.length; i++) { if (arr[i].id === id) { rec = arr[i]; break; } }
+    if (!rec) { toast('기록을 찾지 못했습니다.'); return; }
+    S.result = rec.result;
+    S.usage = null;
+    S.ranAt = rec.createdAt ? new Date(rec.createdAt) : null;
+    S.ranModel = rec.model || '';
+    S.secs = null;
+    S.recordId = rec.id;
+    S.recordThumb = rec.thumb || '';
+    $('saveName').value = rec.name || '';
+    $('saveDate').value = rec.date || todayStr();
+    var meta = rec.meta || {};
+    if (meta.gender) $('mGender').value = meta.gender;
+    if (meta.age) $('mAge').value = meta.age;
+    S.mode = 'admin';
+    renderResult(rec.result, null, rec.model || '', null, false, true);
+    var rm = $('resMeta');
+    rm.textContent = '기록 · ' + (rec.date || '') + (rm.textContent ? ' · ' + rm.textContent : '');
+    toast('기록을 열었습니다.');
   }
 
   /* ================= 설정 ================= */
@@ -1369,6 +1706,14 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       renderResult(got.data, got.usage, used, secs, got.truncated);
       if (got.truncated) toast('길이 한도에 걸려 일부가 잘렸습니다.');
       else if (used !== model) toast('서버 혼잡으로 ' + used + ' 모델로 판독했습니다.');
+      /* 관리자용을 연 상태면 한 건 자동으로 기록에 넣는다 — 이름은 기본정보의 '이름', 날자는 오늘. */
+      if (S.adminUnlocked) {
+        S.recordId = '';
+        S.recordThumb = '';
+        $('saveName').value = String($('mName').value || '').trim();
+        $('saveDate').value = todayStr();
+        histSaveCurrent({ silent: true });
+      }
     }).catch(function (err) {
       S.result = null;
       setMsg((err && err.message) || '판독하지 못했습니다.');
@@ -1609,11 +1954,12 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     box.appendChild(foot);
   }
 
-  function renderResult(r, usage, model, secs, truncated) {
+  function renderResult(r, usage, model, secs, truncated, restored) {
     $('resultCard').hidden = false;
+    $('saveBar').hidden = !S.adminUnlocked;
     var face = r.face || {};
     var meta = [];
-    meta.push(model + ' · ' + secs + '초');
+    meta.push(secs === null || secs === undefined ? String(model || '') : model + ' · ' + secs + '초');
     if (usage) {
       var pin = usage.promptTokenCount || 0;
       var pout = (usage.candidatesTokenCount || 0) + (usage.thoughtsTokenCount || 0);
@@ -1757,6 +2103,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       i.focus();
     });
     $('adminLock').addEventListener('click', lockAdmin);
+    $('adminLogin').addEventListener('click', openAdminModal);
     document.querySelectorAll('#adminModal [data-admin-close]').forEach(function (n) {
       n.addEventListener('click', closeAdminModal);
     });
@@ -1803,6 +2150,9 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     $('mGender').addEventListener('change', saveMeta);
     $('mAge').addEventListener('change', saveMeta);
     $('mNotes').addEventListener('change', saveMeta);
+    $('mName').addEventListener('change', saveMeta);
+    $('saveBtn').addEventListener('click', function () { histSaveCurrent(); });
+    $('histBackup').addEventListener('click', histBackup);
 
     $('goBtn').addEventListener('click', analyze);
     $('modeGeneral').addEventListener('click', function () { setMode('general'); });
@@ -1816,13 +2166,102 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       if (e.key !== 'Escape') return;
       if (!$('settingsModal').hidden) closeSettings();
       if (!$('adminModal').hidden) closeAdminModal();
+      if (!$('installModal').hidden) closeInstallModal();
     });
+  }
+
+  /* ================= 앱 설치(PWA) ================= */
+  var installPrompt = null;        // beforeinstallprompt 이벤트(브라우저가 설치를 허락할 때 받는다)
+  var installDismissed = false;    // 이번 화면에서만 닫기
+
+  function isStandalone() {
+    try {
+      if (window.matchMedia) {
+        if (window.matchMedia('(display-mode: standalone)').matches) return true;
+        if (window.matchMedia('(display-mode: fullscreen)').matches) return true;
+        if (window.matchMedia('(display-mode: minimal-ui)').matches) return true;
+      }
+    } catch (e) {}
+    return window.navigator.standalone === true;
+  }
+
+  function refreshInstallBar() {
+    var bar = $('installBar');
+    if (!bar) return;
+    bar.hidden = isStandalone() || installDismissed || location.protocol === 'file:';
+  }
+
+  function openInstallModal() { $('installModal').hidden = false; }
+  function closeInstallModal() { $('installModal').hidden = true; }
+
+  /** 설치 버튼: 브라우저 설치 창이 준비됐으면 바로 띄우고, 아니면 방법 안내를 연다. */
+  function doInstall() {
+    var p = installPrompt;
+    if (!p) { openInstallModal(); return; }
+    installPrompt = null;
+    try { p.prompt(); } catch (e) { openInstallModal(); refreshInstallBar(); return; }
+    var choice = p.userChoice;
+    if (choice && choice.then) {
+      choice.then(function () { refreshInstallBar(); }).catch(function () { refreshInstallBar(); });
+    } else {
+      refreshInstallBar();
+    }
+  }
+
+  function setupInstall() {
+    refreshInstallBar();
+    if (window.matchMedia) {
+      try {
+        var mq = window.matchMedia('(display-mode: standalone)');
+        if (mq.addEventListener) mq.addEventListener('change', refreshInstallBar);
+        else if (mq.addListener) mq.addListener(refreshInstallBar);
+      } catch (e) {}
+    }
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      installPrompt = e;
+      installDismissed = false;
+      refreshInstallBar();
+    });
+    window.addEventListener('appinstalled', function () {
+      installPrompt = null;
+      $('installBar').hidden = true;
+      toast('앱을 설치했습니다. 홈 화면의 관상 아이콘으로 여세요.');
+    });
+    $('installGo').addEventListener('click', doInstall);
+    $('installHelp').addEventListener('click', openInstallModal);
+    $('installClose').addEventListener('click', function () {
+      installDismissed = true;
+      refreshInstallBar();
+    });
+    document.querySelectorAll('#installModal [data-install-close]').forEach(function (n) {
+      n.addEventListener('click', closeInstallModal);
+    });
+  }
+
+  /** 서비스 워커 등록 — 안드로이드 크롬·삼성 인터넷의 WebAPK(앱으로 설치) 조건을 채운다. */
+  function registerWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    var secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (!secure) return;
+    navigator.serviceWorker.register('/gwansang-sw.js', { scope: '/' }).then(function (reg) {
+      if (reg.waiting) { try { reg.waiting.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {} }
+      reg.addEventListener('updatefound', function () {
+        var nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', function () {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+            try { nw.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {}
+          }
+        });
+      });
+    }).catch(function () {});
   }
 
   function saveMeta() {
     try {
       localStorage.setItem(K_META, JSON.stringify({
-        g: $('mGender').value, a: $('mAge').value, n: $('mNotes').value
+        nm: $('mName').value, g: $('mGender').value, a: $('mAge').value, n: $('mNotes').value
       }));
     } catch (e) {}
   }
@@ -1831,6 +2270,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     var m = null;
     try { m = JSON.parse(localStorage.getItem(K_META) || 'null'); } catch (e) { m = null; }
     if (!m) return;
+    if (m.nm) $('mName').value = m.nm;
     if (m.g) $('mGender').value = m.g;
     if (m.a) $('mAge').value = m.a;
     if (m.n) $('mNotes').value = m.n;
@@ -1841,9 +2281,12 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     renderDict();
     bind();
     loadMeta();
+    setupInstall();
+    registerWorker();
     S.model = lsGet(K_MODEL, DEFAULT_MODEL);
     if (['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-latest'].indexOf(S.model) < 0) S.model = DEFAULT_MODEL;
     $('modelSelect').value = S.model;
+    $('saveDate').value = todayStr();
     syncAdminLock();
     refreshKeyNotice();
 

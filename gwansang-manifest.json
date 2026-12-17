@@ -1,15 +1,21 @@
 {
+  "id": "/gwansang.html",
   "name": "관상 분석실 — 이용승",
   "short_name": "관상",
   "description": "이용승 교수님 전용 관상 판독 앱",
   "lang": "ko",
+  "dir": "ltr",
   "start_url": "/gwansang.html",
-  "scope": "/gwansang.html",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#FAF8F5",
   "theme_color": "#2F3A31",
+  "prefer_related_applications": false,
   "icons": [
+    { "src": "/gwansang-icon-32.png", "sizes": "32x32", "type": "image/png", "purpose": "any" },
+    { "src": "/gwansang-icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
     { "src": "/gwansang-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/gwansang-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "/gwansang-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
