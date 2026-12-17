@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>관상 분석실 — 이용승</title>
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="bingbot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2F3A31">
+<meta name="application-name" content="관상 분석실">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="관상">
+<link rel="manifest" href="/gwansang-manifest.json">
+<link rel="icon" href="/gwansang-icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/gwansang-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF8F5; --surface:#FFFFFF; --ink:#22262A; --ink-2:#4A5057; --muted:#7E7A73;
+  --line:#E8E1D6; --line-soft:#F0EAE1; --sage:#5F7767; --sage-2:#7C9484; --sage-soft:#EDF1EC;
+  --terra:#A9613F; --terra-soft:#F8EEE7; --gold:#C0A16B; --gold-soft:#FBF4E6;
+  --shadow:0 1px 2px rgba(52,44,34,.04), 0 10px 28px rgba(52,44,34,.06);
+  --max:760px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.72; letter-spacing:-.01em;
+  background-image:radial-gradient(1100px 520px at 82% -12%, #F3EDE2 0%, rgba(243,237,226,0) 62%),
+                   radial-gradient(860px 460px at 2% 6%, #EFF3EE 0%, rgba(239,243,238,0) 56%);
+  background-repeat:no-repeat; background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3{font-family:"Noto Serif KR",Georgia,serif; font-weight:600; letter-spacing:-.02em; margin:0}
+a{color:inherit}
+button{font:inherit}
+[hidden]{display:none !important}
+::selection{background:#E4EADF}
+
+/* 상단 */
+.top{position:sticky; top:0; z-index:40; background:rgba(250,248,245,.94); border-bottom:1px solid var(--line-soft);
+  -webkit-backdrop-filter:saturate(140%) blur(8px); backdrop-filter:saturate(140%) blur(8px)}
+.top-in{max-width:var(--max); margin:0 auto; padding:9px 16px; min-height:56px; display:flex; align-items:center; gap:10px}
+.brand{font-family:"Noto Serif KR",Georgia,serif; font-size:16.5px; font-weight:600; text-decoration:none; white-space:nowrap}
+.brand em{font-style:normal; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); font-weight:500;
+  margin-left:8px; font-family:"Noto Sans KR",sans-serif}
+.top-right{margin-left:auto; display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); min-width:0}
+.top-right a,.top-right button{text-decoration:none; padding:6px 10px; border-radius:999px; white-space:nowrap; border:0; background:transparent; color:inherit; cursor:pointer}
+.top-right a:hover,.top-right button:hover{background:var(--sage-soft); color:var(--sage)}
+.dot{flex:none; width:7px; height:7px; border-radius:50%; background:#C9C2B6; display:inline-block}
+.dot.ok{background:#6E9B75}
+.dot.bad{background:#B4674D}
+
+/* 로그인 */
+.login{min-height:calc(100vh - 56px); min-height:calc(100dvh - 56px); display:flex; align-items:center; justify-content:center; padding:30px 16px 56px}
+.login-card{width:100%; max-width:400px; background:var(--surface); border:1px solid var(--line); border-radius:22px;
+  box-shadow:var(--shadow); padding:32px 24px 24px; text-align:center}
+.lock{width:58px; height:58px; margin:0 auto 14px; border-radius:18px; background:var(--sage-soft); border:1px solid #DCE5DC;
+  display:flex; align-items:center; justify-content:center; font-size:26px; line-height:1}
+.login-card h1{font-size:22px; margin-bottom:6px}
+.login-card .sub{margin:0 0 20px; font-size:13px; color:var(--muted); line-height:1.65}
+.field{display:grid; gap:6px; text-align:left}
+.field > span{font-size:11.5px; letter-spacing:.05em; color:var(--muted); font-weight:500}
+input[type=text],input[type=password],input[type=number],select,textarea{
+  width:100%; font:inherit; font-size:15px; color:var(--ink); background:#fff;
+  border:1px solid var(--line); border-radius:11px; padding:11px 13px; min-height:46px;
+  -webkit-appearance:none; appearance:none; transition:border-color .15s ease, box-shadow .15s ease}
+textarea{resize:vertical; min-height:88px; line-height:1.66}
+input:focus,select:focus,textarea:focus{outline:none; border-color:var(--sage-2); box-shadow:0 0 0 3px rgba(124,148,132,.16)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237E7A73' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 13px center; padding-right:34px}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:46px}
+.pw-eye{position:absolute; right:5px; top:50%; transform:translateY(-50%); width:38px; height:38px; border:0; background:transparent;
+  color:var(--muted); cursor:pointer; border-radius:9px; display:flex; align-items:center; justify-content:center; padding:0}
+.pw-eye:hover{background:var(--line-soft)}
+.pw-eye svg{width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid var(--line); background:#fff;
+  color:var(--ink-2); border-radius:999px; padding:10px 16px; font-size:14px; cursor:pointer; text-decoration:none;
+  white-space:nowrap; transition:background .15s ease,border-color .15s ease,color .15s ease; min-height:44px}
+.btn:hover{border-color:var(--sage-2); background:var(--sage-soft); color:var(--sage)}
+.btn.primary{background:var(--sage); border-color:var(--sage); color:#fff}
+.btn.primary:hover{background:#516B5C; border-color:#516B5C; color:#fff}
+.btn.ghost{background:var(--sage-soft); border-color:#DCE5DC; color:#48604F}
+.btn.danger{color:var(--terra); border-color:#EBD5C8; background:#fff}
+.btn[disabled]{opacity:.5; cursor:default}
+.btn.block{width:100%; margin-top:16px; padding:13px 16px; font-size:15px}
+.btn.sm{min-height:36px; padding:6px 12px; font-size:12.5px}
+.msg{margin:12px 0 0; font-size:12.5px; line-height:1.6; min-height:1px; color:var(--terra)}
+.msg.ok{color:var(--sage)}
+.msg:empty{display:none}
+.login-foot{margin:16px 0 0; font-size:11.5px; color:var(--muted); line-height:1.65}
+
+/* 본문 */
+.wrap{max-width:var(--max); margin:0 auto; padding:0 16px}
+main{padding-bottom:56px}
+.hero{padding:22px 0 10px}
+.hero h1{font-size:22px; display:flex; align-items:center; gap:8px}
+.hero .sub{margin:6px 0 0; font-size:13px; color:var(--muted); line-height:1.65}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow);
+  padding:18px 17px; margin:12px 0}
+.card-head{display:flex; align-items:center; gap:10px; margin-bottom:4px}
+.card-head h2{font-size:16.5px}
+.card-head .btn{margin-left:auto}
+.hint{margin:4px 0 14px; font-size:12px; color:var(--muted); line-height:1.62; word-break:keep-all}
+.hint b{color:var(--ink-2); font-weight:600}
+.notice{background:var(--gold-soft); border-color:#EDDEBD}
+.notice p{margin:0; font-size:13px; color:#6E5A38; line-height:1.66; word-break:keep-all}
+.notice .btn{margin-top:10px}
+
+/* 사진 */
+.shots{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.shot{display:grid; gap:6px}
+.shot-frame{position:relative; aspect-ratio:3/4; border:1.5px dashed #DCD3C4; border-radius:14px; background:#FCFAF6;
+  display:flex; align-items:center; justify-content:center; overflow:hidden}
+.shot-frame.filled{border-style:solid; border-color:var(--line)}
+.shot-frame img{width:100%; height:100%; object-fit:cover; display:block}
+.shot-empty{display:grid; justify-items:center; gap:2px; color:var(--muted); text-align:center; padding:8px}
+.shot-empty .plus{font-size:22px; color:#B9AE9C; line-height:1}
+.shot-empty b{font-size:13px; color:var(--ink-2); font-weight:500}
+.shot-empty small{font-size:10.5px; line-height:1.4}
+.shot-actions{display:flex; gap:5px}
+.shot-actions .btn{flex:1 1 0; min-height:38px; padding:6px 4px; font-size:12px}
+.chip-btn{border:1px solid var(--line); background:#fff; border-radius:999px; min-height:38px; padding:6px 8px; font-size:12px; color:var(--ink-2); cursor:pointer}
+.chip-btn:hover{border-color:var(--sage-2); background:var(--sage-soft); color:var(--sage)}
+
+.meta-grid{display:grid; gap:10px; margin-top:14px}
+@media (min-width:560px){ .meta-grid{grid-template-columns:1fr 1fr} .meta-grid .wide{grid-column:1 / -1}
+  .shots{grid-template-columns:220px 220px; justify-content:start} }
+.meta-grid .field > span{font-size:11.5px}
+
+/* 결과 */
+.res-head{display:flex; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+#resultCard{scroll-margin-top:70px}
+#dictCard{scroll-margin-top:70px}
+.res-head h2{font-size:17px}
+.res-tools{margin-left:auto; display:flex; gap:6px}
+.res-meta{margin:4px 0 0; font-size:11.5px; color:var(--muted); line-height:1.55}
+.face-line{background:#F7F5F0; border:1px solid var(--line-soft); border-radius:12px; padding:11px 13px; font-size:12.5px;
+  color:var(--ink-2); line-height:1.66; word-break:keep-all}
+.face-line b{color:var(--ink)}
+.modes{display:flex; gap:5px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:4px; margin:14px 0 12px}
+.modes button{flex:1 1 0; border:0; background:transparent; border-radius:10px; padding:10px 6px; font-size:13px; color:var(--muted); cursor:pointer}
+.modes button[aria-selected=true]{background:var(--sage-soft); color:#3F5548; font-weight:500}
+.modes button .tag{display:block; font-size:10px; opacity:.75; font-weight:400; margin-top:1px}
+.pane{display:grid; gap:14px}
+.lead{font-size:15px; line-height:1.75; color:var(--ink); margin:0; word-break:keep-all}
+.sec-title{display:flex; align-items:center; gap:7px; font-size:12px; letter-spacing:.04em; color:var(--muted); font-weight:600;
+  margin:2px 0 -4px}
+.five{display:grid; gap:8px}
+.five-row{display:grid; grid-template-columns:52px 1fr 34px; align-items:center; gap:8px; font-size:12.5px}
+.five-row .nm{color:var(--ink-2)}
+.five-row .nm small{display:block; font-size:9.5px; color:var(--muted); line-height:1.2}
+.bar{height:7px; border-radius:999px; background:#EFEBE3; overflow:hidden}
+.bar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#9DB3A2,#5F7767)}
+.five-row .sc{text-align:right; font-variant-numeric:tabular-nums; color:var(--ink-2)}
+.five-note{font-size:11.5px; color:var(--muted); margin:2px 0 0}
+.bullets{margin:0; padding-left:18px; font-size:13.5px; line-height:1.72; word-break:keep-all}
+.bullets li{margin:3px 0}
+.bullets li::marker{color:var(--sage-2)}
+.item{border:1px solid var(--line-soft); border-radius:13px; padding:11px 13px; background:#FDFCFA}
+.item + .item{margin-top:7px}
+.item h3{font-size:13.5px; font-family:inherit; font-weight:600; color:var(--ink); display:flex; gap:6px; align-items:baseline}
+.item h3 .part{font-size:11px; color:var(--sage); background:var(--sage-soft); border-radius:6px; padding:1px 6px; font-weight:500}
+.item p{margin:4px 0 0; font-size:13px; line-height:1.68; color:var(--ink-2); word-break:keep-all}
+.item .fix{color:#4F6A57}
+.item .fix b{color:#3F5548}
+.kv-cols{display:grid; gap:9px}
+@media (min-width:600px){ .kv-cols{grid-template-columns:1fr 1fr} }
+.mini-h{font-size:11.5px; letter-spacing:.05em; color:var(--muted); font-weight:600; margin:0 0 4px}
+.gil-h{color:#4F7A5A}
+.hyung-h{color:#A9613F}
+.verdict{border-left:3px solid var(--terra); background:#FCF8F4; border-radius:0 12px 12px 0; padding:12px 14px; font-size:13.5px; line-height:1.74; word-break:keep-all}
+.parts{display:grid; gap:0; border-top:1px solid var(--line-soft)}
+.part-row{display:grid; gap:2px; padding:10px 2px; border-bottom:1px solid var(--line-soft)}
+.part-row .ph{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.part-row .pn{font-size:13px; font-weight:600}
+.mark{font-size:10.5px; border-radius:6px; padding:1px 6px; border:1px solid transparent}
+.mark.gil{background:#EDF4EE; color:#3F6B4C; border-color:#D6E6D9}
+.mark.hyung{background:var(--terra-soft); color:#8E4F32; border-color:#EBD5C8}
+.mark.yang{background:var(--gold-soft); color:#7A5A24; border-color:#EBDCC0}
+.mark.jung{background:#F2F1ED; color:#6C675F; border-color:#E4E1D9}
+.part-row .basis{font-size:11px; color:var(--muted)}
+.part-row .rd{margin:2px 0 0; font-size:13px; line-height:1.68; color:var(--ink-2); word-break:keep-all}
+.blunt{border:1px solid #E9D2C4; background:#FDF6F1; border-radius:13px; padding:12px 14px; font-size:13.5px; line-height:1.72; color:#7C4227; word-break:keep-all}
+.blunt b{display:block; font-size:11px; letter-spacing:.05em; color:#A9613F; margin-bottom:3px}
+
+/* 한계 */
+.limits{background:#F6F4EF; border:1px solid var(--line-soft); border-radius:14px; padding:13px 14px; margin-top:6px}
+.limits h3{font-size:13px; display:flex; align-items:center; gap:6px; margin-bottom:6px}
+.limits .cols{display:grid; gap:10px}
+@media (min-width:620px){ .limits .cols{grid-template-columns:1fr 1fr} }
+.limits ul{margin:0; padding-left:16px; font-size:12px; line-height:1.66; color:var(--ink-2); word-break:keep-all}
+.limits li{margin:2px 0}
+.unseen li{margin:5px 0}
+.unseen b{font-size:12.5px; color:var(--ink)}
+.unseen span{display:block; font-size:11.5px; color:var(--muted); line-height:1.55}
+.usage{margin:10px 2px 0; font-size:11px; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums}
+
+/* 사전 */
+.dict summary{cursor:pointer; font-family:"Noto Serif KR",Georgia,serif; font-size:15.5px; font-weight:600; list-style:none;
+  display:flex; align-items:center; gap:8px}
+.dict summary::-webkit-details-marker{display:none}
+.dict summary::after{content:"＋"; margin-left:auto; color:var(--muted); font-size:15px}
+.dict[open] summary::after{content:"－"}
+.dict .dict-body{margin-top:10px}
+.dict details{border-top:1px solid var(--line-soft); padding:9px 0}
+.dict details:first-child{border-top:0}
+.dict summary.sub{font-family:inherit; font-size:13.5px; font-weight:600; display:flex; gap:8px; align-items:center}
+.dict summary.sub::after{content:"▾"; font-size:11px; color:var(--muted); margin-left:auto}
+.dict details[open] summary.sub::after{content:"▴"}
+.dict .body{font-size:12.5px; color:var(--ink-2); line-height:1.72; padding:4px 2px 2px; word-break:keep-all}
+.dict .body p{margin:5px 0}
+.dict .body ul{margin:3px 0; padding-left:16px}
+.dict .body li{margin:2px 0}
+.dict .body b{color:var(--ink)}
+.dict .body em{font-style:normal; color:var(--sage); font-weight:500}
+
+/* 설정 모달 */
+.modal{position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:16px}
+.modal-veil{position:absolute; inset:0; background:rgba(34,38,42,.42)}
+.sheet{position:relative; width:100%; max-width:430px; background:#fff; border-radius:20px; box-shadow:0 24px 60px rgba(30,26,20,.28);
+  padding:20px 18px; max-height:88vh; overflow:auto}
+.sheet h2{font-size:17px; margin-bottom:4px}
+.sheet .hint{margin:2px 0 14px}
+.modal-x{position:absolute; right:10px; top:8px; border:0; background:transparent; font-size:22px; color:var(--muted); cursor:pointer; line-height:1}
+.row2{display:grid; gap:10px; margin-top:10px}
+.sheet-actions{display:flex; gap:8px; margin-top:16px; flex-wrap:wrap}
+.sheet-actions .btn{flex:1 1 auto}
+.key-note{font-size:11.5px; color:var(--muted); line-height:1.6; margin:10px 0 0}
+.key-note a{color:var(--sage); border-bottom:1px solid #CBD8CD; text-decoration:none}
+.key-state{font-size:12px; margin-top:8px; min-height:1px}
+.key-state.ok{color:var(--sage)}
+.key-state.bad{color:var(--terra)}
+
+/* 진행 */
+.busy{display:flex; align-items:center; gap:9px; font-size:13px; color:var(--ink-2); margin-top:12px}
+.spinner{width:15px;height:15px;border-radius:50%;border:2px solid #DCE5DC;border-top-color:var(--sage);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer.foot{font-size:11.5px; color:var(--muted); line-height:1.7; padding:8px 2px 0; word-break:keep-all}
+footer.foot b{color:var(--ink-2); font-weight:500}
+.toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%,14px); background:#2F3A31; color:#fff; font-size:12.5px;
+  padding:10px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease; z-index:90; max-width:88vw; text-align:center}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+@media (max-width:420px){
+  .hero h1{font-size:20px}
+  .brand em{display:none}
+  .five-row{grid-template-columns:46px 1fr 30px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">이용승<em>GwanSang</em></a>
+    <div class="top-right">
+      <span class="dot" id="connDot" title="연결 상태"></span>
+      <a href="admin.html">작업실</a>
+      <button type="button" id="gearTop" hidden aria-label="API 설정">설정</button>
+      <button type="button" id="logoutTop" hidden>로그아웃</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= 로그인 ================= -->
+  <section id="loginView" class="login">
+    <div class="login-card">
+      <div class="lock" aria-hidden="true">🔮</div>
+      <h1>관상 분석실</h1>
+      <p class="sub">이용승 교수님 전용 앱입니다.<br>작업실과 같은 비밀번호를 넣어 주세요.</p>
+      <form id="loginForm" novalidate>
+        <label class="field" for="pw">
+          <span>비밀번호</span>
+          <span class="pw-wrap">
+            <input type="password" id="pw" name="pw" autocomplete="current-password" enterkeyhint="go" spellcheck="false" required>
+            <button type="button" class="pw-eye" id="pwEye" aria-label="비밀번호 보기" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit" class="btn primary block" id="loginBtn">들어가기</button>
+      </form>
+      <p class="msg" id="loginMsg" role="alert" aria-live="polite"></p>
+      <p class="login-foot">이 주소는 검색에 나오지 않습니다. 비밀번호를 잊으셨다면 몽몽에게 말씀해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ================= 앱 ================= -->
+  <section id="appView" hidden>
+    <div class="wrap">
+      <div class="hero">
+        <h1>🔮 관상 분석실</h1>
+        <p class="sub">사진 한 장으로 <b>일반용(조언·개운)</b>과 <b>관리자용(직설 분석)</b>을 한 번에 냅니다. 두 결과는 탭으로 바꿔 봅니다.</p>
+      </div>
+
+      <div class="card notice" id="setupNotice" hidden>
+        <p><b>사진 판독을 켜려면 Gemini API 키를 한 번 넣어 주세요.</b><br>
+        Google AI Studio에서 무료로 발급받은 키를 이 기기 브라우저에만 저장합니다(서버에 두지 않습니다).</p>
+        <button type="button" class="btn primary sm" id="noticeSetup">API 키 넣기</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>사진</h2>
+          <button type="button" class="btn sm" id="openSettings">API 설정</button>
+        </div>
+        <p class="hint">정면 사진은 이마 끝(발제)까지, 눈·코·입이 가려지지 않게. 측면 사진은 있으면 넣어 주세요(콧대·턱선·귀에 도움이 됩니다).</p>
+        <div class="shots">
+          <div class="shot">
+            <div class="shot-frame" id="frontFrame">
+              <img id="frontImg" alt="정면 사진" hidden>
+              <div class="shot-empty" id="frontEmpty"><span class="plus">＋</span><b>정면 사진</b><small>필수</small></div>
+            </div>
+            <div class="shot-actions">
+              <button type="button" class="chip-btn" data-pick="front" data-src="camera">촬영</button>
+              <button type="button" class="chip-btn" data-pick="front" data-src="album">앨범</button>
+              <button type="button" class="chip-btn" data-clear="front" hidden>지움</button>
+            </div>
+          </div>
+          <div class="shot">
+            <div class="shot-frame" id="sideFrame">
+              <img id="sideImg" alt="측면 사진" hidden>
+              <div class="shot-empty" id="sideEmpty"><span class="plus">＋</span><b>측면 사진</b><small>선택</small></div>
+            </div>
+            <div class="shot-actions">
+              <button type="button" class="chip-btn" data-pick="side" data-src="camera">촬영</button>
+              <button type="button" class="chip-btn" data-pick="side" data-src="album">앨범</button>
+              <button type="button" class="chip-btn" data-clear="side" hidden>지움</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <label class="field"><span>성별</span>
+            <select id="mGender">
+              <option value="">적지 않음 (사진대로)</option>
+              <option value="남성">남성</option>
+              <option value="여성">여성</option>
+            </select>
+          </label>
+          <label class="field"><span>나이대</span>
+            <select id="mAge">
+              <option value="">적지 않음</option>
+              <option value="10대">10대</option>
+              <option value="20대">20대</option>
+              <option value="30대">30대</option>
+              <option value="40대">40대</option>
+              <option value="50대">50대</option>
+              <option value="60대 이상">60대 이상</option>
+            </select>
+          </label>
+          <label class="field wide"><span>특이사항 (탈모·목소리·화장·조명 등)</span>
+            <textarea id="mNotes" rows="2" maxlength="400" placeholder="예: 앞머리 숱이 적음, 목소리는 낮고 느림, 화장 거의 안 함, 형광등 조명"></textarea>
+          </label>
+        </div>
+
+        <button type="button" class="btn primary block" id="goBtn">사진 분석하기</button>
+        <div class="busy" id="busyLine" hidden><span class="spinner" aria-hidden="true"></span><span id="busyText">분석 중…</span></div>
+        <p class="msg" id="runMsg" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="card" id="resultCard" hidden>
+        <div class="res-head">
+          <div>
+            <h2>판독 결과</h2>
+            <p class="res-meta" id="resMeta"></p>
+          </div>
+          <div class="res-tools">
+            <button type="button" class="btn sm" id="copyBtn">복사</button>
+            <button type="button" class="btn sm" id="againBtn">새로</button>
+          </div>
+        </div>
+        <div class="face-line" id="faceLine"></div>
+        <div class="modes" role="tablist" aria-label="판독 모드">
+          <button type="button" role="tab" id="modeGeneral" aria-selected="true" aria-controls="paneGeneral">🌿 일반용<span class="tag">조언·개운</span></button>
+          <button type="button" role="tab" id="modeAdmin" aria-selected="false" aria-controls="paneAdmin">🗡 관리자용<span class="tag">직설 분석</span></button>
+        </div>
+        <div class="pane" id="paneGeneral" role="tabpanel" aria-labelledby="modeGeneral"></div>
+        <div class="pane" id="paneAdmin" role="tabpanel" aria-labelledby="modeAdmin" hidden></div>
+        <div class="limits" id="limitsBox"></div>
+        <p class="usage" id="usageLine"></p>
+      </div>
+
+      <details class="card dict" id="dictCard">
+        <summary>📖 판독 기준 사전</summary>
+        <p class="hint">앱이 판독할 때 쓰는 기준입니다. 삼정·오악부터 점 도표·가인칠살까지, 사진에서 그 부위가 보이면 이 기준대로 읽습니다.</p>
+        <div class="dict-body" id="dictBody"></div>
+      </details>
+
+      <footer class="foot">
+        <b>사진은 이 기기에서 줄여서 Google Gemini API로 보내 판독합니다.</b> 앱 서버에는 사진을 저장하지 않고, 결과도 브라우저에 남기지 않습니다(새로 고치면 사라집니다).
+        API 키는 이 브라우저의 localStorage에만 있습니다. 공용 기기에서는 쓰신 뒤 <b>설정 → 키 삭제</b>를 눌러 주세요.
+      </footer>
+    </div>
+  </section>
+</main>
+
+<!-- ================= API 설정 ================= -->
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-veil" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <button type="button" class="modal-x" data-close="1" aria-label="닫기">×</button>
+    <h2 id="setTitle">API 설정</h2>
+    <p class="hint">Gemini API 키를 넣으면 사진 판독이 켜집니다. 키는 이 브라우저에만 저장되고 GitHub·홈페이지에는 올라가지 않습니다.</p>
+    <label class="field"><span>Gemini API 키</span>
+      <span class="pw-wrap">
+        <input type="password" id="keyInput" autocomplete="off" spellcheck="false" placeholder="AIza…">
+        <button type="button" class="pw-eye" id="keyEye" aria-label="키 보기" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </span>
+    </label>
+    <label class="field" style="margin-top:10px"><span>모델</span>
+      <select id="modelSelect">
+        <option value="gemini-2.5-flash">gemini-2.5-flash — 기본 (빠르고 저렴)</option>
+        <option value="gemini-2.5-pro">gemini-2.5-pro — 정밀 (느리고 비쌈)</option>
+      </select>
+    </label>
+    <p class="key-state" id="keyState" role="status" aria-live="polite"></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn" id="verifyBtn">키 확인</button>
+      <button type="button" class="btn primary" id="saveKeyBtn">저장</button>
+      <button type="button" class="btn danger" id="clearKeyBtn">키 삭제</button>
+    </div>
+    <p class="key-note">
+      키 발급: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey ↗</a><br>
+      Google 계정으로 로그인 → <b>Create API key</b> → 나온 문자열(<b>AIza…</b>)을 붙여 넣습니다. 무료 등급은 하루 사용량 한도가 있고, 넘으면 잠시 뒤 다시 됩니다.
+    </p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= 설정 ================= */
+  var API = 'https://script.google.com/macros/s/AKfycbwlbVkWp7bvusaxoPKDwKhcPy60jMCJdYJckjJzIIs96UgjEZZMu4ZRg68uqQgHNY5O/exec';
+  var TOKEN_KEY = 'yslee.admin.token';          // admin.html과 같은 열쇠 — 한 번 로그인하면 둘 다 열린다
+  var K_API = 'yslee.gwansang.geminiKey';
+  var K_MODEL = 'yslee.gwansang.model';
+  var K_META = 'yslee.gwansang.meta';
+  var DEFAULT_MODEL = 'gemini-2.5-flash';
+  var MAX_SIDE = 1280;
+
+  /* ================= 판독 기준 (화면 사전 + 프롬프트) ================= */
+  var CRITERIA = [
+    {
+      t: '0. 대원칙 · 상학 5복',
+      html:
+        '<p>한 곳만 보고 단정하지 않는다. 오악(五岳)·삼정(三停)·사독(四瀆)의 균형이 먼저다.</p>' +
+        '<p>미추(美醜)와 빈부·선악은 별개다. 잘생긴 얼굴과 복이 머무는 얼굴은 다르고, 코끝·턱·광대를 깎는 성형은 복이 머물 자리를 깎는 격으로 본다.</p>' +
+        '<p>각(角)은 살(殺)이다. 귀·코·눈·턱에 날카로운 각이 지면 집착·고독·풍파가 따르고, 적당히 살집이 있고 둥글며 밝을수록 복이 머문다.</p>' +
+        '<p>타고난 형태보다 기색(찰색)과 마음이 운을 바꾼다. 뼈대는 선천적 그릇이지만 마음가짐과 생활 태도가 얼굴빛·주름·입꼬리를 바꾸고 운도 함께 바꾼다.</p>' +
+        '<p>보는 순서는 뼈(골격) → 음성(목소리) → 몸(체상) → 얼굴(이목구비)이지만, 그 모든 것을 능가하는 것은 결국 눈빛이다.</p>' +
+        '<p>심즉형·심즉음 — 마음이 곧 형체상이고 음성이 곧 마음의 상이다. 음성이 편안·맑음·밝음·부드러우면 마음도 그러하여 복이 따르고, 불안·탁함·가벼움·음침함이면 마음도 그러하다.</p>' +
+        '<p>부위 상징: 두상 위=조상, 이마=신·부모·(여성)배우자, 눈썹=형제, 눈=마음, 눈밑=자녀, 코=나 자신·배우자, 광대=나를 감싸 돕는 존재(인덕), 턱=부하·자식·배우자.</p>' +
+        '<p><b>상학 5복</b> — 수(壽: 명대로 오래 삶), 부(富: 넉넉하고 여유로움), 강녕(康寧: 병 없이 안팎이 안정), 유호덕(攸好德: 덕을 좋아하고 베풂), 고종명(考終命: 천명을 다하고 평안히 생을 마침). 일반용 결과의 다섯 축.</p>'
+    },
+    {
+      t: '1. 체형 · 삼정 · 오악 · 오행 · 말상',
+      html:
+        '<p><b>삼정(三停)</b> — 상정(이마, ~30세)·중정(눈썹~코끝, 31~50세)·하정(인중~턱, 51세~)이 1:1:1로 균형. 탈모가 있으면 현재 모발선이 아니라 눈썹 위 손가락 3~4개 높이의 원래 발제선으로 보정한다.</p>' +
+        '<ul><li>한 시기가 좁으면 그 시기에는 승부를 미루고 강한 시기에 맞춰 진로와 속도를 조절한다. 하정이 길면 대기만성형.</li>' +
+        '<li>상정이 좁으면 초년 학업·윗사람 복이 약해 자수성가형. 이마만 과하게 넓고 코가 짧으면 성격이 급하고 안정을 못 잡는다.</li></ul>' +
+        '<p><b>오악(五岳)</b> — 코(중악·임금)를 중심으로 이마(남)·턱(북)·양 광대(동서·신하)가 균형 있게 받쳐야 한다. 코보다 광대나 이마·턱이 높거나 같으면 빈대코로 줏대가 약하고, 광대가 지나치게 높으면 고집으로 타협이 안 된다.</p>' +
+        '<p><b>오행 5체형</b> — 목형(갸름·학자풍), 화형(뾰족·예술가형), 토형(원만·부귀형), 금형(사각·무인감), 수형(둥글·수재형). 편중이 흉으로 작용한다: 목형의 신경질, 화형의 조급함, 수형의 게으름, 금형의 완고함.</p>' +
+        '<p><b>말상(긴 얼굴, 면장자 다신고)</b> — 기본 기운이 역마(국경·해외 이동)이고 40세 무렵이 가장 힘들며 중년 내내 신고(매운 고생)가 따르고 독신·만혼이 많다.</p>' +
+        '<ul><li><em>정격 말상</em>: 폭·육이 받쳐주는 장방형, 맑고 충실한 신, 신광 있는 큰 눈, 넓고 수렴된 입, 서로 받치는 코·광대, 방정한 하정, 온량·절제된 성정, 깊고 힘찬 음성 → 큰 무대·광폭 활동, 말년 현역, 보상이 따르는 귀격.</li>' +
+        '<li><em>파격 말상</em>: 길고 좁고 뾰족·마름, 탁하고 꺼진 신, 삼각·노출·습·탁한 눈, 당나귀입술, 코만 길고 광대가 기움, 뾰족·얇은 하정, 성급·독선, 가늘고 쉰 음성 → 고생만 하다 말년에 남는 것이 없다.</li>' +
+        '<li>비혼·만혼 4대 복합: 방자점 + 깊은 처첩궁 + 뒤집힌 귀(이반) + 말상.</li></ul>'
+    },
+    {
+      t: '2. 이마 · 미간(명궁)',
+      html:
+        '<p>이마는 하늘(초년 운, 부모, 학문). 넓고 깨끗하면 학문을 이루고, 낮고 좁으면 초년(~30세)에 승부를 보지 못한다(중정·하정이 좋으면 30대 이후 풀림). 여성의 이마는 남편을 보므로 너무 높거나 낮지 않고 둥그스름하며 적당히 넓으면 좋은 남편을 만난다.</p>' +
+        '<p><b>이마의 5개 기둥</b> — 좌우 바깥부터 역마(좌·우)·호골(우측 눈썹 위)·복서골(정중앙)·용골(좌측 눈썹 위). 다섯이 고르면 두각을 드러내고 크게 출세한다. <b>복서골</b>은 학문으로, 솟으면 연구·전문직·고난도 시험에 강하고 가운데가 비면 학문 운이 약하다.</p>' +
+        '<p><b>일월각</b>(눈썹 위 양쪽 뼈)이 발달하면 명민함·관운·윗사람 인연이 강하다. 달마상법에서는 여성의 일월각이 유난히 높이 솟으면 36세·38세 무렵 남편을 극하는 기운이 들어와 부부 갈등·이혼 위기가 온다고 본다. 40세 이후 만혼으로 넘기거나 자녀를 낳아 음덕(음덕 1 = 양덕 100)을 쌓으면 흉을 이긴다. 중앙과 좌우가 모나지 않고 둥글고 고르면 현모양처 이마.</p>' +
+        '<p><b>역마뼈</b>(눈썹 바깥 끝에서 이마 양쪽 상단으로 뻗은 뼈)는 입체적인 출세의 뼈로, 돌아다니며 돈을 벌고(해외·행사·비즈니스) 공무원은 영전·승진으로 출세하며, 머리 깊숙이 서서 쭉 뻗으면 외교력·대외 돌파력을 갖춘 지도자의 기상이다. 약하면 내수·은둔형.</p>' +
+        '<p><b>상보의 원리</b> — 이마가 모자라도 눈썹이 좋으면 사람이 따르고, 코가 좋으면 중년에 일어선다.</p>' +
+        '<p><b>이마 구역</b> — 천양기·경양기·구양기·용양기·<b>태양기</b>(눈썹 위 좌우, 부모의 주택·풍수지리. 세안과 크림을 아래에서 위로 발라 잔주름을 펴면 인상이 밝아지고 집안 운을 돕는다)·<b>화양기</b>(측면 관자. 꺼지거나 빈약하면 현처의 내조를 받기 어렵다).</p>' +
+        '<p><b>두각</b> — 이마 양옆 모서리가 솟은 상. 여성의 이마 중앙 상단이 도드라지거나 뾰족하게 모이면 기예가 뛰어나고 남편을 극하는 기운이 강하다.</p>' +
+        '<p><b>천지인 삼문</b>(이마 가로주름) — 위에서부터 천문(윗사람·지원)·인문(자기 자신)·지문(아랫사람·집·상속). 셋이 분명하고 균형을 이루면 귀격, 가운데 인문만 깊으면 윗사람·아랫사람 도움 없이 홀로 일군 자수성가다. 천문이 끊기면 윗사람과 불화, 인문이 끊기면 일생 한 번 이상 파탄, 지문이 끊기면 집안 우환·상속 유출. 주름 끝이 아래로 확 처지면 발전 없이 평생 어렵다.</p>' +
+        '<p><b>용각골</b> — 이마 중간 위쪽에 가로로 뻗어 양옆 변지까지 이어지는 뼈(이마의 뿔). 재상·총리·큰 부자가 되어 실권과 명예·보상을 함께 누리는 대귀의 골격이며, 뾰족하기보다 은근하게 드러날수록 좋은 귀골이다. 최소 3대(100년)의 조상복과 공덕이 쌓여야 나타난다.</p>' +
+        '<p><b>쌍봉골</b> — 눈썹 바로 위에서 양 관자놀이 전까지, 아래로는 미간을 거쳐 산근 위까지 ㅜ자로 솟은 뼈. 봉귀득귀(逢貴得貴)라 하여 귀인을 만나 귀함을 얻고 중상급 관직에 오른다.</p>' +
+        '<p><b>두상 양옆</b> — 꽉 차 있으면 2대 조상복과 친가 기반이 탄탄하다. 사선으로 깎이거나 함몰되면 기반이 약하지만, 양자·새 스승·멘토로 새 기반을 만들면 팔자가 크게 흥하는 역전이 있다.</p>' +
+        '<p><b>산림(29~30세)</b> — 이마 좌우 상단 헤어라인 모서리(산림)에서 시작한 기운이 인당에서 합쳐져 콧대로 내려가는 Y자 흐름. 헤어라인이 어지럽고 탁하면 29~30세에 정신적 탈진이나 관계·결혼 고비를 겪는다(눈썹·코·입이 좋으면 버틴다). 헤어라인을 깔끔히 정리하고 눈썹·입꼬리를 올리는 것이 개운법.</p>' +
+        '<p><b>흉터·까짐</b> — 흉터는 생명이 자라지 못하는 죽은 땅과 같아 이마에 있으면 초년 출세가 막히거나 늦어진다. 달마상법의 여성 3흉형은 ① 이마가 너무 벗겨짐 ② 절벽처럼 가파름 ③ 너무 튀어나옴 — 비녀를 꽂기도 전에 과부가 된다고 본다.</p>' +
+        '<p><b>천창·변성</b> — 관자놀이 윗부분의 돈 창고. 도톰하고 볼록하면 거부의 바탕.</p>' +
+        '<p><b>미간(인당·명궁)</b> — 제3의 눈이자 모든 운명의 척도. 평평하고 둥글며 윤택해야 하고 검지 1.5~2개 폭이 적정이며 앞머리가 가리면 안 된다. 인당에 황홍한 기색이 항시 윤택하면 남편이 과거에 급제하는 여인상.</p>' +
+        '<ul><li>세로주름: <b>|</b>자로 곧게 꽂히는 <b>현침문</b>은 40대 이혼·공황·방황을 부르고, <b>) (</b>처럼 둥글게 휘어진 주름은 장인(대가)의 상으로 괜찮다.</li>' +
+        '<li>인당이 함몰되면 재물을 잃고 25세 전후 액을 맞는다. 숯검댕이처럼 과한 눈썹이 인당을 위협하면 31~32세에 액(수성인 입이 받치면 넘긴다).</li></ul>'
+    },
+    {
+      t: '3. 눈썹(보수관 · 형제궁)',
+      html:
+        '<p>눈썹은 수명·인기·후원자·형제를 본다. 미(眉)는 아름다울 미(美)와 뜻이 통하는 첫째 기준이며, 비바람을 막는 처마처럼 반드시 눈보다 길고 끊기지 않아야 한다. 눈보다 짧으면 궁핍·고립.</p>' +
+        '<p><b>청장신월미</b>(맑고 길며 초승달처럼 가지런)는 무인의 기상과 기품을 함께 갖춰 부귀·재능·귀격을 이루고, 거칠고 탁하며 끊긴 <b>육해미</b>는 성정이 거칠고 무정해 가까이하면 해가 된다. 육해미 세부: 간단(중간이 끊김)·조농(굵고 무성)·난잡(방향·굵기가 뒤섞임)·선라(소라처럼 돌아감).</p>' +
+        '<p><b>살비듬</b> — 털 사이로 논물이 반짝이듯 살이 규칙적으로 비치는 상태. 어질고 대귀하며 반드시 일가를 이룬다.</p>' +
+        '<p>올라간 눈썹은 무인·추진형, 내려온 눈썹은 문인·온화형, 부드러운 신월미는 극품대길(인기가 많으나 내면의 외로움이 따른다). 눈썹이나 위 주름이 ∧자로 날카롭게 꺾이면 팔자가 꺾인다. 눈썹 아래 뼈 <b>미릉골</b>이 뚜렷하면 자존감·추진력이 매우 강하다.</p>' +
+        '<p>살이 안 보일 만큼 짙고 탁하면(농탁) 우직하나 독재적일 수 있고, 숱이 너무 많고 지저분하면 고독, 너무 옅고 가늘면 탐욕·변덕, 눈썹 속 점은 총명과 지혜.</p>' +
+        '<p><b>결(방향)</b> — 한 방향으로 가지런하면 부귀총명·가족 화합. 끝이 위로 치켜 올라가면 과단성이 있고 기가 강하다. 중구난방으로 뻗으면 감정 기복·가족 불화. 가운데·앞머리 털이 거슬러 올라가면(역모) 속이 좁고 폭언·폭력 성향.</p>' +
+        '<p><b>아지랑이 털·흰털 한 가닥</b> — 재물 유입이나 귀인의 도움. 복이 끝나면 저절로 빠지므로 일부러 뽑지 않는다.</p>' +
+        '<p><b>유룡미</b>(길고 힘 있게 뻗은 황제의 눈썹)=총명·수완·용감·과단. <b>오독미</b>(앞머리 뾰족, 끝이 위로, 흩어지고 억셈, 인당·산근 세로주름 동반)=이리처럼 사납고 독단·무정. <b>역모</b>(거꾸로 난 털)=이마(윗사람)를 찌르는 격이라 시비를 좋아하고 형제가 어긋난다. 눈썹 높이=귀 높이면 매우 똑똑한 지성.</p>' +
+        '<p><b>사자눈썹(사자미)</b> — 강건·뻣뻣하면서 숱이 있고 ㄱ자로 구부러져 눈 옆 처첩궁을 향하는 눈썹. 대부대귀하며 평소에는 지극히 온화하고 문무를 겸비한 충직한 장군·보좌관이지만, 인내심을 건드리면 대단히 잔혹해진다. 전형적인 2인자 눈썹으로, 사자눈과 어울리면 왕의 근거리 보좌, 학안(학자 눈)과 어울리면 참모·정책·전략.</p>' +
+        '<p><b>천창을 찌르는 눈썹</b> — 눈썹 끝이 길게 뻗어 관자(천창)를 향하고 인당까지 깨끗하게 트이면 조상복 돈창고에 빨대를 꽂은 귀격으로, 가문의 자산·사업 기반을 이어받아 크게 활용한다.</p>'
+    },
+    {
+      t: '4. 눈 · 눈밑(감찰관 · 전택궁/처첩궁/자녀궁)',
+      html:
+        '<p>몸이 천 냥이면 눈이 구백 냥. 가늘고 길며 물결치듯 깊고 눈동자가 검고(흑칠) 맑아야 지혜와 재복이 크다. <b>정기</b>는 물기가 있고 따뜻하며 강하고, <b>살기</b>는 물기가 없고 차가운 빛이 밖으로 넘친다.</p>' +
+        '<p>눈이 길면 심사숙고·지혜·신중(비밀이 많음), 짧고 동그라면 순발력·직관은 좋으나 조급. 올라간 눈꼬리는 양성·추진·체력, 내려온 눈꼬리는 음성·동정심·대인 원만(이성 문제 주의). 뾰족한 눈꼬리는 고난, 각진 눈은 집착(귀가 좋으면 덕으로 승화).</p>' +
+        '<p><b>은근함이 귀격</b> — 노골적인 사백안은 타인을 해치는 기운, 삼백안은 일생 질고(병·고생), <b>이백안</b>(눈동자 위아래를 눈꺼풀이 은근히 감싸 여의주를 품은 듯한 눈)은 부귀의 기본을 갖춘 귀격 중의 귀격이다.</p>' +
+        '<p><b>삼각안</b> — 뾰족함이 곧 귀(권력·명성)이자 살(제압 능력·자기 해침). 상파·하파가 단단하고 좌우대칭(짝눈이면 권력 상실)이며 눈끝이 위나 옆을 향해야 하고 흑백이 선명하며 초점이 집중되어야 한다. 어미(눈꼬리) 주름이 너무 많으면 이성 관계가 복잡.</p>' +
+        '<p><b>눈 돌출과 목극토</b> — 눈은 목(간), 코는 토(나)이므로 안구가 사납게 돌출되고 흰동자가 반을 차지하면 목극토의 상학적 자살행위로 전답을 다 팔아 없애고 와석종신(제명대로 편안히 임종)이 어렵다.</p>' +
+        '<p><b>특수형</b> — <b>용눈</b>(위엄 있고 흑백이 분명)=최고 귀격. <b>봉안</b>(길고 눈꼬리가 위로, 오묘한 광채)=부귀총명·대귀지존이며 위기마다 결정적으로 돕는 귀인의 힘으로 대업을 이룬다. <b>구안</b>(거북이눈)=일생 질고가 많으나 결국 수(장수)와 복을 누린다. 순수 도화안은 단독으로 흉이나, 사슴눈(형체)+원앙(정태)+대도화(광채)로 섞이면 복량이 남다르고 자식복·문무 겸비·주체적 성정을 보인다(지나치면 색정 주의).</p>' +
+        '<p><b>눈밑(전택궁)</b>이 두터우면 부동산·인덕이 있으나 지나치면 욕심. 애교살(와잠·남녀궁)이 도톰하면 자식 복·인연이 좋고, 어둡고 꺼지면 과로·정력 소진. 눈 주위가 깊이 꺼지고 어둡고 퀭하면 소화기·장 질환 등 만성 병고나 건강 악화 신호로 본다.</p>' +
+        '<p><b>눈꼬리(간문·처첩궁)</b>가 깊거나 길게 뻗으면 연인·부부 인연에 사연과 굴곡이 많고 슬픈 이별을 겪기 쉽다(가인박명). 눈 옆 잔주름 개수는 인연의 수를 반영한다. 눈꼬리가 아래로 처지면 인연이 올라설 때마다 폭포 아래로 떨어지듯 아프거나 이별·만혼으로 이어지며, 술과 산만한 생활을 줄이고 학문(깊은 공부·연구)에 몰두하면 상당 부분 상쇄된다.</p>' +
+        '<p>눈꼬리에 거무스름한 기색이 뜨면 ① 공사임신(관청·관공서·법적 사건의 당사자) ② 부부·연인 인연 약화. 처첩궁에 암흑색·창백한 백색이 뜨고 그 기색이 눈썹 끝을 향해 위로 타고 올라가면 기가 역행한 것으로 배우자에게 극심한 고통이나 큰 위기를 준다.</p>'
+    },
+    {
+      t: '5. 코 · 광대 · 산근(심판관 · 재백궁/질액궁)',
+      html:
+        '<p>코는 나 자신(심보)이자 오악의 임금, 재물 창고, 배우자다. 높이보다 <b>면적과 두께</b>가 중요하며, 전체 면적 대비 적당히 낮고 넓으며 콧방울(정위·난대=창고)이 두툼하면 재물을 담을 그릇이 크다(납작코·복코).</p>' +
+        '<ul><li><b>현담비</b>(쓸개를 매단 듯 두툼하고 풍요로움)=떼부자.</li>' +
+        '<li><b>성랑비</b>(반듯하고 단정하게 뻗음)=과거급제·시험 합격·공명.</li>' +
+        '<li><b>용코</b>(산근에서 콧방울까지 힘 있고 웅장)=제왕·큰 인물.</li>' +
+        '<li><b>우비(牛鼻)</b>(소 코처럼 튼실, 코끝·콧방울이 둥글고 넉넉)=부귀와 배우자 복.</li>' +
+        '<li><b>녹비(사슴코)</b>=인정·인의가 넓고 복록이 날이 갈수록 증첨되는 대부대귀.</li></ul>' +
+        '<p>반대로 너무 높고 뾰족하거나 살 없이 굽은 코, 칼등코·계단코·너무 긴 코는 고독하고 재복이 박하며 이기적이다. 코끝(준두)이 아래로 길게 처져 인중을 가리면 한 사람으로 만족하지 못하고 이성 욕구가 강하다.</p>' +
+        '<p><b>연상·수상(연수)</b>은 수명과 질병을 보는 생명의 축으로, 높든 낮든 반듯하고 곧아야 길하다. 사람이 절망하고 스스로를 사랑하지 않으면 코의 살이 빠져 뼈가 드러나거나 옆에서 보아 굽는 <b>반음살</b>이 오며 멸망·요절·고독을 부른다. 앞에서 보아 코가 좌우로 굽어 돌아가는 <b>복음살</b>은 평생 통곡하고 눈물 마를 날이 없는 상이다.</p>' +
+        '<p><b>콧구멍(아궁이)</b>은 적당히 커야 포용력이 있다. 정면에서 100% 훤히 보이는 들창코는 재물과 운이 새는 형국.</p>' +
+        '<p><b>산근(질액궁)</b> — 이마와 콧대 사이가 단차 없이 매끄럽고 두텁게 이어지면 용맥이 살아 건강·재복·운기가 좋다. 함몰되면 조상복이 끊겨 처음엔 잘나가다 답이 없어지며, 움푹 팬 산근에 흑기색이 뜨면 이미 죽을병이 있거나 아내에게 해롭고 청기색까지 보태지면 36일 내 중병 사망 위험으로 본다.</p>' +
+        '<p><b>산근 가로주름</b> — 뚜렷하고 깊으면 29세·41세에 중대한 액(극귀상일수록 치명적), 옅으면 남을 도와주느라 본인이 고단해지고, 41세 이후 옅게 생기면 자식이 부모 품을 떠나는 시기다. 코에 주름이 가면 본인이 아프거나 큰 병·수술·마음의 병(공황·우울)을 겪기 쉽다.</p>' +
+        '<p><b>버니라인</b>(웃을 때 콧등·코 옆에 잡히는 주름) — 전통 상법에서 여성의 코는 남편이므로 부부 불화·별리나 남편의 건강·사업에 불리한 기운이 따른다. 감정 표현이 큰 사람에게 생기고 41세(안전하게는 44세) 이후 만혼으로 가면 무리 없이 풀린다.</p>' +
+        '<p><b>광대</b> — 코보다 낮으면서 풍요롭게 받치면 인덕·세력·배짱이 크다. 전혀 없으면 매정하고 세력이 없으며, 코보다 높으면 자존심·고집이 지나쳐 타협이 어렵다. <b>용령골</b>(광대가 양쪽으로 위로 치켜 올라간 상)은 천자를 지근거리에서 보좌하는 높은 지위이나 가족 비극이 따를 수 있는 양면이 있다.</p>'
+    },
+    {
+      t: '6. 입 · 인중 · 치아(출납관)',
+      html:
+        '<p>입은 모든 물길이 모이는 바다, 입술은 바닷물을 가두는 제방(학문의 종결판·식복). 두툼하고 곡선미 있으며 네모진 듯하고 입꼬리가 올라간 붉은 입술(앙월구)이 학문·관운·복록의 귀격.</p>' +
+        '<p>양쪽 눈 안쪽 수직선보다 입이 작으면 옹졸하다. 특히 얼굴·눈·코가 큰데 입만 작으면(가인칠살 제2살) 가정의 식록과 재물을 담는 힘이 약해 살림·자식 근심이 따른다. 입은 마음의 문호이므로 <b>원하는 것과 싫은 것을 짧고 분명하게 그때그때 표현하면 막힌 구기가 열려 운이 트인다.</b></p>' +
+        '<p>아랫입술 아래가 말려 들어가거나 오그라들면 직업 변동이 잦다 → 의식적으로 입술을 펴 준다. 얇고 일직선인 입은 냉정하고 물불을 가리지 않는다. 입꼬리가 처진 복주구·촛불 부듯 뾰족히 튀어나온 취화구는 고독·불만·말년 쓸쓸함.</p>' +
+        '<p>입(수)이 코(토)를 향해 대빨 튀어나오면 넘치는 물이 흙을 쓸어가는 <b>수극토</b>의 상학적 자살행위다. 입은 이마·인당·산근의 액을 막는 마지막 보루라 입이 튼튼하면 흉을 넘길 수 있으나, 코에 비해 입이 작고 튀어나오며 표정이 흔들리면 보완이 되지 않는다.</p>' +
+        '<p><b>인중</b> — 위는 좁고 아래는 넓은 사다리꼴이어야 자손이 창성하고 재물이 모인다(최고 길상). 좁거나 없으면 자손이 어렵고, 구불구불하면 인생 굴곡, 가로주름은 주의.</p>' +
+        '<p><b>치아</b> — 희고 고르며 많고 튼튼할수록 의지력과 건강이 강하다. 옥수수알처럼 고르고 단단한 금석아는 부귀와 복록. <b>수염</b>이 입을 가릴 만큼 많고 지저분하면 운기를 막고 고독·답답함을 키우므로 깔끔히 정돈한다.</p>'
+    },
+    {
+      t: '7. 법령선 · 턱 · 귀(지각·노복궁 / 채청관)',
+      html:
+        '<p><b>법령선</b> — 원칙과 사회적 권위, 나이로는 50대 중반. 양쪽 대칭으로 입 옆을 여유 있게 감싸면 길하고, 끊기거나 입 안으로 말려 들어가면(등사입구) 전통적으로는 50대 중반 중대 액(사망)으로 보며 현대에는 큰 병이나 사업·기반의 큰 위기로 본다. 말려 들어갔던 주름이 다시 바깥으로 뻗어 나오면 그 위기를 극복하고 대귀·대부를 누린다.</p>' +
+        '<p>법령선이 입 아래에서 안으로 좁게 꺾여 들어오면 관재·구설·재산 손실. 눈 밑 광대 쪽에서 턱 아래로 길게 파고들며 깎여 내려가는 선이 뚜렷하면 객사(타지에서의 큰 사고)를 주의한다.</p>' +
+        '<p><b>턱</b> — 중앙은 지각(대장), 양옆은 지고(땅의 창고: 후천적 돈·복·탈것·자식·노복). 지고가 풍성·두툼해야 자수성가 거부와 큰 조직의 장이 된다. 아래턱이 이마를 향해 살짝 들리는 <b>추천(趨天)</b>은 오래 왕성하며, 이마와 턱이 함께 나와 조응하면 말년 부귀영화를 누린다. 국자처럼 튀어나온 턱은 겉으로 안 드러내고 뒤에서 실속을 챙기는 응큼함.</p>' +
+        '<p>넓고 둥글며 살집이 있어야 사람이 모이고 말년이 편하다. 탄력 있게 잡힌 이중턱은 운이 열리고 있는 중. 뒤에서 보아 턱뼈(악)가 직각으로 방하게 자리 잡으면 부귀를 누릴 바탕이며, 턱볼이 바깥으로 과하게 뻗으면 탐욕·집념이 강해진다(연애·결혼에서 수단을 가리지 않는 집착).</p>' +
+        '<p>뒤에서도 보일 만큼 각진 사각턱은 눈의 청탁에 따라 맑으면 원리원칙주의자, 탁하면 탐욕으로 갈린다. 턱뼈가 깎여 들어가거나 뾰족·뒤로 빠진 <b>무턱</b>은 수명이 짧거나 기반을 잃고 말년에 실패하며 사람과 오래 교제하기 어렵다(눈이 선하면 상당 부분 상쇄).</p>' +
+        '<p><b>귀</b> — 콩팥·지혜의 뿌리, 초년~노년 건강. 둥글고 크고 두터우며 색이 밝아야 복과 장수. 작아도 두꺼우면 전문성으로 한 분야를 이루고 작고 얇으면 패가망신의 우려가 있다. 귀가 작으면 초년 복이 약하고, 귀 윗부분이 너무 얇으면 유년기(8세 전후) 병고.</p>' +
+        '<p><b>칼귀</b>(귓불이 얇고 뾰족)는 금융·분석 분야 적성. <b>쥐귀</b>(윤곽이 뒤집히거나 모호하고 귀 뿌리·귓볼이 없으며 위가 뾰족)는 남의 것을 탐하는 버릇으로 송사·구속을 주의. 수조(턱선·귀 아래)가 뚜렷하면 100세 장수.</p>' +
+        '<p>정면에서 은근하게 누운 귀(첩면이)에 수주(귓불)가 앞을 향해 입을 감싸 돕는 상은 높은 지위의 귀격. 아예 안 보일 만큼 확 누운 귀는 무당(영적 감수성)의 상. 과하게 벌어지거나 안바퀴가 튀어나와 뒤집히면(<b>이반·반이·개화이</b>) 독립심·주관이 강해 육친 인연이 박하고 외로우며 남성은 장가가 늦거나 어렵고, 여성은 남편을 형(刑)해 이별·부부 갈등이 따르기 쉽다. 귀 윗부분이 눈썹 높이에 닿으면 높은 학문, 위가 뾰족하면 잔인, 아래가 뾰족하면 변덕.</p>'
+    },
+    {
+      t: '8. 피부 · 찰색(8대 기색)',
+      html:
+        '<p>얼굴은 오장육부에서 올라온 빛이다. 몸이 좋아야 재복이 있고, 내장이 나쁘면 피부가 거칠고 탁해진다. 뼈대가 좋아도 눈밑·코끝·인당의 찰색이 어둡고 탁하면 당장 운이 막힌 것이고, 맑고 윤기가 돌면 운이 풀리는 신호다. 귤피 피부는 뒤늦게 귀한 자식을 낳는다.</p>' +
+        '<p><b>8대 기색</b></p>' +
+        '<ul><li>장관·대발탁 기색(황색 빛) — 큰 직위·발탁을 받기 100일 전부터 체형에 맞는 빛이 뿜어져 나온다. 다만 인당에 흰색 기운이 서리면 친구로 인한 시비.</li>' +
+        '<li>천창(관자놀이) 흑기 — 조상 불길, 도로·물에서의 사망 사고를 방지해야 할 징조. 청기 — 예기치 못한 걱정·급병·가택 불길. 개운법은 상식과 기본을 지키는 것 하나.</li>' +
+        '<li>천중(이마 상단 중앙) 흑기 — 관리는 장애로 직장을 잃을 우려, 일반인은 시비구설·관재.</li>' +
+        '<li>해각(입꼬리) 청기 — 익사 위험, 독성(식중독) 중상 주의.</li>' +
+        '<li>지각(턱 중앙) 적기 — 구설·겁재(재물 손실).</li>' +
+        '<li>명문(귀 앞) 세로 흑기 — 시운이 막히고 일이 순조롭지 못함.</li>' +
+        '<li>법령선 동전 모양 흑기 — 수명 단축, 부하의 배신.</li>' +
+        '<li>승장(입술 바로 밑 턱) 적기 — 악인의 모략에 놀아나 근심·번민.</li></ul>' +
+        '<p>찰색은 조명·화장·필터에 크게 흔들리므로 사진만으로는 확신도가 낮다. 그 점을 결과에 밝힌다.</p>'
+    },
+    {
+      t: '9. 점 · 반점(위치·벡터)',
+      html:
+        '<p>점은 크기보다 <b>정확한 위치(벡터)</b>가 핵심이며, 기의 혈분이 드러난 자리로 본인이 지닌 성향에 +5점 정도 기운을 보태는 표식이다. 얼굴 정중선(이마 중앙~인당~산근~코~인중~입~턱 중앙)은 극성이 강해 점이 있으면 안 되고 깨끗해야 한다. 점은 없는 것이 좋으나, 제거했을 때 흉터(죽은 땅)가 지면 차라리 두는 편이 낫다.</p>' +
+        '<p><b>남자 눈밑 11곳</b> — 오른쪽(바깥→안쪽): 파(성사될 일을 깨뜨림)·방자(아들 운 방해·만혼)·방녀(딸 운)·방부(부친·윗사람)·흉. 왼쪽(안쪽→바깥): 흉·방남·방처(배우자 운)·소녀·길·색난·지혜.</p>' +
+        '<p><b>여자 눈밑 10곳</b> — 오른쪽(바깥→안쪽): 겁도(도난·재물 손실)·장길(오래가는 길점)·호간·소자·화액(불·화재). 왼쪽(안쪽→바깥): 흉·방자·곡부(남편 때문에 울 일, 정이 많은 성정)·호색(성적 어필·음기 강함)·색난·지혜.</p>' +
+        '<p><b>여자 눈윗점 10곳+</b> — 오른쪽(바깥→안쪽): 길(양면)·부리(재물·일에 불리)·의부(남편과 화합)·옥(형살·구설·송사). 왼쪽(안쪽→바깥): 의잠(생활력·재주로 집안을 일으킴)·의자(자녀 복)·귀부(평강공주 자리)·방부(한 끗 비켜나면 남편을 극함)·장명. 중앙: 방주(미간)·액(콧등).</p>' +
+        '<p><b>남자 눈윗점 11곳</b> — 3번(관·출세)·5번(돈)·8번(대관)·9번(의관)만 두고 나머지는 빼는 편이 좋다.</p>' +
+        '<p><b>여자 우측 이마</b> — 상단·측면: 군왕부(귀한 배우자)·구부(배우자 변동)·방부모·소노·극모·귀부인·백호(상해·혈광·분쟁). 눈썹 위(안→바깥): 귀처(독수공방 우려)·부인(돈이 많으나 액과 큰 기복)·거부(큰 부자이나 다부).</p>' +
+        '<p><b>여자 좌측 이마</b> — 재가(재혼)·방부·객사·손부/음탕·산액(임신·출산)·불입산(이동 액)·해친(친족)·고독.</p>' +
+        '<p><b>남자 좌측 이마 끝 3등분</b> — 상단 단명·중단 극사·하단 흉. 이마는 양이 융성한 부위라 남자는 우측에서 좌측으로 갈수록 양기가 세지고 극에 달해 꺾이는 좌측 끝의 점이 강하게 흉으로 작용한다.</p>' +
+        '<p><b>그 밖</b> — 우측 이마 바깥 상단=대부(큰 부자). 좌측 눈썹 안쪽 아래=남자 대관(크게 출세)·여자 의잠(손재주·생활력으로 집안을 일으킴). 여성 산근 점=방부(코뿌리는 남편의 뿌리), 남성 산근 점=관귀(벼락출세 뒤 기본 액과 색난으로 추락하는 양면). 목 정면 중앙=살부(남편에게 해). 콧등 중앙=수액(물 사고)·색난. 코 주변 6곳: 산근 양옆 방부(29·41세), 우 콧방울 위 도액, 좌 콧방울 위 파재, 양 콧방울 옆 전(재산). 코 연상=관귀와 관화의 양면. 입꼬리 주변=복록이면서 성적 대상화의 곤혹. 여자 우측 턱=자진. 여자 우측 귀 아래 턱선=내면의 깊은 고통·난치병·자해 기운. 여자 좌측 뺨=경부(남편을 공경하나 관계의 질에 따라 갈림).</p>' +
+        '<p>턱의 큰 점·사마귀는 재산·부하 운이 길흉을 반복하고 자식 문제로 곤혹을 치르기 쉬우며 물 관련 업종은 금기다. 위치가 한 끗만 달라도 길흉이 갈리므로 애매하면 단정하지 않는다.</p>'
+    },
+    {
+      t: '10. 신체 · 기모(奇毛) · 후두부',
+      html:
+        '<p><b>팔꿈치</b> — 윗부분은 군주(용골), 아랫부분은 신하(호골)로 위가 더 길어야 귀격. 팔꿈치의 아지랑이 같은 가는 털(기모)은 실행력과 군신 화합으로, 마음먹은 일을 밀어붙이면 성취와 재물이 따른다. 사정기관·직업군인 등 무사(집행) 직군에 잘 맞는다.</p>' +
+        '<p><b>눈썹 기모</b>(흰털 포함)는 재물 유입·귀인의 도움, <b>다리 기모</b>는 이동수(이사·출장·이직)를 통해 재물과 귀인이 따른다.</p>' +
+        '<p><b>후두부</b> — 천양기·후양기·화양기·영양기·주양기. 주양기는 당대 풍수(6대)를 보고 목·등 아래로 내려가며 7대 이상 조상·풍수를 본다. 주양기가 두툼하고 목과 단차 없이 매끄러우면 좋은 땅의 기운 속에서 훌륭한 거처에 산다.</p>'
+    },
+    {
+      t: '11. 좌우 비대칭',
+      html:
+        '<p>원칙은 좌우 대칭이나 사람 얼굴은 완벽한 대칭이 아니므로 미세한 비대칭은 정상 범위다. 육안으로 뚜렷한 비대칭만 판독에 반영한다.</p>' +
+        '<ul><li>이마 — 부모 운과 초년이 불안정.</li>' +
+        '<li>눈(짝눈·눈빛 차이) — 마음이 불안한 생활, 양쪽 빛이 다르면 격이 낮다.</li>' +
+        '<li>귀 — 크기 차이는 초년 운의 이상과 부모 지원 부족, 큰 위기를 여러 번 겪는다. 한쪽만 열리고 한쪽이 닫히면 말하기와 듣기의 소통 불균형.</li>' +
+        '<li>코 — 재물·배우자·자식·커리어·중년 생활의 불안정.</li>' +
+        '<li>입 — 앞뒤가 다른 언행의 흔적으로 결국 손에 쥐는 것이 없다.</li>' +
+        '<li>턱 — 부부·협업·자식·말년 기반의 이상.</li>' +
+        '<li>어깨 — 힘들다고 말하지 않고 도움도 청하지 않으며 고집이 세다.</li>' +
+        '<li>골반 — 재물의 지속성과 말년 안정이 함께 흔들린다. 혼자 버티는 성향이라 홧병 전에 속내를 털어놓아야 한다.</li></ul>'
+    },
+    {
+      t: '12. 가인칠살(佳人七殺) — 미인의 7대 주의 상',
+      html:
+        '<p>아름다운 외모를 갖췄어도 아래 하나에 해당하면 배우자·가정·말년 운에 주의와 보완이 필요하다.</p>' +
+        '<ul><li><b>눈동자가 누렇게 떴다</b> — 일생 한 번 이상 크게 상하고 부부 관계가 불안정하며 남편의 건강·사회적 운에도 위기. 눈은 목인데 토(노란색)가 들어와 상생이 어긋난 것이므로 힘든 시기에는 푸른 눈화장·청록 염색·푸른 스카프·청바지·숲 산책·청록 음식으로 목 기운을 보강한다.</li>' +
+        '<li><b>얼굴이 크고(눈·코도 큰데) 입이 작다</b> — 식록과 재물을 담는 힘이 약해 살림·자식 근심. 원하는 것과 싫은 것을 짧고 분명히 표현해 막힌 구기를 연다.</li>' +
+        '<li><b>콧등이나 코 한가운데 주름(버니라인)</b> — 여인의 코는 남편이라 남편의 건강·사업에 문제가 생기고 부부 불화·별리. 41~44세 이후 만혼이면 완화.</li>' +
+        '<li><b>귀가 뒤집히고 귓바퀴가 약하다</b> — 혼인 뒤에도 친정·시가의 뒷받침이 어려워 가정의 자리가 불안.</li>' +
+        '<li><b>얼굴빛이 은빛이다</b> — 미모는 빼어나나 부부운·가정운이 약해 좋은 시절을 오래 누리지 못한다.</li>' +
+        '<li><b>머리칼이 검고 눈썹이 약하다</b> — 인연이 오래 이어지지 않고 자식복이 약해 말년이 고독.</li>' +
+        '<li><b>눈이 크고 눈썹이 거칠다</b> — 기세가 지나치게 강해 남편의 운을 누른다.</li></ul>'
+    }
+  ];
+
+  /* ================= 상태 ================= */
+  var S = {
+    token: '', result: null, model: DEFAULT_MODEL, mode: 'general',
+    front: null, side: null, running: false, timer: null, startedAt: 0
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return (v === null || v === '') ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  var toastTimer;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2800);
+  }
+  function setMsg(text, ok) {
+    var m = $('runMsg');
+    m.textContent = text || '';
+    m.className = 'msg' + (ok ? ' ok' : '');
+  }
+  function conn(cls) {
+    var d = $('connDot');
+    d.className = 'dot' + (cls ? ' ' + cls : '');
+  }
+
+  /* ================= 관리자 API ================= */
+  function api(action, data) {
+    var body = {};
+    for (var k in (data || {})) body[k] = data[k];
+    body.action = action;
+    if (S.token && !body.token) body.token = S.token;
+    return fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body),
+      redirect: 'follow',
+      cache: 'no-store'
+    }).then(function (res) {
+      return res.text().then(function (t) { return { s: res.status, t: t }; });
+    }).then(function (r) {
+      var d = null;
+      try { d = JSON.parse(r.t); } catch (e) { d = null; }
+      if (!d || typeof d !== 'object') throw { code: 'bad_response', message: '서버 응답을 읽지 못했습니다.' };
+      if (d.ok === false) throw { code: d.error || 'error', message: d.message || '', data: d };
+      return d;
+    }).catch(function (err) {
+      if (err && err.code) throw err;
+      throw { code: 'network', message: '서버에 연결하지 못했습니다.' };
+    });
+  }
+
+  /* ================= 로그인 ================= */
+  function loginMsg(text, ok) {
+    var m = $('loginMsg');
+    m.textContent = text || '';
+    m.className = 'msg' + (ok ? ' ok' : '');
+  }
+
+  /** 같은 토큰으로 세션이 살아 있는지 확인한다.
+   *  admin_status는 토큰이 없거나 만료돼도 admin:true를 돌려주므로, 유효한 토큰에서만
+   *  실리는 notes(숫자) 필드로 구분한다. */
+  function verifyToken(token) {
+    return api('admin_status', { token: token }).then(function (d) {
+      if (!d || d.admin !== true) throw { code: 'bad' };
+      if (typeof d.notes !== 'number') throw { code: 'session_expired' };
+      return d;
+    });
+  }
+
+  function doLogin(pw) {
+    var btn = $('loginBtn');
+    if (!pw) { loginMsg('비밀번호를 입력해 주세요.'); return; }
+    btn.disabled = true;
+    btn.textContent = '들어가는 중…';
+    loginMsg('');
+    api('admin_login', { password: pw }).then(function (d) {
+      if (!d || !d.token) throw { code: 'no_token' };
+      return verifyToken(d.token).then(function () {
+        S.token = d.token;
+        lsSet(TOKEN_KEY, d.token);
+        $('pw').value = '';
+        enterApp(true);
+      });
+    }).catch(function (err) {
+      var c = (err && err.code) || '';
+      if (c === 'bad_password') {
+        loginMsg('비밀번호가 맞지 않습니다.');
+        $('pw').value = '';
+        $('pw').focus();
+      } else if (c === 'too_many_attempts') {
+        var mins = Math.ceil(((err.data && err.data.retry_after_ms) || 300000) / 60000);
+        loginMsg('시도가 너무 많습니다. 약 ' + mins + '분 뒤 다시 해 주세요.');
+      } else if (c === 'no_password') {
+        loginMsg('비밀번호를 입력해 주세요.');
+      } else if (c === 'unknown_action') {
+        loginMsg('관리자 기능이 아직 켜지지 않았습니다. 작업실(admin.html)에서 안내를 확인해 주세요.');
+      } else {
+        loginMsg((err && err.message) || '들어가지 못했습니다. 잠시 뒤 다시 해 주세요.');
+      }
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = '들어가기';
+    });
+  }
+
+  function enterApp(fresh) {
+    $('loginView').hidden = true;
+    $('appView').hidden = false;
+    $('logoutTop').hidden = false;
+    $('gearTop').hidden = false;
+    conn('ok');
+    refreshKeyNotice();
+    if (fresh) toast('들어왔습니다.');
+    window.scrollTo(0, 0);
+  }
+
+  function leaveApp(reason) {
+    S.token = '';
+    S.running = false;
+    lsDel(TOKEN_KEY);
+    $('appView').hidden = true;
+    $('loginView').hidden = false;
+    $('logoutTop').hidden = true;
+    $('gearTop').hidden = true;
+    conn('');
+    $('settingsModal').hidden = true;
+    if (reason) loginMsg(reason);
+    try { $('pw').focus(); } catch (e) {}
+  }
+
+  function logout() {
+    var t = S.token;
+    S.token = t;
+    api('admin_logout', {}).catch(function () {}).then(function () {
+      leaveApp('로그아웃했습니다.');
+    });
+  }
+
+  /* ================= 설정 ================= */
+  function refreshKeyNotice() {
+    var key = lsGet(K_API, '');
+    $('setupNotice').hidden = !!key;
+    $('goBtn').disabled = !key || S.running;
+  }
+  function openSettings() {
+    $('keyInput').value = lsGet(K_API, '');
+    $('modelSelect').value = S.model;
+    $('keyState').textContent = '';
+    $('keyState').className = 'key-state';
+    $('settingsModal').hidden = false;
+    setTimeout(function () { try { $('keyInput').focus(); } catch (e) {} }, 50);
+  }
+  function closeSettings() { $('settingsModal').hidden = true; }
+
+  function keyErrorText(status, payload, raw) {
+    var msg = (payload && payload.error && payload.error.message) || '';
+    if (status === 400 && /API key not valid|INVALID_ARGUMENT/i.test(msg)) {
+      return '키가 올바르지 않습니다. AI Studio에서 다시 복사해 주세요.';
+    }
+    if (status === 403) return '이 키로는 호출할 수 없습니다(권한·리전 제한). 새 키를 만들어 보세요.';
+    if (status === 404) return '모델을 찾지 못했습니다. 설정에서 모델을 바꿔 보세요.';
+    if (status === 429) return '무료 사용 한도에 걸렸습니다. 1분쯤 뒤에 다시 해 주세요.';
+    if (status >= 500) return 'Google 쪽에서 응답하지 않습니다. 잠시 뒤 다시 해 주세요.';
+    return msg || '키를 확인하지 못했습니다.';
+  }
+
+  function verifyKey() {
+    var key = $('keyInput').value.trim();
+    var st = $('keyState');
+    st.className = 'key-state';
+    if (!key) { st.textContent = '키를 넣어 주세요.'; st.className = 'key-state bad'; return; }
+    st.textContent = '확인 중…';
+    fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {
+      headers: { 'x-goog-api-key': key },
+      cache: 'no-store'
+    }).then(function (res) {
+      return res.text().then(function (t) { return { s: res.status, t: t }; });
+    }).then(function (r) {
+      var d = null;
+      try { d = JSON.parse(r.t); } catch (e) { d = null; }
+      if (r.s !== 200) {
+        st.textContent = keyErrorText(r.s, d, r.t);
+        st.className = 'key-state bad';
+        return;
+      }
+      var names = ((d && d.models) || []).map(function (m) { return (m.name || '').replace('models/', ''); });
+      var hasFlash = names.indexOf('gemini-2.5-flash') >= 0;
+      var hasPro = names.indexOf('gemini-2.5-pro') >= 0;
+      st.textContent = '키가 확인되었습니다 · ' + (hasFlash ? 'flash' : '') + (hasFlash && hasPro ? ' · ' : '') + (hasPro ? 'pro' : '') + ' 사용 가능';
+      st.className = 'key-state ok';
+    }).catch(function () {
+      st.textContent = '확인하지 못했습니다. 연결을 확인해 주세요.';
+      st.className = 'key-state bad';
+    });
+  }
+
+  function saveKey() {
+    var key = $('keyInput').value.trim();
+    if (!key) { toast('키를 넣어 주세요.'); return; }
+    lsSet(K_API, key);
+    S.model = $('modelSelect').value || DEFAULT_MODEL;
+    lsSet(K_MODEL, S.model);
+    refreshKeyNotice();
+    closeSettings();
+    toast('키를 저장했습니다.');
+    setMsg('');
+  }
+
+  function clearKey() {
+    lsDel(K_API);
+    $('keyInput').value = '';
+    refreshKeyNotice();
+    toast('키를 지웠습니다.');
+  }
+
+  /* ================= 사진 ================= */
+  function pickPhoto(target, useCamera) {
+    var inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = 'image/*';
+    if (useCamera) inp.setAttribute('capture', 'user');
+    inp.style.display = 'none';
+    document.body.appendChild(inp);
+    inp.addEventListener('change', function () {
+      var f = inp.files && inp.files[0];
+      if (f) loadPhoto(target, f);
+      setTimeout(function () { if (inp.parentNode) inp.parentNode.removeChild(inp); }, 200);
+    });
+    inp.click();
+  }
+
+  function loadPhoto(target, file) {
+    if (!/^image\//.test(file.type || '')) { setMsg('사진 파일만 넣을 수 있습니다.'); return; }
+    if (file.size > 25 * 1024 * 1024) { setMsg('사진이 너무 큽니다. 25MB 이하로 넣어 주세요.'); return; }
+    setMsg('');
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        var scale = Math.min(1, MAX_SIDE / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+        var cv = document.createElement('canvas');
+        cv.width = cw; cv.height = ch;
+        var cx = cv.getContext('2d');
+        cx.drawImage(img, 0, 0, cw, ch);
+        var dataUrl;
+        try { dataUrl = cv.toDataURL('image/jpeg', 0.86); } catch (e) { dataUrl = String(reader.result); }
+        var b64 = dataUrl.indexOf(',') > -1 ? dataUrl.split(',')[1] : '';
+        if (!b64) { setMsg('사진을 처리하지 못했습니다. 다른 사진으로 해 주세요.'); return; }
+        S[target] = { b64: b64, mime: 'image/jpeg', preview: dataUrl };
+        drawShot(target);
+      };
+      img.onerror = function () { setMsg('사진을 읽지 못했습니다. 다른 파일로 해 주세요.'); };
+      img.src = String(reader.result);
+    };
+    reader.onerror = function () { setMsg('사진을 읽지 못했습니다.'); };
+    reader.readAsDataURL(file);
+  }
+
+  function drawShot(target) {
+    var v = S[target];
+    var img = $(target + 'Img');
+    var empty = $(target + 'Empty');
+    var frame = $(target + 'Frame');
+    var clearBtn = document.querySelector('[data-clear="' + target + '"]');
+    if (v && v.preview) {
+      img.src = v.preview;
+      img.hidden = false;
+      empty.hidden = true;
+      frame.classList.add('filled');
+      if (clearBtn) clearBtn.hidden = false;
+    } else {
+      img.removeAttribute('src');
+      img.hidden = true;
+      empty.hidden = false;
+      frame.classList.remove('filled');
+      if (clearBtn) clearBtn.hidden = true;
+    }
+  }
+
+  /* ================= 판독 ================= */
+  var SCHEMA = {
+    type: 'OBJECT',
+    properties: {
+      face: {
+        type: 'OBJECT',
+        properties: {
+          detected: { type: 'BOOLEAN' },
+          quality: { type: 'STRING' },
+          subject: { type: 'STRING' }
+        },
+        required: ['detected', 'quality', 'subject']
+      },
+      general: {
+        type: 'OBJECT',
+        properties: {
+          headline: { type: 'STRING' },
+          five: {
+            type: 'ARRAY',
+            items: {
+              type: 'OBJECT',
+              properties: {
+                name: { type: 'STRING' },
+                score: { type: 'INTEGER' },
+                line: { type: 'STRING' }
+              },
+              required: ['name', 'score', 'line']
+            }
+          },
+          strengths: { type: 'ARRAY', items: { type: 'STRING' } },
+          cautions: {
+            type: 'ARRAY',
+            items: {
+              type: 'OBJECT',
+              properties: {
+                part: { type: 'STRING' },
+                reading: { type: 'STRING' },
+                fix: { type: 'STRING' }
+              },
+              required: ['part', 'reading', 'fix']
+            }
+          },
+          gaeun: {
+            type: 'ARRAY',
+            items: {
+              type: 'OBJECT',
+              properties: {
+                title: { type: 'STRING' },
+                how: { type: 'STRING' },
+                why: { type: 'STRING' }
+              },
+              required: ['title', 'how', 'why']
+            }
+          },
+          talk: { type: 'ARRAY', items: { type: 'STRING' } }
+        },
+        required: ['headline', 'five', 'strengths', 'cautions', 'gaeun', 'talk']
+      },
+      admin: {
+        type: 'OBJECT',
+        properties: {
+          verdict: { type: 'STRING' },
+          parts: {
+            type: 'ARRAY',
+            items: {
+              type: 'OBJECT',
+              properties: {
+                part: { type: 'STRING' },
+                mark: { type: 'STRING' },
+                basis: { type: 'STRING' },
+                reading: { type: 'STRING' }
+              },
+              required: ['part', 'mark', 'basis', 'reading']
+            }
+          },
+          gil: { type: 'ARRAY', items: { type: 'STRING' } },
+          hyung: { type: 'ARRAY', items: { type: 'STRING' } },
+          money: { type: 'STRING' },
+          love: { type: 'STRING' },
+          health: { type: 'STRING' },
+          late: { type: 'STRING' },
+          blunt: { type: 'STRING' }
+        },
+        required: ['verdict', 'parts', 'gil', 'hyung', 'money', 'love', 'health', 'late', 'blunt']
+      },
+      limits: {
+        type: 'OBJECT',
+        properties: {
+          seen: { type: 'ARRAY', items: { type: 'STRING' } },
+          unseen: {
+            type: 'ARRAY',
+            items: {
+              type: 'OBJECT',
+              properties: {
+                what: { type: 'STRING' },
+                why: { type: 'STRING' },
+                ask: { type: 'STRING' }
+              },
+              required: ['what', 'why', 'ask']
+            }
+          }
+        },
+        required: ['seen', 'unseen']
+      },
+      dots: {
+        type: 'ARRAY',
+        items: {
+          type: 'OBJECT',
+          properties: {
+            where: { type: 'STRING' },
+            meaning: { type: 'STRING' },
+            mode: { type: 'STRING' }
+          },
+          required: ['where', 'meaning']
+        }
+      }
+    },
+    required: ['face', 'general', 'admin', 'limits']
+  };
+
+  function htmlToText(html) {
+    var d = document.createElement('div');
+    d.innerHTML = html;
+    var out = [];
+    var nodes = d.querySelectorAll('p, li');
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      var t = (n.textContent || '').trim();
+      if (t) out.push((n.tagName === 'LI' ? '· ' : '') + t);
+    }
+    return out.join('\n');
+  }
+
+  function criteriaText() {
+    return CRITERIA.map(function (c) { return '## ' + c.t + '\n' + htmlToText(c.html); }).join('\n\n');
+  }
+
+  var PROMPT_HEAD =
+    '너는 이용승 교수님이 쓰는 관상 판독 보조다. 아래 [판독 기준]은 전통 관상학(삼정·오악·십이궁)과 허영만 《꼴》, 신기원 《꼴 관상학》, 교수님이 축적한 자료를 정리한 것이다. 이 기준을 그대로 적용해 사진 속 인물을 읽는다.\n' +
+    '\n[읽는 원칙 — 가장 중요]\n' +
+    '1. 사진에서 실제로 보이는 것만 판독한다. 각도·조명·머리카락·화장·수염·필터로 가려진 부위를 추측으로 채우지 않는다.\n' +
+    '2. 다음은 정면 사진으로 확인이 어려운 영역이다: 음성상(목소리·말투·말의 속도), 뒤에서 본 하악각과 두상 양옆, 귀가 뒤집혔는지(개화이·이반)와 귀 뒤쪽, 이마의 원래 발제선(탈모·앞머리), 찰색(기색)의 정확한 색, 점·반점의 정확한 좌표(좌우·안쪽/바깥쪽), 눈썹 털의 결, 치아와 잇몸, 인중의 깊이, 목·어깨·골반·팔꿈치.\n' +
+    '3. 위 영역은 limits.unseen에 넣고, 항목마다 왜 사진으로 알 수 없는지와 무엇을 물어보거나 어떤 사진(측면·뒤통수·자연광·무화장)을 받으면 되는지 적는다. 억지로 판독하지 않는다.\n' +
+    '4. 탈모가 있거나 이마가 넓어 보이면 현재 모발선이 아니라 눈썹 위 손가락 3~4개 높이의 원래 발제선을 가정해 상정을 잡고, 그 가정을 밝힌다. 탈모로 드러난 이마를 "상정이 넓다"고 읽지 않는다.\n' +
+    '5. 사진 상태(정면 여부, 흐림, 역광, 마스크·선글라스·앞머리, 필터 의심)를 face.quality에 적고, 판독 신뢰도가 낮으면 그 이유를 밝힌다. 얼굴이 없거나 판독이 불가능하면 face.detected를 false로 두고 화면에 보일 안내 문구만 quality에 적는다.\n' +
+    '6. 정면과 측면 사진이 모두 있으면 서로 다른 부위를 본 것으로 구분해 활용한다(측면=콧대·턱선·귀·이마 경사). 두 사진이 다른 사람으로 보이면 판독하지 않고 quality에 그 사실을 적는다.\n';
+
+  var PROMPT_TAIL =
+    '\n[요청]\n' +
+    '사진과 위 기준으로 판독해 JSON 하나로만 답한다. JSON 밖에 인사말이나 설명을 쓰지 않는다.\n' +
+    '\n1) face\n' +
+    '- detected: 얼굴을 판독할 수 있으면 true.\n' +
+    '- quality: 사진 상태와 판독 신뢰도를 두 문장 이내로.\n' +
+    '- subject: 사진에서 보이는 성별·나이대 추정과 입력값을 대조한 한 줄.\n' +
+    '\n2) general (일반용 — 조언·개운 중심)\n' +
+    '- headline: 이 얼굴의 인상과 전체 균형을 두세 문장. 덕담만 늘어놓지 말고 실제로 보이는 특징을 근거로 삼는다.\n' +
+    '- five: 수·부·강녕·유호덕·고종명 다섯을 각각 0~100 점수와 한 줄 근거로. 사진으로 알 수 없는 항목은 50 전후로 두고 그 이유를 적는다.\n' +
+    '- strengths: 눈에 띄는 좋은 점 3~5개. 원전 용어를 쓰되 괄호로 짧게 풀이한다.\n' +
+    '- cautions: 주의할 점 2~4개. part=부위, reading=어떻게 보이는지, fix=구체적 보완법. 겁주지 말고 "~하는 편이 좋겠다"로.\n' +
+    '- gaeun: 개운법 3~5개. title=한 줄 제목, how=실행 방법(눈두덩·태양기 스킨케어와 마사지 방향, 오행 색 옷·소품·음식, 산책·수면, 표정·말 습관, 머리 정돈 등 구체적으로), why=상학적 이유.\n' +
+    '- talk: 이 관상을 소재로 학생과 대화를 여는 질문 2~3개. 가볍고 호기심을 끄는 말.\n' +
+    '\n3) admin (관리자용 — 직설 분석)\n' +
+    '- verdict: 가감 없는 총평 3~5문장. 좋은 점보다 실제로 문제가 되는 구조를 먼저.\n' +
+    '- parts: 부위별 6~10개. part=부위(삼정·오악·이마·눈썹·눈·코·산근·입·법령선·턱·귀·찰색·점 등), mark=길/중/흉/양면 중 하나, basis=근거가 된 원전 용어, reading=직설적 해석. 같은 사실을 일반용보다 날카롭게.\n' +
+    '- gil: 결정적으로 좋은 구조 3~6개.\n' +
+    '- hyung: 흉으로 작용하는 구조 3~6개. 전통 상법이 말하는 시기와 부위를 함께.\n' +
+    '- money, love, health, late: 재물·배우자·건강·말년을 각각 2~3문장. 근거 부위를 함께.\n' +
+    '- blunt: 이 사람이 가장 듣기 싫어할 핵심 한두 문장. 인신공격·외모 비하는 금지.\n' +
+    '\n4) limits\n' +
+    '- seen: 사진에서 실제로 확인한 부위·요소 목록.\n' +
+    '- unseen: 사진으로 판단할 수 없어 넘긴 항목 4~7개. what=항목, why=왜 사진으로 알 수 없는지, ask=무엇을 물어보거나 어떤 사진을 받으면 되는지.\n' +
+    '\n5) dots\n' +
+    '- 사진에서 점·반점이 보이면 where(위치)·meaning(의미)·mode(일반/관리자/공통)로 2~6개. 위치가 애매하면 넣지 않는다. 없으면 빈 배열.\n' +
+    '\n[지키는 것]\n' +
+    '- 보이는 것만 읽는다. 가려진 부위를 추측으로 채우지 않는다.\n' +
+    '- 일반용과 관리자용은 같은 판독에서 나온 것이어야 하고 서로 모순되지 않는다.\n' +
+    '- 의학적 진단, 사망 시기·질병명의 단정은 하지 않는다. 전통 상법의 표현은 "전통 상법에서는 ~로 본다"로 적는다.\n' +
+    '- 미신적 단정 대신 근거 부위를 밝힌다.\n' +
+    '- 한국어로 쓴다. 번역투 대신 담백한 문장으로, 문장은 짧게. 전체 2,500자 안팎.\n';
+
+  function buildPrompt() {
+    var g = $('mGender').value;
+    var a = $('mAge').value;
+    var notes = $('mNotes').value.trim();
+    var shots = '정면 1장' + (S.side ? ', 측면 1장' : '');
+    var lines = [];
+    lines.push(PROMPT_HEAD);
+    lines.push('[판독 기준]');
+    lines.push(criteriaText());
+    lines.push('');
+    lines.push('[이 사람]');
+    lines.push('성별: ' + (g || '적지 않음 (사진에서 보이는 대로)'));
+    lines.push('나이대: ' + (a || '적지 않음'));
+    lines.push('교수님이 적어 준 특이사항: ' + (notes || '없음'));
+    lines.push('사진: ' + shots);
+    lines.push(PROMPT_TAIL);
+    return lines.join('\n');
+  }
+
+  function extractJson(text) {
+    var t = String(text || '').trim();
+    t = t.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+    try { return JSON.parse(t); } catch (e) {}
+    var a = t.indexOf('{'), b = t.lastIndexOf('}');
+    if (a > -1 && b > a) {
+      var cut = t.slice(a, b + 1);
+      try { return JSON.parse(cut); } catch (e2) {}
+    }
+    return null;
+  }
+
+  function geminiCall(key, model, prompt) {
+    var parts = [{ text: prompt }];
+    parts.push({ inline_data: { mime_type: S.front.mime || 'image/jpeg', data: S.front.b64 } });
+    if (S.side) parts.push({ inline_data: { mime_type: S.side.mime || 'image/jpeg', data: S.side.b64 } });
+    var body = {
+      contents: [{ role: 'user', parts: parts }],
+      generationConfig: {
+        temperature: 0.55,
+        topP: 0.95,
+        maxOutputTokens: 16384,
+        responseMimeType: 'application/json',
+        responseSchema: SCHEMA
+      },
+      safetySettings: [
+        { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' },
+        { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+        { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_ONLY_HIGH' },
+        { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_ONLY_HIGH' }
+      ]
+    };
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+    var ctrl = null, timer = null;
+    var init = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify(body),
+      cache: 'no-store'
+    };
+    if (window.AbortController) {
+      ctrl = new AbortController();
+      init.signal = ctrl.signal;
+      timer = setTimeout(function () { ctrl.abort(); }, 180000);
+    }
+    return fetch(url, init).then(function (res) {
+      return res.text().then(function (t) { return { s: res.status, t: t }; });
+    }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      var d = null;
+      try { d = JSON.parse(r.t); } catch (e) { d = null; }
+      if (r.s !== 200) throw { code: 'api', message: keyErrorText(r.s, d, r.t), status: r.s };
+      if (!d) throw { code: 'api', message: '응답을 읽지 못했습니다.' };
+      return d;
+    }).catch(function (err) {
+      if (timer) clearTimeout(timer);
+      if (err && err.name === 'AbortError') throw { code: 'timeout', message: '응답이 너무 늦습니다. 잠시 뒤 다시 해 주세요.' };
+      if (err && err.code) throw err;
+      throw { code: 'network', message: 'Google API에 연결하지 못했습니다. 연결을 확인해 주세요.' };
+    });
+  }
+
+  function readCandidate(d) {
+    var cand = d.candidates && d.candidates[0];
+    if (!cand) {
+      var blk = d.promptFeedback && d.promptFeedback.blockReason;
+      if (blk) throw { code: 'blocked', message: '사진이 안전 필터에 걸렸습니다(' + blk + '). 다른 사진으로 해 보시고, 계속되면 설정에서 pro 모델로 바꿔 보세요.' };
+      throw { code: 'empty', message: '판독 결과가 비어 있습니다. 다시 시도해 주세요.' };
+    }
+    var finish = cand.finishReason || '';
+    if (finish === 'SAFETY' || finish === 'PROHIBITED_CONTENT') {
+      throw { code: 'blocked', message: '안전 필터로 결과가 막혔습니다. 사진을 바꾸거나 pro 모델로 다시 시도해 주세요.' };
+    }
+    var txt = '';
+    var ps = (cand.content && cand.content.parts) || [];
+    for (var i = 0; i < ps.length; i++) {
+      if (ps[i] && ps[i].thought === true) continue;
+      if (ps[i] && ps[i].text) txt += ps[i].text;
+    }
+    if (!txt.trim()) throw { code: 'empty', message: '판독 결과가 비어 있습니다. 다시 시도해 주세요.' };
+    var data = extractJson(txt);
+    if (!data) throw { code: 'parse', message: '결과 형식을 읽지 못했습니다' + (finish === 'MAX_TOKENS' ? '(길이 한도에 걸림)' : '') + '. 다시 시도해 주세요.' };
+    return { data: data, usage: d.usageMetadata || null, truncated: finish === 'MAX_TOKENS' };
+  }
+
+  function busy(on) {
+    S.running = on;
+    $('goBtn').disabled = on || !lsGet(K_API, '');
+    $('busyLine').hidden = !on;
+    clearInterval(S.timer);
+    if (on) {
+      S.startedAt = Date.now();
+      $('busyText').textContent = '판독 중… 0초';
+      S.timer = setInterval(function () {
+        var s = Math.round((Date.now() - S.startedAt) / 1000);
+        $('busyText').textContent = '판독 중… ' + s + '초' + (s > 25 ? ' (pro 모델은 1분 안팎 걸립니다)' : '');
+      }, 1000);
+    }
+  }
+
+  function analyze() {
+    if (S.running) return;
+    var key = lsGet(K_API, '');
+    if (!S.front) { setMsg('정면 사진을 먼저 넣어 주세요.'); return; }
+    if (!key) { setMsg('API 키를 먼저 넣어 주세요.'); openSettings(); return; }
+    setMsg('');
+    busy(true);
+    var model = S.model || DEFAULT_MODEL;
+    var t0 = Date.now();
+    var prompt;
+    try { prompt = buildPrompt(); } catch (e) { busy(false); setMsg('요청을 만들지 못했습니다.'); return; }
+    geminiCall(key, model, prompt).then(function (d) {
+      var got = readCandidate(d);
+      var secs = Math.round((Date.now() - t0) / 1000);
+      S.result = got.data;
+      S.usage = got.usage;
+      S.ranAt = new Date();
+      S.ranModel = model;
+      S.secs = secs;
+      renderResult(got.data, got.usage, model, secs, got.truncated);
+      if (got.truncated) toast('길이 한도에 걸려 일부가 잘렸습니다.');
+    }).catch(function (err) {
+      S.result = null;
+      setMsg((err && err.message) || '판독하지 못했습니다.');
+    }).then(function () {
+      busy(false);
+    });
+  }
+
+  /* ================= 결과 렌더 ================= */
+  function secTitle(text) {
+    var d = el('div', 'sec-title', text);
+    return d;
+  }
+  function ul(items, cls) {
+    var u = el('ul', cls || 'bullets');
+    (items || []).forEach(function (t) {
+      if (t === null || t === undefined) return;
+      u.appendChild(el('li', '', String(t)));
+    });
+    return u;
+  }
+  function itemBlock(head, bodyText, bodyCls, tag) {
+    var w = el('div', 'item');
+    var h = el('h3');
+    if (tag) h.appendChild(el('span', 'part', tag));
+    h.appendChild(document.createTextNode(head || ''));
+    w.appendChild(h);
+    if (bodyText) {
+      var p = el('p', bodyCls || '', bodyText);
+      w.appendChild(p);
+    }
+    return w;
+  }
+
+  function renderGeneral(g) {
+    var pane = $('paneGeneral');
+    pane.innerHTML = '';
+    if (!g) return;
+    if (g.headline) pane.appendChild(el('p', 'lead', g.headline));
+
+    var five = (g.five || []).slice(0, 5);
+    if (five.length) {
+      pane.appendChild(secTitle('상학 5복 — 지금의 균형'));
+      var box = el('div', 'five');
+      five.forEach(function (f) {
+        var item = el('div', 'five-item');
+        var row = el('div', 'five-row');
+        row.appendChild(el('div', 'nm', f.name || ''));
+        var bar = el('div', 'bar');
+        var fill = el('i');
+        var sc = Math.max(0, Math.min(100, Number(f.score) || 0));
+        fill.style.width = sc + '%';
+        bar.appendChild(fill);
+        row.appendChild(bar);
+        row.appendChild(el('div', 'sc', String(sc)));
+        item.appendChild(row);
+        if (f.line) item.appendChild(el('p', 'five-note', f.line));
+        box.appendChild(item);
+      });
+      pane.appendChild(box);
+    }
+
+    if (g.strengths && g.strengths.length) {
+      pane.appendChild(secTitle('좋은 점'));
+      pane.appendChild(ul(g.strengths));
+    }
+
+    if (g.cautions && g.cautions.length) {
+      pane.appendChild(secTitle('주의할 점과 보완'));
+      g.cautions.forEach(function (c) {
+        var w = el('div', 'item');
+        var h = el('h3');
+        if (c.part) h.appendChild(el('span', 'part', c.part));
+        h.appendChild(document.createTextNode('주의'));
+        w.appendChild(h);
+        if (c.reading) w.appendChild(el('p', '', c.reading));
+        if (c.fix) {
+          var p = el('p', 'fix');
+          p.appendChild(el('b', '', '보완 — '));
+          p.appendChild(document.createTextNode(c.fix));
+          w.appendChild(p);
+        }
+        pane.appendChild(w);
+      });
+    }
+
+    if (g.gaeun && g.gaeun.length) {
+      pane.appendChild(secTitle('개운법 — 오늘부터 할 수 있는 것'));
+      g.gaeun.forEach(function (x) {
+        var w = el('div', 'item');
+        w.appendChild(el('h3', '', x.title || '개운법'));
+        if (x.how) w.appendChild(el('p', '', x.how));
+        if (x.why) {
+          var p = el('p', 'fix');
+          p.appendChild(el('b', '', '왜 — '));
+          p.appendChild(document.createTextNode(x.why));
+          w.appendChild(p);
+        }
+        pane.appendChild(w);
+      });
+    }
+
+    if (g.talk && g.talk.length) {
+      pane.appendChild(secTitle('학생과 대화를 여는 질문'));
+      pane.appendChild(ul(g.talk));
+    }
+  }
+
+  function markClass(m) {
+    var s = String(m || '');
+    if (s.indexOf('길') > -1) return 'gil';
+    if (s.indexOf('흉') > -1) return 'hyung';
+    if (s.indexOf('양') > -1) return 'yang';
+    return 'jung';
+  }
+
+  function renderAdmin(a) {
+    var pane = $('paneAdmin');
+    pane.innerHTML = '';
+    if (!a) return;
+    if (a.verdict) {
+      var v = el('div', 'verdict', a.verdict);
+      pane.appendChild(v);
+    }
+    var parts = a.parts || [];
+    if (parts.length) {
+      pane.appendChild(secTitle('부위별 직설'));
+      var list = el('div', 'parts');
+      parts.forEach(function (p) {
+        var row = el('div', 'part-row');
+        var ph = el('div', 'ph');
+        ph.appendChild(el('span', 'pn', p.part || ''));
+        if (p.mark) ph.appendChild(el('span', 'mark ' + markClass(p.mark), p.mark));
+        if (p.basis) ph.appendChild(el('span', 'basis', p.basis));
+        row.appendChild(ph);
+        if (p.reading) row.appendChild(el('p', 'rd', p.reading));
+        list.appendChild(row);
+      });
+      pane.appendChild(list);
+    }
+
+    if ((a.gil && a.gil.length) || (a.hyung && a.hyung.length)) {
+      var cols = el('div', 'kv-cols');
+      if (a.gil && a.gil.length) {
+        var c1 = el('div');
+        c1.appendChild(el('p', 'mini-h gil-h', '길(吉) — 살릴 구조'));
+        c1.appendChild(ul(a.gil));
+        cols.appendChild(c1);
+      }
+      if (a.hyung && a.hyung.length) {
+        var c2 = el('div');
+        c2.appendChild(el('p', 'mini-h hyung-h', '흉(凶) — 경계할 구조'));
+        c2.appendChild(ul(a.hyung));
+        cols.appendChild(c2);
+      }
+      pane.appendChild(cols);
+    }
+
+    [['재물', a.money], ['배우자·인연', a.love], ['건강', a.health], ['말년', a.late]].forEach(function (row) {
+      if (!row[1]) return;
+      pane.appendChild(itemBlock(row[0], row[1]));
+    });
+
+    if (a.blunt) {
+      var b = el('div', 'blunt');
+      b.appendChild(el('b', '', '가장 아픈 핵심'));
+      b.appendChild(document.createTextNode(a.blunt));
+      pane.appendChild(b);
+    }
+  }
+
+  function renderLimits(r) {
+    var box = $('limitsBox');
+    box.innerHTML = '';
+    var lim = r.limits || {};
+    var h = el('h3', '', '⚠️ 사진으로 본 것과, 넘긴 것');
+    box.appendChild(h);
+
+    var dots = r.dots || [];
+    if (dots.length) {
+      var dsec = el('div');
+      dsec.appendChild(el('p', 'mini-h', '눈에 띈 점·반점'));
+      var dul = el('ul', 'bullets');
+      dots.forEach(function (d) {
+        dul.appendChild(el('li', '', (d.where ? d.where + ' — ' : '') + (d.meaning || '')));
+      });
+      dsec.appendChild(dul);
+      box.appendChild(dsec);
+    }
+
+    var seen = lim.seen || [];
+    var unseen = lim.unseen || [];
+    if (seen.length || unseen.length) {
+      var cols = el('div', 'cols');
+
+      if (seen.length) {
+        var c1 = el('div');
+        c1.appendChild(el('p', 'mini-h', '확인한 부위'));
+        c1.appendChild(ul(seen, 'bullets'));
+        cols.appendChild(c1);
+      }
+
+      if (unseen.length) {
+        var c2 = el('div');
+        c2.appendChild(el('p', 'mini-h', '사진으로 알 수 없어 넘긴 것'));
+        var uu = el('ul', 'unseen');
+        unseen.forEach(function (u) {
+          var li = el('li');
+          li.appendChild(el('b', '', u.what || ''));
+          if (u.why) li.appendChild(el('span', '', u.why));
+          if (u.ask) li.appendChild(el('span', '', '→ ' + u.ask));
+          uu.appendChild(li);
+        });
+        c2.appendChild(uu);
+        cols.appendChild(c2);
+      }
+
+      box.appendChild(cols);
+    }
+
+    var foot = el('p', 'five-note', '음성(목소리), 뒤에서 본 하악각, 두상 양옆, 귀의 뒤집힘, 탈모 전 발제선, 조명·화장에 가려진 찰색은 정면 사진만으로는 판정하지 않습니다.');
+    foot.style.marginTop = '9px';
+    box.appendChild(foot);
+  }
+
+  function renderResult(r, usage, model, secs, truncated) {
+    $('resultCard').hidden = false;
+    var face = r.face || {};
+    var meta = [];
+    meta.push(model + ' · ' + secs + '초');
+    if (usage) {
+      var pin = usage.promptTokenCount || 0;
+      var pout = (usage.candidatesTokenCount || 0) + (usage.thoughtsTokenCount || 0);
+      meta.push('토큰 입력 ' + pin + ' / 출력 ' + pout);
+    }
+    $('resMeta').textContent = meta.join(' · ');
+
+    var fl = $('faceLine');
+    fl.innerHTML = '';
+    if (face.detected === false) {
+      fl.appendChild(el('b', '', '사진에서 얼굴을 판독하지 못했습니다. '));
+      fl.appendChild(document.createTextNode(face.quality || '정면·자연광 사진으로 다시 넣어 주세요.'));
+    } else {
+      if (face.quality) fl.appendChild(document.createTextNode(face.quality));
+      if (face.subject) {
+        fl.appendChild(document.createElement('br'));
+        fl.appendChild(el('b', '', '대상 — '));
+        fl.appendChild(document.createTextNode(face.subject));
+      }
+    }
+
+    var canJudge = face.detected !== false && r.general && r.admin;
+    $('modeGeneral').parentNode.hidden = !canJudge;
+    if (canJudge) {
+      renderGeneral(r.general);
+      renderAdmin(r.admin);
+      setMode(S.mode || 'general');
+    } else {
+      $('paneGeneral').innerHTML = '';
+      $('paneAdmin').innerHTML = '';
+      $('paneGeneral').hidden = true;
+      $('paneAdmin').hidden = true;
+    }
+    renderLimits(r);
+    $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function setMode(m) {
+    S.mode = m;
+    var gen = m === 'general';
+    $('modeGeneral').setAttribute('aria-selected', gen ? 'true' : 'false');
+    $('modeAdmin').setAttribute('aria-selected', gen ? 'false' : 'true');
+    $('paneGeneral').hidden = !gen;
+    $('paneAdmin').hidden = gen;
+  }
+
+  /* ================= 복사 ================= */
+  function resultText() {
+    var r = S.result;
+    if (!r) return '';
+    var L = [];
+    var face = r.face || {};
+    L.push('🔮 관상 판독 — ' + (S.ranAt ? S.ranAt.toLocaleString('ko-KR') : ''));
+    if (face.quality) L.push(face.quality);
+    if (face.subject) L.push('대상: ' + face.subject);
+    L.push('');
+    if (S.mode === 'admin' && r.admin) {
+      var a = r.admin;
+      L.push('[관리자용 — 직설]');
+      if (a.verdict) L.push(a.verdict);
+      (a.parts || []).forEach(function (p) {
+        L.push('· ' + (p.part || '') + ' [' + (p.mark || '') + '] ' + (p.basis ? '(' + p.basis + ') ' : '') + (p.reading || ''));
+      });
+      if (a.gil && a.gil.length) { L.push(''); L.push('길: ' + a.gil.join(' / ')); }
+      if (a.hyung && a.hyung.length) { L.push('흉: ' + a.hyung.join(' / ')); }
+      [['재물', a.money], ['배우자·인연', a.love], ['건강', a.health], ['말년', a.late]].forEach(function (x) {
+        if (x[1]) L.push(x[0] + ': ' + x[1]);
+      });
+      if (a.blunt) { L.push(''); L.push('핵심: ' + a.blunt); }
+    } else if (r.general) {
+      var g = r.general;
+      L.push('[일반용 — 조언·개운]');
+      if (g.headline) L.push(g.headline);
+      if (g.five) {
+        L.push('');
+        g.five.forEach(function (f) { L.push('· ' + f.name + ' ' + f.score + ' — ' + f.line); });
+      }
+      if (g.strengths && g.strengths.length) { L.push(''); L.push('좋은 점: ' + g.strengths.join(' / ')); }
+      (g.cautions || []).forEach(function (c) { L.push('주의(' + (c.part || '') + '): ' + c.reading + ' → ' + c.fix); });
+      (g.gaeun || []).forEach(function (x) { L.push('개운: ' + x.title + ' — ' + x.how); });
+      if (g.talk && g.talk.length) { L.push(''); L.push('대화 질문: ' + g.talk.join(' / ')); }
+    }
+    var lim = r.limits || {};
+    if (lim.unseen && lim.unseen.length) {
+      L.push('');
+      L.push('[사진으로 확인 못 한 것]');
+      lim.unseen.forEach(function (u) { L.push('· ' + u.what + ' — ' + u.why); });
+    }
+    return L.join('\n');
+  }
+
+  function copyResult() {
+    var txt = resultText();
+    if (!txt) return;
+    function done() { toast('복사했습니다.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(fallback);
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('복사하지 못했습니다.'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ================= 사전 ================= */
+  function renderDict() {
+    var box = $('dictBody');
+    if (!box) return;
+    CRITERIA.forEach(function (c) {
+      var d = document.createElement('details');
+      var s = document.createElement('summary');
+      s.className = 'sub';
+      s.textContent = c.t;
+      var b = document.createElement('div');
+      b.className = 'body';
+      b.innerHTML = c.html;
+      d.appendChild(s);
+      d.appendChild(b);
+      box.appendChild(d);
+    });
+  }
+
+  /* ================= 이벤트 ================= */
+  function bind() {
+    $('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      doLogin($('pw').value);
+    });
+    $('pwEye').addEventListener('click', function () {
+      var i = $('pw'), on = i.type === 'password';
+      i.type = on ? 'text' : 'password';
+      this.setAttribute('aria-pressed', on ? 'true' : 'false');
+      i.focus();
+    });
+    $('logoutTop').addEventListener('click', logout);
+    $('gearTop').addEventListener('click', openSettings);
+    $('openSettings').addEventListener('click', openSettings);
+    $('noticeSetup').addEventListener('click', openSettings);
+    document.querySelectorAll('#settingsModal [data-close]').forEach(function (n) {
+      n.addEventListener('click', closeSettings);
+    });
+    $('keyEye').addEventListener('click', function () {
+      var i = $('keyInput'), on = i.type === 'password';
+      i.type = on ? 'text' : 'password';
+    });
+    $('verifyBtn').addEventListener('click', verifyKey);
+    $('saveKeyBtn').addEventListener('click', saveKey);
+    $('clearKeyBtn').addEventListener('click', clearKey);
+    $('modelSelect').addEventListener('change', function () {
+      S.model = this.value;
+      lsSet(K_MODEL, S.model);
+    });
+
+    document.querySelectorAll('[data-pick]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        pickPhoto(b.getAttribute('data-pick'), b.getAttribute('data-src') === 'camera');
+      });
+    });
+    document.querySelectorAll('[data-clear]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-clear');
+        S[t] = null;
+        drawShot(t);
+      });
+    });
+
+    $('mGender').addEventListener('change', saveMeta);
+    $('mAge').addEventListener('change', saveMeta);
+    $('mNotes').addEventListener('change', saveMeta);
+
+    $('goBtn').addEventListener('click', analyze);
+    $('modeGeneral').addEventListener('click', function () { setMode('general'); });
+    $('modeAdmin').addEventListener('click', function () { setMode('admin'); });
+    $('copyBtn').addEventListener('click', copyResult);
+    $('againBtn').addEventListener('click', function () {
+      $('goBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('settingsModal').hidden) closeSettings();
+    });
+  }
+
+  function saveMeta() {
+    try {
+      localStorage.setItem(K_META, JSON.stringify({
+        g: $('mGender').value, a: $('mAge').value, n: $('mNotes').value
+      }));
+    } catch (e) {}
+  }
+
+  function loadMeta() {
+    var m = null;
+    try { m = JSON.parse(localStorage.getItem(K_META) || 'null'); } catch (e) { m = null; }
+    if (!m) return;
+    if (m.g) $('mGender').value = m.g;
+    if (m.a) $('mAge').value = m.a;
+    if (m.n) $('mNotes').value = m.n;
+  }
+
+  /* ================= 시작 ================= */
+  function boot() {
+    renderDict();
+    bind();
+    loadMeta();
+    S.model = lsGet(K_MODEL, DEFAULT_MODEL);
+    if (['gemini-2.5-flash', 'gemini-2.5-pro'].indexOf(S.model) < 0) S.model = DEFAULT_MODEL;
+    $('modelSelect').value = S.model;
+
+    var saved = lsGet(TOKEN_KEY, '');
+    if (!saved) { conn(''); return; }
+    S.token = saved;
+    verifyToken(saved).then(function () {
+      enterApp(false);
+    }).catch(function (err) {
+      S.token = '';
+      lsDel(TOKEN_KEY);
+      conn('');
+      if (err && err.code === 'session_expired') loginMsg('로그인이 만료되었습니다. 다시 넣어 주세요.');
+      else if (err && err.code === 'unknown_action') loginMsg('관리자 기능이 아직 켜지지 않았습니다. 작업실에서 안내를 확인해 주세요.');
+      else loginMsg('');
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
