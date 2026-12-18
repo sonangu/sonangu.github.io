@@ -205,6 +205,8 @@ main{padding-bottom:56px}
 .item p{margin:4px 0 0; font-size:13px; line-height:1.68; color:var(--ink-2); word-break:keep-all}
 .item .fix{color:#4F6A57}
 .item .fix b{color:#3F5548}
+.item .quote{margin:5px 0 0; padding:1px 0 1px 10px; border-left:2px solid var(--line); color:var(--ink); font-size:13px; line-height:1.66; word-break:keep-all}
+.item .quote b{color:var(--muted); font-weight:500; font-size:11px; margin-right:4px}
 .kv-cols{display:grid; gap:9px}
 @media (min-width:600px){ .kv-cols{grid-template-columns:1fr 1fr} }
 .mini-h{font-size:11.5px; letter-spacing:.05em; color:var(--muted); font-weight:600; margin:0 0 4px}
@@ -2200,9 +2202,21 @@ footer.foot b{color:var(--ink-2); font-weight:500}
               required: ['title', 'how', 'why']
             }
           },
+          bookAdvice: {
+            type: 'ARRAY',
+            items: {
+              type: 'OBJECT',
+              properties: {
+                book: { type: 'STRING' },
+                quote: { type: 'STRING' },
+                advice: { type: 'STRING' }
+              },
+              required: ['book', 'quote', 'advice']
+            }
+          },
           talk: { type: 'ARRAY', items: { type: 'STRING' } }
         },
-        required: ['headline', 'five', 'strengths', 'cautions', 'gaeun', 'talk']
+        required: ['headline', 'five', 'strengths', 'cautions', 'gaeun', 'bookAdvice', 'talk']
       },
       admin: {
         type: 'OBJECT',
@@ -2375,7 +2389,20 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     '',
     '',
     '## 13. 여인 관상 3요소',
-    '안부자함(眼不柘陷)=눈 맑고 흑백 분명·어미·간문 깨끗·도톰=부부 금슬·현달한 남편. 비량풍륭(鼻樑豊隆)=코=부성, 산근~준두 곧고 콧방울 감쌈=능력 있는 배우자·재물 지키는 안주인. 구순홍윤(口脣紅潤)=윤곽 뚜렷·선홍 입술=자식·배우자운 길, 단치(端齒)=가정 화평.'
+    '안부자함(眼不柘陷)=눈 맑고 흑백 분명·어미·간문 깨끗·도톰=부부 금슬·현달한 남편. 비량풍륭(鼻樑豊隆)=코=부성, 산근~준두 곧고 콧방울 감쌈=능력 있는 배우자·재물 지키는 안주인. 구순홍윤(口脣紅潤)=윤곽 뚜렷·선홍 입술=자식·배우자운 길, 단치(端齒)=가정 화평.',
+    '',
+    '## 14. 인문·심리 서재 조언 (관상 기질별 처방)',
+    '판독에서 실제로 읽힌 기질·약점에만 아래 책을 엮는다. 사진에 근거 없는 책은 쓰지 않는다. 인용은 실제 구절·개념 그대로.',
+    '- 성급·각진 상(화형·각진 눈·뾰족 턱·단비·산근 붉음): 《논어》 자로 17장 “欲速則不達” — 서두르면 끝에 이르지 못한다; 《채근담》 “忙處要有悠閒的趣味” — 바쁠수록 한가한 운치를; 《위버멘쉬》 059 “분노는 시야를 흐리게 하고, 진짜 중요한 것들을 놓치게 만든다”; 《명상록》 6권 27장 “화내지 말고, 그들이 무엇을 잘못했는지를 보여주고 가르쳐 주어라”.',
+    '- 근심·좁은 미간·사안추: 《명상록》 8권 36장 “너를 짓누르는 것은 언제나 과거나 미래가 아니라 현재”; 《명상록》 12권 1장 “모든 과거를 그대로 인정하고, 미래를 섭리에 맡기는 가운데, 오직 현재만을 경건과 정의로써 대한다면”; 《장자》 양생주 “吾生也有涯，而知也無涯”; 《내면소통》 김주환 “마음근력의 핵심은 모든 두려움에서 완전히 벗어나는 것이다”(편도체 안정화·호흡); 《그리스도의 요가》 “진리를 드러내고자 한다면, 마음은 고요해져야만 한다”.',
+    '- 관계불안·처첩궁(눈꼬리 깊음·처짐)·입꼬리 처짐: 《논어》 학이 16장 “不患人之不己知，患不知人也”; 《장자》 산목 “君子之交淡若水，小人之交甘若醴”; 《채근담》 “徑路窄處，留一步與人行”·“不責人小過，不發人陰私，不念人舊惡”; 《명상록》 6권 27장.',
+    '- 고독·독립·역마(말상·이반귀·반쪽 눈썹): 《위버멘쉬》 004 “강한 사람은 ‘좋은 날’이 많은 사람이 아니다. 불안과 시련 속에서도 자신을 잃지 않고, 그 과정에서 자신의 길을 만들어가는 사람이다”; 《도덕경》 33장 “知人者智，自知者明。勝人者有力，自勝者強”; 《장자》 소요유 “且舉世而譽之而不加勸，舉世而非之而不加沮”.',
+    '- 말투·소통(언상·작은 입·입 비대칭): 《논어》 이인 24장 “君子欲訥於言而敏於行”; 《설득의 심리학》 치알디니 호감의 원칙 “우리는 자신과 닮은 사람을 좋아하고, 그런 사람의 부탁에는 자신도 모르게 승낙한다”; 《장자》 인간세 심재 “無聽之以耳而聽之以心，無聽之以心而聽之以氣”.',
+    '- 대기만성·초년약(상정 좁음·이마 흉터): 《맹자》 고자 하편 “天將降大任於是人也，必先苦其心志，勞其筋骨”; 《도덕경》 64장 “千里之行，始於足下”; 《논어》 이인 14장 “不患無位，患所以立”·자한 19장 “譬如爲山，未成一簣”; 《중용》 20장 “人一能之，己百之；人十能之，己千之”.',
+    '- 고집·지배·권력(사각턱·광대 과고·삼각안): 《도덕경》 49장 “聖人無常心，以百姓心爲心”; 《논어》 태백 7장 “士不可以不弘毅，任重而道遠”; 《서경》 대우모 “人心惟危，道心惟微，惟精惟一，允執厥中”·홍범 五事 “貌曰恭，言曰從，視曰明，聽曰聰，思曰睿”.',
+    '- 탐욕·비교·허영(광대·코 탐욕): 《상처받지 않을 권리》 강신주 “욕망의 집어등”·라캉 “지금 당신이 욕망하는 것이 진정으로 당신이 욕망하는 것인가?”; 《서경》 여오 “玩人喪德，玩物喪志”·홍범 五福(수·부·강녕·유호덕·고종명=상학 5복의 원전); 《도덕경》 44장 “知足不辱，知止不殆，可以長久”; 《채근담》 “花看半開，酒飲微醉”; 《위버멘쉬》 017 “비교로 길을 찾는 것이 아니라, 당신만의 기준을 세우는 것이다”.',
+    '- 기색 어둠·과로·두려움: 《내면소통》 “몸과 마음의 모든 병은 두려움에서 비롯된다”; 《그리스도의 강론》 1강 79 “두려움은 자아가 이해가 부족함으로 인해 생겨난 사념적 힘”, 85 “네가 두려움을 놓아버릴 때, 너의 신적 본성은 육체를 조화로운 정상상태로 회복하게 한다”; 《명상록》 5권 20장 “나의 길을 막고 있던 것들이 도리어 나의 길을 활짝 열어주는 것들이 된다”.',
+    '- 《서경》 홍범 五事(貌·言·視·聽·思→恭·從·明·聰·睿)는 얼굴·말·눈·귀·생각의 종합 총평 근거로 쓴다. 《쇼펜하우어 수상록》 “독서는 자기의 머리로 생각하는 대신에 다른 사람의 머리로 생각하는 것이다” — 읽기만 하고 사색하지 않는 습관을 경계하는 말.'
   ].join('\n');
 
   function criteriaPromptText() { return CRITERIA_PROMPT; }
@@ -2406,6 +2433,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     '- strengths: 눈에 띄는 좋은 점 3~4개. 원전 용어를 쓰되 괄호로 짧게 풀이한다. 각 항목은 2문장 내외로, 왜 장점인지(상학 원리)와 삶에서 어떻게 발현되는지(성정·일·인연 등)를 이 사진의 관찰 근거와 함께 풀이한다.\n' +
     '- cautions: 주의할 점 2~4개. part=부위, reading=어떻게 보이는지(2문장), fix=그 부위의 관찰에 직결된 구체적 보완법(상투적 마사지·색상 추천 금지)으로 2문장 적는다. reading에는 무엇이 어떻게 보여 어떤 상학적 작용·시기를 부르는지 근거를 담고, fix에는 이 얼굴의 그 특징에 맞는 실행법을 적는다. 겁주지 말고 "~하는 편이 좋겠다"로.\n' +
     '- gaeun: 이 사진에서 실제로 관찰된 부족하거나 막힌 부위·표정·습관(예: 가려진 이마, 흩어진 눈썹, 패인 삼각존, 처진 입꼬리, 뭉친 입술, 기색이 어두운 부위 등)에 1:1로 맞춘 맞춤형 개운법 3~4개. title=한 줄 제목, how=그 부위·습관을 바꾸는 구체적 실행법(2문장), why=이 얼굴의 어떤 특징 때문인지 상학적 이유(2문장). 어느 얼굴에나 똑같이 붙이는 상투적 조언(인당 마사지, 청색·특정 색 옷/소품, 추상적 명상·감사 등)은 사진에 직접 근거가 없으면 쓰지 않는다.\n' +
+    '- bookAdvice: [판독 기준] 14. 인문·심리 서재 조언에서 이 사진에 실제로 읽힌 기질·약점에 맞는 책 2~3권을 골라 적는다. 각 항목은 book(책 제목과 저자·편명, 예: “《논어》 공자”, “《명상록》 마르쿠스 아우렐리우스”, “《내면소통》 김주환”), quote(그 책에서 확인한 실제 구절 또는 핵심 개념 한 문장 — 지어내지 않는다), advice(이 사람의 실제 관찰된 관상 특징·기질과 연결해 삶의 태도·소통·습관 변화를 이끄는 세밀한 조언 2문장 내외)로 적는다. 관찰 특징과 연결되지 않는 책·구절은 넣지 않는다.\n' +
     '- talk: 이 관상을 소재로 학생과 대화를 여는 질문 2~3개. 가볍고 호기심을 끄는 말.\n' +
     '\n3) admin (관리자용 — 직설 분석)\n' +
     '- verdict: 가감 없는 총평 4~5문장. 좋은 점보다 실제로 문제가 되는 구조를 먼저. 삼정·오악·오관의 구조적 맞물림(어느 산이 임금을 받치고 어느 관이 무너지는지)과 시기별 흐름(초년·중년·말년)을 직설로 분석한다.\n' +
@@ -2429,7 +2457,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     '- 미신적 단정 대신 근거 부위를 밝힌다.\n' +
     '- 보완책·조언(gaeun, cautions.fix, 관리자용 조언 등)은 실제로 판독에서 짚은 흉·약점 부위에 직결된 것만 쓰고, 인당 마사지·청색 계열 등 어느 얼굴에나 붙는 상투적 조언은 쓰지 않는다.\n' +
     '- 피부의 일시적 트러블은 상처·점으로 읽지 않는다. 고정된 흔적만 본다.\n' +
-    '- 한국어로 쓴다. 번역투 대신 담백한 문장으로, 문장은 짧게. 전체 2,600~3,200자 안팎으로 원전 근거와 맥락을 담아 충실히 서술하되, 같은 말 반복·근거 없는 미사여구로 분량을 늘리지 않는다. 사진에서 확인되지 않은 부위·특징을 지어내지 않는다.\n';
+    '- 한국어로 쓴다. 번역투 대신 담백한 문장으로, 문장은 짧게. 전체 2,900~3,500자 안팎(bookAdvice 포함)으로 원전 근거와 맥락을 담아 충실히 서술하되, 같은 말 반복·근거 없는 미사여구로 분량을 늘리지 않는다. 사진에서 확인되지 않은 부위·특징을 지어내지 않는다.\n';
 
   function buildPrompt() {
     var g = $('mGender').value;
@@ -3136,7 +3164,28 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     }).filter(Boolean);
   }
 
-  function renderGeneral(g) {
+  /* bookAdvice(📚 인문·심리 서재의 조언) — 새로 생긴 항목이라 없는 옛 기록에서도 오류 없이 빈 배열을 돌려준다. */
+  function normalizeBookAdvice(raw) {
+    var list = [];
+    if (Array.isArray(raw)) list = raw;
+    else if (typeof raw === 'string' && raw.trim()) list = [{ advice: raw }];
+    else if (raw && typeof raw === 'object') list = Array.isArray(raw.items) ? raw.items : [raw];
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var x = list[i];
+      if (!x) continue;
+      if (typeof x === 'string') x = { quote: x };
+      if (typeof x !== 'object') continue;
+      var book = String(x.book || x.title || x.source || x.name || '').trim();
+      var quote = String(x.quote || x.saying || x.q || x.line || '').trim();
+      var advice = String(x.advice || x.tip || x.text || x.desc || x.description || x.note || '').trim();
+      if (!book && !quote && !advice) continue;
+      out.push({ book: book, quote: quote, advice: advice });
+    }
+    return out.slice(0, 4);
+  }
+
+  function renderGeneral(g) { 
     var pane = $('paneGeneral');
     pane.innerHTML = '';
     if (!g) return;
@@ -3198,6 +3247,23 @@ footer.foot b{color:var(--ink-2); font-weight:500}
           var p = el('p', 'fix');
           p.appendChild(el('b', '', '왜 — '));
           p.appendChild(document.createTextNode(x.why));
+          w.appendChild(p);
+        }
+        pane.appendChild(w);
+      });
+    }
+
+    var books = normalizeBookAdvice(g.bookAdvice);
+    if (books.length) {
+      pane.appendChild(secTitle('📚 인문·심리 서재의 조언'));
+      books.forEach(function (x) {
+        var w = el('div', 'item book-advice');
+        w.appendChild(el('h3', '', x.book || '서재의 조언'));
+        if (x.quote) w.appendChild(el('p', 'quote', '“' + x.quote + '”'));
+        if (x.advice) {
+          var p = el('p', 'fix');
+          p.appendChild(el('b', '', '조언 — '));
+          p.appendChild(document.createTextNode(x.advice));
           w.appendChild(p);
         }
         pane.appendChild(w);
@@ -3457,6 +3523,14 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       if (g.strengths && g.strengths.length) { L.push(''); L.push('좋은 점: ' + g.strengths.join(' / ')); }
       (g.cautions || []).forEach(function (c) { L.push('주의(' + (c.part || '') + '): ' + c.reading + ' → ' + c.fix); });
       (g.gaeun || []).forEach(function (x) { L.push('개운: ' + x.title + ' — ' + (x.how || '') + (x.why ? ' (왜: ' + x.why + ')' : '')); });
+      var bookList = normalizeBookAdvice(g.bookAdvice);
+      if (bookList.length) {
+        L.push('');
+        L.push('📚 인문·심리 서재의 조언:');
+        bookList.forEach(function (x) {
+          L.push('· ' + (x.book || '서재') + (x.quote ? ' — “' + x.quote + '”' : '') + (x.advice ? ' → ' + x.advice : ''));
+        });
+      }
       if (g.talk && g.talk.length) { L.push(''); L.push('대화 질문: ' + g.talk.join(' / ')); }
     }
     var dots = r.dots || [];
