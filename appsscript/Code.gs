@@ -1050,11 +1050,11 @@ function gwansangSetKey_(p) {
     }
     return { ok: false, error: 'no_key', message: '저장할 Gemini API 키를 입력해 주세요.' };
   }
-  if (key.length < 20 || key.length > 200 || !/^[A-Za-z0-9_\-]+$/.test(key)) {
-    return { ok: false, error: 'bad_key', message: 'Gemini API 키 형식이 아닙니다. AI Studio에서 복사한 키(AIza… 로 시작)를 넣어 주세요.' };
+  if (key.length < 20 || key.length > 200 || !/^[A-Za-z0-9_.\-]+$/.test(key)) {
+    return { ok: false, error: 'bad_key', message: 'Gemini API 키 형식이 아닙니다. AI Studio에서 복사한 키를 넣어 주세요.' };
   }
-  if (/^AIza/i.test(key) === false && key.length < 30) {
-    return { ok: false, error: 'bad_key', message: 'Gemini API 키 형식이 아닙니다. AI Studio에서 복사한 키(AIza… 로 시작)를 넣어 주세요.' };
+  if (/^(AIza|AQ\.)/i.test(key) === false && key.length < 30) {
+    return { ok: false, error: 'bad_key', message: 'Gemini API 키 형식이 아닙니다. AI Studio에서 복사한 키를 넣어 주세요.' };
   }
 
   var lim = null;
