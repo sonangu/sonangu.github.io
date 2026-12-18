@@ -2215,11 +2215,11 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     return null;
   }
 
-  /* 요청 한 번의 상한. 응답 없는 모델에 오래 묶이지 않게 짧게 두고, 설정에서 3.8-flash를
-     직접 고른 경우만 조금 더 기다린다. 첫 응답이 이 시간 안에 오지 않으면 그 모델은 접고
-     곧바로 다음 모델로 넘어간다. */
-  var TIMEOUT_MS = 14000;
-  var TIMEOUT_SLOW_MS = 18000;
+  /* 요청 한 번의 상한. 이미지 분석과 관상 JSON 생성에 15~25초 걸리는 정상 요청을 끊지 않도록
+     30초를 두고, 설정에서 3.8-flash를 직접 고른 경우만 38초까지 기다린다. 503·429 혼잡은
+     서버가 1~2초 만에 바로 거절하므로 기다리지 않고 곧바로 다음 모델로 넘어간다. */
+  var TIMEOUT_MS = 30000;
+  var TIMEOUT_SLOW_MS = 38000;
 
   function geminiPost(key, url, body, timeoutMs) {
     var ctrl = null, timer = null;
@@ -2265,10 +2265,10 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   var K_LASTOK = 'yslee.gwansang.lastOkModel';
   var SECOND_PASS_DELAY_MS = 1500;
   /* 판독 한 번의 전체 마감. 이 시간을 넘기면 아직 남은 모델이 있어도 그만두고 알린다.
-     (모델 4개 × 14초 = 56초까지 늘어질 수 있어 마감을 짧게 잡는다.) */
-  var RETRY_DEADLINE_MS = 45000;
+     (모델 4개 × 30초 = 최대 120초까지 늘어질 수 있어 마감을 90초로 잡는다.) */
+  var RETRY_DEADLINE_MS = 90000;
   /* 2바퀴째는 여기까지만 쓴 경우에 허용한다 — 이미 오래 걸렸으면 한 바퀴 더 돌지 않는다. */
-  var SECOND_ROUND_LIMIT_MS = 28000;
+  var SECOND_ROUND_LIMIT_MS = 50000;
 
   function isTransient(err) {
     if (!err) return false;
@@ -2529,7 +2529,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
 
   /* ================= 공용 키 모드 (작업실 서버 대행) =================
      개인 Gemini 키가 비어 있으면 작업실 서버(Code.gs)의 gwansangAnalyze로 판독한다.
-     서버가 모델 폴백·400 옵션 조정·혼잡 재시도를 맡고, 브라우저는 전체 45초 상한만 건다. */
+     서버가 모델 폴백·400 옵션 조정·혼잡 재시도를 맡고, 브라우저는 전체 90초 상한만 건다. */
   function readServerCandidate(d) {
     var finish = String((d && d.finishReason) || '');
     if (d && d.blocked) {
