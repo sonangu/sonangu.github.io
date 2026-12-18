@@ -439,7 +439,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
           <div class="video-head">
             <h3>🎬 동영상 <span class="opt">선택 · 5~15초</span></h3>
           </div>
-          <p class="hint">5~15초 영상이면 장면 4장을 자동으로 뽑아 함께 봅니다.</p>
+          <p class="hint">5~15초 영상이면 장면 3장을 가볍게 뽑아 함께 봅니다. 정면·측면 사진을 같이 넣으면 장면 2장만 보냅니다.</p>
           <div class="vgrid" id="vgrid" hidden></div>
           <div class="shot-actions">
             <button type="button" class="chip-btn" id="pickVideoBtn">파일 고르기</button>
@@ -1466,8 +1466,9 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   var IMG_EXT_RE = /\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i;
   var VIDEO_EXT_RE = /\.(mp4|m4v|mov|webm|mkv|3gp|3gpp|ogv|avi)$/i;
   var VIDEO_MAX_MB = 100;
-  var FRAME_MAX_SIDE = 640;                 /* 동영상에서 뽑는 장면 한 장의 긴 변(px) */
-  var VIDEO_FRACTIONS = [0.12, 0.37, 0.63, 0.88];  /* 영상 길이에서 장면을 뽑을 지점 */
+  var FRAME_MAX_SIDE = 512;                 /* 동영상에서 뽑는 장면 한 장의 긴 변(px) — 작게 뽑아 보내는 양을 줄인다 */
+  var VIDEO_FRACTIONS = [0.18, 0.50, 0.82];  /* 영상 길이에서 장면을 뽑을 지점(3장) */
+  var PHOTO_WITH_VIDEO_FRAMES = 2;          /* 사진(정면·측면)을 함께 보낼 때 동영상에서 더 실을 장면 수 */
 
   function pickPhoto(target, useCamera) {
     var inp = document.createElement('input');
@@ -1574,7 +1575,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
 
   /* ================= 동영상 ================= */
   /* 동영상은 이 기기 브라우저 안에서만 읽는다. 영상을 서버로 올리는 것으로 하지 않고,
-     숨김 <video>에 담아 몇 지점으로 옮겨 다니며 <canvas>로 장면 4장만 뽑아 JPEG로 보낸다. */
+     숨김 <video>에 담아 몇 지점으로 옮겨 다니며 <canvas>로 장면 3장만 뽑아 JPEG(긴 변 512px·품질 0.72)로 보낸다. */
   function setVStatus(text) {
     var s = $('vstatus');
     if (s) s.textContent = text || '';
@@ -1611,7 +1612,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     S.videoBusy = true;
     S.videoFrames = null; S.videoThumb = ''; S.videoInfo = null;
     drawVideo();
-    setVStatus('동영상에서 장면을 뽑는 중…');
+    setVStatus('동영상에서 장면 3장을 가볍게 뽑는 중…');
     $('goBtn').disabled = true;
     extractFrames(file).then(function (out) {
       S.videoBusy = false;
@@ -1630,7 +1631,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     });
   }
 
-  /** 동영상 파일 → 장면 4장(JPEG b64) + 기록용 썸네일. 실패한 장면은 건너뛴다. */
+  /** 동영상 파일 → 장면 3장(JPEG b64) + 기록용 썸네일. 실패한 장면은 건너뛴다. */
   function extractFrames(file) {
     return new Promise(function (resolve, reject) {
       var url = '';
@@ -1675,7 +1676,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         });
       }
 
-      function grab(withThumb) {
+      function grab(withThumb, frac) {
         try {
           var w = v.videoWidth || 0, h = v.videoHeight || 0;
           if (!w || !h) return null;
@@ -1687,7 +1688,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
           var dataUrl = cv.toDataURL('image/jpeg', 0.72);
           var b64 = dataUrl.indexOf(',') > -1 ? dataUrl.split(',')[1] : '';
           if (!b64) return null;
-          var out = { frame: { b64: b64, mime: 'image/jpeg', preview: dataUrl }, thumb: null };
+          var out = { frame: { b64: b64, mime: 'image/jpeg', preview: dataUrl, at: frac }, thumb: null };
           if (withThumb) {
             var tw = Math.min(160, cw);
             var th = Math.max(1, Math.round(ch * (tw / cw)));
@@ -1711,7 +1712,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
           if (i >= times.length) { finish({ frames: frames, thumb: thumb, secs: d }); return; }
           var at = i;
           seekTo(times[at]).then(function () {
-            var got = grab(at === 0);
+            var got = grab(at === 0, VIDEO_FRACTIONS[at]);
             if (got) {
               frames.push(got.frame);
               if (got.thumb) thumb = got.thumb;
@@ -1767,7 +1768,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     if (clearBtn) clearBtn.hidden = !(frames.length || S.videoBusy);
     if (frames.length && S.videoInfo) {
       var s = Math.round(S.videoInfo.secs || 0);
-      setVStatus('동영상 ' + (s ? s + '초' : '') + ' · 장면 ' + frames.length + '장을 뽑았습니다. 이 장면들이 판독에 함께 들어갑니다.');
+      setVStatus('동영상 ' + (s ? s + '초' : '') + ' · 장면 ' + frames.length + '장을 가볍게 뽑았습니다.' +
+        (frames.length > PHOTO_WITH_VIDEO_FRAMES ? ' 정면·측면 사진을 함께 넣으면 이 중 ' + PHOTO_WITH_VIDEO_FRAMES + '장만 보냅니다.' : ' 이 장면들이 판독에 함께 들어갑니다.'));
     } else if (!S.videoBusy) {
       setVStatus('');
     }
@@ -2056,7 +2058,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     var g = $('mGender').value;
     var a = $('mAge').value;
     var notes = $('mNotes').value.trim();
-    var frames = S.videoFrames || [];
+    var frames = videoFramesToSend();
     var shots = [];
     if (S.front) shots.push('정면 사진 1장');
     if (S.side) shots.push('측면 사진 1장');
@@ -2072,7 +2074,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     lines.push('교수님이 적어 준 특이사항: ' + (notes || '없음'));
     lines.push('사진: ' + (shots.length ? shots.join(' + ') : '없음'));
     if (frames.length) {
-      lines.push('동영상 장면은 영상 길이의 12%·37%·63%·88% 지점을 차례로 뽑은 것이다. 장면마다 고개 각도가 달라 측면·반측면 설곽(콧대·턱선·하악각·광대 높이), 귀의 모양과 뒤집힘(개화이), 목·어깨 기울기를 이 장면들에서 직접 확인하고, 확인한 것은 limits.unseen에서 뺀다. 모두 같은 사람의 장면이므로 서로 다른 사람으로 보지 않는다.');
+      var ats = frames.map(function (fr) { return Math.round((fr.at == null ? 0 : fr.at) * 100) + '%'; });
+      lines.push('동영상 장면은 영상 길이의 ' + (ats.length > 1 ? ats.slice(0, -1).join('·') + '·' + ats[ats.length - 1] : ats[0]) + ' 지점을 차례로 뽑은 것이다. 장면마다 고개 각도가 달라 측면·반측면 설곽(콧대·턱선·하악각·광대 높이), 귀의 모양과 뒤집힘(개화이), 목·어깨 기울기를 이 장면들에서 직접 확인하고, 확인한 것은 limits.unseen에서 뺀다. 모두 같은 사람의 장면이므로 서로 다른 사람으로 보지 않는다.');
     }
     lines.push(PROMPT_TAIL);
     return lines.join('\n');
@@ -2278,12 +2281,22 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     } catch (e) {}
   }
 
+  /** 사진과 함께 보낼 때는 동영상 장면을 앞·뒤 2장만 고른다(사진+동영상 합쳐 3~4장). 동영상만이면 전부 보낸다. */
+  function videoFramesToSend() {
+    var frames = (S.videoFrames || []).filter(function (fr) { return fr && fr.b64; });
+    if (!frames.length) return [];
+    if ((S.front || S.side) && frames.length > PHOTO_WITH_VIDEO_FRAMES) {
+      return [frames[0], frames[frames.length - 1]];
+    }
+    return frames;
+  }
+
   function buildParts(prompt) {
     var parts = [{ text: prompt }];
     if (S.front) parts.push({ inline_data: { mime_type: S.front.mime || 'image/jpeg', data: S.front.b64 } });
     if (S.side) parts.push({ inline_data: { mime_type: S.side.mime || 'image/jpeg', data: S.side.b64 } });
-    (S.videoFrames || []).forEach(function (fr) {
-      if (fr && fr.b64) parts.push({ inline_data: { mime_type: fr.mime || 'image/jpeg', data: fr.b64 } });
+    videoFramesToSend().forEach(function (fr) {
+      parts.push({ inline_data: { mime_type: fr.mime || 'image/jpeg', data: fr.b64 } });
     });
     return parts;
   }
