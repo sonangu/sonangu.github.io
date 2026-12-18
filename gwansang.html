@@ -171,6 +171,7 @@ main{padding-bottom:56px}
   body.print-only-result #resultCard .res-tools,
   body.print-only-result #resultCard .savebar,
   body.print-only-result #resultCard .modes,
+  body.print-only-result #resultCard .res-again,
   body.print-only-result #resultCard .usage{display:none !important}
   @page{margin:12mm}
 }
@@ -289,6 +290,17 @@ main{padding-bottom:56px}
 .unseen b{font-size:12.5px; color:var(--ink)}
 .unseen span{display:block; font-size:11.5px; color:var(--muted); line-height:1.55}
 .usage{margin:10px 2px 0; font-size:11px; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums}
+/* 점·반점 */
+.dots-sec{background:#FFFDF6; border:1px solid #EBDCC0; border-radius:12px; padding:10px 12px; margin-bottom:10px}
+.dots-sec .mini-h{display:flex; align-items:center; gap:6px; color:#7A5A24}
+.dots-list{display:grid; gap:7px; margin:0; padding:0; list-style:none}
+.dot-row{display:grid; gap:2px; font-size:12.5px; line-height:1.62; color:var(--ink-2); word-break:keep-all}
+.dot-where{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-weight:600; color:var(--ink)}
+.dot-mode{flex:none; font-size:10px; font-weight:500; border-radius:6px; padding:1px 6px; background:#F2EBDC; color:#7A5A24}
+.dot-mean{display:block; font-size:12.5px; color:var(--ink-2)}
+/* 하단 새로 분석 */
+.res-again{margin-top:16px; padding-top:14px; border-top:1px solid var(--line-soft)}
+.res-again .btn.block{margin-top:0}
 
 /* 사전 */
 .dict summary{cursor:pointer; font-family:"Noto Serif KR",Georgia,serif; font-size:15.5px; font-weight:600; list-style:none;
@@ -502,6 +514,9 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         <div class="pane" id="paneAdmin" role="tabpanel" aria-labelledby="modeAdmin" hidden></div>
         <div class="limits" id="limitsBox"></div>
         <p class="usage" id="usageLine"></p>
+        <div class="res-again no-print">
+          <button type="button" class="btn primary block" id="againBottomBtn">🔄 새로 분석</button>
+        </div>
       </div>
 
       <div class="card" id="historyCard" hidden>
@@ -649,7 +664,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   var K_HIST = 'ys_gwansang_history_v1';        // 관리자용 관상 기록(이 기기 localStorage)
   var HIST_MAX = 100;
   var DEFAULT_MODEL = 'gemini-3.5-flash-lite';
-  var MAX_SIDE = 896;                       /* 사진 긴 변(px) — 비전 입력 토큰과 업로드 시간을 줄인다 */
+  var MAX_SIDE = 1024;                      /* 사진 긴 변(px) — 점·반점까지 또렷이 보이도록 1024px 유지 */
 
   /* ================= 판독 기준 (화면 사전 + 프롬프트) ================= */
   var CRITERIA = [
@@ -800,7 +815,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         '<p><b>여자 우측 이마</b> — 상단·측면: 군왕부(귀한 배우자)·구부(배우자 변동)·방부모·소노·극모·귀부인·백호(상해·혈광·분쟁). 눈썹 위(안→바깥): 귀처(독수공방 우려)·부인(돈이 많으나 액과 큰 기복)·거부(큰 부자이나 다부).</p>' +
         '<p><b>여자 좌측 이마</b> — 재가(재혼)·방부·객사·손부/음탕·산액(임신·출산)·불입산(이동 액)·해친(친족)·고독.</p>' +
         '<p><b>남자 좌측 이마 끝 3등분</b> — 상단 단명·중단 극사·하단 흉. 이마는 양이 융성한 부위라 남자는 우측에서 좌측으로 갈수록 양기가 세지고 극에 달해 꺾이는 좌측 끝의 점이 강하게 흉으로 작용한다.</p>' +
-        '<p><b>그 밖</b> — 우측 이마 바깥 상단=대부(큰 부자). 좌측 눈썹 안쪽 아래=남자 대관(크게 출세)·여자 의잠(손재주·생활력으로 집안을 일으킴). 여성 산근 점=방부(코뿌리는 남편의 뿌리), 남성 산근 점=관귀(벼락출세 뒤 기본 액과 색난으로 추락하는 양면). 목 정면 중앙=살부(남편에게 해). 콧등 중앙=수액(물 사고)·색난. 코 주변 6곳: 산근 양옆 방부(29·41세), 우 콧방울 위 도액, 좌 콧방울 위 파재, 양 콧방울 옆 전(재산). 코 연상=관귀와 관화의 양면. 입꼬리 주변=복록이면서 성적 대상화의 곤혹. 여자 우측 턱=자진. 여자 우측 귀 아래 턱선=내면의 깊은 고통·난치병·자해 기운. 여자 좌측 뺨=경부(남편을 공경하나 관계의 질에 따라 갈림).</p>' +
+        '<p><b>그 밖</b> — 우측 이마 바깥 상단=대부(큰 부자), 우측 이마 최상단=방부(부친 인연을 방해). 좌측 눈썹 안쪽 아래=남자 대관(크게 출세)·여자 의잠(손재주·생활력으로 집안을 일으킴). 여성 산근 점=방부(코뿌리는 남편의 뿌리), 남성 산근 점=관귀(벼락출세 뒤 기본 액과 색난으로 추락하는 양면). 목 정면 중앙=살부(남편에게 해). 콧등 중앙=수액(물 사고)·색난. 코 주변 6곳: 산근 양옆 방부(29·41세), 우 콧방울 위 도액, 좌 콧방울 위 파재, 양 콧방울 옆 전(재산). 코 연상=관귀와 관화의 양면. 입꼬리 주변=복록이면서 성적 대상화의 곤혹. 눈 바깥 아래 볼·광대 위=호색. 좌측 입꼬리 바깥 위 볼=질고. 좌측 아래 볼·턱선 위=수액. 여자 우측 턱=자진. 여자 우측 귀 아래 턱선=내면의 깊은 고통·난치병·자해 기운. 여자 좌측 뺨=경부(남편을 공경하나 관계의 질에 따라 갈림).</p>' +
         '<p><b>귀 앞 명문(命門)을 가로막는 점 — 반드시 제거</b> — 귀 앞쪽 돌기(명문, 명줄로 들어가는 문) 바로 앞·아래 경계, 생명을 가로지르는 뼈의 끝에 나는 점이다. 나(코)로부터 이어지는 기를 완전히 막아 난치병·큰 고생 전에 주로 나타나는 최흉점(죽는 점)이므로 반드시 제거한다.</p>' +
         '<p><b>턱 바깥 경계 도로(道路) 점 — 도화겁(桃花劫)</b> — 눈썹 끝을 기준으로 안쪽은 양(陽), 바깥쪽은 음(陰)이며, 양에서 음으로 나가는 턱의 문 앞 자리를 도로라 한다. 이렇게 음양 경계선에 있는 점은 모두 기본 도화가 되는데, 특히 도로 점은 연애·색정 분쟁(도화겁), 원치 않는 삼각관계, 억울한 구설·헛소문을 부르기 쉬우므로 관계의 경계를 분명히 그어야 한다.</p>' +
         '<p>턱의 큰 점·사마귀는 재산·부하 운이 길흉을 반복하고 자식 문제로 곤혹을 치르기 쉬우며 물 관련 업종은 금기다. 위치가 한 끗만 달라도 길흉이 갈리므로 애매하면 단정하지 않는다.</p>'
@@ -1522,7 +1537,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         var cx = cv.getContext('2d');
         cx.drawImage(img, 0, 0, cw, ch);
         var dataUrl;
-        try { dataUrl = cv.toDataURL('image/jpeg', 0.78); } catch (e) { dataUrl = String(reader.result); }
+        try { dataUrl = cv.toDataURL('image/jpeg', 0.84); } catch (e) { dataUrl = String(reader.result); }
         var b64 = dataUrl.indexOf(',') > -1 ? dataUrl.split(',')[1] : '';
         if (!b64) { setMsg('사진을 처리하지 못했습니다. 다른 사진으로 해 주세요.'); return; }
         S[target] = { b64: b64, mime: 'image/jpeg', preview: dataUrl };
@@ -1965,10 +1980,10 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     '찰색은 조명·화장·필터에 흔들리니 사진 확신도가 낮다 — 결과에 밝힌다.',
     '',
     '## 9. 점 · 반점(위치·벡터)',
-    '점은 위치(벡터)가 핵심 — 성향에 +5점 기운의 표식. 정중선(이마 중앙~인당~산근~코~인중~입~턱)은 점이 없어야 깨끗하다. 점은 없는 것이 좋으나 제거 흉터(죽은 땅)가 지면 두는 편이 낫다.',
-    '눈밑·눈윗점 — 남자 눈밑 11곳 우(파·방자·방녀·방부·흉) 좌(흉·방남·방처·소녀·길·색난·지혜), 여자 눈밑 10곳 우(겁도·장길·호간·소자·화액) 좌(흉·방자·곡부·호색·색난·지혜), 여자 눈윗점 10곳+ 우(길·부리·의부·옥) 좌(의잠·의자·귀부·방부·장명) 중앙(방주·액), 남자 눈윗점 11곳은 3번(관)·5번(돈)·8번(대관)·9번(의관)만 둔다.',
-    '이마 점 — 여자 우측(상단·측면: 군왕부·구부·방부모·소노·극모·귀부인·백호 / 눈썹 위: 귀처·부인·거부), 여자 좌측(재가·방부·객사·손부/음탕·산액·불입산·해친·고독), 남자 좌측 끝 3등분(상단 단명·중단 극사·하단 흉), 우 이마 바깥 상단=대부, 좌 눈썹 아래=대관·의잠.',
-    '그 밖 — 여성 산근 점=방부(코뿌리는 남편의 뿌리), 남성 산근 점=관귀(벼락출세 뒤 추락의 양면), 목 정면 중앙=살부(남편에게 해), 콧등 중앙=수액·색난, 코 주변 6곳: 산근 양옆 방부(29·41세)·우 콧방울 위 도액·좌 콧방울 위 파재·양 콧방울 옆 전, 코 연상=관귀와 관화, 여자 우측 턱=자진, 여자 우측 귀 아래 턱선=내면의 고통·난치병·자해, 여자 좌측 뺨=경부.',
+    '점은 크기보다 위치(벡터)가 핵심 — 성향에 ±1~5점 기운을 보태는 표식으로 본판을 뒤집지 않는다. 정중선(이마 중앙~인당~산근~코~인중~입~턱 중앙)은 점이 없어야 깨끗하다. 점은 없는 것이 좋으나 제거 흉터(죽은 땅)가 지면 두는 편이 낫다.',
+    '눈밑·눈윗점 — 남자 눈밑 11곳 우(바깥→안쪽: 파[우측 눈꼬리 바깥 광대 위, 일을 깨뜨림]·방자·방녀·방부·흉) 좌(안쪽→바깥: 흉·방남·방처·소녀·길·색난·지혜), 여자 눈밑 10곳 우(겁도·장길·호간·소자·화액) 좌(흉·방자·곡부·호색·색난·지혜), 여자 눈윗점 10곳+ 우(길·부리·의부·옥[형살·구설·송사]) 좌(의잠·의자·귀부·방부·장명) 중앙(방주[미간·인당=윗사람·배우자와 충돌]·액[콧등 정중앙=큰 고비]), 남자 눈윗점 11곳은 3번(관)·5번(돈)·8번(대관)·9번(의관)만 둔다.',
+    '이마 점 — 여자 우측(상단·측면: 군왕부·구부·방부모·소노·극모·귀부인·백호 / 눈썹 위: 귀처·부인·거부), 여자 좌측(재가·방부·객사·손부/음탕·산액·불입산·해친·고독), 남자 좌측 끝 3등분(상단 단명·중단 극사·하단 흉), 우 이마 바깥 상단=대부, 우 이마 최상단=방부, 좌 눈썹 안쪽 아래=남자 대관·여자 의잠.',
+    '그 밖 — 여성 산근 점=방부(코뿌리는 남편의 뿌리), 남성 산근 점=관귀(벼락출세 뒤 추락의 양면), 목 정면 중앙=살부(남편에게 해), 콧등 중앙=수액·색난, 코 주변 6곳: 산근 양옆 방부(29·41세)·우 콧방울 위 도액·좌 콧방울 위 파재·양 콧방울 옆 전(재산), 코 연상=관귀와 관화, 입꼬리 주변=여성 복록이자 성적 대상화의 곤혹, 눈 바깥 아래 볼·광대 위=호색, 좌측 입꼬리 바깥 위 볼=질고, 좌측 아래 볼·턱선 위=수액, 여자 우측 턱=자진, 여자 우측 귀 아래 턱선=내면의 고통·난치병·자해, 여자 좌측 뺨=경부.',
     '귀 앞 명문(命門)을 가로막는 점 — 반드시 제거: 명줄로 들어가는 문 앞·아래, 생명을 가로지르는 뼈 끝의 점. 기를 막아 난치병·큰 고생 전에 나타나는 최흉점(죽는 점).',
     '턱 바깥 경계 도로(道路) 점 — 도화겁(桃花劫): 눈썹 끝 기준 안쪽은 양(陽), 바깥은 음(陰)이며 양에서 음으로 나가는 턱의 문 앞이 도로 — 연애·색정 분쟁(도화겁)·삼각관계·억울한 구설을 부르니 경계를 그어야 한다. 턱 큰 점·사마귀=재산·부하 운의 길흉 반복·자식 문제·물 업종 금기(애매하면 단정하지 않는다).',
     '',
@@ -1992,7 +2007,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     '너는 이용승 교수님이 쓰는 관상 판독 보조다. 아래 [판독 기준]은 전통 관상학(삼정·오악·십이궁)과 허영만 《꼴》, 신기원 《꼴 관상학》, 교수님이 축적한 자료를 정리한 것이다. 이 기준을 그대로 적용해 사진 속 인물을 읽는다.\n' +
     '\n[읽는 원칙 — 가장 중요]\n' +
     '1. 사진에서 실제로 보이는 것만 판독한다. 각도·조명·머리카락·화장·수염·필터로 가려진 부위를 추측으로 채우지 않는다.\n' +
-    '2. 다음은 정면 사진만으로는 확인이 어려운 영역이다: 음성상(목소리·말투·말의 속도), 뒤에서 본 하악각과 두상 양옆, 귀가 뒤집혔는지(개화이·이반)와 귀 뒤쪽, 이마의 원래 발제선(탈모·앞머리), 찰색(기색)의 정확한 색, 점·반점의 정확한 좌표(좌우·안쪽/바깥쪽), 눈썹 털의 결, 치아와 잇몸, 인중의 깊이, 목·어깨·골반·팔꿈치. 다만 동영상 장면이 함께 실려 와 그 장면에서 실제로 보이는 것은 이 목록에서 빼고 판독한다.\n' +
+    '2. 다음은 정면 사진만으로는 확인이 어려운 영역이다: 음성상(목소리·말투·말의 속도), 뒤에서 본 하악각과 두상 양옆, 귀가 뒤집혔는지(개화이·이반)와 귀 뒤쪽, 이마의 원래 발제선(탈모·앞머리), 찰색(기색)의 정확한 색, 눈썹 털의 결, 치아와 잇몸, 인중의 깊이, 목·어깨·골반·팔꿈치. 다만 동영상 장면이 함께 실려 와 그 장면에서 실제로 보이는 것은 이 목록에서 빼고 판독한다.\n' +
+    '2-1. 점·반점·사마귀는 정면 사진에서 분명히 보이면 반드시 dots에 적는다. 얼굴 전체(이마·눈썹·눈가·눈두덩·관자·코·산근·광대·볼·입가·입꼬리·인중·턱·귀 앞 등)를 살펴 위치와 좌우(본인 기준 왼쪽/오른쪽)를 파악하고, [판독 기준] 9. 점·반점(위치·벡터)의 길흉으로 해석한다. 화질·머리카락·조명·각도 때문에 실제로 확인되지 않을 때만 limits.unseen으로 넘긴다. 사진에 점이 보이는데 dots를 빈 배열로 두지 않는다.\n' +
     '3. 위 영역은 limits.unseen에 넣고, 항목마다 왜 사진으로 알 수 없는지와 무엇을 물어보거나 어떤 사진(측면·뒤통수·자연광·무화장)을 받으면 되는지 적는다. 억지로 판독하지 않는다.\n' +
     '4. 탈모가 있거나 이마가 넓어 보이면 현재 모발선이 아니라 눈썹 위 손가락 3~4개 높이의 원래 발제선을 가정해 상정을 잡고, 그 가정을 밝힌다. 탈모로 드러난 이마를 "상정이 넓다"고 읽지 않는다.\n' +
     '5. 사진 상태(정면 여부, 흐림, 역광, 마스크·선글라스·앞머리, 필터 의심)를 face.quality에 적고, 판독 신뢰도가 낮으면 그 이유를 밝힌다. 얼굴이 없거나 판독이 불가능하면 face.detected를 false로 두고 화면에 보일 안내 문구만 quality에 적는다.\n' +
@@ -2023,7 +2039,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     '- seen: 사진에서 실제로 확인한 부위·요소 목록.\n' +
     '- unseen: 사진으로 판단할 수 없어 넘긴 항목 3~5개. what=항목, why=왜 사진으로 알 수 없는지, ask=무엇을 물어보거나 어떤 사진을 받으면 되는지.\n' +
     '\n5) dots\n' +
-    '- 사진에서 점·반점이 보이면 where(위치)·meaning(의미)·mode(일반/관리자/공통)로 2~6개. 위치가 애매하면 넣지 않는다. 없으면 빈 배열.\n' +
+    '- 사진에서 보이는 점·반점·사마귀가 있으면 빠뜨리지 말고 where(부위·좌우, 예: "우측 눈밑 바깥쪽")·meaning(판독 기준 9. 점·반점에 따른 길흉 해석)·mode(일반/관리자/공통)로 2~6개 적는다. 위치를 파악할 수 있으면 반드시 넣고, 사진에 전혀 보이지 않을 때만 빈 배열로 둔다.\n' +
     '\n[지키는 것]\n' +
     '- 보이는 것만 읽는다. 가려진 부위를 추측으로 채우지 않는다.\n' +
     '- 일반용과 관리자용은 같은 판독에서 나온 것이어야 하고 서로 모순되지 않는다.\n' +
@@ -2833,11 +2849,21 @@ footer.foot b{color:var(--ink-2); font-weight:500}
 
     var dots = r.dots || [];
     if (dots.length) {
-      var dsec = el('div');
-      dsec.appendChild(el('p', 'mini-h', '눈에 띈 점·반점'));
-      var dul = el('ul', 'bullets');
+      /* 점·반점은 일반용·관리자용 어느 탭에서도 누락되지 않게 모두 보여 준다.
+         mode는 거르는 데 쓰지 않고 참고 표시로만 붙인다. */
+      var dsec = el('div', 'dots-sec');
+      dsec.appendChild(el('p', 'mini-h', '📍 눈에 띈 점·반점'));
+      var dul = el('ul', 'dots-list');
       dots.forEach(function (d) {
-        dul.appendChild(el('li', '', (d.where ? d.where + ' — ' : '') + (d.meaning || '')));
+        if (typeof d === 'string') { dul.appendChild(el('li', 'dot-row', d)); return; }
+        if (!d) return;
+        var li = el('li', 'dot-row');
+        var wh = el('span', 'dot-where', d.where || '위치 미상');
+        var md = String(d.mode || '').trim();
+        if (md) wh.appendChild(el('span', 'dot-mode', md));
+        li.appendChild(wh);
+        if (d.meaning) li.appendChild(el('span', 'dot-mean', d.meaning));
+        dul.appendChild(li);
       });
       dsec.appendChild(dul);
       box.appendChild(dsec);
@@ -2975,6 +3001,16 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       (g.cautions || []).forEach(function (c) { L.push('주의(' + (c.part || '') + '): ' + c.reading + ' → ' + c.fix); });
       (g.gaeun || []).forEach(function (x) { L.push('개운: ' + x.title + ' — ' + x.how); });
       if (g.talk && g.talk.length) { L.push(''); L.push('대화 질문: ' + g.talk.join(' / ')); }
+    }
+    var dots = r.dots || [];
+    if (dots.length) {
+      L.push('');
+      L.push('[점·반점]');
+      dots.forEach(function (d) {
+        if (typeof d === 'string') { L.push('· ' + d); return; }
+        if (!d) return;
+        L.push('· ' + (d.where || '') + (d.mode ? ' (' + d.mode + ')' : '') + (d.meaning ? ' — ' + d.meaning : ''));
+      });
     }
     var lim = r.limits || {};
     if (lim.unseen && lim.unseen.length) {
@@ -3311,12 +3347,14 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     $('copyBtn').addEventListener('click', copyResult);
     $('pdfBtn').addEventListener('click', savePdf);
     $('shareBtn').addEventListener('click', shareResult);
-    $('againBtn').addEventListener('click', function () {
+    function againReset() {
       resetInputs();
       /* 사진을 올리는 자리로 돌아가 다음 사람을 바로 넣을 수 있게 */
       var t = $('frontFrame') || $('goBtn');
       t.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
+    }
+    $('againBtn').addEventListener('click', againReset);
+    if ($('againBottomBtn')) $('againBottomBtn').addEventListener('click', againReset);
 
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
