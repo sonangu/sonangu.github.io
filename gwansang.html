@@ -1155,8 +1155,17 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   function idbRunMedia(mode, fn) {
     return idbOpenMedia().then(function (db) {
       return new Promise(function (resolve) {
-        var out = null, closed = false;
-        function finish() { if (closed) return; closed = true; try { db.close(); } catch (e) {} resolve(out); }
+        var out = null, closed = false, timer = null;
+        function finish() {
+          if (closed) return; closed = true;
+          if (timer) clearTimeout(timer);
+          try { db.close(); } catch (e) {}
+          resolve(out);
+        }
+        /* 트랜잭션이 끝나지 않고 멈춰 버리는 경우(브라우저 저장소 잠김·사생활 보호 모드 등)에도
+           읽기/쓰기가 영원히 기다리지 않고 빈 값으로 끝나게 한다. 이게 없으면 기록 사진을 여는
+           mediaLoading 이 영원히 true 로 남아 '다시 분석'이 먹통이 된다. */
+        timer = setTimeout(finish, 2500);
         try {
           var tx = db.transaction(K_MEDIA_STORE, mode);
           var req = fn(tx.objectStore(K_MEDIA_STORE));
@@ -1164,7 +1173,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
           tx.oncomplete = finish;
           tx.onerror = finish;
           tx.onabort = finish;
-        } catch (e) { closed = true; try { db.close(); } catch (e2) {} resolve(null); }
+        } catch (e) { closed = true; if (timer) clearTimeout(timer); try { db.close(); } catch (e2) {} resolve(null); }
       });
     }).catch(function () { return null; });
   }
@@ -1474,8 +1483,10 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     rm.textContent = '기록 · ' + (rec.date || '') + (rm.textContent ? ' · ' + rm.textContent : '');
     toast('기록을 열었습니다.');
     S.mediaLoading = true;
+    var settled = false;
     var job = restoreRecordMedia(rec, seq).then(function (kind) {
-      if (seq !== S.openSeq) return kind;
+      if (seq !== S.openSeq || settled) return kind;
+      settled = true;
       S.mediaLoading = false;
       if (opts && opts.autoAnalyze) {
         if (kind === 'none' || kind === 'stale') {
@@ -1483,27 +1494,77 @@ footer.foot b{color:var(--ink-2); font-weight:500}
           scrollToPhotoInput();
           toast('저장된 사진이 없어 사진 칸으로 안내했습니다.');
         } else {
+          toast('최신 기준으로 다시 분석합니다…');
           analyze({ keepRecord: true });
         }
       }
       return kind;
+    }, function () {
+      if (seq !== S.openSeq || settled) return 'none';
+      settled = true;
+      S.mediaLoading = false;
+      setMsg('저장된 사진을 불러오지 못했습니다. 사진을 다시 올려 주세요.');
+      if (opts && opts.autoAnalyze) {
+        scrollToPhotoInput();
+        toast('저장된 사진을 불러오지 못해 사진 칸으로 안내했습니다.');
+      }
+      return 'none';
     });
     S.mediaJob = job;
+    /* 복원이 어떤 이유로든 끝나지 않더라도 '불러오는 중' 상태에 갇히지 않게 마지막 안전장치를 둔다. */
+    setTimeout(function () {
+      if (seq !== S.openSeq || settled) return;
+      settled = true;
+      S.mediaLoading = false;
+      setMsg('저장된 사진을 불러오지 못했습니다. 사진을 다시 올려 주세요.');
+    }, 6000);
     return job;
+  }
+
+  /** '다시 분석' 버튼의 진행 표시 — 상태: 'run'(판독 중) · 'load'(사진 복원 기다리는 중) · false(기본). */
+  function reanalyzeBtnState(state, secs) {
+    var b = $('reanalyzeBtn');
+    if (!b) return;
+    if (state === 'run') {
+      b.disabled = true;
+      b.textContent = '⏳ 다시 분석 중… ' + (secs || 0) + '초';
+    } else if (state === 'load') {
+      b.disabled = true;
+      b.textContent = '⏳ 사진 불러오는 중…';
+    } else {
+      b.disabled = false;
+      b.textContent = '🔄 다시 분석';
+    }
   }
 
   /** 결과 카드의 '다시 분석' — 복원된(또는 방금 올린) 사진으로 현재 기준 재분석. */
   function reanalyzeCurrent() {
-    if (S.running) return;
+    if (S.running) { toast('이미 판독 중입니다. 끝나면 결과가 바뀝니다.'); return; }
     if (S.mediaLoading && S.mediaJob) {
-      S.mediaJob.then(function () { if (!S.mediaLoading) reanalyzeCurrent(); });
+      /* 사진 복원이 끝나기를 기다렸다가 이어서 다시 분석한다. 기다리는 동안에도 버튼과 안내로 표시하고,
+         복원이 멈춰 있어도 일정 시간이 지나면 버튼이 잠긴 채 남지 않게 한다. */
+      var waitJob = S.mediaJob;
+      var done = false;
+      toast('사진을 불러오는 중입니다. 곧 다시 분석합니다…');
+      reanalyzeBtnState('load');
+      function resume() {
+        if (done) return;
+        done = true;
+        reanalyzeBtnState(false);
+        if (S.mediaLoading) S.mediaLoading = false;
+        reanalyzeCurrent();
+      }
+      waitJob.then(resume, resume);
+      setTimeout(resume, 6000);
       return;
     }
     if (!S.front && !(S.videoFrames && S.videoFrames.length)) {
       setMsg('저장된 사진이 없는 기록입니다. 사진을 다시 올려 주세요.');
       scrollToPhotoInput();
+      toast('저장된 사진이 없습니다. 사진을 다시 올려 주세요.');
       return;
     }
+    toast('다시 분석을 시작합니다…');
     analyze({ keepRecord: true });
   }
 
@@ -2892,6 +2953,9 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     S.running = on;
     $('goBtn').disabled = on;
     $('busyLine').hidden = !on;
+    /* 결과 카드 맨 아래의 '다시 분석' 버튼은 위쪽 진행 줄이 화면 밖에 있어 변화가 안 보이므로,
+       판독 중에는 버튼 자체를 잠그고 경과 시간을 함께 보여 준다. */
+    reanalyzeBtnState(on ? 'run' : false, 0);
     clearInterval(S.timer);
     if (on) {
       S.startedAt = Date.now();
@@ -2901,6 +2965,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         var s = Math.round((Date.now() - S.startedAt) / 1000);
         var base = '판독 중… ' + s + '초' + (s > 25 ? ' (혼잡하면 다른 모델로 넘어갑니다)' : '');
         $('busyText').textContent = S.busyNote ? S.busyNote + ' · ' + s + '초' : base;
+        if (S.running) reanalyzeBtnState('run', s);
       }, 1000);
     } else {
       S.busyNote = '';
@@ -4108,6 +4173,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     $('saveName').value = '';
     $('saveDate').value = todayStr();
     $('resultCard').hidden = true;
+    reanalyzeBtnState(false);
     setMsg('');
     clearStoredMeta();
   }
