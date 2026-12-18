@@ -3,6 +3,49 @@
   "updated": "2026-12-18",
   "items": [
     {
+      "id": "2026-12-18-note-membership-protection",
+      "date": "2026-12-18",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 연구노트",
+        "en": "Yongseung Lee's site · research note",
+        "zh": "李容承教授主页 · 研究笔记"
+      },
+      "title": {
+        "ko": "[연구노트] 보호 폐기 전에 물어야 할 것 — 독일의 시리아인 보호지위 재심사와 ‘성원의 자격’",
+        "en": "[Research Note] What to Ask Before Withdrawing Protection — Germany’s Review of Syrian Protection Status and the ‘Qualifications of Membership’",
+        "zh": "[研究笔记] 撤销保护之前应当追问什么——德国对叙利亚人保护地位的复审与“成员资格”"
+      },
+      "url": "guides/note-2026-12-18-membership-protection.html",
+      "cta": {
+        "ko": "연구노트 읽기",
+        "en": "Read the research note",
+        "zh": "阅读研究笔记"
+      },
+      "note": {
+        "ko": "독일 연방이주난민청이 시리아 여성·가족까지 보호지위 재심사를 넓히고 사회급여 수급자를 앞줄에 세운 결정을, 2022년 「어느 난민 가족의 한국살이」에서 말한 ‘성원의 자격’과 한나 아렌트의 ‘권리를 가질 권리’로 살폈습니다. 미국 연방대법원 제3국 추방 변론을 대조 사례로 함께 다뤘습니다.",
+        "en": "Germany’s migration office widened its review of Syrian protection status to women and families and put welfare recipients first — read through the ‘qualifications of membership’ from the 2022 study of a refugee family in Korea and Hannah Arendt’s ‘right to have rights’, with the U.S. Supreme Court’s third-country removal argument as a contrast.",
+        "zh": "德国联邦移民难民署将叙利亚女性与家庭的保护地位复审范围扩大，并把社会救助领取者排在前面——以2022年《一个难民家庭的韩国生活》中提出的“成员资格”与汉娜·阿伦特的“拥有权利的权利”加以审视，并以美国联邦最高法院第三国遣返辩论作为对照。"
+      },
+      "tags": [
+        {
+          "ko": "성원의 자격",
+          "en": "Qualifications of membership",
+          "zh": "成员资格"
+        },
+        {
+          "ko": "시리아 보호지위",
+          "en": "Syrian protection status",
+          "zh": "叙利亚保护地位"
+        },
+        {
+          "ko": "난민",
+          "en": "Refugees",
+          "zh": "难民"
+        }
+      ]
+    },
+    {
       "id": "2026-12-16-column-contribution-stay",
       "date": "2026-12-16",
       "lang": "ko",

@@ -321,6 +321,10 @@ footer a:hover{color:var(--sage)}
     var count = document.getElementById('cCount');
     var ordered = ITEMS.map(function(it, i){ return { it: it, i: i }; })
       .sort(function(a, b){
+        /* _sort(작업실에서 정한 순서 · data/curations.json 배열 순서)가 있으면 그 순서를 따른다 (2026-12-18) */
+        var sa = (typeof a.it._sort === 'number') ? a.it._sort : null;
+        var sb = (typeof b.it._sort === 'number') ? b.it._sort : null;
+        if(sa !== null && sb !== null && sa !== sb) return sa - sb;
         var da = String(a.it.date || ''), db = String(b.it.date || '');
         if(da !== db) return da < db ? 1 : -1;
         return a.i - b.i;
@@ -382,7 +386,8 @@ footer a:hover{color:var(--sage)}
       url: r.url || '', urlEn: r.url_en || '',
       cta: (r.cta != null ? r.cta : {}), quote: (r.quote != null ? r.quote : {}),
       note: (r.note != null ? r.note : {}), tags: (r.tags != null ? r.tags : []),
-      author: (r.author != null ? r.author : {})
+      author: (r.author != null ? r.author : {}),
+      _sort: (typeof r.sort === 'number' ? r.sort : 0)
     };
   }
   function loadSupabase(){

@@ -61,6 +61,8 @@ GUIDES = [
     ("guides/migrant-suffrage.html", "0.8"),         # 2026-12-11
     ("guides/multicultural-receptivity.html", "0.8"),  # 2026-12-11
     ("guides/who-is-refugee.html", "0.8"),           # 2026-12-17
+    # 2026-12-18 두 번째 연구노트 — 「보호 폐기 전에 물어야 할 것」
+    ("guides/note-2026-12-18-membership-protection.html", "0.8"),
     # 2026-12-16 첫 연구노트(당시 [칼럼]) — 2026-12-17 비노출 뒤 2026-12-18 [연구노트]로 복구
     ("guides/column-2026-12-16-contribution-stay.html", "0.8"),
     ("guides/fake-news-en.html", "0.8"),             # 2026-12-11 영문판
@@ -2003,7 +2005,9 @@ def main():
     cur = json.loads((BASE / "data" / "curations.json").read_text(encoding="utf-8"))
     cur_items = cur.get("items") or []
     ctpl = (BASE / "curation.template.html").read_text(encoding="utf-8")
-    cjs = json.dumps({"items": cur_items, "updated": cur.get("updated") or TODAY},
+    # 화면 정렬용 _sort(배열 순서)를 함께 싣는다 — Supabase에서 읽은 목록의 sort와 같은 뜻(2026-12-18)
+    cur_items_js = [dict(it, _sort=i) for i, it in enumerate(cur_items)]
+    cjs = json.dumps({"items": cur_items_js, "updated": cur.get("updated") or TODAY},
                      ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     cur_html = (ctpl
                 .replace("__CURATIONS__", cjs)
