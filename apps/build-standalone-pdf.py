@@ -32,18 +32,19 @@ sub1('''    <a class="back" href="../index.html#apps"><span class="a">←</span>
 sub1('''<span><a href="../index.html#apps">연구 App</a> · <a href="../index.html#contact">연락처</a></span>''',
      '''<span><a href="https://yslee.pe.kr/#apps">연구 App</a> · <a href="https://yslee.pe.kr/#contact">연락처</a></span>''')
 
-# 3) 공유 미리보기 + canonical
+# 3) 공유 미리보기 + canonical (홈페이지용 canonical 은 지우고 독립 주소 것으로 바꾼다)
+sub1('''<link rel="canonical" href="https://yslee.pe.kr/apps/power-duty-freedom.html">\n''', '')
 sub1('''<meta name="robots" content="index,follow">''',
      '''<meta name="robots" content="index,follow">
 <link rel="canonical" href="{site}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{site}">
-<meta property="og:title" content="권력·의무·자유 딜레마 나침반 — 이용승 교수">
-<meta property="og:description" content="권력·의무·자유 세 단원에서 실제로 다룬 열두 장면에 A / B / 제3의 길로 답하고, 나의 균형 삼각형과 단원별 자리, 반대편의 질문을 얻습니다. 어떤 수업에서나 질문을 직접 만들어 투표에 올릴 수 있습니다.">
+<meta property="og:title" content="권력·의무·자유 3부 12장 나침반 · 과정평가 — 이용승 교수">
+<meta property="og:description" content="《권력, 의무, 자유 — 질문이 나를 만든다》 3부 12장에서 뽑은 열두 장면에 A·B·제3의 길로 답하고, 권력·의무·자유 3축 균형 삼각형과 수업 전/후 생각의 이동을 확인합니다. 학번·이름으로 들어가 ① 사전 입장·토론 → ② 구조화 글쓰기 → ③ 발표·5대 질문 방어 → ④ 수정본·성찰의 과정평가 네 단계를 쌓고, 교수자는 전 과정 궤적을 대시보드에서 보고 코멘트·CSV로 내보냅니다.">
 <meta property="og:image" content="https://yslee.pe.kr/assets/profile-hero.jpg">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="권력·의무·자유 딜레마 나침반 — 이용승 교수">
-<meta name="twitter:description" content="열두 개의 수업 장면 → 권력·의무·자유 균형 삼각형 → 내가 던져볼 질문 셋. 수업 진행 모드에서 단원별 거수 집계와 새 질문 만들기까지.">'''.format(site=SITE))
+<meta name="twitter:title" content="권력·의무·자유 3부 12장 나침반 · 과정평가 — 이용승 교수">
+<meta name="twitter:description" content="3부 12장 열두 장면 → 권력·의무·자유 균형 삼각형 → 수업 전/후 비교. 과정평가 4단계(입장·초고·5대 질문 방어·수정본)와 교수자 대시보드·CSV까지.">'''.format(site=SITE))
 
 assert '../index.html' not in html, 'relative homepage link left behind'
 
