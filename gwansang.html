@@ -278,6 +278,9 @@ main{padding-bottom:56px}
 .hist-del{flex:none; border:1px solid var(--line); background:#fff; color:var(--terra); font-size:11.5px;
   border-radius:999px; padding:5px 9px; cursor:pointer; min-height:30px}
 .hist-del:hover{border-color:#EBD5C8; background:var(--terra-soft)}
+.hist-re{flex:none; border:1px solid #CBD8CD; background:#fff; color:#3F604A; font-size:11.5px;
+  border-radius:999px; padding:5px 9px; cursor:pointer; min-height:30px}
+.hist-re:hover{border-color:#A9C2AE; background:var(--sage-soft)}
 
 /* 한계 */
 .limits{background:#F6F4EF; border:1px solid var(--line-soft); border-radius:14px; padding:13px 14px; margin-top:6px}
@@ -299,7 +302,7 @@ main{padding-bottom:56px}
 .dot-mode{flex:none; font-size:10px; font-weight:500; border-radius:6px; padding:1px 6px; background:#F2EBDC; color:#7A5A24}
 .dot-mean{display:block; font-size:12.5px; color:var(--ink-2)}
 /* 하단 새로 분석 */
-.res-again{margin-top:16px; padding-top:14px; border-top:1px solid var(--line-soft)}
+.res-again{margin-top:16px; padding-top:14px; border-top:1px solid var(--line-soft); display:grid; gap:8px}
 .res-again .btn.block{margin-top:0}
 
 /* 사전 */
@@ -515,7 +518,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         <div class="limits" id="limitsBox"></div>
         <p class="usage" id="usageLine"></p>
         <div class="res-again no-print">
-          <button type="button" class="btn primary block" id="againBottomBtn">🔄 새로 분석</button>
+          <button type="button" class="btn primary block" id="reanalyzeBtn">🔄 다시 분석</button>
+          <button type="button" class="btn block" id="againBottomBtn">🔄 새로 분석</button>
         </div>
       </div>
 
@@ -663,6 +667,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   var K_META = 'yslee.gwansang.meta';           // 예전 버전이 이름·성별·나이대·특이사항을 저장해 둔 자리 — 지우기만 한다
   var K_HIST = 'ys_gwansang_history_v1';        // 관리자용 관상 기록(이 기기 localStorage)
   var HIST_MAX = 100;
+  var K_MEDIA_DB = 'ys_gwansang_media_v1';      // 기록 사진 원본 보관(IndexedDB) — localStorage 용량을 피한다
+  var K_MEDIA_STORE = 'media';
   var DEFAULT_MODEL = 'gemini-3.5-flash-lite';
   var MAX_SIDE = 1024;                      /* 사진 긴 변(px) — 점·반점까지 또렷이 보이도록 1024px 유지 */
 
@@ -917,7 +923,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     token: '', adminUnlocked: false, result: null, model: DEFAULT_MODEL, mode: 'general',
     front: null, side: null, videoFrames: null, videoThumb: '', videoInfo: null, videoBusy: false,
     running: false, timer: null, startedAt: 0, busyNote: '',
-    recordId: '', recordThumb: '',
+    recordId: '', recordThumb: '', thumbOnly: false, openedRecord: false,
+    mediaLoading: false, mediaJob: null, openSeq: 0,
     server: null, serverAt: 0,             /* 서버 공용 키 상태(gwansangStatus 응답 요약) */
     serverDown: false                      /* 새 Code.gs가 아직 배포되지 않음(unknown_action) */
   };
@@ -1083,6 +1090,77 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
   }
 
+  /* 기록 사진 보관(IndexedDB) — localStorage(약 5MB)에는 160px 썸네일만 두고, 다시 분석에 쓸
+     원본 사진(1024px)·동영상 장면은 IndexedDB에 기록 id로 보관한다. 사생활 보호 모드처럼
+     IndexedDB가 막힌 곳에서도 기록 저장 자체는 localStorage만으로 이뤄지도록 실패를 삼킨다. */
+  function idbOpenMedia() {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      function ok(db) { if (!done) { done = true; resolve(db); } }
+      function no(e) { if (!done) { done = true; reject(e || new Error('idb')); } }
+      try {
+        if (!window.indexedDB) { no(new Error('no_indexeddb')); return; }
+        var req = indexedDB.open(K_MEDIA_DB, 1);
+        req.onupgradeneeded = function () {
+          try {
+            var db = req.result;
+            if (!db.objectStoreNames.contains(K_MEDIA_STORE)) db.createObjectStore(K_MEDIA_STORE, { keyPath: 'id' });
+          } catch (e) {}
+        };
+        req.onsuccess = function () { ok(req.result); };
+        req.onerror = function () { no(req.error); };
+        req.onblocked = function () { no(new Error('blocked')); };
+        setTimeout(function () { no(new Error('timeout')); }, 2500);
+      } catch (e) { no(e); }
+    });
+  }
+
+  function idbRunMedia(mode, fn) {
+    return idbOpenMedia().then(function (db) {
+      return new Promise(function (resolve) {
+        var out = null, closed = false;
+        function finish() { if (closed) return; closed = true; try { db.close(); } catch (e) {} resolve(out); }
+        try {
+          var tx = db.transaction(K_MEDIA_STORE, mode);
+          var req = fn(tx.objectStore(K_MEDIA_STORE));
+          if (req) req.onsuccess = function () { out = req.result != null ? req.result : null; };
+          tx.oncomplete = finish;
+          tx.onerror = finish;
+          tx.onabort = finish;
+        } catch (e) { closed = true; try { db.close(); } catch (e2) {} resolve(null); }
+      });
+    }).catch(function () { return null; });
+  }
+
+  function mediaGet(id) { return idbRunMedia('readonly', function (store) { return store.get(id); }); }
+  function mediaPut(obj) { return idbRunMedia('readwrite', function (store) { return store.put(obj); }); }
+  function mediaDel(id) { return idbRunMedia('readwrite', function (store) { return store.delete(id); }); }
+
+  /** 지금 화면의 사진·동영상 장면을 기록에 넣을 모양으로 추린다. */
+  function mediaSnapshot() {
+    var front = S.front && S.front.b64 ? { b64: S.front.b64, mime: S.front.mime || 'image/jpeg' } : null;
+    var side = S.side && S.side.b64 ? { b64: S.side.b64, mime: S.side.mime || 'image/jpeg' } : null;
+    var frames = [];
+    (S.videoFrames || []).forEach(function (fr) {
+      if (fr && fr.b64) frames.push({ b64: fr.b64, mime: fr.mime || 'image/jpeg', at: (typeof fr.at === 'number' ? fr.at : null) });
+    });
+    return {
+      has: !!(front || side || frames.length), front: front, side: side, videoFrames: frames,
+      videoInfo: S.videoInfo ? { name: S.videoInfo.name || '', secs: Number(S.videoInfo.secs) || 0 } : null
+    };
+  }
+
+  /** 기록 id에 지금 사진을 IndexedDB에 보관한다. 새 사진이 없으면 기존 보관본을 그대로 둔다. */
+  function saveMediaFor(id) {
+    if (!id) return Promise.resolve(false);
+    if (S.thumbOnly) return Promise.resolve(false);   /* 썸네일만 복원한 기록은 원본이 없으므로 덮어쓰지 않는다 */
+    var snap = mediaSnapshot();
+    if (!snap.has) return Promise.resolve(false);
+    snap.id = id;
+    snap.savedAt = new Date().toISOString();
+    return mediaPut(snap);
+  }
+
   function histLoad() {
     var arr = null;
     try { arr = JSON.parse(localStorage.getItem(K_HIST) || 'null'); } catch (e) { arr = null; }
@@ -1144,7 +1222,9 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     var idx = -1;
     for (var i = 0; i < arr.length; i++) { if (arr[i].id === S.recordId) { idx = i; break; } }
     var old = idx > -1 ? arr[idx] : null;
-    var thumb = makeThumb() || (old ? (old.thumb || '') : (S.recordThumb || ''));
+    /* 썸네일로만 복원한 기록은 다시 압축하면 더 흐려지므로 기존 썸네일을 그대로 둔다. */
+    var thumb = (S.thumbOnly && old && old.thumb) ? old.thumb
+      : (makeThumb() || (old ? (old.thumb || '') : (S.recordThumb || '')));
     var rec = {
       id: old ? old.id : ('g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
       name: name,
@@ -1166,6 +1246,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
 
     S.recordId = rec.id;
     S.recordThumb = rec.thumb;
+    saveMediaFor(rec.id);
     renderHistory();
     if (old) toast(silent ? '기록을 업데이트했습니다.' : '기록을 고쳤습니다.');
     else toast(silent ? '관리자 기록에 저장했습니다.' : '기록에 저장했습니다.');
@@ -1180,7 +1261,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     if (!target) { toast('기록을 찾지 못했습니다.'); return; }
     if (!window.confirm('이 기록을 지울까요?\n' + (target.name || '이름 없음') + ' · ' + (target.date || ''))) return;
     histCommit(out);
-    if (S.recordId === id) { S.recordId = ''; S.recordThumb = ''; }
+    mediaDel(id);
+    if (S.recordId === id) { S.recordId = ''; S.recordThumb = ''; S.thumbOnly = false; S.openedRecord = false; }
     renderHistory();
     toast('기록을 지웠습니다.');
   }
@@ -1231,6 +1313,11 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     main.appendChild(el('span', 'hist-date', rec.date || ''));
     main.appendChild(el('span', 'hist-sum', histSummary(rec)));
     row.appendChild(main);
+    var re = el('button', 'hist-re', '재분석');
+    re.type = 'button';
+    re.setAttribute('aria-label', '이 기록을 최신 기준으로 다시 분석');
+    re.addEventListener('click', function (e) { e.stopPropagation(); openRecord(rec.id, { autoAnalyze: true }); });
+    row.appendChild(re);
     var del = el('button', 'hist-del', '삭제');
     del.type = 'button';
     del.setAttribute('aria-label', '이 기록 지우기');
@@ -1264,12 +1351,71 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     for (var i = 0; i < arr.length; i++) list.appendChild(histRow(arr[i]));
   }
 
-  /** 기록 하나를 열어 그때의 판독(일반용+관리자용)을 결과 카드에 복원한다. */
-  function openRecord(id) {
-    if (!S.adminUnlocked) { openAdminModal(); return; }
+  function scrollToPhotoInput() {
+    var t = $('frontFrame') || $('goBtn');
+    if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /** 저장된 기록의 사진을 IndexedDB 원본 → 없으면 160px 썸네일 순으로 되살린다. */
+  function restoreRecordMedia(rec, seq) {
+    S.front = null; S.side = null; S.videoFrames = null; S.videoThumb = ''; S.videoInfo = null; S.thumbOnly = false;
+    drawShot('front'); drawShot('side'); drawVideo();
+    return mediaGet(rec.id).then(function (med) {
+      if (seq !== S.openSeq) return 'stale';
+      var hasMedia = !!(med && (med.front || med.side || (med.videoFrames && med.videoFrames.length)));
+      if (hasMedia) {
+        if (med.front && med.front.b64) {
+          var fm = med.front.mime || 'image/jpeg';
+          S.front = { b64: med.front.b64, mime: fm, preview: 'data:' + fm + ';base64,' + med.front.b64 };
+        }
+        if (med.side && med.side.b64) {
+          var sm = med.side.mime || 'image/jpeg';
+          S.side = { b64: med.side.b64, mime: sm, preview: 'data:' + sm + ';base64,' + med.side.b64 };
+        }
+        var frames = [];
+        (med.videoFrames || []).forEach(function (fr) {
+          if (!fr || !fr.b64) return;
+          var mm = fr.mime || 'image/jpeg';
+          frames.push({ b64: fr.b64, mime: mm, preview: 'data:' + mm + ';base64,' + fr.b64, at: fr.at });
+        });
+        if (frames.length) {
+          S.videoFrames = frames;
+          S.videoThumb = frames[0].preview;
+          S.videoInfo = med.videoInfo || { name: '저장된 동영상', secs: 0 };
+        }
+        drawShot('front'); drawShot('side'); drawVideo();
+        setMsg('');
+        return 'media';
+      }
+      if (rec.thumb && /^data:image\//.test(rec.thumb)) {
+        var ci = rec.thumb.indexOf(',');
+        var tb64 = ci > -1 ? rec.thumb.slice(ci + 1) : '';
+        var tmime = (ci > -1 && rec.thumb.slice(5, ci)) || 'image/jpeg';
+        if (tb64) {
+          S.front = { b64: tb64, mime: tmime, preview: rec.thumb };
+          S.thumbOnly = true;
+          drawShot('front');
+          setMsg('예전 기록 썸네일로 복원됨 · 원하면 새 사진을 올려 더 정밀하게 다시 분석할 수 있어요');
+          return 'thumb';
+        }
+      }
+      setMsg('저장된 사진이 없는 기록입니다. 사진을 다시 올려 주세요.');
+      return 'none';
+    }).catch(function () {
+      if (seq !== S.openSeq) return 'stale';
+      setMsg('저장된 사진을 불러오지 못했습니다. 사진을 다시 올려 주세요.');
+      return 'none';
+    });
+  }
+
+  /** 기록 하나를 열어 그때의 판독(일반용+관리자용)과 입력·사진을 복원한다.
+      opts.autoAnalyze가 참이면 사진 복원 직후 곧바로 최신 기준으로 다시 분석한다. */
+  function openRecord(id, opts) {
+    if (!S.adminUnlocked) { openAdminModal(); return Promise.resolve(false); }
     var arr = histLoad(), rec = null;
     for (var i = 0; i < arr.length; i++) { if (arr[i].id === id) { rec = arr[i]; break; } }
-    if (!rec) { toast('기록을 찾지 못했습니다.'); return; }
+    if (!rec) { toast('기록을 찾지 못했습니다.'); return Promise.resolve(false); }
+    var seq = ++S.openSeq;
     S.result = rec.result;
     S.usage = null;
     S.ranAt = rec.createdAt ? new Date(rec.createdAt) : null;
@@ -1277,16 +1423,51 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     S.secs = null;
     S.recordId = rec.id;
     S.recordThumb = rec.thumb || '';
+    S.openedRecord = true;
     $('saveName').value = rec.name || '';
     $('saveDate').value = rec.date || todayStr();
+    $('mName').value = rec.name || '';
     var meta = rec.meta || {};
-    if (meta.gender) $('mGender').value = meta.gender;
-    if (meta.age) $('mAge').value = meta.age;
+    $('mGender').value = meta.gender || '';
+    $('mAge').value = meta.age || '';
+    $('mNotes').value = meta.notes || '';
     S.mode = 'admin';
     renderResult(rec.result, null, rec.model || '', null, false, true);
     var rm = $('resMeta');
     rm.textContent = '기록 · ' + (rec.date || '') + (rm.textContent ? ' · ' + rm.textContent : '');
     toast('기록을 열었습니다.');
+    S.mediaLoading = true;
+    var job = restoreRecordMedia(rec, seq).then(function (kind) {
+      if (seq !== S.openSeq) return kind;
+      S.mediaLoading = false;
+      if (opts && opts.autoAnalyze) {
+        if (kind === 'none' || kind === 'stale') {
+          setMsg('저장된 사진이 없는 기록입니다. 사진을 다시 올려 주세요.');
+          scrollToPhotoInput();
+          toast('저장된 사진이 없어 사진 칸으로 안내했습니다.');
+        } else {
+          analyze({ keepRecord: true });
+        }
+      }
+      return kind;
+    });
+    S.mediaJob = job;
+    return job;
+  }
+
+  /** 결과 카드의 '다시 분석' — 복원된(또는 방금 올린) 사진으로 현재 기준 재분석. */
+  function reanalyzeCurrent() {
+    if (S.running) return;
+    if (S.mediaLoading && S.mediaJob) {
+      S.mediaJob.then(function () { if (!S.mediaLoading) reanalyzeCurrent(); });
+      return;
+    }
+    if (!S.front && !(S.videoFrames && S.videoFrames.length)) {
+      setMsg('저장된 사진이 없는 기록입니다. 사진을 다시 올려 주세요.');
+      scrollToPhotoInput();
+      return;
+    }
+    analyze({ keepRecord: true });
   }
 
   /* ================= 설정 ================= */
@@ -1594,6 +1775,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         var b64 = dataUrl.indexOf(',') > -1 ? dataUrl.split(',')[1] : '';
         if (!b64) { setMsg('사진을 처리하지 못했습니다. 다른 사진으로 해 주세요.'); return; }
         S[target] = { b64: b64, mime: 'image/jpeg', preview: dataUrl };
+        if (target === 'front') S.thumbOnly = false;
         drawShot(target);
       };
       img.onerror = function () { setMsg('사진을 읽지 못했습니다. 다른 파일로 해 주세요.'); };
@@ -2669,8 +2851,9 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     return attempt(order);
   }
 
-  function analyze() {
+  function analyze(opts) {
     if (S.running) return;
+    var keepRecord = !!((opts && opts.keepRecord) || S.openedRecord);
     var key = lsGet(K_API, '');
     if (S.videoBusy) { setMsg('동영상에서 장면을 뽑고 있습니다. 끝나면 바로 넣어 주세요.'); return; }
     if (!S.front && !(S.videoFrames && S.videoFrames.length)) {
@@ -2698,12 +2881,20 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       renderResult(got.data, got.usage, used, secs, got.truncated);
       if (got.truncated) toast('길이 한도에 걸려 일부가 잘렸습니다.');
       else if (used !== model) toast(used + ' 모델로 판독했습니다.');
-      /* 관리자용을 연 상태면 한 건 자동으로 기록에 넣는다 — 이름은 기본정보의 '이름', 날자는 오늘. */
+      /* 관리자용을 연 상태면 한 건 자동으로 기록에 넣는다 — 이름은 기본정보의 '이름', 날자는 오늘.
+         기록을 열어 다시 분석한 경우(openedRecord·keepRecord)에는 새 기록을 만들지 않고 그 기록을 업데이트한다. */
       if (S.adminUnlocked) {
-        S.recordId = '';
-        S.recordThumb = '';
-        $('saveName').value = String($('mName').value || '').trim();
-        $('saveDate').value = todayStr();
+        if (!(keepRecord && S.recordId)) {
+          S.recordId = '';
+          S.recordThumb = '';
+          $('saveName').value = String($('mName').value || '').trim();
+          $('saveDate').value = todayStr();
+        } else {
+          var rm2 = $('resMeta');
+          if (rm2.textContent.indexOf('기록 ·') !== 0) {
+            rm2.textContent = '기록 · ' + ($('saveDate').value || '') + (rm2.textContent ? ' · ' + rm2.textContent : '');
+          }
+        }
         histSaveCurrent({ silent: true });
       }
     }).catch(function (err) {
@@ -3521,6 +3712,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
         var t = b.getAttribute('data-clear');
         if (t === 'video') { clearVideo(); return; }
         S[t] = null;
+        if (t === 'front') S.thumbOnly = false;
         drawShot(t);
       });
     });
@@ -3542,6 +3734,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     }
     $('againBtn').addEventListener('click', againReset);
     if ($('againBottomBtn')) $('againBottomBtn').addEventListener('click', againReset);
+    if ($('reanalyzeBtn')) $('reanalyzeBtn').addEventListener('click', reanalyzeCurrent);
 
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
@@ -3654,6 +3847,11 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     clearPdfPreview();
     S.recordId = '';
     S.recordThumb = '';
+    S.thumbOnly = false;
+    S.openedRecord = false;
+    S.mediaLoading = false;
+    S.mediaJob = null;
+    S.openSeq = (S.openSeq || 0) + 1;
     drawShot('front');
     drawShot('side');
     clearVideo();
