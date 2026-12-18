@@ -43,11 +43,11 @@ sub1('<meta name="robots" content="index,follow">',
 <meta property="og:type" content="website">
 <meta property="og:url" content="{site}">
 <meta property="og:title" content="정의란 무엇인가 · 딜레마 수업 앱 — 이용승 교수">
-<meta property="og:description" content="수단·자격·한계·주체 네 축에 지원을 더해 배치한 스물한 장면에 A / B / 제3의 길로 답하면, 공리적 조화·인간의 존엄·시스템적 공정 세 준거 위에 내가 선 자리와 수업의 정의관 6유형을 보여 줍니다. 강의실에서는 거수 숫자를 바로 집계하는 수업 진행 모드까지.">
+<meta property="og:description" content="《당신의 정의는 안녕하십니까》 4부 15장 초고에 맞춰 스물네 장면을 1~4부로 배치했습니다. A / B / 제3의 길로 답하면 공리적 조화·존엄과 권리·시스템적 공정 세 준거 위의 자리, 내 선택 사이의 긴장을 비추는 반성적 평형 질문, 한 줄 정의 기준 선언문을 보여 줍니다. 부·장면 골라 하기, 수업 전/후 비교, 회차별 거수 집계 수업 진행 모드까지.">
 <meta property="og:image" content="https://yslee.pe.kr/assets/profile-hero.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="정의란 무엇인가 · 딜레마 수업 앱 — 이용승 교수">
-<meta name="twitter:description" content="스물한 장면 → 세 준거 삼각형 → 정의관 6유형 → 기록지 4번. 수업 진행 모드에서 A/B/제3의 길 실시간 집계.">'''.format(site=SITE))
+<meta name="twitter:description" content="스물네 장면 → 세 준거 삼각형 → 내 선택의 긴장(반성적 평형 질문) → 한 줄 정의 기준. 수업 진행 모드에서 수업 전/후 회차별 A/B/제3의 길 집계.">'''.format(site=SITE))
 
 assert '"../#apps"' not in html, 'relative homepage link left behind'
 

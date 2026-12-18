@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>정의란 무엇인가 · 딜레마 수업 앱 | 이용승 교수 · 대구대학교</title>
-<meta name="description" content="《정의란 무엇인가》 수업의 딜레마 투표·토론 앱. 수단·자격·한계·주체에 지원을 더한 다섯 축으로 배치한 스물한 장면에 A / B / 제3의 길로 답하고, 공리적 조화·인간의 존엄·시스템적 공정 세 준거 위에 내가 선 자리와 수업의 정의관 6유형을 확인합니다. 강의실에서 거수 숫자를 바로 집계하는 수업 진행 모드도 함께.">
+<meta name="description" content="《정의란 무엇인가》 딜레마 수업 앱. 《당신의 정의는 안녕하십니까》 4부 15장 초고에 맞춰 스물네 장면을 1~4부로 배치하고, 공리적 조화·인간의 존엄과 권리·시스템적 공정 세 준거 위의 자리와 함께 내 선택 사이의 긴장을 반성적 평형 질문으로 보여 줍니다. 부·장면 골라 하기, 수업 전/후 비교, 한 줄 정의 기준 선언문, 수업 진행 모드의 회차별 집계(수업 전/후)와 새 딜레마 공유를 지원합니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://yslee.pe.kr/apps/what-is-justice.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -466,8 +466,111 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
 .labmore .lm-go{padding:7px 13px; border:1px solid var(--sage,var(--green,#5F7767)); border-radius:999px; background:var(--surface,#fff); color:var(--sage,var(--green,#5F7767)) !important; font-weight:600}
 .labmore .lm-go:hover{background:var(--sage-soft,#EDF1EC)}
 @media print{.labmore{display:none !important}}
+
+/* ---------- 4부 15장 개편 (2026-12-19) ---------- */
+.uk.ch{border-color:#E2D6BB; background:var(--gold-soft); color:#7B5B1E}
+.postbar{background:var(--green-soft); border-color:#CFE0D4; color:#0B4A36}
+
+.prebanner{margin-top:14px; background:var(--gold-soft); border:1px solid #E8DAB8; border-radius:10px; padding:10px 14px; font-size:15px; color:#6B5323; line-height:1.6}
+.prebanner b{color:#5B4418}
+.prebanner .pp-acts{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
+.prebanner button{border:1px solid #D8C48F; background:var(--surface); border-radius:999px; padding:5px 11px; font-size:14px; color:#6B5323}
+.prebanner button:hover{border-color:#B8963F}
+
+.howto{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px}
+.howto > div{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 16px 14px}
+.howto .hn{font-family:"Noto Serif KR",serif; font-size:22px; color:var(--gold); line-height:1}
+.howto b{display:block; font-family:"Noto Serif KR",serif; font-size:16.6px; margin:6px 0 5px; letter-spacing:-.02em}
+.howto p{font-size:14.6px; color:var(--ink-2); line-height:1.65}
+
+/* intro unit cards — chapter lines */
+.unit .uq{margin-top:6px; font-size:14.6px; color:var(--ink-2); line-height:1.62}
+.unit ul li.chli{padding-left:0; display:block; line-height:1.5; margin-top:9px}
+.unit ul li.chli::before{display:none}
+.unit .chno{font-family:"Noto Serif KR",serif; color:var(--gold); margin-right:6px; font-size:14.4px}
+.unit .chtt{font-size:14.8px; color:var(--ink-2); font-weight:500}
+.unit .chcnt{float:right; font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:0 7px; margin-left:6px}
+.unit .cht{margin-top:2px; font-size:13.6px; color:var(--muted); line-height:1.5}
+
+/* tension (reflective equilibrium) */
+.tensionbox{padding:4px 18px}
+.titem{padding:16px 0; border-bottom:1px solid var(--line-soft)}
+.titem:last-child{border-bottom:0}
+.thead{display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap}
+.tno{font-size:13.4px; letter-spacing:.06em; background:var(--clay-soft); border:1px solid #EBD6C9; color:#7C3A24; border-radius:999px; padding:1px 9px; font-weight:600}
+.ttl{font-family:"Noto Serif KR",serif; font-size:17px; letter-spacing:-.02em}
+.tquotes{display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch; margin:8px 0 10px}
+.tq{display:flex; gap:8px; border:1px solid var(--line); border-radius:10px; background:var(--surface-2); padding:9px 11px; font-size:14.8px; line-height:1.55}
+.tq .tqno{font-family:"Noto Serif KR",serif; color:var(--gold); font-size:14px; flex:0 0 auto; padding-top:1px}
+.tq b{display:block; font-size:13.4px; color:var(--muted); font-weight:500; margin-bottom:2px}
+.tq .tt{color:var(--ink-2)}
+.tvs{align-self:center; color:var(--gold); font-size:18px}
+.tqtext{font-family:"Noto Serif KR",serif; font-size:16.4px; line-height:1.68; letter-spacing:-.015em; color:var(--ink); background:var(--green-soft); border:1px solid #CFE0D4; border-radius:9px; padding:11px 13px}
+.teq{display:flex; gap:6px; flex-wrap:wrap; margin-top:10px}
+.teq button{border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:5px 11px; font-size:14.2px; color:var(--ink-2)}
+.teq button:hover{border-color:var(--ink-2)}
+.teq button.on{background:var(--ink); border-color:var(--ink); color:#FBF8F0}
+.tnone{padding:16px 2px; font-size:15.4px; color:var(--ink-2); line-height:1.7}
+.tnote{padding:0 2px 12px; font-size:14px; color:var(--muted); line-height:1.6}
+
+/* pre / post comparison */
+.prePost{padding:16px 18px}
+.pp-lead{font-size:15.2px; color:var(--ink-2); line-height:1.7}
+.pp-acts{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+.pp-sum{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:10px 0 14px}
+.pp-sum > div{border:1px solid var(--line); border-radius:9px; padding:9px 11px; background:var(--surface-2); font-size:14.8px; color:var(--ink-2)}
+.pp-sum b{display:block; font-size:13.4px; color:var(--muted); font-weight:500; margin-bottom:2px}
+.pp-sum .mv{font-family:"Noto Serif KR",serif; font-size:16px; color:var(--ink)}
+.pp-sum .up, .pp-list .up{color:var(--green)}
+.pp-sum .dn, .pp-list .dn{color:var(--clay)}
+.pp-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.pp-list li{display:grid; grid-template-columns:32px 1fr; gap:8px; padding:9px 2px; border-bottom:1px solid var(--line-soft); font-size:14.8px; color:var(--ink-2); line-height:1.55}
+.pp-list .no{font-family:"Noto Serif KR",serif; color:var(--gold)}
+.pp-list b{font-weight:500; color:var(--ink)}
+.pp-tag{font-size:12.6px; border-radius:999px; padding:1px 7px; margin-left:6px; border:1px solid var(--line); color:var(--muted); white-space:nowrap}
+.pp-tag.chg{border-color:#EBD6C9; background:var(--clay-soft); color:#7C3A24}
+.pp-tag.same{border-color:#CFE0D4; background:var(--green-soft); color:#0B4A36}
+.pp-who{font-size:14.2px; color:var(--muted); margin-top:8px}
+
+/* statement */
+.stmtbox{padding:16px 18px}
+.stmt-hint{font-size:15px; color:var(--ink-2); line-height:1.65; margin-bottom:10px}
+.stmt-chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.stmt-chips button{border:1px solid var(--line); background:var(--surface-2); border-radius:999px; padding:5px 11px; font-size:13.8px; color:var(--ink-2); text-align:left}
+.stmt-chips button:hover{border-color:var(--ink-2)}
+.stmtbox textarea{width:100%; border:1px solid var(--line); border-radius:10px; padding:11px 13px; font-family:"Noto Serif KR",serif; font-size:16.4px; line-height:1.65; background:var(--surface); color:var(--ink); resize:vertical}
+.stmt-foot{display:flex; align-items:center; justify-content:space-between; margin-top:6px; font-size:14px; color:var(--muted)}
+
+/* presentation round & compare */
+.pcmp{margin:-8px 0 16px; font-size:14.8px; color:var(--ink-2); line-height:1.6; border:1px dashed var(--line); border-radius:9px; padding:9px 12px; background:var(--surface-2)}
+.pcmp:empty{display:none}
+.pcmp b{color:var(--ink)}
+.pcmp .up{color:var(--green)} .pcmp .dn{color:var(--clay)}
+.cmpdlg{max-width:min(760px,94vw)}
+.cmpdlg .cmpwrap{max-height:58vh; overflow:auto; margin-top:8px}
+.cmptable{width:100%; border-collapse:collapse; font-size:14.2px}
+.cmptable th, .cmptable td{border-bottom:1px solid var(--line-soft); padding:7px 8px; text-align:left; vertical-align:top}
+.cmptable th{font-size:13.2px; color:var(--muted); font-weight:600}
+.cmptable td.num{white-space:nowrap; font-family:"Noto Serif KR",serif}
+.cmptable .up{color:var(--green)} .cmptable .dn{color:var(--clay)}
+.cmpempty{font-size:15px; color:var(--ink-2); line-height:1.7; padding:6px 2px}
+
+@media (max-width:860px){
+  .howto{grid-template-columns:1fr}
+  .tquotes{grid-template-columns:1fr}
+  .tvs{display:none}
+}
+@media (max-width:520px){
+  .pp-sum{grid-template-columns:1fr}
+  .tqtext{font-size:15.6px}
+}
+@media print{
+  .teq,.pp-acts,.stmt-chips,.stmt-foot{display:none !important}
+  .titem,.pp-list li{break-inside:avoid}
+}
 </style>
 </head>
+
 <body>
 
 <header class="topbar">
@@ -490,20 +593,21 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
         <div class="meta-line">
           <span class="eyebrow">대구대학교 균형교양 · 성산교양대학 S-LAC</span>
           <span>이용승 교수</span>
-          <span>2026학년도 2학기</span>
+          <span>《당신의 정의는 안녕하십니까》 4부 15장</span>
         </div>
         <h1 id="hIntro">정의란<br>무엇인가<em>?</em></h1>
         <p class="tag">설득 가능한 나만의, 우리만의 정의 찾기</p>
-        <p class="lede">국가를 포함한 모든 공동체 유지의 핵심 가치인 ‘정의’(Justice / 正義)를 통해 우리가 사는 세상을 이해합니다. 이 앱은 정답을 가르치지 않습니다. <b>여러분이 이미 세운 정의관이 이 사례를 감당할 수 있는지 시험하는 질문지</b>입니다.</p>
+        <p class="lede">국가를 포함한 모든 공동체 유지의 핵심 가치인 ‘정의’(Justice / 正義)를 통해 우리가 사는 세상을 이해합니다. 이 앱은 정답을 가르치지 않습니다. 《당신의 정의는 안녕하십니까》 4부 15장의 딜레마 가운데 스물네 장면을 골라, <b>여러분이 이미 세운 정의관이 그 사례를 감당할 수 있는지 시험하는 질문지</b>입니다.</p>
         <div class="cta">
-          <button type="button" class="btn btn-primary" id="startAll">스물한 장면 모두 시작 <span aria-hidden="true">→</span></button>
-          <button type="button" class="btn btn-ghost" id="startPick">단원·장면 골라서 하기</button>
+          <button type="button" class="btn btn-primary" id="startAll">스물네 장면 모두 시작 <span aria-hidden="true">→</span></button>
+          <button type="button" class="btn btn-ghost" id="startPick">부·장면 골라서 하기</button>
         </div>
+        <div class="prebanner" id="introPre" hidden></div>
       </div>
       <aside class="seal" aria-hidden="true">
         <div class="g">義</div>
         <div class="n">JUSTICE</div>
-        <div class="d">형벌 넷에 지원 하나<br>축은 서로 다르게 — 수단 · 자격 · 한계 · 주체 · 지원</div>
+        <div class="d">네 부 열다섯 장 · 스물네 장면<br>수단과 자격 · 착시와 역설 · 공존과 분배 · 미래와 회색지대</div>
       </aside>
     </div>
 
@@ -531,6 +635,16 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     </div>
 
     <div class="block">
+      <p class="eyebrow">수업에서 이렇게 씁니다</p>
+      <h2>오늘 주제만 골라, 수업 전과 수업 후를 견준다</h2>
+      <div class="howto">
+        <div><span class="hn">①</span><b>오늘 주제만 골라서</b><p>스물네 장면을 모두 풀지 않아도 됩니다. 1~4부 가운데 오늘 수업할 부나 장면만 골라 바로 탐색하거나 <b>수업 진행</b> 모드로 띄웁니다.</p></div>
+        <div><span class="hn">②</span><b>수업 전 · 수업 후 두 번 투표</b><p>수업 전 선택을 이 브라우저에 저장해 두고, 수업 뒤 같은 장면으로 다시 고르면 생각이 어디로 옮겼는지 장면별로 비교합니다. 진행 모드에서는 회차를 나누어 손을 셉니다.</p></div>
+        <div><span class="hn">③</span><b>내 선택의 긴장, 그리고 한 줄 기준</b><p>결과지는 유형 라벨에서 멈추지 않습니다. 서로 부딪히는 내 선택을 콕 집어 반성적 평형 질문을 던지고, 마지막에 “정의는 ______이다” 한 문장을 적어 카드로 저장합니다.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
       <p class="eyebrow">무엇으로 정의를 판단할 것인가</p>
       <h2>이 수업의 3대 준거</h2>
       <p class="desc">복잡한 사회 문제를 진단하기 위해, 정의의 기준을 세 가지 핵심 축으로 재구성합니다. 이 앱의 결과지가 보여 주는 삼각형이 바로 이 세 축입니다.</p>
@@ -554,18 +668,18 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     </div>
 
     <div class="block">
-      <p class="eyebrow">다섯 주제, 다섯 개의 축</p>
-      <h2>같은 것을 다섯 번 묻지 않는다</h2>
-      <p class="desc">앞의 네 주제는 형벌에, 마지막 주제는 소수자·약자에 대한 지원에 관한 것입니다. 그대로 두면 토론이 “엄벌이냐 관용이냐”, “더 주자냐 말자냐” 하나로 수렴합니다. 그래서 주제마다 다른 질문 축을 배정하고, 축이 이동하는 순서대로 진행합니다.</p>
+      <p class="eyebrow">네 부 · 열다섯 장 · 스물네 장면</p>
+      <h2>《당신의 정의는 안녕하십니까》의 순서 그대로</h2>
+      <p class="desc">책의 4부 15장 구조에 맞춰 장면을 다시 배치했습니다. 장면마다 해당하는 책의 장 번호와 제목이 붙어 있어, 수업과 책을 오가며 쓸 수 있습니다.</p>
       <div class="units" id="unitIntro"></div>
     </div>
 
     <div class="block">
       <p class="eyebrow">지난 학기 학생들이 제출한 정의관</p>
       <h2>18개의 문장, 6개의 유형</h2>
-      <p class="desc">결과지는 여러분의 선택을 이 여섯 유형에 비추어 읽어 줍니다. 어느 유형이 옳은 것이 아니라, 어느 유형이 어느 주제에서 정면으로 시험받는지가 중요합니다.</p>
+      <p class="desc">결과지는 여러분의 선택을 이 여섯 유형에 비추어 읽어 줍니다. 어느 유형이 옳은 것이 아니라, 어느 유형이 어느 장면에서 정면으로 시험받는지가 중요합니다. 유형은 출발점일 뿐, 그 아래에서 결과지는 내 선택 사이의 긴장을 함께 보여 줍니다.</p>
       <details class="types">
-        <summary><span class="pm" aria-hidden="true"><span class="c">＋</span><span class="o">－</span></span>6유형과 정면으로 시험받는 주제 펼쳐 보기</summary>
+        <summary><span class="pm" aria-hidden="true"><span class="c">＋</span><span class="o">－</span></span>6유형과 정면으로 시험받는 장면 펼쳐 보기</summary>
         <div class="tgrid" id="typeIntro"></div>
       </details>
     </div>
@@ -579,16 +693,16 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
         <tr><th>자료 찾기</th><td>DBpia <b>www.dbpia.com</b> · 구글 학술검색 <b>scholar.google.com</b> · 문의 leeyongseung@daegu.ac.kr / 교내 4828</td></tr>
       </table>
       <div class="cta">
-        <button type="button" class="btn btn-primary" id="startAll2">스물한 장면 모두 시작 <span aria-hidden="true">→</span></button>
-        <span class="hint">약 25분 · 이름은 결과지에만 쓰입니다</span>
+        <button type="button" class="btn btn-primary" id="startAll2">스물네 장면 모두 시작 <span aria-hidden="true">→</span></button>
+        <span class="hint">약 30분 · 이름은 결과지에만 쓰입니다</span>
       </div>
 
       <div class="picker" id="picker" hidden>
-        <div class="ufilter" id="uFilter" role="group" aria-label="단원 고르기"></div>
+        <div class="ufilter" id="uFilter" role="group" aria-label="부 고르기"></div>
         <div class="picks" id="picks"></div>
         <div class="pickerfoot">
           <button type="button" class="btn btn-primary btn-sm" id="startPicked" disabled>선택한 장면으로 시작</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="pickAll">보이는 것 전체 선택</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="pickAll">보이는 장면 전체 선택</button>
           <span class="hint" id="pickCnt">0개 선택</span>
         </div>
       </div>
@@ -601,12 +715,13 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
   <div class="wrap">
     <div class="qtop">
       <button type="button" class="qback" id="qBack">← 처음으로</button>
-      <div class="mid"><span class="prog" id="qProg">01 / 16</span><span class="dots" id="qDots" aria-hidden="true"></span></div>
+      <div class="mid"><span class="prog" id="qProg">01 / 24</span><span class="dots" id="qDots" aria-hidden="true"></span></div>
       <button type="button" class="qback" id="qSkip">결과지 보기 →</button>
     </div>
     <div class="sharedbar" id="sharedBar" hidden></div>
+    <div class="sharedbar postbar" id="postBar" hidden></div>
     <article class="card qcard">
-      <div class="qkrow"><span class="uk" id="qUnit">수단</span><span class="k" id="qTag">01 · 강도 사다리</span></div>
+      <div class="qkrow"><span class="uk" id="qUnit">1부 수단과 자격</span><span class="uk ch" id="qCh">1장 · 필요하다고 다 옳은가</span><span class="k" id="qTag">01 · 체벌 · 강도 사다리</span></div>
       <h2 id="hQ">질문</h2>
       <span class="frame" id="qFrame">정의란 무엇인가</span>
       <p class="qsrc" id="qSrc"></p>
@@ -643,7 +758,7 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
       <div>
         <p class="eyebrow">결과지 · 나의 정의 좌표</p>
         <h2 id="hRes">나는 정의의 어디에 서 있는가</h2>
-        <p class="sub" id="rSub">스물한 장면의 선택이 남긴 세 준거의 무게</p>
+        <p class="sub" id="rSub">스물네 장면의 선택이 남긴 세 준거의 무게</p>
       </div>
     </div>
     <div class="namein">
@@ -665,8 +780,11 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
       </div>
     </div>
 
-    <div class="sech"><h3>단원별로 내가 선 자리</h3><span>수단 · 자격 · 한계 · 주체 · 지원</span></div>
+    <div class="sech"><h3>부별로 내가 선 자리</h3><span>1부 수단과 자격 · 2부 착시와 역설 · 3부 공존과 분배 · 4부 미래와 회색지대</span></div>
     <div class="card unitbox" id="unitBox"></div>
+
+    <div class="sech"><h3>내 선택 사이의 긴장 — 반성적 평형 질문</h3><span id="tensionMeta"></span></div>
+    <div class="card tensionbox" id="tensionBox"></div>
 
     <div class="sech"><h3>내 정의관은 어느 유형인가</h3><span>지난 학기 학생 정의관 18문장 · 6유형</span></div>
     <div class="card typebox" id="typeBox"></div>
@@ -674,11 +792,22 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     <div class="sech"><h3>내 선택의 지도</h3><span id="choiceMeta"></span></div>
     <ul class="choices" id="choices"></ul>
 
-    <div class="sech"><h3>직관과 정의관이 어긋난 장면</h3><span>기록지 4번 — 세 갈래 중 무엇인가</span></div>
+    <div class="sech"><h3>유형과 어긋난 장면</h3><span>기록지 4번 — 직관을 버릴 것인가, 정의관을 고칠 것인가</span></div>
     <ol class="asks" id="asks"></ol>
+
+    <div class="sech"><h3>수업 전 / 수업 후 — 생각은 어디로 옮겼나</h3><span>이 브라우저에만 저장됩니다</span></div>
+    <div class="card prePost" id="prePostBox"></div>
 
     <div class="sech"><h3>수업이 남긴 시선</h3><span>내가 고른 자리에서 만난 문장들</span></div>
     <div class="card voices" id="voices"></div>
+
+    <div class="sech"><h3>한 줄, 나의 정의 기준</h3><span>수업 발표 · 과제 제출용</span></div>
+    <div class="card stmtbox" id="stmtBox">
+      <p class="stmt-hint">앞의 질문들을 거쳐, 내가 지키겠다고 정한 정의의 원칙을 한두 문장으로 적어 보세요. 카드와 복사본에 함께 담깁니다.</p>
+      <div class="stmt-chips" id="stmtChips"></div>
+      <textarea id="stmtIn" maxlength="300" rows="3" placeholder="정의는 ______이다." aria-label="나의 정의 기준"></textarea>
+      <div class="stmt-foot"><span id="stmtCount">0자</span><button type="button" class="btn btn-ghost btn-sm" id="stmtClear">비우기</button></div>
+    </div>
 
     <div class="actions">
       <button type="button" class="btn btn-primary" id="copyBtn">결과 요약 복사</button>
@@ -702,7 +831,10 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
 <section class="screen" id="p0" aria-labelledby="pH">
   <div class="wrap">
     <div class="ptools">
-      <div class="ufilter" id="pFilter" role="group" aria-label="단원 고르기" style="margin:0"></div>
+      <div class="ufilter" id="pFilter" role="group" aria-label="부 고르기" style="margin:0"></div>
+      <div class="sep"></div>
+      <button type="button" id="pRound" title="수업 전·수업 후 회차를 바꿉니다">회차: 수업 전</button>
+      <button type="button" id="pCmpAll" title="장면별 수업 전·후 분포를 비교합니다">수업 전/후 비교표</button>
       <div class="sep"></div>
       <button type="button" id="pNew">+ 새 딜레마</button>
       <button type="button" id="pShare">이 질문 공유 링크</button>
@@ -715,7 +847,8 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     <article class="pres card" id="presCard" aria-live="polite">
       <div class="phead">
         <span class="pnum" id="pNum">01</span>
-        <span class="pk" id="pTag">수단</span>
+        <span class="pk" id="pCh">1장 · 필요하다고 다 옳은가</span>
+        <span class="pk" id="pTag">1부 수단과 자격 · 체벌 · 강도 사다리</span>
         <span class="ptot" id="pTot">응답 0</span>
       </div>
       <h2 id="pH">질문</h2>
@@ -723,6 +856,7 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
       <p class="psrc" id="pSrc"></p>
       <div class="stacked empty" id="pStack" aria-hidden="true"><i class="a" style="flex:0 0 0%"></i><i class="b" style="flex:0 0 0%"></i><i class="c" style="flex:0 0 0%"></i></div>
       <div class="stacklegend" id="pLegend"><span><i style="background:var(--gold)"></i>A 0%</span><span><i style="background:var(--green)"></i>B 0%</span><span><i style="background:var(--navy)"></i>제3의 길 0%</span></div>
+      <div class="pcmp" id="pCmp"></div>
 
       <div class="pcols" id="pCols"></div>
 
@@ -778,804 +912,185 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
   </form>
 </dialog>
 
+<dialog id="cmpDlg" aria-labelledby="cmpDlgT">
+  <div class="ndlg cmpdlg">
+    <h3 id="cmpDlgT">수업 전 · 수업 후 비교표</h3>
+    <p class="note">진행 모드에서 손을 세어 본 회차별 분포입니다. ‘수업 후’를 세려면 회차를 ‘수업 후’로 바꿔 주세요.</p>
+    <div id="cmpBody"></div>
+    <div class="acts">
+      <button type="button" class="btn btn-primary btn-sm" id="cmpClose">닫기</button>
+    </div>
+  </div>
+</dialog>
+
 <div id="toast" role="status" aria-live="polite"></div>
+
 
 <script>
 (function(){
   "use strict";
 
+var BASE = [{"id":"p1s1","n":"01","k":"체벌 · 강도 사다리","unit":"p1","title":"회초리와 손바닥 사이, 선은 어디인가","frame":"강도 사다리 — 신체 접촉인가, 고통의 크기인가, 굴욕인가","src":"1장 · 딜레마 A 강도 사다리 — 신체 접촉인가, 고통의 크기인가, 굴욕인가 · 민법 제915조(징계권) 2021년 삭제 · 초·중등교육법 시행령 개정으로 직접체벌 금지","sit":"중학교 교무실. 학생이 같은 수업을 세 번 방해했습니다. 규정에 있는 제재는 언어적 질책, 타임아웃, 반성문, 운동장 세 바퀴까지입니다. 손바닥을 때리는 것은 금지되어 있습니다. 옆 반 교사가 말합니다. “세 바퀴 뛰는 것과 손바닥 한 대가 뭐가 달라. 둘 다 아픈 건 같은데.” 학부모는 조용히 부탁합니다. “차라리 한 대 때려서 정신 차리게 해 주세요.”","opts":{"A":{"t":"선은 신체 접촉에 있다","d":"금지를 그대로 둔다. 고통을 주는 제재는 허용하되, 신체에 직접 손을 대는 순간 금지한다. 금지 이후의 공백은 학교가 절차와 대안으로 메운다.","w":{"u":0,"r":3,"s":1},"v":"C","badge":"존엄에 무게","q":"세 바퀴 뛰기와 손바닥 한 대가 아이에게 남기는 것이 같다면, 신체 접촉이라는 선은 무엇을 지키는가? 형식만 지키면 되는 것인가?","qb":"선을 다시 긋자는 쪽이 묻습니다","think":[{"n":"칸트","l":"사람을 자기 목적을 위한 수단으로만 대하지 말라. 손을 대는 순간 그 관계는 몸에 대한 처분이 된다."},{"n":"누스바움","l":"신체적 온전성은 보호되어야 할 역량의 하나다. 목록의 맨 앞에 몸이 있다."}],"cost":"신체 접촉을 피한 제재가 오히려 더 오래, 더 촘촘하게 아플 수 있다. 세 바퀴는 사흘 뒤에도 기억난다.","ask":"금지의 선을 형식에 두면, 형식만 바꿔 같은 것을 계속할 수 있지 않은가?","src":"딜레마 A · 유엔 아동권리협약의 체벌 금지 권고"},"B":{"t":"선은 고통의 크기다","d":"신체 접촉 자체를 기준으로 삼지 않는다. 고통과 굴욕의 크기가 정해진 상한을 넘지 않으면 손바닥 한 대도 허용한다. 상한과 절차는 문서로 고지한다.","w":{"u":2,"r":0,"s":1},"v":"E","badge":"공리 + 책임에 무게","q":"고통의 크기를 누가 재는가? 맞는 학생이 “이 정도는 괜찮다”고 말할 수 있는 관계인가?","qb":"신체 접촉 금지를 지키자는 쪽이 묻습니다","think":[{"n":"베카리아","l":"형벌의 힘은 잔혹함이 아니라 확실성에서 나온다. 크기를 키우는 것은 효과를 키우지 않는다."},{"n":"페팃","l":"문제는 아픔의 양이 아니라 자의적 권력에 종속된 상태다."}],"cost":"상한이 있어도 그 상한을 재는 사람은 때리는 사람이다. 기준이 자기 손안에 있으면 기준은 없다.","ask":"상한이 지켜지는지 확인할 사람은 누구이며, 그 사람은 교실에 있을 수 있는가?","src":"딜레마 A·B · 베카리아 『범죄와 형벌』"},"C":{"t":"선은 절차에 있다","d":"사전에 고지된 규칙, 제3자 입회, 기록, 이의제기 절차를 갖춘 신체적 제재만 허용한다. 절차를 갖추지 못한 제재는 고통이 작아도 금지한다.","w":{"u":1,"r":2,"s":2},"v":"B","badge":"절차와 존엄에 무게","q":"절차를 갖추면 그것은 체벌이 아니라 다른 무엇이 되는가? 이름만 바꾼 것이라면 무엇이 달라진 것인가?","qb":"금지를 유지하자는 쪽이 묻습니다","think":[{"n":"페팃","l":"지배는 자의성에서 온다. 규칙이 명확하고 이의를 제기할 수 있으면 종속은 줄어든다."},{"n":"하버마스","l":"규칙의 정당성은 영향을 받는 사람이 그 규칙을 정하는 자리에 있었는가에서 나온다."}],"cost":"절차를 갖춘 체벌은 기록으로 남아, 학생에게 형기보다 오래 따라붙는다.","ask":"초등학생이 이의제기 절차를 실제로 쓸 수 있는가? 쓸 수 없다면 그 절차는 누구를 위한 것인가?","src":"딜레마 A·D · 3조 토론(절차적 공정성)"}},"deb":["세 바퀴 뛰기와 손바닥 한 대 중 어느 쪽이 더 억압적인가?","금지 이후 교사에게 남은 수단은 무엇이고, 금지의 비용은 지금 누가 지고 있는가?","성인 사이에는 폭행죄인 행위가 아동에게는 왜 훈육인가 — 이 비대칭의 근거를 한 문장으로 쓸 것."],"ch":1},{"id":"p1s2","n":"02","k":"체벌 · 효과 분리 검사","unit":"p1","title":"효과가 증명된 체벌을 금지할 근거","frame":"효과 분리 검사 — 효과와 무관한 근거를 찾는 일","src":"1장 · 딜레마 C(핵심) — 효과와 무관한 근거 찾기 · 칸트의 인간 존엄과 수단화 금지 · 누스바움의 역량접근","sit":"교육청 연구 결과가 나왔습니다. 규칙을 사전에 고지하고, 제3자가 입회하고, 횟수와 강도를 제한한 신체 제재를 쓰는 학교에서 수업 방해가 32% 줄었고, 6개월 뒤 규칙 준수율이 18%포인트 높았습니다. 연구진은 “효과는 분명하다”고 씁니다. 청문회에서 한 교수가 묻습니다. “그래서 다시 허용하시겠습니까?”","opts":{"A":{"t":"효과가 있다면 허용한다","d":"증거가 있다면 제도로 묶어 허용한다. 고지·입회·횟수 제한·기록을 조건으로 붙인다.","w":{"u":3,"r":0,"s":1},"v":"A","badge":"공리에 무게","q":"효과의 크기가 줄어들면 허용도 줄일 것인가? 그렇다면 당신의 근거는 효과뿐이다. 효과가 확인되지 않는 학생에게는 왜 쓰지 않는가?","qb":"존엄을 근거로 반대하는 쪽이 묻습니다","think":[{"n":"벤담","l":"교화도 계산이다. 더 나은 결과를 내는 수단을 고르는 것이 합리적이다."},{"n":"베카리아","l":"형벌의 정당성은 잔혹성이 아니라 확실성에 있다. 확실한 규칙이 효과를 만든 것일 수 있다."}],"cost":"효과가 확인된 순간, 효과가 약한 학생에게는 쓸 이유가 없어진다. 제재가 학습 성과에 따라 달라진다.","ask":"효과를 재는 지표 안에 학생의 존엄은 들어 있는가?","src":"딜레마 C · 벤담의 공리주의적 교화론"},"B":{"t":"효과와 무관하게 금지한다","d":"체벌은 효과와 상관없이 금지한다. 금지의 근거는 성과가 아니라 사람을 수단으로 쓰지 않는다는 원칙이다.","w":{"u":0,"r":3,"s":1},"v":"C","badge":"존엄에 무게","q":"효과가 없다면 금지의 비용은 누가 지는가? 수업이 무너진 교실의 교사와 다른 학생들은 원칙의 값으로 무엇을 내는가?","qb":"효과를 근거로 허용하자는 쪽이 묻습니다","think":[{"n":"칸트","l":"인간은 수단이 아니라 목적 그 자체다. 효과가 아무리 커도 이 문장은 바뀌지 않는다."},{"n":"누스바움","l":"신체적 온전성은 다른 이익과 맞바꿀 수 있는 항목이 아니다."}],"cost":"원칙을 지키는 동안 교실의 다른 학생들은 방해를 계속 견딘다. 원칙의 값은 원칙을 주장한 사람이 아니라 그 자리에 있는 사람이 낸다.","ask":"원칙의 값을 다른 사람이 낼 때도 같은 원칙을 말할 수 있는가?","src":"딜레마 C · 칸트의 정언명령"},"C":{"t":"효과를 인정하되 수단을 바꾼다","d":"효과가 나온 이유를 분해한다. 실제 효과가 ‘예측 가능한 규칙과 즉각적 반응’에서 나왔다면, 신체 제재 대신 그 요소를 다른 제재로 옮긴다.","w":{"u":2,"r":2,"s":3},"v":"D","badge":"공정 + 존엄에 무게","q":"효과의 원천이 신체 제재 그 자체였다면, 옮길 것이 남아 있는가? 그때는 무엇을 고를 것인가?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"푸코","l":"규율은 형벌보다 촘촘하다. 신체형이 사라진 자리에 더 정교한 통제가 들어올 수 있다."},{"n":"롤스","l":"제도의 정당성은 그 제도가 가장 불리한 사람에게 어떤 몫을 주는가로 판정된다."}],"cost":"요소를 분해해 옮기는 동안, 현장은 아무 제재도 없는 상태로 버틴다.","ask":"효과를 만든 것이 규칙인지 고통인지 어떻게 가려낼 수 있는가?","src":"딜레마 C·E · 푸코 『감시와 처벌』"}},"deb":["효과가 입증된 체벌을 금지한다면, 당신의 근거는 무엇인가?","금지의 비용은 지금 누가 지고 있는가?","효과와 존엄이 충돌할 때 어느 쪽이 먼저인가?"],"ch":1},{"id":"p1s3","n":"03","k":"법질서 · 질서가 완벽한 사회","unit":"p1","ch":2,"title":"질서가 완벽한 사회는 정의로운가","frame":"질서를 심사하는 세 가지 질문 — 무엇을 위한 질서인가, 비용은 누가 지는가, 어떻게 만들어졌는가","src":"2장 · 1970년대 막걸리 보안법 · 1980년 삼청교육대(영장 없이 6만 755명 체포, 3만 9,742명 수용, 사망 54명, 전과 없는 사람 35.9%) · 홉스 『리바이어던』 · 시범 케이스","sit":"1970년대에는 법률도 법원도 경찰도 판결과 형 집행도 다 있었습니다. 강원도 산골의 한 농부는 막걸리를 마시다가 \"통일되려면 박근혜를 김정일에게 시집보내면 된다\"는 농담을 했고 이튿날 중앙정보부에 끌려갔습니다. 술자리에서 \"남한은 세금이 많아서 못 산다\"고 말한 노동자도 국가보안법으로 처벌받았습니다. 사람들은 그 법을 막걸리 보안법이라 불렀습니다. 1980년 8월에는 '정의사회구현'을 내걸고 삼청교육대가 세워졌습니다. 영장 없이 6만 755명이 체포되고 3만 9,742명이 군부대 안으로 끌려갔으며, 국방부가 밝힌 사망자는 54명이었습니다. 체포된 사람 가운데 전과가 없는 사람이 35.9%, 열두 살짜리 구두닦이 소년도 있었습니다. 질서가 가장 철저한 곳은 교도소입니다. 규칙을 어기는 일이 가장 적고 모든 사람의 위치와 시간이 정해져 있지만, 우리는 교도소를 정의로운 사회라고 부르지 않습니다.","opts":{"A":{"t":"질서가 있으면 정의다","d":"법을 잘 지키는 사회는 유지되어야 한다. 규칙이 촘촘하고 처벌이 확실할수록 사람들은 서로 해를 주지 않고 산다. 질서가 없으면 가장 먼저 다치는 사람은 아이와 노인과 숨기 어려운 사람이다. 질서는 정의의 시작이다.","w":{"u":2,"r":0,"s":2},"v":"B","badge":"질서와 법치에 무게","q":"질서가 가장 철저한 곳은 교도소입니다. 규칙을 어기는 일이 가장 적고 모든 사람의 시간과 위치가 정해져 있습니다. 그런데 우리는 교도소를 정의로운 사회라고 부르지 않습니다. 질서가 잘 잡혔다는 사실에서 무엇이 빠져 있습니까?","qb":"질서를 의심하는 쪽이 묻습니다","think":[{"n":"홉스","l":"공통의 권력이 없으면 사람의 삶은 고독하고 비참하고 추악하고 잔인하며 짧다. 질서가 없으면 가장 먼저 다치는 사람은 힘없는 사람이다."},{"n":"베카리아","l":"형벌의 힘은 잔혹함이 아니라 확실성에서 온다. 다만 그 확실성이 누구에게나 똑같이 적용되어야 한다."}],"cost":"법이 무엇을 금지하는지 분명하지 않으면 그 빈칸은 힘 있는 쪽이 채운다. 막걸리 보안법의 \"반국가단체를 이롭게 하는 행위\"가 그랬다.","ask":"질서가 잡혔다는 사실만으로 그 사회를 정의롭다고 말할 수 있는가?","src":"2장 · 홉스 『리바이어던』 · 질서를 세우는 법"},"B":{"t":"질서라는 이름이 곧 폭력이다","d":"질서는 언제나 위에서 아래로 온다. 규칙을 잘 지키는 사람이 많다는 사실은 그 규칙이 옳다는 증거가 되지 못한다. 그 질서가 누구에게 안전을 주고 누구에게 공포를 지웠는지 따져야 한다.","w":{"u":0,"r":3,"s":2},"v":"C","badge":"존엄과 자유에 무게","q":"질서가 없으면 가장 먼저 다치는 사람은 아이와 노인과 숨기 어려운 사람입니다. 질서를 모두 '이름만 바꾼 폭력'이라 하면, 그 약한 사람들을 무엇으로 지킵니까?","qb":"질서를 지키자는 쪽이 묻습니다","think":[{"n":"칸트","l":"사람은 결코 단순한 수단으로 대우되어서는 안 되고, 언제나 동시에 목적으로 대우되어야 한다."},{"n":"아감벤","l":"살아 있기만 하고 정치적 삶에서 밀려난 생명을 '벌거벗은 생명'이라고 불렀다."}],"cost":"질서를 지키는 장치가 사라지면, 약한 사람을 지킬 것도 함께 사라진다.","ask":"질서는 무엇을 위한 것인가 — 사람을 겨우 살려 두는 질서인가, 사람이 스스로 목표를 세우고 선택하며 살게 하는 질서인가?","src":"2장 · 질서가 완벽한 사회 · <신세계> \"살려는 드릴게\""},"C":{"t":"질서를 심사한다 — 목적·비용·절차","d":"질서 자체가 아니라 그 질서가 무엇을 위해, 누구의 비용으로, 어떻게 만들어졌는지를 심사한다. 시범 케이스(다른 사람에게 경고를 보내려 한 사람을 크게 벌하는 일)는 금지하고, 고의성·반복성·대안 가능성을 따지며, 규칙을 만들 때 당사자를 앉힌다.","w":{"u":2,"r":2,"s":3},"v":"D","badge":"공정과 절차에 무게","q":"벌점 규정이 \"수업을 방해하는 행동\"에 몇 점을 준다고만 되어 있으면, 어떤 행동이 방해인지는 결국 교사가 정합니다. 기준이 분명하지 않은 법은 힘 있는 쪽의 손에서 나온 도구가 되기 쉽습니다. 그 기준은 누가 확인합니까?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"몽테스키외","l":"법은 군주의 명령이 아니라 사물의 본성에서 나오는 관계다."},{"n":"하버마스","l":"당사자가 참여해 만든 규칙만이 정당성을 얻는다."}],"cost":"절차를 하나하나 따지다 보면, 당장의 무질서를 견뎌야 하는 시간이 길어진다.","ask":"시범 케이스가 정당해질 수 있는 조건이 있다면 무엇인가?","src":"2장 · 질서를 심사하는 세 가지 질문 · 절차적 공정성"}},"deb":["질서가 완벽하게 잡힌 사회(교도소, 막걸리 보안법의 시대)를 정의로운 사회라고 부를 수 있는가?","질서의 혜택과 비용은 누구에게 가는가? 삼청교육대의 안전은 누구의 공포 위에 세워졌는가?","시범 케이스 — 다른 사람에게 경고를 보내려 한 사람을 크게 벌하는 일은 어디까지 정당한가?"]},{"id":"p1s4","n":"04","k":"촉법소년 · 연령선 검사","unit":"p1","title":"13세 11개월과 14세 0개월 사이","frame":"연령선 검사 — 선명한 자의성과 흐릿한 자의성","src":"3장 · 딜레마 A 연령선 검사 · 형법 제9조(14세 미만 불벌) · 소년법상 촉법소년 10~14세 · 2026년 6월 정부 \"조건부 하향\"안 · 선명한 자의성과 흐릿한 자의성","sit":"사건은 생일이 갈랐습니다. 가해자는 13세 11개월, 피해자는 같은 반입니다. 스무 날만 지나면 형사미성년자에서 벗어납니다. 판사는 개별 성숙도 심사를 대안으로 검토했지만, 같은 또래의 다른 사건에서는 반대 결론이 나왔습니다. 법정에 남은 질문은 하나입니다. “생일로 가르는 것과, 사람이 가르는 것 중 어느 쪽이 덜 자의적인가.”","opts":{"A":{"t":"연령선을 유지한다","d":"14세 미만은 형사처벌하지 않는다. 선이 자의적이라는 것을 알지만, 모든 아이에게 같은 기준을 적용하는 것이 개별 심사보다 예측 가능하다.","w":{"u":1,"r":0,"s":3},"v":"B","badge":"법치에 무게","q":"14세 0개월과 13세 11개월의 차이는 하루인데, 그 하루가 책임능력을 만드는가?","qb":"개별 심사를 주장하는 쪽이 묻습니다","think":[{"n":"베카리아","l":"형벌은 예측 가능해야 한다. 자의적인 판단보다 명백한 선이 낫다."},{"n":"롤스","l":"제도의 정당성은 그 제도가 남기는 결과의 예측 가능성에서도 나온다."}],"cost":"하루 차이로 한 아이는 교화되고 한 아이는 전과자가 된다. 그 하루는 아이가 고른 것이 아니다.","ask":"연령선이 자의적이라는 것을 알면서도 유지할 근거는 무엇인가?","src":"딜레마 A · 형법 제9조"},"B":{"t":"개별 성숙도를 심사한다","d":"연령은 참고로만 쓰고, 사건 당시의 이해능력·판단능력을 전문가가 심사해 처벌 여부를 정한다.","w":{"u":0,"r":2,"s":1},"v":"E","badge":"책임에 무게","q":"심사하는 전문가의 판단이 틀리면 누가 책임지는가? 심사 결과를 아이는 예측할 수 있는가?","qb":"연령선을 지키자는 쪽이 묻습니다","think":[{"n":"칸트","l":"책임은 능력의 문제다. 능력이 있는지 먼저 물어야 한다."},{"n":"아렌트","l":"판단은 규칙의 적용이 아니라 사례를 보는 눈에서 나온다. 그 눈은 훈련된다."}],"cost":"심사가 길어지고, 배경이 불리한 아이가 더 엄하게 심사받는다.","ask":"성숙도는 무엇으로 재며, 그 측정 도구는 누구에게 유리한가?","src":"딜레마 A · 책임능력 심사"},"C":{"t":"연령선을 낮추되 조건을 좁힌다","d":"중대범죄에 한해 13세까지 처벌하되, 개별 심사를 함께 붙인다. 연령선과 심사를 겹쳐 자의성을 줄인다.","w":{"u":2,"r":1,"s":2},"v":"D","badge":"공정에 무게","q":"같은 13세가 살인에는 책임능력이 있고 절도에는 없다는 것이 성립하는가? 두 기준을 겹치면 자의성이 줄어드는가, 판단의 여지만 늘어나는가?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"로스","l":"여러 기준이 부딪치면 사례에서 더 무거운 것을 저울질해야 한다."},{"n":"롤스","l":"차등은 가장 불리한 사람에게 이익이 될 때만 정당하다."}],"cost":"겹쳐 놓은 기준은 두 번의 자의성을 만들 수 있다.","ask":"두 기준을 겹치면 자의성이 줄어드는가, 판단의 여지만 늘어나는가?","src":"딜레마 A·B · 2026년 6월 정부안"}},"deb":["하루 차이로 처벌 여부가 갈리는 제도는 정의로운가?","어떤 자의성도 없는 제도가 가능한가?","성숙도 심사는 연령선보다 덜 자의적인가?"],"ch":3},{"id":"p1s5","n":"05","k":"촉법소년 · 범죄 종류 검사","unit":"p1","title":"중대범죄만 처벌하는 절충안","frame":"범죄 종류 검사 — 책임능력은 행위자의 속성인가","src":"3장 · 딜레마 B 범죄 종류 검사 · 형법·소년법 개정 국회 논의 · 2026년 6월 조건부 하향안 · 책임능력은 행위자의 속성인가 범죄의 속성인가","sit":"국회 법제사법위원회. 정부안은 “중대범죄를 저지른 13세에 한해 형사처벌”입니다. 여당 의원은 “국민이 원하는 최소한”이라 하고, 야당 의원은 “책임능력은 죄의 종류가 아니라 사람의 능력”이라 합니다. 법무부 담당자는 “여론과 원칙 사이의 현실적 절충”이라고 답합니다.","opts":{"A":{"t":"절충안을 받아들인다","d":"중대범죄에 한해 13세를 처벌한다. 전면 하향의 충격을 줄이면서 피해가 큰 사건에는 책임을 묻는다.","w":{"u":3,"r":0,"s":1},"v":"A","badge":"공리에 무게","q":"같은 아이가 살인에는 책임능력이 있고 절도에는 없다는 것이 어떻게 성립하는가? 그 구분은 원칙인가 여론인가?","qb":"원칙을 지키자는 쪽이 묻습니다","think":[{"n":"벤담","l":"입법도 계산이다. 가장 큰 해악을 줄이는 선에서 멈추는 것이 합리적이다."},{"n":"베카리아","l":"처벌은 죄에 비례해야 한다. 그러나 책임의 유무는 죄의 종류가 정하지 않는다."}],"cost":"책임능력이 범죄의 종류에 따라 달라지는 선례를 만든다.","ask":"여론과 원칙의 타협은 부정의인가, 현실적 정의인가?","src":"딜레마 B · 2026년 6월 정부안"},"B":{"t":"원칙대로 전면 하향한다","d":"13세부터 모든 범죄에 형사처벌한다. 책임능력은 나이의 문제이므로 죄의 경중에 따라 달리 정할 수 없다.","w":{"u":1,"r":1,"s":2},"v":"B","badge":"법치에 무게","q":"13세 전체를 처벌하면 절도로 전과자가 되는 아이들이 생긴다. 그 비용은 누가 지는가?","qb":"절충안을 옹호하는 쪽이 묻습니다","think":[{"n":"칸트","l":"같은 원리는 같은 결론을 낳아야 한다. 예외를 두는 순간 원칙은 사라진다."},{"n":"롤스","l":"제도는 가장 불리한 사람의 몫으로 먼저 시험된다."}],"cost":"경미한 범죄의 소년까지 형사처벌 체계로 들어와 교화의 길이 닫힌다.","ask":"일관성을 지키는 값으로 몇 명의 아이가 전과자가 되는 것을 감수하는가?","src":"딜레마 B · 칸트의 보편화 가능성"},"C":{"t":"처벌 대신 수사 권한을 준다","d":"형사처벌 연령은 유지하고, 촉법소년에 대한 압수수색·포렌식·CCTV 열람 같은 강제수사 권한만 넓힌다. 사실관계를 가릴 수 없어 처벌로 가는 문제를 푼다.","w":{"u":1,"r":3,"s":2},"v":"D","badge":"존엄과 공정에 무게","q":"수사만 하고 처벌하지 않으면 피해자가 얻는 것은 무엇인가? 진실이 밝혀지는 것과 처벌받는 것은 다른가?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"롤스","l":"배경적 정의 — 국가가 보호 의무를 다하지 못한 뒤 처벌만 강화하는 것은 정의가 아니다."},{"n":"유엔 아동권리협약","l":"아동에 관한 모든 결정에서 아동의 최선의 이익이 우선 고려되어야 한다."}],"cost":"수사 권한이 넓어지면, 보호받아야 할 아이가 수사의 대상이 된다.","ask":"필요한 것이 형벌인지 권한인지 어떻게 구별하는가?","src":"딜레마 B · 4단계 제도 설계 2안"}},"deb":["책임능력은 행위자의 속성인가, 범죄의 속성인가?","여론과 원칙의 타협은 부정의인가?","처벌이 아니라 수사 권한만 넓히는 것으로 충분한가?"],"ch":3},{"id":"p1s6","n":"06","k":"연좌 · 구상권의 경계","unit":"p1","ch":4,"title":"한 아이의 불장난이 가족 전체의 삶을 덮칠 때","frame":"책임의 지도 — 민사 배상과 형사 구금, 부모의 책임과 아이의 책임","src":"4장 · 2013년 포항 산불(열두 살, 1명 사망·14명 부상·118명 이재민) · 민법 제755조 감독자 책임 · 헌법 제13조 제3항 연좌제 금지 · 수업에서는 20억~30억 원으로 소개","sit":"중학생 세 명이 가을 들판에서 불장난을 했습니다. 두 명은 위험하다고 말렸지만 한 명이 불을 던졌고 산과 민가가 탔습니다. 2013년 포항에서도 열두 살 중학생이 라이터로 나뭇잎에 불을 붙여 산불이 났고, 한 사람이 숨지고 열네 명이 다쳤으며 118명이 이재민이 되었습니다. 경찰은 친구들이 말렸는데도 아이가 호기심으로 불을 붙였다고 밝혔습니다. 아이는 만 14세 미만이라 형사처벌을 받지 않았지만, 국가는 이재민을 먼저 지원한 뒤 그 아이에게 구상권을 청구했습니다. 금액은 수십억 원이었고, 수업에서는 20억에서 30억 원으로 소개했습니다. 부모는 직장을 그만두어야 했고, 아이가 성인이 되어 월급을 받으면 그것이 압류되어 형의 이름으로 일해야 했습니다.","opts":{"A":{"t":"부모가 대신 배상한다 — 감독 책임","d":"아이가 책임능력이 없으면 피해자는 누구에게서 보상을 받겠는가. 부모가 아이를 감독할 의무를 다하지 못한 책임이다(민법 제755조). 다만 구상권에 상한을 두고 분할 상환과 채무 조정의 길을 열어, 배상은 피해자에게 가고 한 가족은 파괴되지 않게 한다.","w":{"u":1,"r":2,"s":3},"v":"E","badge":"책임과 공정에 무게","q":"\"자녀는 나와 다른 사람이다.\" 아이의 잘못은 부모의 잘못이 아닙니다. 그런데도 부모에게 배상을 물리는 것은 감독 의무 위반이라는 부모 자신의 책임 때문입니다. 부모가 최선을 다했는데도 아이가 잘못했다면 그 책임은 없습니까? 없다면 피해자는 누가 달랩니다?","qb":"부모의 책임을 묻는 쪽이 묻습니다","think":[{"n":"민법 제755조","l":"미성년자가 남에게 해를 입힌 경우 그를 감독할 의무가 있는 사람이 손해를 배상한다. 감독 의무를 게을리하지 않은 것을 증명하면 면할 수 있다."},{"n":"롤스","l":"책임은 각자의 몫에 맞게 나누어야 한다. 책임을 아무도 지지 않게 하는 것이 아니라 잘못의 크기에 비례하게 나누는 것이다."}],"cost":"20억 원은 부모를 감옥에 보내지 않고도 한 가족의 삶을 끝낸다. 이름만 민사이지 그 무게는 형벌과 다르지 않다.","ask":"같은 불장난이 비 오는 날 꺼졌다면 아무 일도 없었을 것이다. 결과의 크기는 아이가 고를 수 있는 것이었는가?","src":"4장 · 두 가지 책임을 섞지 말 것 · 민법 제755조"},"B":{"t":"부모를 구금할 수 있다 — 연좌가 아니다","d":"부모를 처벌하면 아이들이 겁을 먹어 큰 잘못을 줄일 것이다. 살인이나 중상해처럼 피해가 클 때는 부모의 자유도 제한할 수 있다. 어린 나이일수록 보호자가 책임을 나누어 져야 한다.","w":{"u":2,"r":0,"s":1},"v":"B","badge":"응보와 예방에 무게","q":"부모를 감옥에 가둔 뒤 그 아이는 누가 키웁니까? 보호자를 잃은 아이는 오히려 더 위험한 곳으로 밀려납니다. 그리고 부모를 벌하는 것이 아이의 잘못을 줄인다는 증거도 넉넉하지 않습니다.","qb":"연좌를 금지하는 쪽이 묻습니다","think":[{"n":"헌법 제13조 제3항","l":"누구든지 자기의 행위가 아닌 친족의 행위로 인하여 불이익한 처우를 받지 아니한다."},{"n":"칸트","l":"형벌은 그 사람이 실제로 저지른 일에 대한 응보다. 죄 없는 사람을 벌하는 것은 응보가 아니다."}],"cost":"부모를 구금하면 아이는 보호자를 잃고, 그 아이는 다시 같은 자리로 돌아온다.","ask":"부모의 구금이 아이의 잘못을 줄인다는 근거는 무엇인가?","src":"4장 · 연좌제의 역사 · 헌법 제13조 제3항"},"C":{"t":"구상권에 상한을 두고 사회가 위험을 나눈다","d":"국가가 이재민을 먼저 돕는 것은 옳다. 그러나 그 비용을 한 아이와 가족에게 고스란히 돌려받으면 부모는 직장을 잃고 형은 이름을 빌려주고, 아이는 평생 국가의 채무자가 된다. 구상권에 상한을 두고 분할 상환·채무 조정·사회적 위험 분담으로 피해 회복과 가족의 파괴를 함께 막는다.","w":{"u":2,"r":3,"s":3},"v":"D","badge":"존엄과 공정에 무게","q":"구상권을 줄이면 그 부담은 누가 집니까? 결국 다른 납세자, 혹은 그 산불을 함께 지켜보던 이웃입니다. 피해 회복과 위험 분담 사이의 선은 어디입니까?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"베이유","l":"처벌은 그를 다시 사회 안으로 데려와야 한다. 한 사람의 잘못이 그 가족을 사회 밖으로 밀어내서는 안 된다."},{"n":"아렌트","l":"용서는 되돌릴 수 없는 것과 함께 사는 방식이다. 제도는 그 방식을 배워야 한다."}],"cost":"위험을 사회가 나누어 지면, 누군가는 책임을 덜 진다고 느낀다.","ask":"피해자는 충분히 보상받으면서 한 가족이 파괴되지 않게 하려면 어떻게 해야 하는가?","src":"4장 · 불장난 · 정리 — 책임의 지도"}},"deb":["아이가 불장난으로 20억 원의 빚을 남겼다. 부모가 평생 갚는 것은 부모의 책임인가, 연좌인가?","부모 구금은 연좌제로 금지되면서 20억 배상은 금지되지 않는다. 이 비대칭은 정당한가?","국가가 보호 의무를 다하지 못한 뒤에 처벌만 강화하는 것은 국가가 자기 책임을 소년에게 전가하는 일 아닌가?"]},{"id":"p2s1","n":"07","k":"숫자 · 4%와 96%","unit":"p2","ch":5,"title":"촉법소년 2만 1,095명 가운데 강력범죄는 826명(3.9%)","frame":"숫자를 읽는 네 가지 질문 — 무엇을 세는가, 기간은 얼마인가, 누가 셌는가, 분모는 무엇인가","src":"5장 · 검거 촉법소년 2021년 1만 1,677명 → 2024년 2만 1,095명(80%↑), 그중 강력범죄 826명(3.9%) · 절도 1만 110명 · 최근 5년 강력범죄 비율 3.8~4.5% · 한국보건사회연구원 2018(피해 경험 1.49% vs 밤길 불안 23.07%)","sit":"아침마다 뉴스에는 흉기를 든 아이, 모자이크 처리된 얼굴, \"충격\", \"응징해야 한다\"는 말이 뜹니다. 손을 들어 보라고 하면 거의 모든 손이 올라갑니다. 그런데 경찰에 검거된 촉법소년은 2021년 1만 1,677명에서 2024년 2만 1,095명으로 3년 만에 80% 넘게 늘었지만, 그 가운데 강력범죄는 826명(3.9%)이었습니다. 절도가 1만 110명으로 약 절반이었고, 최근 5년 강력범죄 비율은 3.8%에서 4.5% 사이를 오갔습니다. 우리가 뉴스에서 본 것은 나머지 4%입니다. 그렇다고 해서 그 4%의 피해자에게는 그것이 100%입니다. 한편 같은 나라에서 지난 5년 동안 강도나 신체적 위해를 당한 경험은 1.49%로 16개 비교국 가운데 가장 낮았는데, 어두울 때 집 주변을 혼자 걸으면 불안하다고 답한 사람은 23.07%로 3위였습니다. 가장 적게 당하고, 가장 무서워하는 나라입니다.","opts":{"A":{"t":"모두의 처벌을 강화한다","d":"뉴스에서 본 사건이 실제로 늘고 있다. 걸려도 아무 일이 없다는 것을 아이들이 배우지 않게, 96%의 아이들에게도 같은 무게의 처벌을 내려야 한다.","w":{"u":3,"r":0,"s":1},"v":"B","badge":"공리와 질서에 무게","q":"교도소는 이미 정원을 넘어 형기를 어느 정도 채운 사람을 조기 출소시키고 있습니다. 96%의 아이를 모두 가두려면 그들을 어디에 둘 것입니까? 그리고 아이를 성인 교도소에 넣으면 그곳에서 절도 기술보다 '걸리지 않는 방법'을 배웁니다.","qb":"96%를 나누자는 쪽이 묻습니다","think":[{"n":"벤담","l":"처벌의 양은 해악의 크기와 범죄의 확실성에 맞추어 계산해야 한다."},{"n":"낙인 이론","l":"조기 형사처벌은 보호·교육의 기회를 없애 장기적으로 재범 위험을 높인다."}],"cost":"한 아이의 피해를 이유로 96명의 아이를 함께 가두면, 교도소가 범죄를 모아 다시 전국에 뿌린다.","ask":"강력범죄 4%와 나머지 96%를 같은 처벌로 다루면, 우리는 정확히 누구를 구하게 되는가?","src":"5장 · 96명을 어떻게 할 것인가 · 교도소를 더 크게 지으면 되는가"},"B":{"t":"반복에 따라 무게를 더한다 — 96%는 다른 도구로","d":"첫 잘못은 보호자와 배상·상담, 두 번째는 봉사·교육·보호관찰, 세 번째부터는 법원이 직접 판단한다. 경미한 사건은 민간 상담 기관에 맡기고, 경찰력은 중대 범죄와 누범에 집중한다. 형벌만이 아니라 촉법소년에 대한 수사 권한도 함께 넓힌다.","w":{"u":2,"r":2,"s":3},"v":"D","badge":"공정과 설계에 무게","q":"\"세 번 넘게 걸리면 갈 곳이 없다\"는 비판은 그대로 남습니다. 그리고 반복 처벌만으로는 피해자가 구제되지 않습니다. 피해 회복은 따로 설계해야 합니다. 그 둘을 어떻게 나누겠습니까?","qb":"한 번에 모두 처벌하자는 쪽이 묻습니다","think":[{"n":"베카리아","l":"형벌의 힘은 잔혹성이 아니라 확실성에서 온다."},{"n":"회복적 사법","l":"피해자가 알아야 할 것은 형량이 아니라 회복의 진행이다."}],"cost":"반복을 세는 동안 첫 피해자와 두 번째 피해자는 그 시간을 그대로 견딘다.","ask":"피해 회복과 반복 처벌을 한 줄로 묶지 않으려면 어떤 제도가 필요한가?","src":"5장 · 음주운전 삼진아웃을 아이들에게 · 피해 회복 · 수사 권한"},"C":{"t":"목표를 바꾼다 — 범죄 0%가 아니라 두려움 낮추기","d":"범죄는 0이 되지 않는다. 0을 향해 갈수록 우리는 더 자주 실패하고 더 자주 분노한다. \"어떻게 범죄를 없앨까\"가 아니라 \"범죄는 있다. 사람들이 왜 이렇게 무서워하는가, 어떻게 덜 다치게 할 수 있는가\"를 묻는다. 숫자는 '무엇을 세는가, 기간은 얼마인가, 누가 셌는가, 분모는 무엇인가'를 통과한 것만 숫자로 쓴다.","w":{"u":1,"r":2,"s":2},"v":"A","badge":"균형에 무게","q":"피해 경험은 16개국 가운데 가장 낮은데(1.49%) 밤길 불안은 3위(23.07%)인 나라가 바로 이 나라입니다. 두려움을 낮추는 것이 목표라면, 지금 가장 근거 없는 두려움은 무엇이고 그것을 누가 부추깁니까?","qb":"처벌 강화를 주장하는 쪽이 묻습니다","think":[{"n":"쿤","l":"패러다임이 바뀌면 옛 답을 고치는 것이 아니라 질문 자체가 달라진다."},{"n":"숫자를 읽는 법","l":"무엇을 세는가. 기간은 얼마인가. 누가 셌는가. 분모는 무엇인가. 네 가지를 통과하지 못한 숫자는 숫자가 아니라 분위기다."}],"cost":"\"범죄 0%\"를 포기하면, 정부가 무엇을 해야 하는지 설명하기 어려워진다.","ask":"목표를 잘못 세우면 모든 수단이 잘못된다. 당신이 세우는 목표는 무엇인가?","src":"5장 · 가장 적게 당하고, 가장 무서워하는 나라 · 숫자를 읽는 법"}},"deb":["촉법소년 사건이 전체의 4%에 속하고 나머지 96%는 절도와 가벼운 폭력이라는 것을 알았다. 당신의 판단은 달라지는가?","경찰에 검거된 수가 늘었다는 말과 범죄가 흉포해졌다는 말 사이에는 어떤 틈이 있는가?","가장 적게 당하고(1.49%) 가장 무서워하는(23.07%) 나라 — 두려움은 범죄의 양이 아니라 무엇에서 자라는가?"]},{"id":"p2s2","n":"08","k":"숫자 · 감시 사회","unit":"p2","ch":5,"title":"범죄가 하나도 없는 세상은 정의로운 세상인가","frame":"범죄 0%라는 꿈 — 안전과 자유를 어디에서 맞바꾸는가","src":"5장 · 1970년대 막걸리 보안법 · 상벌점제·CCTV·생활기록부·상담 기록 · 1장 푸코 『감시와 처벌』 · 2018 한국보건사회연구원","sit":"어느 정부가 \"범죄를 0%로 만들겠다\"며 거리에 카메라를 다는 데서 멈추지 않고, 막걸리를 마시다가 불평을 해도 잡아가는 법을 만든다고 합니다. 감시가 촘촘하고 규칙이 엄격한 사회에서는 겉으로 보이는 범죄가 줄어들 수 있습니다. 교도소는 규칙이 가장 많고 규칙을 어기는 일이 가장 적은 곳이지만, 우리는 교도소를 정의로운 사회라고 부르지 않습니다. 회초리가 사라진 뒤 교실에도 상벌점제, CCTV, 생활기록부, 상담 기록이 들어왔습니다. \"때리지는 않지만, 아이들은 이제 모든 순간을 기록당합니다.\" 안전을 위해 어디까지 들여다보아도 괜찮은가.","opts":{"A":{"t":"안전이 사람을 살린다 — 감시를 받아들인다","d":"길거리 카메라도, 학교의 상벌점과 출입 기록도 범죄와 사고를 줄인다. 빠져나갈 곳이 없을수록 사람들은 규칙을 지킨다. 정직한 사람은 감시당해도 잃을 것이 없다.","w":{"u":3,"r":0,"s":1},"v":"B","badge":"안전에 무게","q":"감시가 신체형보다 더 촘촘하다면, 덜 억압적인 학교를 얻었다고 말할 수 있는가? 그리고 감시받는다고 느끼는 사람은 행동만 바꾸는가, 생각까지 바꾸는가?","qb":"자유를 먼저 말하는 쪽이 묻습니다","think":[{"n":"벤담","l":"파놉티콘 — 보이지 않는 감시가 가장 효율적인 통제다."},{"n":"베카리아","l":"형벌의 확실성이 잔혹성보다 낫다. 감시는 그 확실성을 높이는 수단일 수 있다."}],"cost":"정직한 사람은 잃을 것이 없다고 하지만, 감시의 목록에 오르는 사람은 늘 약한 쪽이다.","ask":"안전을 위해 내준 자유를 무엇으로 되돌려받는가?","src":"5장 · 범죄 없는 세상이라는 꿈 · 1장 푸코의 규율권력"},"B":{"t":"감시 사회는 다른 이름의 교도소다","d":"규칙을 잘 지키는 사람이 많다는 사실은 그 사회가 옳다는 증거가 되지 못한다. 겉으로 드러난 범죄를 줄이려고 사람을 모두 들여다보는 사회는 정의가 아니라 '살려는 드릴게'라는 질서다. 감시의 총량을 줄이는 별도의 합의가 필요하다.","w":{"u":0,"r":3,"s":2},"v":"C","badge":"존엄과 자유에 무게","q":"감시를 줄이면 교사는 무엇으로 교실을 유지하고, 부모는 무엇으로 아이의 안전을 확인합니까? 아무것도 없는 학교와 거리를 누가 감당합니까?","qb":"안전을 먼저 말하는 쪽이 묻습니다","think":[{"n":"푸코","l":"근대의 처벌은 신체형에서 사람을 들여다보고 관리하는 규율 권력으로 옮겨 갔다."},{"n":"아감벤","l":"살아 있기만 하고 정치적 삶에서 밀려난 생명을 '벌거벗은 생명'이라고 불렀다."}],"cost":"감시를 줄이는 동안, 그 빈자리를 다른 통제가 다시 채운다.","ask":"감시의 총량은 어떻게 재는가?","src":"5장 · 1장 푸코의 규율권력 · 질서가 완벽한 사회"},"C":{"t":"기록의 주인을 바꾼다 — 감시의 권한을 나눈다","d":"감시를 없애는 대신 기록의 소유와 열람 권한을 학생에게 돌린다. 학생은 자기 기록을 보고 이의를 제기하며, 목적이 끝나면 지워진다. 경찰과 법원 같은 감시 기관도 목적·기간·대상을 법으로 못 박고 제3자가 심사한다.","w":{"u":1,"r":2,"s":3},"v":"D","badge":"절차와 공정에 무게","q":"학생이 자기 기록을 지울 수 있다면, 그 기록은 무엇을 위해 존재하는가? 권한을 나누는 것과 책임을 나누는 것은 같은 일인가?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"하버마스","l":"규칙의 정당성은 영향을 받는 사람이 그 규칙을 정하는 자리에 있었는가에서 나온다."},{"n":"롤스","l":"정보의 배분도 정의의 문제다. 누가 무엇을 알 수 있는지가 기회를 나눈다."}],"cost":"기록이 협상 대상이 되면, 교사의 판단도 협상 대상이 된다.","ask":"목적이 끝나면 지워야 할 기록과 남겨야 할 기록을 무엇으로 가르는가?","src":"5장 · 숫자는 진실인가 · 8장 낙인 이후의 삶"}},"deb":["\"범죄가 하나도 없는 세상은 정의로운 세상인가?\"","지각 한 번 없고 휴대폰이 한 번도 울리지 않으며 모든 위반이 자동으로 기록되는 학교에 아이를 보내겠는가?","감시를 줄이는 일과 안전을 지키는 일은 정말 제로섬인가? 내가 기꺼이 참는 불편과 남에게 참으라고 하는 불편은 같은가?"]},{"id":"p2s3","n":"09","k":"선의 · 자공의 보상금","unit":"p2","ch":6,"title":"보상금을 거절한 제자 — 좋은 마음이 남긴 규칙","frame":"선의가 만든 선례 — 나 한 사람의 마음이 남에게 어떤 규칙이 되는가","src":"6장 · 공자와 자공(子貢)의 속인(贖人) 이야기 · 자로(子路)의 소 한 마리 · 회복적 사법 · \"지옥으로 가는 길은 선의로 가득 차 있다\"","sit":"옛날 노나라에 다른 나라에 팔려간 노나라 사람을 돈을 주고 데려오면 나라가 그 돈을 대신 내주는 법이 있었습니다. 공자의 제자 자공은 돈이 많았고, 사람을 데려온 뒤 보상금을 받지 않았습니다. 고결해 보였습니다. 공자는 말했습니다. \"사야, 너는 잘못했다. 네가 보상을 받지 않으면 뒤에 보상을 받는 사람은 '나는 저 자공만큼 깨끗하지 못하다'는 마음을 갖게 된다. 그러면 누가 다시 노예를 데려오겠는가.\" 같은 스승은 다른 제자 자로가 물에 빠진 사람을 구해 받은 소 한 마리는 기뻐하며 받으라고 했습니다. 한편 법원이 가해자와 피해자를 만나 화해하라고 권고할 때, 만나지 않겠다는 피해자는 \"용서하라\"는 사회의 시선 앞에 다시 서게 됩니다. 당신이 공자라면 자공에게 무엇이라고 말하겠습니까.","opts":{"A":{"t":"마음이 고귀하다 — 보상금을 거절한다","d":"남을 돕고 대가를 받지 않는 것이 가장 깨끗한 선행이다. 보상금을 받으면 그 일이 거래가 되고 마음이 오염된다. 좋은 일은 좋은 마음에서 나와야 한다.","w":{"u":0,"r":3,"s":1},"v":"F","badge":"동기와 감정에 무게","q":"자공의 보상금 거절이 다른 사람의 선행을 막았다면, 그 고결함의 값은 누가 냅니까?","qb":"선례를 보는 쪽이 묻습니다","think":[{"n":"칸트","l":"행위의 도덕적 가치는 결과가 아니라 의무에서 나온다. 보상 없이 한 선행이 더 순수하다."},{"n":"아렌트","l":"공적 영역의 말과 행위는 다른 사람이 따라야 할 예가 된다."}],"cost":"거절이 선례가 되면, 가난한 다음 사람은 보상을 받을 수 없어 선행을 포기한다.","ask":"보상을 받지 않겠다는 고결함이 남에게 어떤 규칙이 되는가?","src":"6장 · 보상금을 거절한 제자 · 칸트의 의무론"},"B":{"t":"보상을 받아 선례를 남긴다 — 좋은 행동이 이어지게","d":"선행은 행위자 한 사람의 마음속에만 있지 않다. 다른 사람이 따라야 할 선례가 된다. 보상을 받게 해야 다음 사람도 같은 일을 한다. 좋은 행동이 반복되는 규칙을 만드는 쪽이 더 선하다.","w":{"u":2,"r":2,"s":3},"v":"D","badge":"공정과 지속가능성에 무게","q":"보상을 받는 것이 동기가 되면, 대가가 없을 때는 아무도 돕지 않게 되지 않을까요?","qb":"동기를 먼저 보는 쪽이 묻습니다","think":[{"n":"공자","l":"성인은 세상의 풍속을 바꾸고 백성에게 가르침을 베푸는 사람이다. 네가 보상을 받지 않으면 노나라에서 남의 노예를 데려오는 사람은 없어질 것이다."},{"n":"롤스","l":"좋은 제도는 사람의 동기를 기대하지 않고도 좋은 결과를 내게 설계한다."}],"cost":"선행에 값을 매기면, 보상이 적은 선행은 하지 않게 된다.","ask":"선행을 이어지게 하는 규칙과 동기를 해치지 않는 것 가운데 무엇이 더 중요한가?","src":"6장 · 자로의 소 한 마리 · 공자의 말"},"C":{"t":"선의와 결과를 함께 본다 — 회복적 사법의 조건","d":"좋은 뜻이 피해자를 두 번 다치게 할 수 있다. 법원이 가해자와의 만남을 권고할 때, 피해자는 \"용서하라\"는 기대 앞에서 다시 상처받는다. 화해는 권리가 아니라 선물이어야 한다. 거절할 수 있어야 하고, 거절이 형량에 불리하게 작용하지 않아야 하며, 만남 전후에 피해자를 돕는 전문가가 있어야 한다.","w":{"u":2,"r":3,"s":2},"v":"D","badge":"존엄과 절차에 무게","q":"피해자가 만나기를 거절했을 때 사회가 \"용서가 치유의 길\"이라고 말하면, 그 화해는 치유입니까, 두 번째 폭력입니까?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"회복적 사법","l":"범죄는 사람과 사람 사이의 관계를 다친 일이다. 처벌의 목적은 가해자의 고통이 아니라 관계의 회복이다."},{"n":"아렌트","l":"용서는 되돌릴 수 없는 것과 함께 사는 방식이다. 다만 용서는 피해자가 하는 것이지 국가가 대신 할 수 없다."}],"cost":"회복적 사법에 조건을 붙이면 제도는 느려지고, 재판 기간은 길어진다.","ask":"\"화해의 반대말은 보복이 아니라 침묵이다\" — 피해자는 무엇을 선택할 수 있어야 하는가?","src":"6장 · 회복적 사법: 좋은 뜻이 피해자에게 닿을 때"}},"deb":["당신이 공자라면 보상금을 거절한 자공에게 \"보상은 받아야 한다\"고 말하겠는가, \"네가 하고 싶은 대로 하라\"고 말하겠는가?","선의는 왜 사람을 지옥으로 데려가는가 — 검증을 멈추게 하고, 대신 결정하게 하고, 결과에 책임을 지우지 않는다.","피해자가 화해를 거절할 권리는 어디까지 보장되어야 하는가? \"가해자가 반성하는 모습을 보니 더 화가 났다\"는 말을 제도는 어떻게 마주해야 하는가?"]},{"id":"p2s4","n":"10","k":"처벌 한계 · 박탈 사다리","unit":"p2","title":"선거권에서 생명까지, 어디서 멈추는가","frame":"박탈 사다리 — 박탈의 상한선을 긋는 일","src":"7장 · 딜레마 A 박탈 사다리 · 8조의 두 칸(지킬 것과 제한할 수 있는 것) · 수형자 선거권 헌법재판소 결정 · 과밀수용 국가배상 · 태형·사형의 불가역성 · 호모 사케르","sit":"법무부가 형 확정과 동시에 자동으로 제한되는 권리 목록을 새로 만들라고 지시했습니다. 목록에는 선거권, 통신·접견, 노동 선택, 의료, 신체의 온전성, 생명이 나란히 있습니다. 실무자는 “어디서 끊어야 하는지 근거를 대라”고 요구받습니다. 한 조는 표를 내놓았습니다. 반드시 보장할 것 — 인간으로서의 존엄과 함부로 때리거나 모욕하지 않을 것, 기본적인 음식·의료·생활 조건, 정당한 법적 절차. 제한할 수 있는 것 — 신체의 자유와 이동의 자유처럼 법에 따라 제한되는 자유. 교도소는 사람의 목숨을 빼앗는 곳이 아니라 원하는 곳에 가고 원하는 일을 할 자유를 빼앗는 곳입니다. 1971년 애티카 교도소 봉기 때 수감자들이 가장 먼저 요구한 것은 석방도 재심도 아닌 화장지와 생리대였습니다. 태형은 살이 찢어질 만큼 고통스럽지만, 무죄인 사람을 때린 뒤 진실이 밝혀지면 국가가 보상하더라도 그 트라우마는 지워지지 않습니다.","opts":{"A":{"t":"법이 정한 것까지만 박탈한다","d":"현행 법령이 명시한 권리만 제한하고, 목록에 없는 권리는 보장한다. 근거 없는 제한은 삭제한다.","w":{"u":1,"r":3,"s":2},"v":"C","badge":"존엄에 무게","q":"법이 침묵하는 권리는 누가 지키는가? 법이 목록을 만들 때 빠뜨린 권리는 어떻게 되는가?","qb":"더 넓게 제한하자는 쪽이 묻습니다","think":[{"n":"밀","l":"해악원리 — 남에게 해가 되지 않는 한 간섭할 근거가 없다. 형벌도 예외가 아니다."},{"n":"아렌트","l":"권리를 가질 권리 — 시민권의 일부를 잃은 자에게도 남는 권리가 있다."}],"cost":"법이 오래된 채로 남으면, 그 사이 새로 생긴 권리는 보호받지 못한다.","ask":"법이 정하지 않은 권리는 누구의 몫인가?","src":"딜레마 A · 아렌트의 ‘권리를 가질 권리’"},"B":{"t":"범죄의 중대성에 비례해 박탈한다","d":"형량과 죄질에 따라 박탈 범위를 정한다. 중대범죄에는 더 넓게, 경범죄에는 좁게.","w":{"u":1,"r":0,"s":3},"v":"B","badge":"법치에 무게","q":"비례의 기준은 누가 정하는가? 같은 죄에 다른 박탈이 적용되면 그것은 권리인가 시혜인가?","qb":"최소 박탈을 주장하는 쪽이 묻습니다","think":[{"n":"칸트","l":"응보는 잘못에 비례해야 한다. 비례가 형벌을 인격에 대한 존중으로 만든다."},{"n":"베카리아","l":"형벌은 범죄보다 조금 더 무거운 정도면 충분하다. 그 이상은 예방이 아니라 잔혹이다."}],"cost":"비례를 세밀하게 만들수록 판정하는 사람의 재량이 커진다.","ask":"비례의 눈금은 누가 만들고 누가 검증하는가?","src":"딜레마 A·E · 베카리아의 비례"},"C":{"t":"박탈 대신 교정에 쓴다","d":"권리 박탈을 최소화하고, 그 자원을 교정·교육·복귀 지원에 쓴다. 박탈은 형벌의 목적이 아니라 수단일 뿐이다.","w":{"u":2,"r":3,"s":1},"v":"D","badge":"존엄과 공정에 무게","q":"교정이 잘 되어도 피해자와 사회가 안전하다고 느끼지 못하면, 그 비용은 누가 설명하는가?","qb":"박탈을 주장하는 쪽이 묻습니다","think":[{"n":"베이유","l":"처벌은 그를 다시 사회 안으로 데려오는 일이어야 한다. 명예로운 복귀."},{"n":"회복적 사법","l":"처벌의 목적은 관계의 회복이고, 박탈은 그 수단이 될 수 없다."}],"cost":"교정에는 시간이 걸리고, 그 시간 동안 재범 위험은 남는다.","ask":"교정의 성과는 무엇으로 확인하는가?","src":"사이먼 베이유 · 회복적 사법"}},"deb":["어디까지 박탈할 수 있는가? 수형자에게 선거권·의료·신체의 온전성·생명 가운데 어디까지 남겨야 하는가?","태형이 재범률을 낮춘다는 증거가 명확히 나온다면 도입하겠는가? 무죄인 사람을 때린 뒤에는 어떻게 책임질 것인가?","“피해자 보호와 범죄자 인권은 제로섬이 아니다” — 교정 예산과 피해자 지원 예산은 같은 돈인가?"],"ch":7},{"id":"p2s5","n":"11","k":"낙인 · 머그샷과 무죄 추정","unit":"p2","ch":8,"title":"잡히기만 한 사람의 얼굴을 왜 공개하는가","frame":"무죄 추정과 알 권리 — 재판이 끝나기 전에 형을 집행하는 일","src":"8장 · 헌법의 무죄 추정 원칙 · 지명수배 공개·체포 후 공개·출소 후 거주 알림 · 사이버 렉카 · 형법 제311조 모욕죄 · 유죄 확정 전에 세상을 떠난 배우 사례","sit":"중대 범죄의 피의자가 체포되면 경찰은 얼굴을 공개합니다. 이른바 머그샷입니다. 이미 경찰이 신병을 확보했으니 추가 범죄의 가능성은 없고, 장기형을 받으면 출소는 15~20년 뒤입니다. 그런데도 사진은 지금 공개됩니다. 헌법은 \"형사피고인은 유죄의 판결이 확정될 때까지는 무죄로 추정된다\"고 정합니다. 한쪽에는 국민의 알 권리가, 다른 한쪽에는 재판 전에 형을 집행하는 일이라는 지적이 맞섭니다. 수사를 받던 한 유명 배우는 확정 판결은커녕 재판에 이르기도 전에 세상을 떠났습니다. 한 학생은 말했습니다. \"요즘은 옛날식 고문을 할 수 없으니, 대신 신상을 공개하는 것 같아요. 요즘 세대에 맞는 고문이에요.\"","opts":{"A":{"t":"공개한다 — 알 권리가 우선한다","d":"중대 범죄는 사회가 알아야 한다. 얼굴과 이름이 공개되어야 사람들이 조심하고 같은 범죄를 막을 수 있다. 유죄가 확정되지 않았더라도 피해가 큰 사건의 피의자라면 사회의 알 권리가 무죄 추정보다 크다.","w":{"u":2,"r":0,"s":2},"v":"B","badge":"안전과 알 권리에 무게","q":"오판은 드물지 않습니다. 재심으로 무죄가 밝혀진 사람은 그동안 범죄자로 불리며 살았습니다. 판결 전 공개가 그 사람에게 어떤 일을 했겠습니까?","qb":"무죄 추정을 말하는 쪽이 묻습니다","think":[{"n":"벤담","l":"정보는 많이 알려질수록 좋다. 숨기는 것은 권력자의 특권이다."},{"n":"아렌트","l":"알 권리는 호기심이 아니다. 감정의 언어와 사실을 구별해야 한다."}],"cost":"이미 잡힌 사람의 얼굴을 공개하는 것은 경찰이 잡지 못한 사람을 잡는 데에는 아무 도움이 되지 않는다.","ask":"이미 잡힌 사람의 신상을 알아서 시민이 할 수 있는 일은 무엇인가?","src":"8장 · 머그샷과 무죄 추정"},"B":{"t":"공개하지 않는다 — 유죄 확정 전에는 아무도 형을 집행받지 않는다","d":"공개는 재판 전에 평판의 상실을 내리는 처벌이다. 지명수배처럼 사람을 잡기 위한 공개만 예외로 두고, 체포 뒤 판결 전 공개는 금지한다. 알 권리는 공공의 이익을 위한 정보에 대한 권리이지 호기심과 분노를 채우는 권리가 아니다.","w":{"u":1,"r":3,"s":2},"v":"C","badge":"무죄 추정에 무게","q":"판결 전 공개를 금지하면, 사람들은 \"법이 범죄자를 감싸 준다\"고 느낄 수 있습니다. 그 분노는 무엇으로 달래야 합니까?","qb":"알 권리를 주장하는 쪽이 묻습니다","think":[{"n":"헌법","l":"형사피고인은 유죄의 판결이 확정될 때까지는 무죄로 추정된다."},{"n":"밀","l":"간섭은 다른 사람에게 해를 주는 행위에만 허용된다. 판결 전 공개는 해악이 임박했을 때의 개입이 아니다."}],"cost":"숨기는 동안, 사회는 그 사람이 무죄인지 유죄인지 모른 채로 두려워한다.","ask":"알 권리는 어디까지가 권리이고 어디부터가 호기심인가?","src":"8장 · 머그샷과 무죄 추정 · 헌법의 무죄 추정"},"C":{"t":"공개 시점을 나눈다 — 잡기 위한 공개와 알기 위한 공개를 구별한다","d":"지명수배 공개(잡기 위한 것)는 허용한다. 체포 후 판결 전 공개는 금지하고, 유죄가 확정된 뒤에는 법이 정한 범위와 기간만큼만 공개한다. 출소 후 거주 알림은 재범 위험이 높고 아이를 지켜야 할 때, 법원의 판단과 이의 절차를 붙여 최소한으로 한다. 비례하고, 끝이 있고, 다시 물을 수 있어야 한다.","w":{"u":1,"r":2,"s":3},"v":"D","badge":"절차와 비례에 무게","q":"유죄 확정 뒤에도 공개 기간을 정하면, 그 기간이 지난 뒤에도 검색으로 지워지지 않는 정보가 남습니다. 기간은 누가 정하고, 기간이 지났다는 것은 누가 확인합니까?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"롤스","l":"제도의 정당성은 가장 불리한 사람의 몫으로 먼저 시험된다."},{"n":"하버마스","l":"정당한 결정은 근거를 공개하고 당사자가 검토할 수 있을 때 나온다."}],"cost":"절차를 붙이면 공개는 늦어지고, 그 사이 사회는 여전히 두려워한다.","ask":"국가가 하는 공개와 개인이 하는 공개는 무엇이 다른가?","src":"8장 · 머그샷과 무죄 추정 · 형기는 끝났는데, 왜 계속 벌을 받는가"}},"deb":["이미 잡힌 사람의 얼굴을 왜 공개하는가? 지명수배·체포 후·출소 후 알림을 구별해 보라.","판결 전 공개는 알 권리인가, 재판 전 형 집행인가?","형기를 마친 사람은 언제 다시 시민이 되는가? 무기한 신상공개와 취업제한은 이중처벌인가 보안처분인가?"]},{"id":"p3s1","n":"12","k":"소수자 · 노인 기초연금","unit":"p3","title":"노인은 다수자인가, 소수자인가","frame":"소수자의 자격 — 머릿수로 가르는가, 힘으로 가르는가","src":"9장 · 2조 노인 지원 · 루이스 워스의 소수자 정의(1945) · 생활의 최저선 · 무지의 베일 · 기초연금 2026(단독 월 최대 34만 9,700원, 예산 23조 1천억 원) · 2024년 12월 초고령사회","sit":"66세 이상 노인의 소득 빈곤율은 40.4%(2020년)로 OECD 회원국 가운데 가장 높고, OECD 평균(14.2%)의 세 배에 가깝습니다. 76세 이상만 보면 절반이 넘는 사람이 빈곤층입니다. 고령화 속도도 세계에서 가장 빠릅니다. 65세 이상 인구 비율이 7%에서 14%로 올라가는 데 프랑스는 115년이 걸렸고 한국은 17년, 14%에서 20%로 올라가는 데 프랑스는 39년이 걸렸고 한국은 7년이었습니다. 2024년 12월 우리는 이미 초고령사회에 들어섰습니다. 2026년 기준 기초연금은 소득인정액이 선정기준액 이하인 노인(약 70%)에게 단독가구 월 최대 34만 9,700원을 주고, 예산은 2026년 약 23조 1천억 원, 2027년 정부안은 약 25조 7천억 원으로 11% 늘었습니다. 교실에서 “일을 하지 않아도 살아갈 최저선”을 물었더니 150만 원에서 시작해 60만 원까지 내려갔습니다. 한편 노인은 머릿수와 투표율로는 다수이지만 소득으로는 가장 가난한 집단입니다. 그런데도 노인 연금을 더 올려야 할까요.","opts":{"A":{"t":"힘으로 가른다 — 최저선을 채운다","d":"소수자는 머릿수가 아니라 힘이 약한 집단이다. 소득에서 약자인 노인에게는, 일을 하지 않아도 되는 생활 최저선(교실에서 가장 낮게 나온 60만 원)을 보충급여로 채워 준다. 지금 기초연금의 두 배가 들어도 감당한다.","w":{"u":0,"r":3,"s":2},"v":"D","badge":"존엄과 공정에 무게","q":"최저선 60만 원은 청년이 정한 금액이다. 내가 그 돈으로 살아야 하는 사람이라면, 같은 금액을 불렀을까?","qb":"지속가능성을 먼저 보자는 쪽이 묻습니다","think":[{"n":"롤스","l":"무지의 베일 뒤에서는 내가 노인일 수도 있다. 가장 불리한 사람도 견딜 수 있는 제도를 고르게 된다."},{"n":"루이스 워스","l":"소수자는 신체적·문화적 특징 때문에 불평등한 대우를 받고, 스스로를 차별의 대상으로 여기는 사람들이다. 숫자는 그 정의에 들어 있지 않다."}],"cost":"예산은 제로섬이다. 노인에게 더 쓰면 다른 복지와 교육 예산이 줄어든다. 프랑스에서는 복지 지출이 늘어난 사이 교육 예산이 정체되어 학교 시설과 교사 부족이 드러났다.","ask":"최저선은 누가, 얼마로 정하는가? 그 선을 정하는 사람이 그 선 아래에서 살아 본 적이 있는가?","src":"학습자료 ⑧ · 생활의 최저선 · 무지의 베일"},"B":{"t":"산수로 가른다 — 지금 수준을 지킨다","d":"노인은 머릿수와 투표율에서 다수자이고, 그 표를 듣는 정치가 연금을 계속 올린다. 지금도 노인이 늘어 해마다 2조 원 이상 늘어난다. 더 올리지 않고 자연 증가분만 인정해, 40년 뒤 노인이 될 세대의 몫을 남긴다.","w":{"u":1,"r":0,"s":3},"v":"E","badge":"지속가능성에 무게","q":"지금 76세 이상의 절반이 빈곤층이다. “나중에 더 좋아진다”는 약속을 기다려 줄 수 있는 사람인가?","qb":"최저선 보장을 주장하는 쪽이 묻습니다","think":[{"n":"롤스","l":"세대 간 정의는 앞 세대가 뒤 세대의 몫을 남기는 저축의 원칙을 요구한다. 다만 그 저축을 지금 누가 감당하는가."},{"n":"다운스","l":"정치인은 재선을 목표로 다수 표를 향해 움직인다. 연령대별 인구에 투표율을 곱하면 그 방향이 계산된다."}],"cost":"지금의 빈곤 노인은 기다려 줄 수 없다. 유예의 비용은 가장 약한 사람이 먼저 낸다.","ask":"“나중에”를 받아들일 수 있는 사람과 없는 사람은 각각 누구인가?","src":"학습자료 ⑧ · 투표의 산수 · 기초연금 2026"},"C":{"t":"면을 나눈다 — 소득은 보장, 영향력은 견제","d":"한 집단은 어떤 면에서는 강자이고 어떤 면에서는 약자다. 노인은 소득에서 약자이므로 최저선까지 지원하고, 투표에서 다수이므로 그 영향력이 다른 세대의 목소리를 지우지 않도록 제도를 따로 설계한다.","w":{"u":1,"r":2,"s":3},"v":"A","badge":"다수결 견제에 무게","q":"현금은 주고 목소리는 줄이자는 제안이 된다. 노인에게 그것은 지원인가, 격인가?","qb":"한쪽 면만 보자는 쪽이 묻습니다","think":[{"n":"아렌트","l":"정치적 행위는 함께 말하고 판단하는 데 있다. 누구의 목소리가 계산에서 빠지는지가 먼저다."},{"n":"페팃","l":"지배는 다수결의 문제가 아니라 자의적 권력의 문제다. 견제는 수의 균형이 아니라 자의성의 제거다."}],"cost":"제도를 둘로 나누면 한 사람을 두 번 나누어 본다. 어느 쪽이 그 사람의 얼굴인가.","ask":"노인에게 연금을 주면서 표의 무게를 줄이자는 제안은 설득될 수 있는가?","src":"학습자료 ⑧ · 소수자 정의 · 다수결의 한계"}},"deb":["노인은 소수자인가 다수자인가 — 머릿수와 투표율의 다수이면서 소득의 약자일 수 있는가?","생활 최저선을 학생들이 정할 때 150만 원이 60만 원까지 내려간 이유는 무엇인가? 무지의 베일 뒤에서 당신이 노인일 수도 있다면 그 금액은 달라지는가?","노인 유권자가 많아 정치인이 노인 말을 듣는다면, 그것은 민주주의의 작동인가 실패인가?"],"ch":9},{"id":"p3s2","n":"13","k":"공존 비용 · 할당과 역차별","unit":"p3","title":"95점 남성과 85점 여성, 누구를 뽑는가","frame":"할당과 역차별 — 출발선을 고르게 하는가, 결승선을 바꾸는가","src":"10장 · 3조 여성 할당제 · 성별 임금 격차 29.0%(2024, OECD 평균 10.1%) · 여성 국회의원 20% 안팎 · 고위공무원 12.9% · 유리천장 지수 OECD 29개국 최하위권 · 양성평등채용목표제(2003~2020 국가직 남성 219명·여성 365명 추가 합격)","sit":"3조가 사례를 냈습니다. 지원자 A(남성)는 성과와 능력 95점, B(여성)는 85점입니다. 여성 할당제 때문에 B를 뽑아야 한다면? 자료도 함께 냈습니다. 2024년 한국의 성별 임금 격차는 29.0%로 OECD 회원국 가운데 가장 컸고(OECD 평균 10.1%), 여성 국회의원 비율은 20% 안팎, 고위공무원 가운데 여성은 12.9%였습니다. 행정부 국가공무원 전체로는 여성이 48.8%인데도 높은 자리로 가면 숫자가 뚝 떨어집니다. 3조의 결론은 “같은 출발선에서 출발하되, 유리천장 없이 오로지 능력으로만 평가받는 시스템”이었습니다. 교수는 “그건 (현실에서) 안 되는 얘기”라고 짧게 답했고, 3조는 문서로 답을 한 걸음 더 밀어 붙였습니다. “진입 장벽을 낮추는 것과 능력 평가의 기준을 낮추는 것은 다르다.” 한편 양성평등채용목표제로 2003~2020년 추가 합격한 사람은 국가직 남성 219명·여성 365명, 지방직 남성 2,120명·여성 1,380명이었고, 2022년 국가직 9급 필기에서는 남성 129명·여성 40명이었다. 교수는 말했습니다. “솔직히 다 역차별이다. 그러니 ‘역차별은 안 된다’에서 끝내지 말고, 어디까지가 정당한 차별이고 어디부터가 역차별인지를 정해야 한다.”","opts":{"A":{"t":"점수가 답이다 — 능력으로만 뽑는다","d":"집단 소속은 채용의 근거가 아니다. 95점과 85점 사이에서 뽑을 사람은 정해져 있다. 같은 규칙, 같은 시험을 모두에게 적용하는 것이 공정이다.","w":{"u":1,"r":1,"s":2},"v":"D","badge":"공평한 대우에 무게","q":"점수는 출발선이 같았다는 것을 전제한다. 경력 단절로 3년을 비운 사람에게 같은 시험은 공정한 시험인가?","qb":"할당을 주장하는 쪽이 묻습니다","think":[{"n":"롤스","l":"형식적 기회 평등은 같은 규칙을 적용하는 것에 그친다. 비슷한 재능과 의지를 가진 사람이라면 출발 조건과 무관하게 비슷한 기회를 가져야 한다."},{"n":"노직","l":"능력과 노력으로 얻은 자리는 그 사람의 몫이다. 분배가 그것을 다시 가져갈 근거는 무엇인가."}],"cost":"출발선이 다른 채로 같은 시험을 보게 하면, 그 시험은 이미 지난 불평등을 확인해 줄 뿐이다.","ask":"A의 95점과 B의 85점은 각각 무엇을 재고 있는가?","src":"학습자료 ⑨ · 형식적 기회 평등 · 3조 사례"},"B":{"t":"결과를 맞춘다 — 할당으로 채운다","d":"과거의 차별은 스스로 고쳐지지 않는다. 자리와 기회를 성별로 배분해, 결과가 균형에 이를 때까지 밀어 준다. 같은 출발선은 저절로 생기지 않는다.","w":{"u":2,"r":2,"s":1},"v":"A","badge":"소수자 권리에 무게","q":"할당으로 들어간 사람은 그 자리에서 매번 “할당으로 왔다”는 말을 듣는다. 지원이 낙인이 되는 조건은 무엇인가?","qb":"능력 기준을 지키자는 쪽이 묻습니다","think":[{"n":"아리스토텔레스","l":"정의는 같은 것은 같게, 다른 것은 다르게 다루는 것이다. 다르게 다루려면 무엇이 다른지 먼저 말해야 한다."},{"n":"롤스","l":"차등의 원칙 — 가장 불리한 사람에게 실질적 이익이 돌아갈 때 그 불평등은 정당하다."}],"cost":"지원을 받은 사람의 능력은 끝까지 의심받고, 받지 않은 사람은 억울함을 안는다.","ask":"성별을 기준으로 나눈 배분과 과거의 성차별은 무엇이 다른가?","src":"학습자료 ⑨ · 3조 여성 할당제 · 차등의 원칙"},"C":{"t":"출발선을 고른다 — 진입 장벽만 낮춘다","d":"채용의 점수는 건드리지 않는다. 대신 재취업·보육·멘토·승진 경로에서 여성이 실제로 넘는 장벽을 없앤다. 진입 장벽을 낮추되 능력 기준은 낮추지 않는다.","w":{"u":1,"r":2,"s":3},"v":"D","badge":"공정한 기회에 무게","q":"장벽을 없애는 데 10년이 걸린다면, 지금 85점인 사람은 기다려 줄 수 없다. 기다림의 비용은 누가 내는가?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"롤스","l":"공정한 기회 평등은 출발 조건의 차이까지 줄이는 것이다. 결승선의 기준을 바꾸지 않고도 할 수 있다."},{"n":"센","l":"평등은 자원의 양이 아니라 실제로 무엇을 할 수 있는가(역량)로 재야 한다."}],"cost":"장벽을 낮추는 일은 몇 년이 걸리고, 그동안의 불평등은 그대로 남는다.","ask":"진입 장벽과 능력 기준 사이의 선은 누가 긋고, 누가 그 선을 확인하는가?","src":"학습자료 ⑨ · 진입 장벽 대 능력 기준 · 공정한 기회 평등"}},"deb":["점수는 출발선이 같았다는 것을 전제한다. 출발선이 달랐다면 그 점수는 무엇을 재는가?","양성평등채용목표제(한 성별 합격자가 30%에 못 미치면 추가 합격)는 할당제인가 아닌가? 남성도 혜택을 받은 적이 있다는 사실은 무엇을 바꾸는가?","“솔직히 다 역차별이다” — 여성 할당제·지역인재 할당·장애인 지원·한부모 지원 가운데 가장 정당한 것과 가장 불공정한 것을 하나씩 고르고, 그 선을 긋는 기준을 한 문장으로 쓰라."],"ch":10},{"id":"p3s3","n":"14","k":"공존 비용 · 제도는 있는데 쓸 수 없다","unit":"p3","title":"제도는 있는데 쓸 수 없다면, 누구의 책임인가","frame":"형식적 권리와 실질적 권리 — 육아휴직이라는 이름의 장벽","src":"10장 · 고용노동부 「2026년 상반기 일·가정 양립 지원제도 활용 실적」 — 남성 육아휴직 수급 비중 38.8% · 수급자 10만 3,983명 중 남성 4만 320명 · 2024년 30%대 진입·2025년 상반기 36.5% · 형식적 권리와 실질적 권리","sit":"2026년 상반기 육아휴직급여 수급자 10만 3,983명 가운데 남성이 4만 320명, 38.8%입니다. 남성 비중은 2024년 처음 30%대에 들어선 뒤 2025년 상반기 36.5%, 2026년 상반기 38.8%로 꾸준히 오르고 있습니다. 그러나 이 숫자는 아빠가 된 남성 가운데 38.8%가 휴직을 쓴 것도 아니고, 대기업을 빼면 여전히 쉽지 않은 선택이며 중소기업에서는 특히 어렵습니다. 한 학생이 물었습니다. “남녀 모두 육아휴직을 쓸 수 있는 제도가 이미 있지 않나요?” 교수는 질문을 바꿨습니다. “제도는 이미 있는데 쓰기 어렵다면, 이 문제는 어떻게 해결해야 하나?” 법에 권리가 적혀 있다는 것(형식적 권리)과 실제로 그 권리를 쓸 수 있다는 것(실질적 권리)은 다릅니다.","opts":{"A":{"t":"개인의 몫이다 — 권리는 이미 있다","d":"법이 권리를 보장하고 있다. 쓰지 않는 것은 개인의 선택이고, 회사의 눈치도 감수할 몫이다. 규정을 어기고 휴직을 막는 회사는 처벌하면 된다.","w":{"u":1,"r":1,"s":3},"v":"B","badge":"법질서에 무게","q":"법에 적힌 권리와 실제로 쓸 수 있는 권리는 다르다. 형식적 권리가 지켜졌다는 것으로 충분한가?","qb":"책임을 물으려는 쪽이 묻습니다","think":[{"n":"홉스","l":"법이 곧 권리의 보장이다. 다만 법이 종이 위에 있을 때 그것을 누가 집행하는가."},{"n":"베버","l":"지배는 규칙에 의한 지배다. 규칙이 있어도 예외가 관행이 되면 규칙은 남지 않는다."}],"cost":"권리를 쓰지 못하는 사람은 매번 “내가 선택했다”고 말해야 한다. 선택이 아니었다면 그 말은 거짓이 된다.","ask":"휴직을 막는 것이 위법이라면 왜 아직 막히는가?","src":"학습자료 ⑨ · 형식적 권리와 실질적 권리"},"B":{"t":"기업의 몫이다 — 비용을 회사가 진다","d":"휴직하면 동료가 일을 떠안고, 승진에서 밀리고, 작은 회사는 사람이 없다. 대체인력과 업무분담을 의무화하고, 휴직이 불이익이 되지 않도록 평가 규정을 바꾼다.","w":{"u":1,"r":2,"s":2},"v":"E","badge":"책임과 의무에 무게","q":"대체인력을 구할 수 없는 5인 회사는 어떻게 하는가? 의무를 지면 그 회사는 사람을 뽑지 않는다.","qb":"개인과 국가의 몫을 말하는 쪽이 묻습니다","think":[{"n":"아리스토텔레스","l":"정의는 각자에게 각자의 몫을 주는 것이다. 비용을 낸 사람과 이익을 얻는 사람이 같아야 한다."},{"n":"롤스","l":"제도의 규칙이 불평등을 만든다면, 고칠 것은 개인의 선택이 아니라 규칙이다."}],"cost":"의무를 지는 회사는 그 비용을 다른 곳에서 줄인다. 신규 채용이 먼저 줄어든다.","ask":"휴직을 쓰는 사람과 쓰지 않는 동료 사이의 공정은 누가 계산하는가?","src":"학습자료 ⑨ · 3조 “육아는 남녀가 함께” · 대체인력 지원금"},"C":{"t":"국가의 몫이다 — 격차를 재정으로 메운다","d":"부모가 함께 휴직하면 보너스를 주고, 중소기업에는 지원금을, 기업별 휴직률은 공시한다. 쓰는 사람이 손해를 보지 않게 만드는 것이 국가의 일이다.","w":{"u":1,"r":1,"s":2},"v":"D","badge":"배분 설계에 무게","q":"재정으로 메우면 그 돈은 세금에서 온다. 아이를 낳지 않은 사람에게도 이 비용을 지우는 근거는 무엇인가?","qb":"개인과 기업의 몫을 말하는 쪽이 묻습니다","think":[{"n":"롤스","l":"가장 불리한 사람의 몫이 늘어나도록 설계하는 것이 공정이다. 출산과 육아는 그 불리함이 몰리는 자리다."},{"n":"마셜","l":"시민권은 법적 권리에서 사회적 권리로 확장되어 왔다. 쓸 수 있는 권리까지가 시민권이다."}],"cost":"보너스는 이미 혜택을 받는 대기업 정규직에게 더 유리하게 돌아갈 수 있다.","ask":"국가가 메우는 방식이 가장 필요한 사람에게 실제로 닿는지 무엇으로 확인하는가?","src":"학습자료 ⑨ · 부모 공동휴직 혜택 · 중소기업 지원"}},"deb":["제도가 있는데 쓰지 못하는 책임은 개인·기업·국가 가운데 누구에게 있는가?","남성 육아휴직 38.8%는 “아빠가 된 남성 가운데 쓴 비율”이 아니다. 이 숫자로 무엇을 말할 수 있고, 무엇을 말할 수 없는가?","권리를 쓰는 사람이 손해를 보지 않게 하는 가장 값싼 방법은 무엇인가?"],"ch":10},{"id":"p3s4","n":"15","k":"사적 제재 · 확실성 사다리","unit":"p3","title":"확실성이 100에서 70으로 떨어질 때","frame":"확실성 사다리 — 오인의 결과가 되돌릴 수 없다는 사실","src":"11장 · 딜레마 A 확실성 사다리 · 로크의 자연법 집행권과 위임·회수 · 홉스의 자연상태 · 노직의 응보 4기준 · 베카리아의 확실성","sit":"딸을 잃은 아버지가 법원에서 무죄 판결을 받았습니다. 증거는 정황뿐이었습니다. 그는 가해자를 찾아가 직접 처리하겠다고 말합니다. 인터넷에는 그의 편이 많습니다. “저 사람이 확실히 범인이라면, 법이 못 했으니 어쩔 수 없지 않나.” 그의 확신은 100에 가깝습니다. 법원의 확신은 그보다 낮았습니다.","opts":{"A":{"t":"100% 확실하면 정당하다","d":"가해자임이 확실하고 법이 처벌하지 못했다면, 유족의 집행을 정당하다고 본다.","w":{"u":1,"r":2,"s":0},"v":"F","badge":"존엄과 감정에 무게","q":"100% 확실하다는 것을 누가 확인하는가? 법원도 100%를 확인하지 못해서 무죄를 선고했다.","qb":"금지를 주장하는 쪽이 묻습니다","think":[{"n":"로크","l":"자연상태에서 각자는 자연법 집행권을 가진다. 사회계약은 그 권리를 위임한 것이지 소멸시킨 것이 아니다."},{"n":"노직","l":"응보는 집행자와 피해자의 개인적 관계를 요구하지 않는다. 관계가 개입하면 응보가 아니라 복수다."}],"cost":"확실성의 판정을 개인에게 맡기면, 모든 사람이 자기 기준으로 집행한다.","ask":"확실성은 누가 확인해야 하는가?","src":"딜레마 A · 로크의 자연법 집행권"},"B":{"t":"법이 실패해도 금지한다","d":"누구도 법 밖에서 집행할 수 없다. 법의 실패는 법을 고쳐서 해결한다.","w":{"u":0,"r":1,"s":3},"v":"B","badge":"법치에 무게","q":"법을 고치는 데 10년이 걸린다면, 그 10년 동안 유족은 무엇을 하는가?","qb":"예외를 인정하자는 쪽이 묻습니다","think":[{"n":"홉스","l":"각자가 자기 기준으로 집행하는 상태는 자유가 아니라 모두의 공포다."},{"n":"칸트","l":"처벌은 국가가 인격에 대해 지는 의무다. 개인이 대신할 수 없다."}],"cost":"금지는 유족에게 아무것도 주지 않는다. 그들은 기다리는 것 외에 할 일이 없다.","ask":"법을 고치는 동안의 공백은 무엇으로 메우는가?","src":"딜레마 A · 홉스의 자연상태"},"C":{"t":"법 안에서 예외를 만든다","d":"법이 미흡한 경우 유족에게 특별한 절차(재정신청·특별 검사·진상조사)를 열어 준다. 집행은 국가가 하되, 유족이 절차의 당사자가 된다.","w":{"u":1,"r":3,"s":3},"v":"D","badge":"존엄과 공정에 무게","q":"특별 절차가 늘어날수록 법은 더 복잡해지고, 결국 돈과 정보가 있는 유족만 쓸 수 있게 된다.","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"하버마스","l":"당사자가 참여한 절차에서 나온 결정만이 정당성을 얻는다."},{"n":"베이유","l":"처벌은 그를 사회 안으로 데려오는 일이어야 한다. 절차는 그 통로다."}],"cost":"절차를 설계하는 동안에도 상실은 남는다.","ask":"절차를 여는 것이 처벌을 대신할 수 있는가?","src":"4단계 제도 설계 1·3안"}},"deb":["확실성이 70%라면 판단이 달라지는가?","꺾이는 지점의 근거는 확률인가, 되돌릴 수 없음인가?","법의 실패는 누가 판정하는가?"],"ch":11},{"id":"p3s5","n":"16","k":"난민 · 국경 밖의 타자","unit":"p3","ch":12,"title":"난민 인정은 한 해 100명 안팎, 그래도 세금을 내어 돕는 것이 정의인가","frame":"국경 밖의 타자 — 인도주의, 장기적 비용, 무지의 베일","src":"12장 · 2018년 제주 예멘인(신청 484명, 난민 인정 2명, 인도적 체류허가 412명, 불인정 56명) · 2018년 난민 신청 1만 6,173명, 인정 144명(3.7%) · 1951년 난민협약 · 2023년 대구 대현동 이슬람 사원 갈등(국가인권위원회 혐오표현 규정)","sit":"2018년 제주에 예멘인 500여 명이 들어와 484명이 난민 심사를 받았습니다. 결과는 난민 인정 2명, 인도적 체류허가 412명, 불인정 56명이었습니다. 2018년 한 해 국내 난민 신청자는 1만 6,173명으로 가장 많았지만, 심사가 끝난 3,879명 가운데 난민으로 인정된 사람은 144명(3.7%)이었고, 1994년 이후 전체 평균 인정률은 4%가 되지 않습니다. 한 해에 인정되는 사람은 100명 안팎입니다. 2023년 봄 대구 대현동에서는 이슬람 사원 건립을 둘러싸고 주민과의 갈등이 빚어졌고, 일부 주민은 사원 앞에서 돼지고기를 나눠 먹으며 \"테러의 온상 이슬람사원 절대 반대\"라는 현수막을 걸었습니다. 국가인권위원회는 이를 혐오표현으로 규정했습니다. 국내 체류 외국인이 늘면 범죄가 늘어난다는 말이 있지만, 난민 신청자 가운데 범죄율이 다른 집단보다 높다는 통계는 없습니다.","opts":{"A":{"t":"인도주의 — 생명이 위험한 사람을 돌려보내지 않는다","d":"인종, 종교, 국적, 특정 사회집단의 구성원 신분, 정치적 견해를 이유로 박해를 받을 우려가 있는 사람을 국경에서 돌려보내면 그 생명이 직접 위험해진다. 난민협약에 가입한 나라로서 지켜야 할 약속이 있고, 한국전쟁 때 국제사회가 우리를 지켜 준 역사도 있다. 우리도 언젠가 그 자리에 있을 수 있다.","w":{"u":1,"r":3,"s":1},"v":"C","badge":"존엄과 인도주의에 무게","q":"인도주의는 좋은 마음에 기댑니다. 그러나 \"돕고 싶은 사람이 돕자\"는 말은 돕기 싫은 사람에게는 통하지 않습니다. 세금을 내는 사람을 무엇으로 설득하겠습니까?","qb":"비용을 먼저 보는 쪽이 묻습니다","think":[{"n":"칸트","l":"사람은 수단이 아니라 목적으로 대우되어야 한다. 생명이 위험한 사람을 박해로 되돌려보내는 것은 그 원칙에 어긋난다."},{"n":"무지의 베일","l":"내가 태어난 곳을 모른다고 상상해 보라. 내가 난민일 수도 있다."}],"cost":"인도주의만으로는 예산과 조정의 규칙을 정하지 못한다. 얼마를, 누가, 어디까지 부담할지가 비어 있다.","ask":"돕기 싫은 사람에게도 통하는 논거는 무엇인가?","src":"12장 · 난민은 누구인가 · 1951년 난민협약"},"B":{"t":"국가와 국민의 몫 — 장기적 비용과 신의","d":"난민 수용은 교육 투자처럼 오래 걸리는 투자다. 오늘 사회통합프로그램과 다문화 교육에 돈을 쓰지 않으면 나중에 훨씬 큰 갈등 비용을 치른다. 인구가 줄고 생산가능인구가 줄어드는 사회에서 이민 없이 경제를 유지하기 어렵다. 그리고 나라의 신의 — 한국전쟁 때 국제사회가 우리를 지켜 준 역사가 있고, 우리도 도움을 받아야 할 나라가 될 수 있다.","w":{"u":3,"r":1,"s":3},"v":"A","badge":"공리와 지속가능성에 무게","q":"비용으로 설득하면, 비용이 이익보다 크다고 느끼는 순간 논거도 함께 무너집니다. 장기적 이익이 눈앞의 손해보다 크다고 어떻게 증명하겠습니까?","qb":"인도주의를 말하는 쪽이 묻습니다","think":[{"n":"공리주의","l":"좋은 계산기지만, 계산기에 넣을 수 없는 것을 잊으면 안 된다."},{"n":"홉스","l":"사람은 서로의 이익이 될 때 협력한다. 다만 이익이 사라지면 규칙도 약해진다."}],"cost":"장기적 이익이라는 말은 지금 손해를 보는 사람에게는 \"기다려라\"는 말로 들린다.","ask":"난민을 받아들여서 손해를 보는 사람은 누구이고, 그 사람을 위한 대책은 있는가?","src":"12장 · 교육 투자처럼 오래 걸리는 투자 · 열다섯 명과 한 명"},"C":{"t":"먼저 국민의 두려움을 사실로 다룬다 — 안전·세금·문화","d":"국민 정서를 세 가지로 나누어 본다. 안전에 대한 두려움과 세금의 쓰임에 대한 의심은 통계와 공개로 다룬다. 난민 신청자 가운데 범죄율이 다른 집단보다 높다는 통계는 없고, 2018년에도 예멘인 테러 계획설은 확인된 바가 없었다. 문화가 변한다는 두려움에는 변화를 막는 대신 변화를 감당할 시간을 만든다. 동화가 아니라 통합, 그리고 손해를 보는 지역 사람을 위한 대책을 함께 만든다.","w":{"u":2,"r":2,"s":2},"v":"D","badge":"공정과 절차에 무게","q":"두려움을 사실로 다루면 두려움이 줄어듭니까? \"무섭다는 감정은 인정합니다\"라고 말한 학생에게는 무엇으로 답하겠습니까?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"롤스","l":"무지의 베일 — 내가 문 밖에 서 있을 수도 있다는 상상을 제도에 넣는다."},{"n":"아렌트","l":"감정의 언어를 사실로 반박하는 것이 항상 설득인 것은 아니다."}],"cost":"두려움을 사실로 다루는 동안에도 사람들은 여전히 무서워한다.","ask":"난민은 멀리 있는 타자가 아니라 이미 함께 사는 이웃이다 — 2018년 제주에 온 예멘인 414명 중 75%가 다른 지역에서 일하고 살았다. 이 사실은 당신의 답을 바꾸는가?","src":"12장 · 공포의 실체 · 문화가 변한다는 두려움 · 경계는 어디에 있는가"}},"deb":["난민으로 인정되는 사람이 한 해 100명 안팎이고 내 동네에 난민이 한 명도 없을 수 있다. 그래도 세금을 내어 돕는 것이 정의로운가? 그 근거는 인도주의인가, 장기적 비용인가, 무지의 베일인가?","\"우리 문화가 사라진다\"는 두려움은 안전·세금과 달리 숫자로 다루기 어렵다. 문화는 지키는 것인가, 함께 만드는 것인가?","〈라이언 일병 구하기〉에서 열다섯 명을 들여 한 명을 구하는 결정은 비합리적인가? 신의가 만든 가치는 어떻게 계산하는가?"]},{"id":"p3s6","n":"17","k":"친일청산 · 역사의 빚","unit":"p3","ch":12,"title":"이완용의 토지 660만 평 — 후손의 재산을 환수하는 것은 죄를 묻는 일인가","frame":"역사의 빚 — 형벌과 환수는 다르다","src":"12장 · 친일반민족행위자 재산의 국가귀속에 관한 특별법(2005) · 조사위원회(2006) · 회수 완료 토지 약 3,300평(0.05%) · 2010~2021년 17건 소송 확정 약 260억 원 국고 귀속 · 도산 안창호 \"역사에 대소 관용하는 것은 관용이 아니요, 무책임이다\"","sit":"2021년 가을 수업에서 한 조가 친일파 청산을 발표했습니다. 이완용의 토지재산은 약 660만 평에 달했습니다. 2005년 특별법이 만들어지고 2006년 조사위원회가 출범했지만 2010년 활동이 끝난 뒤에도 소송이 이어졌고, 자진 헌납은 없었으며 회수 완료 토지는 약 3,300평(0.05%)이었습니다. 2010년 7월부터 2021년 3월까지 17건의 소송이 확정되어 약 260억 원이 국고로 귀속됐습니다. 조는 친일파 후손의 집과 독립운동가 후손의 집 사진을 나란히 띄웠습니다. 한쪽은 넓은 담과 잘 가꾼 마당, 다른 쪽은 낡은 슬레이트 지붕이었습니다. \"후손에게 죄를 물을 수 있습니까?\" 학생들은 고개를 저었습니다. 연좌제는 헌법이 금지합니다. \"그렇다면 재산 환수는 왜 정당한가?\" 교실이 둘로 갈렸습니다.","opts":{"A":{"t":"환수는 부당이득의 반환이다 — 죄를 묻는 것이 아니다","d":"형벌은 죄를 묻는 일이고 죄는 행위자에게만 미친다. 환수는 부당이득을 되돌리는 일이고 부당이득은 재산을 따라간다. 아버지가 훔친 돈으로 산 집을 아들이 물려받았다면, 아들에게 도둑이라는 낙인을 찍는 것은 부당하지만 그 집을 돌려받는 것은 부당하지 않다. 지금의 출발선을 고르게 하는 일이다.","w":{"u":1,"r":2,"s":3},"v":"D","badge":"공정과 역사의 빚에 무게","q":"후손은 그 재산이 어떻게 생겼는지 모르고 살았을 수 있습니다. 모르고 물려받은 이득까지 되돌리는 것은 공정한가? 몰랐다면 처벌은 못 해도 환수는 할 수 있다는 말이 성립합니까?","qb":"후손의 처지를 먼저 보는 쪽이 묻습니다","think":[{"n":"아리스토텔레스","l":"정의는 같은 것은 같게, 다른 것은 다르게 대하는 것이다. 부당이득과 죄는 같은 자리에 있지 않다."},{"n":"도산 안창호","l":"역사에 대소 관용하는 것은 관용이 아니요, 무책임이다."}],"cost":"환수는 재산을 돌려놓을 뿐, 공동체의 마음을 통합하지는 못한다.","ask":"재산을 되돌리는 일과 죄를 묻는 일을 구별하지 않으면 어떤 일이 벌어지는가?","src":"12장 · 재산을 되돌리는 일과 죄를 묻는 일"},"B":{"t":"후손에게 죄가 없다 — 환수 반대, 기억과 교육으로","d":"헌법은 연좌제를 금지한다. 아버지의 죄로 아들에게 벌을 주는 것은 현대 법의 기본 원칙에 어긋난다. 후손은 그 재산이 어떻게 생겼는지 모르고 살았을 수 있다. 재산을 빼앗는 대신 그 역사를 기록하고 교육해서 다시는 반복하지 않게 하는 일이 먼저다.","w":{"u":1,"r":3,"s":1},"v":"C","badge":"존엄과 무죄 추정에 무게","q":"기억과 교육만으로는 현재의 불의를 되돌리지 못합니다. 친일파 후손은 부촌에 살고 좋은 교육을 받았으며, 독립운동가 후손은 낡은 슬레이트 집에 삽니다. 그 출발선의 차이는 누가 고칩니까?","qb":"환수를 주장하는 쪽이 묻습니다","think":[{"n":"헌법","l":"누구든지 자기의 행위가 아닌 친족의 행위로 인하여 불이익한 처우를 받지 아니한다."},{"n":"칸트","l":"책임은 행위자 자신의 행위에만 붙는다. 물려받은 것은 행위가 아니다."}],"cost":"환수하지 않으면 과거의 불의 위에 세워진 출발선의 차이가 그대로 남는다.","ask":"연좌제 금지와 부당이득의 반환은 어디에서 갈리는가?","src":"12장 · 재산을 되돌리는 일과 죄를 묻는 일 · 연좌제 금지"},"C":{"t":"환수와 기억과 사과를 나눈다","d":"청산은 두 부분으로 나뉜다. 하나는 과거의 잘못으로 얻은 이득을 되돌리는 일, 다른 하나는 그 잘못을 기억하고 다시는 반복하지 않도록 교육하는 일이다. 첫째만 하면 재산은 돌아오지만 마음은 남고, 둘째만 하면 마음은 고쳐질지 몰라도 불의는 그대로 남는다. 용서는 피해자가 하는 것이고 국가가 대신 할 수 없다. 국가는 사과하고, 기록을 남기고, 교육하고, 재산을 되돌릴 수 있다.","w":{"u":2,"r":2,"s":2},"v":"D","badge":"균형에 무게","q":"사과와 통합은 누가 누구에게 하는 것입니까? 친일파 후손이 독립운동가 후손에게 하는 것입니까, 국가가 국민에게 하는 것입니까, 아니면 지금 살아 있는 우리 모두가 우리 자신에게 하는 것입니까?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"아렌트","l":"용서는 되돌릴 수 없는 것과 함께 사는 방식이다. 그러나 용서는 피해자가 하는 것이지 국가가 대신 할 수 없다."},{"n":"베이유","l":"처벌은 그를 다시 사회 안으로 데려와야 한다. 분노를 오래 붙들면 사회도 함께 묶인다."}],"cost":"사과를 강요할 수는 없다. 사과는 자발적이어야 하는데, 자발적 사과는 오지 않을 수 있다.","ask":"환수와 기억과 사과 가운데 지금 당장 국가가 할 수 있는 일은 무엇인가?","src":"12장 · 사과와 통합 · 정리"}},"deb":["친일파 후손이 물려받은 재산 환수는 후손에게 죄를 묻는 일인가, 부당이득을 되돌리는 일인가?","환수와 교육과 사과를 나눌 때 각각의 근거는 무엇인가? 국가가 \"용서하자\"고 말하는 순간 그것은 용서인가 덮기인가?","회수 완료 토지가 0.05%(약 3,300평)에 그친 이유는 무엇이고, 그것을 어떻게 해석해야 하는가?"]},{"id":"p4s1","n":"18","k":"AI · 기계가 심판할 때","unit":"p4","ch":13,"title":"판사를 기계로 바꾸면 어떨까요","frame":"같은 것은 같게, 다른 것은 다르게 — 책임의 자리와 이유를 말할 권리","src":"13장 · COMPAS(2016 위스콘신주 대법원 State v. Loomis) · ProPublica 분석(피고인 7,000여 명, 재범 예측 61%, 미재범 흑인 고위험 오분류 45% vs 백인 23%) · 네덜란드 SyRI(2020년 법원 위헌 판단) · 2021년 보육급여 사건 총사퇴 · 에스토니아 소액 분쟁 AI 판사","sit":"미국 여러 주의 법정에는 이미 기계가 들어와 있습니다. COMPAS라는 위험평가 도구가 피고인의 재범 가능성을 점수로 매기고, 판사는 그 점수를 참고해 형량을 정합니다. 2016년 위스콘신주 대법원은 이 점수를 선고에 쓸 수 있다고 결정했습니다. 그런데 같은 해 프로퍼블리카가 플로리다의 피고인 7,000여 명 기록을 분석하니, COMPAS가 예측한 폭력 범죄 재범자의 20%만 실제로 다시 폭력 범죄를 저질렀고, 다시 범죄를 저지르지 않은 흑인 피고인이 고위험군으로 잘못 분류되는 비율은 45%로 백인(23%)의 두 배 가까이 됐습니다. 네덜란드의 SyRI는 투명하지 않다는 이유로 2020년 법원에서 무너졌고, 국적을 부정 신고의 위험 요소로 넣은 보육급여 알고리즘 때문에 2021년 정부가 총사퇴했습니다. 에스토니아는 소액 분쟁만 기계가 판결하되 사람 판사에게 이의를 제기할 수 있게 했습니다. 정부는 \"기계가 더 공정하다\"는 말을 합니다. 사람 판사도 잠을 못 잔 날과 잘 잔 날 같은 사건을 다르게 보고, 피고인의 말투와 얼굴에 따라 양형이 달라지며, \"유전무죄 무전유죄\"라는 말도 있으니까요.","opts":{"A":{"t":"기계가 더 공정하다 — 판사를 기계로","d":"감정과 돈이 개입하지 않는 기계가 같은 사건이면 같은 판결을 내린다. 밀려 있는 사건을 빨리 처리하고, 판례와 법령을 찾는 시간을 줄여 국선변호인과 변호인 없는 사람에게도 도움이 된다. 편견을 줄인다면 기계가 낫다.","w":{"u":3,"r":1,"s":1},"v":"A","badge":"공리와 효율에 무게","q":"기계는 채점표를 만들 때 넣은 과거의 데이터를 그대로 배웁니다. 과거에 흑인이 더 많이 체포되고 더 많이 유죄로 다뤄졌다면, 기계는 흑인을 더 위험하다고 배웁니다. 편견은 사라진 것이 아니라 숫자로 포장되어 더 설득력 있게 됩니다. 그래도 기계가 더 공정합니까?","qb":"기계를 의심하는 쪽이 묻습니다","think":[{"n":"벤담","l":"같은 사건에는 같은 판결. 계산 가능한 것이 정의다."},{"n":"아리스토텔레스","l":"정의는 비례의 문제다. 같은 것은 같게, 같지 않은 것은 같지 않게."}],"cost":"기계가 잘못 판결하면 누구에게 책임을 묻습니까? 소프트웨어 회사에, 데이터를 고른 공무원에게, 결과를 승인한 판사에게 — 책임이 나뉘는 순간 책임은 아무에게도 없어진다.","ask":"\"기계는 편견이 없다\"는 말은 어디에서 깨지는가?","src":"13장 · 기계가 더 공정하다는 말 · COMPAS"},"B":{"t":"기계는 사람을 대신할 수 없다 — 이유를 말하고 이의를 받아라","d":"정의에는 두 가지 일이 있다. 같은 것은 같게, 다른 것은 다르게. 기계는 앞의 일에 강하고 뒤의 일에 약하다. 굶어서 한 번 훔친 사람과 계획적으로 되풀이한 사람은 다르고, 자수한 사람과 증거를 인멸한 사람은 다르다. 판결문에 이유를 적는 것은 피고인과 시민이 그 판단을 따질 수 있게 하기 위해서다. 이유를 말하지 않는 심판은 비판할 수 없고, 비판할 수 없는 심판은 법이 아니라 운명이다.","w":{"u":0,"r":3,"s":2},"v":"C","badge":"존엄과 절차에 무게","q":"AI를 재판에 쓰지 말자고 하면, 우리는 어떤 좋은 것을 버립니까? 밀려 있는 사건, 판례 검색 시간, 변호인 없이 혼자 싸우는 사람의 무료 법률 상담, 국선변호인이 사건을 읽을 시간이 그것입니다.","qb":"기계를 돕자고 하는 쪽이 묻습니다","think":[{"n":"칸트","l":"사람은 목적으로 대우되어야 한다. 사정을 듣지 않고 숫자로 재단하는 것은 사람을 수단으로 만드는 일이다."},{"n":"아렌트","l":"판단은 규칙의 적용이 아니라 사례를 보는 눈에서 나온다."}],"cost":"기계를 전면 금지하면 사법이 느려지고, 변호인 없는 사람이 더 오래 기다린다.","ask":"기계에게 맡겨도 되는 일과 맡기면 안 되는 일을 가르는 선은 무엇인가?","src":"13장 · 같은 것은 같게와 다른 것은 다르게 · 이유를 묻는 권리"},"C":{"t":"기계에게 판사를 넘기지 말고, 판사를 돕게 하라","d":"기계가 할 일은 판단이 아니라 검토와 검색과 계산이다. 최종 결정은 사람이 하고, 그 결정에는 이유를 붙이며, 이의를 제기할 길을 열어 둔다. 판사를 기계로 심사하는 것이 아니라, 기계로 판사의 결정을 심사한다. 사람이 기계에 맡겨도 되는 선은 셋이다 — 책임의 자리, 이유를 말할 권리, 이의의 문.","w":{"u":2,"r":2,"s":3},"v":"D","badge":"절차와 공정에 무게","q":"기계가 \"이 사건은 이렇게 판결하는 것이 맞다\"고 99% 확신하면, 사람 판사는 그 99%를 어떻게 뒤집습니까? 사람이 최종 결정을 한다는 말이 형식만 남지 않으려면 무엇이 필요합니까?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"하버마스","l":"정당한 결정은 근거를 공개하고 당사자가 검토할 수 있을 때 나온다."},{"n":"롤스","l":"제도의 정당성은 가장 불리한 사람의 몫으로 시험된다."}],"cost":"기계의 검토가 늘어날수록 사람 판사는 기계가 의심한 사건에만 집중하게 된다. 그 목록에 무엇이 들고 빠지는지가 다시 문제가 된다.","ask":"책임의 자리, 이유를 말할 권리, 이의의 문 가운데 지금 가장 부족한 것은 무엇인가?","src":"13장 · 기계는 어디까지 들어올 수 있는가 · 세 가지 선"}},"deb":["\"판사를 기계로 바꾸면 어떨까요?\" — 기계가 더 정확하고 편견이 없다는 통계가 있다면 그래도 사람을 고르겠는가?","AI가 편견을 없앤다는 말은 왜 틀렸는가? COMPAS와 SyRI는 무엇을 보여 주는가?","책임의 자리·이유를 말할 권리·이의의 문 — 이 셋이 사라지는 곳에서 기계는 도구가 아니라 권력이 된다. 우리에게 지금 가장 부족한 것은?"]},{"id":"p4s2","n":"19","k":"AI · 자율 살상 무기","unit":"p4","ch":13,"title":"표적 명단 3만 7천 명, 사람이 표적 하나에 20초를 승인했다","frame":"전장의 기계 — 사람이 고리에 있으면 책임이 있는가","src":"13장 · 2023년 10월 7일 가자지구 전쟁 · +972매거진·가디언(2023. 11 복음, 2024. 4 라벤더) · 표적 3만 7천 명·오판 약 10%·표적당 20초 승인 · 국제인도법의 구별·비례·예방 · 1945년 히로시마·나가사키(그해 말까지 약 14만 명·약 7만 명 사망 추정) · X-47B(2013) · 유엔 자율무기 논의(2013~)","sit":"2023년 10월 7일 하마스가 이스라엘을 공격하면서 가자지구의 전쟁이 시작됐고, 이스라엘군이 인공지능 표적 시스템을 썼다는 보도가 이어졌습니다. +972매거진과 가디언은 '라벤더'라는 시스템이 하마스와 팔레스타인 이슬람 지하드 요원으로 의심되는 팔레스타인인을 한때 3만 7천 명까지 가상의 살상 명단에 올렸다고 전했습니다. 정보 관계자 여섯 명에 따르면 시스템이 약 10%의 경우 잘못 판정한다는 것을 알고 있었고, 요원들은 표적 하나를 승인하는 데 약 20초를 들여 \"남자인지\" 정도만 확인하는 경우가 많았습니다. 이스라엘군은 AI는 보조 도구이며 독립된 분석가의 검증이 필수라고 반박했습니다. 1945년 히로시마와 나가사키에는 원자폭탄이 떨어졌고, 그해 말까지 사망자는 약 14만 명과 약 7만 명으로 추정됩니다. 같은 지식이 병원의 방사선 치료기가 되고 원전의 터빈을 돌리며, 같은 것이 폭탄이 됩니다.","opts":{"A":{"t":"정확해졌다면 인도적이다 — 기술이 민간인 피해를 줄인다","d":"기술이 정확해지면 민간인의 피해가 줄 수 있다. 기계가 더 많은 정보를 빠르게 검토해 민간인과 전투원을 더 잘 구별한다면 전쟁도 덜 잔혹해진다. 문제는 기술이 아니라 그 기술을 쓰는 절차다.","w":{"u":3,"r":0,"s":1},"v":"A","badge":"공리와 효율에 무게","q":"명단의 10퍼센트가 잘못될 수 있다는 것을 알고도 시스템을 쓰기로 한 결정은 누가 했습니까? 그 결정에 내가 어떤 책임을 지겠습니까?","qb":"책임을 묻는 쪽이 묻습니다","think":[{"n":"벤담","l":"더 많은 사람을 살리는 계산이 옳다. 정확성이 올라가면 민간인 피해도 줄어든다."},{"n":"공리주의의 계산","l":"히로시마의 계산은 원자폭탄 이후의 역사 — 수천 발의 핵탄두를 서로 겨눈 공포의 비용 — 을 빼놓았다."}],"cost":"정확성은 책임을 대신하지 못한다. 10%의 오판은 사람의 목숨이다.","ask":"기계가 정확해질수록, 우리는 무엇을 판단하지 않게 되는가?","src":"13장 · 판사를 넘어 전장으로 · 라벤더라는 이름의 기계"},"B":{"t":"20초의 승인은 승인이 아니다 — 사람이 결정한다는 말이 형식이 되었다","d":"사람이 고리에 있으면 책임이 있다고 말하지만, 고리에 앉아 있는 시간이 20초라면 그것은 책임이 아니라 면죄부다. 국제인도법의 기본 원칙은 구별·비례·예방이고 그 선은 사람이 지켜 왔다. 기계가 그 선을 대신 긋게 되면 선이 틀렸을 때 누가 책임지는가. 유엔의 자율무기 논의는 2013년부터 이어졌고, 2015년에는 호킹과 머스크를 포함한 천여 명이 '살인 로봇' 개발 중단을 촉구했지만 합의는 없다.","w":{"u":0,"r":3,"s":2},"v":"C","badge":"책임과 존엄에 무게","q":"기술의 발전을 막으려 해서 막힌 적이 없습니다. \"기계를 쓰지 말자\"보다 \"사람이 실제로 결정할 수 있게 하자\"는 요구를 어떤 제도로 만들겠습니까?","qb":"기술을 받아들이자는 쪽이 묻습니다","think":[{"n":"칸트","l":"사람은 목적으로 대우되어야 한다. 표적 하나에 20초를 쓰는 일은 사람을 표적으로만 다루는 일이다."},{"n":"아렌트","l":"책임은 판단하는 사람에게만 있다. 절차만 남고 판단이 사라지면 책임도 사라진다."}],"cost":"사람이 매 표적에 충분한 시간을 들이면, 그 시간만큼 전쟁은 길어지고 다른 사람이 죽는다.","ask":"\"사람의 책임 있는 결정\"이 되려면 시간·정보·권한 가운데 지금 가장 부족한 것은 무엇인가?","src":"13장 · 라벤더라는 이름의 기계 · 국제인도법"},"C":{"t":"선을 그어 허용한다 — 기계는 검토만, 결정은 사람이 충분한 시간으로","d":"기술 자체는 막을 수 없다. 그렇다면 기술과 사람이 어떻게 함께 살 것인가를 설계한다. 기계는 표적 후보를 검토·제안하는 데만 쓰고, 최종 결정은 충분한 정보와 시간과 권한을 가진 사람이 한다. 책임의 자리·이유를 말할 권리·이의의 문을 제도로 보장하고, 민간인 피해를 사후에 검증하는 독립 기구를 둔다.","w":{"u":2,"r":2,"s":3},"v":"D","badge":"절차와 공정에 무게","q":"민간인 피해를 사후 검증하는 기구가 있어도 이미 죽은 사람은 돌아오지 않습니다. 사후 검증은 예방을 대신할 수 있습니까?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"롤스","l":"제도의 정당성은 가장 불리한 사람의 몫으로 먼저 시험한다."},{"n":"하버마스","l":"정당한 결정은 근거를 공개하고 당사자가 검토할 수 있을 때 나온다."}],"cost":"절차를 붙일수록 결정은 느려지고, 전장에서 느린 결정은 늦은 결정이 된다.","ask":"기술은 파괴의 도구가 아니라 공존의 도구가 되어야 한다. 그 선을 누가 긋는가?","src":"13장 · 칠판 앞으로 돌아와서 · 미 해군의 두 그림"}},"deb":["히로시마와 나가사키에 원자폭탄을 떨어뜨린 일은 정의로운 결정이었는가? 오늘의 핵무기와 원전 확대는 같은 논리로 정당한가?","표적 명단 3만 7천 명, 표적당 20초 승인 — 이것을 '사람의 책임 있는 결정'이라고 할 수 있는가?","기술의 발전을 막을 수 없다면, '기술과 사람이 어떻게 함께 살 것인가'의 답을 무엇으로 설계하겠는가?"]},{"id":"p4s3","n":"20","k":"분배 · 50억 퇴직금","unit":"p4","ch":14,"title":"7개월 일하고 50억 — 회사의 자유인가, 공동체가 물어야 할 일인가","frame":"사적 자치와 공정한 분배 — 계약은 지켜져야 하는가","src":"14장 · 2021년 9월 50억 원 퇴직금·성과급 보도 · 2008년 리먼 브라더스 파산(9. 15.) · AIG 구제금융 850억 달러 · TARP 7,000억 달러 · 월스트리트 성과급 184억 달러(2008) · 롤스 『정의론』(1971) · 노직 『아나키, 국가, 유토피아』(1974)","sit":"2021년 9월, 한 신문 기사가 사람들의 입에 오르내렸습니다. 국민의힘 곽상도 의원의 아들이 화천대유자산관리라는 회사에서 일하다 그해 4월에 그만두며 퇴직금과 성과급 명목으로 50억 원을 받았다는 내용이었습니다. 세금을 떼고도 25억 원이 남는 돈이었고, 회사에 들어간 지 7개월 남짓 만이었습니다. 검찰은 그 돈이 말단 직원으로서 정당하게 받을 수 있는 근로의 대가가 아니라 아버지에게 전달하려는 돈이라고 보았고, 재판은 지금도 이어지고 있습니다. 형법상 유죄와 무죄의 다툼과 별개로, 사람들은 그 50억 원의 숫자 앞에서 오래 멈춰 섰습니다. 2008년 9월 15일 리먼 브라더스가 파산했고, 다음 날 AIG가 850억 달러의 구제금융을 받았습니다. 그 무렵 월스트리트 금융회사들이 직원들에게 지급한 성과급 총액은 184억 달러였습니다. 두 사건 앞에서 사람들이 던진 질문은 같습니다. \"당신이 공적 자금을 받아 회사를 살려 달라고 하면서, 왜 그 돈으로 당신의 보너스를 주는가.\"","opts":{"A":{"t":"회사의 자유다 — 사적 자치","d":"재산을 가진 사람은 자기 재산을 자기 마음대로 처분할 권리가 있다. 회사는 자기 돈으로 사람을 고용하고 계약으로 정한다. 정한 대로 주고받는 것이 계약의 법이고 그래야 시장이 돌아간다. 마음에 들지 않으면 그 회사에 가지 않으면 된다. 성과급을 많이 주면 안 된다고 하면 열심히 일할 이유가 없어진다.","w":{"u":2,"r":1,"s":0},"v":"F","badge":"자유와 계약에 무게","q":"계약은 당사자가 대등할 때에만 자유롭습니다. 굶지 않으려고 앉은 자리, 거절할 곳이 없어서 받은 조건은 합의가 아니라 조건입니다. 그리고 회사가 돈을 버는 데에는 길과 전기와 경찰과 법원과 학교가 함께 받쳐 주었습니다. 그 돈이 한 사람의 손에 전부 들어가도 됩니까?","qb":"공정한 분배를 말하는 쪽이 묻습니다","think":[{"n":"노직","l":"정당하게 가진 것을 정당하게 주고받아 얻은 결과는 불평등해 보여도 정당하다. 윌트 체임벌린에게 사람들이 자발적으로 25센트씩 보낸 돈을 세금으로 빼앗을 수 있는가."},{"n":"밀","l":"자기 자신에 관한 결정은 스스로의 몫이다. 남에게 해가 되지 않는 한 간섭할 근거가 없다."}],"cost":"계약만 지켜지면 된다고 하면, 이익이 위로 몰리고 손실이 아래로 가는 구조를 아무도 묻지 않게 된다.","ask":"\"법적으로 문제없다\"는 말은 \"정의롭다\"는 말과 같습니까?","src":"14장 · 사적 자치라는 말 · 노직의 자격 이론"},"B":{"t":"공동체가 물어야 한다 — 차등의 원칙과 무지의 베일","d":"사회가 규칙을 정할 때 내가 재벌일지 최저임금 노동자일지 노인일지 모르는 상태에서 고른다면, 사람들은 가장 못사는 사람에게도 이익이 되는 불평등에만 동의한다. 부자가 더 많이 버는 것이 정당한 것은 그 부가 가장 어려운 사람에게도 돌아갈 때뿐이다. 그렇지 않으면 자유가 아니라 특권이다.","w":{"u":1,"r":3,"s":3},"v":"D","badge":"공정과 분배에 무게","q":"노직은 묻습니다. \"어떻게 얻었는가.\" 롤스는 묻습니다. \"어떤 출발선에서 시작했는가.\" 두 질문 가운데 당신은 어느 쪽을 먼저 보겠습니까? 그리고 우리 사회는 어느 쪽에 더 가깝습니까?","qb":"자유를 먼저 말하는 쪽이 묻습니다","think":[{"n":"롤스","l":"차등의 원칙 — 사회적·경제적 불평등은 가장 처지가 나쁜 사람에게 최대의 이익이 될 때에만 정당하다."},{"n":"롤스","l":"당신이 그 자리에 오를 때, 당신의 노력만큼 당신의 출발선도 함께 보아 달라고 묻는다."}],"cost":"\"가장 못사는 사람에게도 이익이 될 때만\"이라는 원칙은 어디서 멈추는가? 어느 정도 차이가 이익인지 누가 계산하는가?","ask":"7개월 일한 말단 직원에게 50억 원을 주는 회사의 일은 어디까지 공동체가 물어야 하는가?","src":"14장 · 롤스의 무지의 베일 앞에서 · 차등의 원칙"},"C":{"t":"구조를 본다 — 이익은 위로, 손실은 아래로","d":"50억 원도, 2008년의 보너스도 같은 이유로 사람들을 화나게 했다. 돈을 번 것은 한 사람이었지만 그 돈이 굴러가게 받쳐 준 것은 그 사회였고, 위험을 맞았을 때 마지막에 돈을 내는 것은 국민이었다. 개별 계약의 옳고 그름을 따지는 것을 넘어, 보상 구조와 위험 분담의 규칙 자체를 다시 설계해야 한다.","w":{"u":2,"r":2,"s":2},"v":"A","badge":"구조와 균형에 무게","q":"구조를 고치자는 말은 \"누가 얼마를 가져야 하는가\"를 다시 묻는 일입니다. 그 기준은 무엇입니까 — 필요, 응분, 평등 가운데 어느 자로 재겠습니까?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"아리스토텔레스","l":"분배의 세 기준 — 필요(얼마나 부족한가), 응분(얼마나 기여했는가), 평등(사람으로서 같은가)."},{"n":"롤스","l":"제도의 정당성은 가장 불리한 사람의 몫에서 먼저 시험된다."}],"cost":"구조를 말하는 동안, 당장의 피해자는 아무것도 받지 못한다.","ask":"같은 50억을 \"법적으로 문제없다\"고 말하는 사람과 \"공동체가 물어야 한다\"고 말하는 사람은 서로 무엇을 두고 다투는가?","src":"14장 · 2008년의 기억 · 밥벌이의 선을 긋는 세 가지 자"}},"deb":["7개월 일한 직원에게 50억 원의 퇴직금을 주는 회사가 있다. 회사가 자기 돈으로 정한 일이라면 자유인가, 공동체가 물어야 할 일인가?","2008년 월스트리트의 보너스와 2021년의 50억 원에 다른 답을 낸다면, 그 차이의 근거는 무엇인가?","당신이 재벌·최저임금 노동자·중산층·노인·장애인 중 무엇이 될지 모른다면, 차등의 원칙에 동의하는가?"]},{"id":"p4s4","n":"21","k":"분배 · 최저시급의 선","unit":"p4","ch":14,"title":"최저시급 10,320원 — 이 선을 어디에 그을 것인가","frame":"밥벌이의 선 — 필요·응분·평등의 세 가지 자","src":"14장 · 2026년 최저임금 시간급 10,320원(2.9% 인상, 월 209시간 2,156,880원) · 2008년 이후 17년 만에 노사공익 합의 · 노동계 14.7% 요구 vs 경영계 동결 요구 · 노인 소득 빈곤율 40.4%(OECD 평균 14.2%)","sit":"2026학년도 2학기 한 조가 \"최저시급은 더 올라야 하는가\"를 주제로 잡았습니다. 그해 최저시급은 시간당 10,320원이었습니다. 2025년의 10,030원에서 2.9% 오른 금액으로, 월 209시간을 일하는 노동자는 한 달에 215만 6,880원을 받습니다. 2008년 이후 17년 만에 노동자와 사용자, 공익위원이 합의로 정한 숫자였습니다. 노동계는 14.7% 인상을 요구했고 경영계는 동결을 요구했습니다. 한쪽은 생활이 안 된다고 했고 다른 쪽은 일자리가 사라진다고 했습니다. \"최저임금은 노동자 한 사람의 임금이 아니라, 사회가 '이 밑으로는 사람을 내려 보내지 않겠다'고 그은 선입니다.\" 당신이 최저임금위원회 공익위원이라면 내년 시급을 얼마로 정하겠습니까.","opts":{"A":{"t":"더 올린다 — 최저선을 높인다","d":"하루 종일 서서 일하는데 월급이 215만 원이면 방세 내고 밥 먹으면 남는 게 없다. GDP 3만 달러가 넘는 나라에서 최저시급은 OECD 기준으로도 낮은 편이다. 살아갈 수 있는 임금을 보장하는 것이 사회가 그은 선이다.","w":{"u":1,"r":3,"s":2},"v":"E","badge":"존엄과 필요에 무게","q":"동네 치킨집 사장은 직원 두 명이면 주인도 일손을 못 대고, 최저시급이 오르면 직원을 줄이고 기계를 들인다고 합니다. 일자리를 원하는 사람에게 일자리가 사라지면 그 사람은 215만 원도 못 받습니다. 그 비용은 누가 집니까?","qb":"부담을 먼저 보는 쪽이 묻습니다","think":[{"n":"롤스","l":"차등의 원칙 — 가장 못사는 사람의 몫이 늘어날 때만 불평등이 정당하다."},{"n":"센","l":"빈곤은 소득의 부족이 아니라 역량의 박탈이다. 임금은 그 사람이 실제로 무엇을 할 수 있는지를 정한다."}],"cost":"인상의 부담은 가장 작은 가게에서 먼저 느껴지고, 그 가게가 줄인 자리는 가장 약한 노동자에게 돌아간다.","ask":"최저시급이 오를 때 가장 먼저 일자리를 잃는 사람은 누구인가?","src":"14장 · 최저시급이라는 선"},"B":{"t":"동결한다 — 지금 수준을 지킨다","d":"경제가 어렵고 최저시급을 갑자기 올리면 소상공인이 버티지 못한다. 일자리를 지키는 것도 노동자를 지키는 일이다. 최저시급만 올리고 고용보험과 소상공인 지원금이 그대로면 부담은 작은 가게 주인에게 다 간다.","w":{"u":1,"r":0,"s":2},"v":"B","badge":"지속가능성에 무게","q":"10,320원으로 209시간 일하는 한 사람이 서울에서 월세와 식비와 교통비를 내고 살 수 있습니까? 그 숫자에 동의하지 않는 노동자는 나중에 어떤 절차로 그것을 바꿀 수 있습니까?","qb":"최저선을 주장하는 쪽이 묻습니다","think":[{"n":"베카리아","l":"형벌의 힘은 잔혹성보다 확실성에 있다. 규칙이 확실하면 유인도 작동한다 — 시장의 가격도 같다."},{"n":"밀","l":"해악을 막는 간섭은 최소한이어야 한다. 다만 최소한의 간섭도 누군가에게는 전부다."}],"cost":"동결하면 물가가 오르는 만큼 실질임금은 줄어든다. 예년 수준만 올려도 실질임금은 줄어든다.","ask":"동결의 이익은 누가 받고, 그 비용은 누가 내는가?","src":"14장 · 최저시급이라는 선"},"C":{"t":"선을 올리되 바닥을 함께 깐다 — 소상공인 지원과 사회적 합의","d":"최저시급만 올리고 다른 제도를 그대로 두면 부담은 작은 가게 주인에게 다 간다. 세금과 고용보험, 소상공인 지원금으로 저울의 눈금을 만들고 인상의 부담을 나누어 진다. 동시에 \"이 밑으로는 내려 보내지 않겠다\"는 선을 소득이 아니라 사람에게 긋는다.","w":{"u":2,"r":2,"s":3},"v":"D","badge":"공정과 설계에 무게","q":"지원금도 결국 국민의 세금입니다. 아이를 낳지 않은 사람에게도, 최저임금을 받지 않는 사람에게도 그 비용을 지우는 근거는 무엇입니까?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"롤스","l":"가장 불리한 사람의 몫이 늘어나도록 설계하는 것이 공정이다."},{"n":"아리스토텔레스","l":"정의는 같은 것은 같게, 다른 것은 다르게. 부담도 이득도 각자의 몫에 맞게 나눈다."}],"cost":"지원금은 이미 혜택을 받는 대기업 정규직에게 더 유리하게 돌아갈 수 있다.","ask":"최저시급과 지원금은 하나의 선택이다. 당신이 만드는 저울의 눈금은 무엇으로 되어 있는가?","src":"14장 · 최저시급이라는 선 · 밥벌이의 선을 긋는 세 가지 자"}},"deb":["최저임금위원회 공익위원이 되어 내년 시급을 정한다면 10,320원에서 얼마로 정하겠는가? 그 노동자이거나 직원 세 명을 둔 가게 주인이라면 답이 바뀌는가?","허리가 두꺼운 사회가 안정된 사회다. 노인 빈곤율 39.7%(OECD 최고)와 허리가 얇아지는 사회를 당신의 정의관은 어떻게 처리하는가?","같은 일을 하는데 출신국의 경제력에 따라 대우가 달라진다면, 최저임금이 그은 선은 그 사람들 앞에서 작동하는가?"]},{"id":"p4s5","n":"22","k":"회색지대 · 온라인 혐오","unit":"p4","ch":15,"title":"인터넷에 올라온 혐오 투표, 처벌할 수 있는가","frame":"법은 최소한의 도덕 — 법이 침묵하는 곳에서 우리는 무엇을 하는가","src":"15장 · 2조 발표(익명 커뮤니티 여성 겨냥 투표에 수천 명 참여) · 형법 제311조 모욕죄 · 정보통신망법 불법정보 조항 · 성폭력처벌법 통신매체 이용 음란행위 · 포괄적 차별금지법 20년 논의 · 밀 『자유론』(1859) · 하트의 '최소한의 도덕'","sit":"익명 커뮤니티에 여성을 겨냥한 선택지가 들어간 투표가 올라와 수천 명이 참여했고, 그 결과가 캡처되어 다른 커뮤니티로 퍼졌습니다. 선택지에는 \"여성에게 투표권을 주면 안 된다\", \"여성의 일은 집안에 있어야 한다\"처럼 사람의 자격을 성별 하나로 재단하는 문장이 있었습니다. 투표를 올린 사람은 \"그냥 재미로 올린 밸런스 게임\"이라고 했습니다. 한 여학생이 조용히 말했습니다. \"저는 이런 글을 볼 때마다 제가 아예 사람으로 취급받지 못하고 있는 것 같아요. 웃고 넘기면 그러면 그런 사람이구나, 하고 받아들이는 거잖아요.\" 우리 형법에는 모욕죄(제311조)가 있고 공개적으로 올린 글도 사람 여럿이 볼 수 있는 상태라면 처벌받을 수 있습니다. 그러나 혐오 표현 자체를 넓게 금지하는 법은 우리나라에 아직 없습니다.","opts":{"A":{"t":"표현의 자유다 — 처벌하지 않는다","d":"온라인 투표는 노이즈일 뿐이고, 법으로 처벌하면 국가가 웃음의 코드를 정하는 꼴이 된다. 무엇이 혐오인지 판사가 정하는 나라는 위험하다. 오늘의 상식이 내일의 죄가 되는 일은 역사에서 여러 번 있었다.","w":{"u":1,"r":2,"s":0},"v":"F","badge":"표현의 자유에 무게","q":"표현의 자유는 그 자체로 목적이 아니라 사람을 사람으로 대우하기 위해 있습니다. 이 투표를 보고 여학생들이 자기 의견을 접는 일이 생긴다면 그 비용은 누가 집니까?","qb":"혐오를 규제하는 쪽이 묻습니다","think":[{"n":"밀","l":"단 한 사람이라도 의견을 침묵하게 만드는 데 개입하는 것은 전 인류에게서 그 의견을 빼앗는 것과 같다."},{"n":"밀","l":"그러나 다른 사람에게 해를 주는 행동은 자유의 영역 밖에 있다."}],"cost":"법이 침묵하면 침묵의 비용은 늘 그 표적이 된 사람이 낸다.","ask":"해악은 몸만을 의미하지 않는다. 혐오가 없애는 것이 몸이 아니라면, 그것은 표현입니까 해악입니까?","src":"15장 · 2조: 인터넷 투표에 걸린 혐오 · 밀의 해악의 원칙"},"B":{"t":"처벌해야 한다 — 혐오는 해악이다","d":"여성이라는 이유로 사람을 조롱하는 투표가 해악이 아니라면 무엇이 해악인가. 모욕죄를 넓히고 포괄적 차별금지법을 만들어 혐오 표현을 처벌하며, 플랫폼에 삭제·차단 의무를 지운다. 표면상의 재미가 누군가에게는 \"너는 사람이 아니다\"라는 메시지가 된다.","w":{"u":2,"r":3,"s":2},"v":"C","badge":"존엄과 해악에 무게","q":"\"무엇이 혐오인가\"를 판사가 정하는 나라는 위험하다. 오늘의 상식이 내일의 죄가 될 수 있다. 처벌의 기준은 누가, 어떤 절차로 정할 것인가?","qb":"표현의 자유를 주장하는 쪽이 묻습니다","think":[{"n":"칸트","l":"사람은 목적으로 대우되어야 한다. 사람의 자격을 성별로 모욕하는 말은 그 원칙을 정면으로 어긴다."},{"n":"아렌트","l":"해악은 몸만을 의미하지 않는다. 혐오가 없애는 것은 사람의 목소리다."}],"cost":"처벌 기준이 넓어지면, 경계선에 선 말들이 어디까지 걸리게 되는지 아무도 예측하지 못한다.","ask":"혐오를 처벌하는 법을 만든다면, 그 법의 첫 조항에 무엇을 쓰겠는가?","src":"15장 · 2조: 인터넷 투표에 걸린 혐오 · 모욕죄와 차별금지법"},"C":{"t":"법이 못 미치는 곳을 플랫폼·교육·반박으로 메운다","d":"법이 처벌하지 않는 것이 우리가 허용하기로 한 것은 아니다. 그런 글을 방치하는 플랫폼의 책임을 묻고, 혐오의 언어 앞에서 침묵하지 않고 반박하며, 사람을 부품처럼 보는 말에 익숙해지지 않게 교육한다. 사적 권력인 플랫폼의 규칙도 미리 알려지고, 같게 적용되고, 비례하고, 이의를 제기할 수 있어야 한다.","w":{"u":1,"r":2,"s":3},"v":"D","badge":"절차와 연대에 무게","q":"플랫폼에 삭제 의무를 지우면, 그 플랫폼이 정하는 기준이 사실상 우리 사회 표현의 한계가 됩니다. 플랫폼의 규칙은 누가 심사합니까?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"하버마스","l":"공론장의 규칙은 당사자들이 함께 정해야 한다. 플랫폼의 규칙도 같다."},{"n":"하트","l":"법은 최소한의 도덕일 뿐이다. 그 위의 넓은 땅은 우리의 판단이 채워야 한다."}],"cost":"교육과 반박은 시간이 걸리고, 그 사이에도 혐오는 퍼진다.","ask":"법이 정할 수 없는 것은 우리가 정할 수 있다. 그 첫발은 무엇인가?","src":"15장 · 법은 최소한의 도덕일 뿐이다 · 2조 토론"}},"deb":["익명 게시판에 여성을 겨냥한 혐오 투표가 올라와 수천 명이 참여했다. 처벌해야 하는가? 처벌하지 않는다면 왜 표현의 자유에 들어가는가?","\"법적으로 문제없다\"는 말과 \"그래도 옳지 않다\"는 말이 부딪치는 자리는 어디인가?","\"웃고 넘기면 그러면 그런 사람이구나, 하고 받아들이는 거잖아요.\" — 법이 침묵할 때 우리가 할 수 있는 일은 무엇인가?"]},{"id":"p4s6","n":"23","k":"회색지대 · 게임 핵과 사적 권력","unit":"p4","ch":15,"title":"게임을 위한 헌법을 만들 수 있는가 — 핵·욕설·약관의 권력","frame":"사적 권력도 공정해야 한다 — 미리 알리고, 같게 적용하고, 비례하고, 이의를 받아라","src":"15장 · 3조의 '정의로운 게임법' 초안 · 게임산업진흥법(핵 제작·유포 1년 이하 징역·1천만 원 이하 벌금, 2024년 8월 개정안 5년 이하·5천만 원 이하·이용자 과태료 최대 1천만 원) · 2022년 해외 핵 판매 7억 원 수익 · 2010년 스타크래프트 프로리그 승부조작","sit":"한 조가 칠판에 '정의로운 게임법'이라고 쓰고 초안을 내놓았습니다. 게임 안의 일을 세 가지로 나누었습니다. ① 핵 — 프로그램을 조작해 남보다 유리하게 싸우는 일. ② 채팅 욕설 — 같은 편의 실수를 두고 벌이는 모욕과 위협. ③ 프로게이머의 윤리 — 승부조작, 대리게임. 우리 법은 불법 게임 프로그램을 제작·유포한 사람에게 1년 이하 징역이나 1천만 원 이하 벌금을 매기고, 2024년에는 이를 5년 이하 징역·5천만 원 이하 벌금으로 올리고 이용자에게도 과태료를 매기는 개정안이 발의됐습니다. 2022년에는 해외에서 산 핵을 국내에 팔아 7억 원이 넘는 수익을 낸 사람도 있었습니다. 2010년 스타크래프트 프로리그에서는 승부조작이 드러났습니다. 그런데 게임회사는 사용자에게 사실상의 법을 만드는 권력입니다. 약관에 걸린 영구정지는 아무 설명이 없고, 고객센터의 답은 몇 주 뒤에 오며, 같은 욕설을 해도 어떤 사람은 경고에 그치고 어떤 사람은 정지됩니다.","opts":{"A":{"t":"게임회사가 정한다 — 사적 권력의 자유","d":"게임은 회사의 서비스다. 회사는 자기 공간의 규칙을 정할 권리가 있고, 불만이 있으면 이용자가 다른 게임을 고르면 된다. 법이 게임 안의 말과 행동까지 정하는 것은 과하다.","w":{"u":1,"r":0,"s":1},"v":"F","badge":"사적 자율에 무게","q":"인터넷 공간에서 한 사람의 계정은 직장과 같을 수 있습니다. 친구가 있고, 지난 몇 년의 기록이 있고, 거기서 버는 돈이 있는 사람도 있습니다. 약관에 걸린 영구정지가 아무 설명도 없이 내려지면, 그 사람은 무엇으로 이의를 말합니까?","qb":"사적 권력도 공정해야 한다는 쪽이 묻습니다","think":[{"n":"밀","l":"해악의 원칙 — 남에게 해를 주지 않는 한 간섭할 근거가 없다."},{"n":"노직","l":"자발적 계약의 결과는 정당하다. 회사의 약관도 계약이다."}],"cost":"사적 권력에 맡기면, 그 권력이 누군가를 '게임 밖'으로 내쫓는 일을 아무도 심사하지 않는다.","ask":"계정 정지는 계약의 이행인가, 처벌인가?","src":"15장 · 3조: 게임을 위한 헌법을 만들 수 있는가"},"B":{"t":"법으로 게임 안까지 규율한다 — 핵은 처벌하고 욕설도 처벌한다","d":"핵은 한 회사의 피해가 아니라 같은 게임을 즐기던 수십만 명의 경쟁을 통째로 망가뜨린다. 해외 핵을 국내에 팔아 7억 원이 넘는 수익을 낸 사람도 있었다. 채팅 욕설도 현실의 모욕죄와 다르지 않다. 국가가 기준을 정해 처벌해야 한다.","w":{"u":2,"r":1,"s":2},"v":"B","badge":"법과 처벌에 무게","q":"현실에서도 욕을 하는데 게임만 두고 법을 들이대는 것은 과할 수 있습니다. 그리고 \"무엇이 욕설인가\"를 국가가 정하면 그 기준은 빠르게 바뀌는 게임 문화를 따라가지 못합니다.","qb":"자율을 주장하는 쪽이 묻습니다","think":[{"n":"베카리아","l":"형벌의 힘은 확실성에서 온다. 규칙이 명확하고 확실하게 집행되면 사람들이 지킨다."},{"n":"아리스토텔레스","l":"정의는 같은 것은 같게, 다른 것은 다르게. 같은 위반에 같은 제재가 내려져야 한다."}],"cost":"법이 들어오면 게임의 규칙은 국회가 정하게 되고, 게임회사와 이용자 사이의 빠른 변화는 따라가지 못한다.","ask":"국가가 게임 안의 말을 어디까지 처벌할 수 있는가?","src":"15장 · 3조: 게임을 위한 헌법을 만들 수 있는가 · 핵"},"C":{"t":"규칙의 절차를 묻는다 — 사적 권력도 공정하게","d":"게임회사는 법을 만드는 사람이 아니지만 사용자에게는 법보다 더 가까운 권력이다. 규칙이 미리 알려지고, 같은 위반에는 같은 제재가 내려지고, 비례하며, 영구정지를 당했으면 이의를 말할 곳이 있어야 한다. 핵은 법으로, 채팅 문화는 회사와 이용자가 함께 만드는 규칙으로 다룬다.","w":{"u":2,"r":2,"s":3},"v":"D","badge":"절차와 공정에 무게","q":"게임회사의 규칙을 국가가 심사하면 그것도 국가가 게임을 통제하는 길이 됩니다. 사적 권력의 공정은 누가 심사하고, 그 심사는 어디서 멈춥니까?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"하버마스","l":"규칙의 정당성은 영향을 받는 사람이 그 규칙을 정하는 자리에 있었는가에서 나온다."},{"n":"페팃","l":"지배는 자의성에서 온다. 규칙이 명확하고 이의를 제기할 수 있으면 종속은 줄어든다."}],"cost":"절차를 하나하나 갖추면 게임 운영은 느려지고, 작은 회사는 그 비용을 감당하기 어렵다.","ask":"누군가를 '게임 밖'으로 내쫓는 일은 법정보다 가볍지 않다. 그 절차를 누가 만드는가?","src":"15장 · 3조: 게임을 위한 헌법을 만들 수 있는가 · 규칙은 절차와 함께만 정의롭다"}},"deb":["게임 핵 — 프로그램을 조작해 남보다 유리하게 싸우는 일은 왜 한 사람의 문제가 아니라 수십만 명의 경쟁을 망가뜨리는 일인가?","게임회사의 영구정지 처분에 이의를 말할 곳이 없다. 사적 권력도 공정해야 하는가?","\"화면 너머에 있는 사람이 얼굴을 가졌다는 것을 잊기 때문에\" 우리는 면전에서 하지 않을 말을 화면에서는 한다. 게임 속 욕설은 어디까지 처벌해야 하는가?"]},{"id":"p4s7","n":"24","k":"회색지대 · 착한 사마리아인 법","unit":"p4","ch":15,"title":"성추행을 보고도 지나쳤다 — 구조하지 않은 사람을 처벌할 수 있는가","frame":"법이 도덕을 강제할 수 있는가 — 완전한 의무와 불완전한 의무","src":"15장 · 6조 발표(성추행 목격과 방관) · 착한 사마리아인의 법 · 키티 제노비스 사건(1964)과 방관자 효과 · 프랑스 형법 제223-6조(5년 이하 구금, 7만 5천 유로 이하 벌금) · 독일 형법 제323c조(1년 이하 징역·벌금) · 우리 형법 제271조 유기죄 · 응급의료법 제5조·제5조의2","sit":"지하철에서, 골목에서 누군가 성추행을 당하고 있는데 주변 사람들이 지켜보거나 휴대전화만 들고 있었던 장면들이 화면에 띄워졌습니다. 한 조가 물었습니다. \"우리는 저 사람들을 처벌해야 할까요?\" 프랑스 형법 제223-6조는 자신이나 제3자를 위험하게 하지 않고도 위험에 처한 사람을 돕거나 구조를 요청할 수 있었는데 고의로 돕지 않은 사람을 5년 이하의 구금과 7만 5천 유로 이하의 벌금에 처합니다. 독일 형법 제323c조는 1년 이하의 징역이나 벌금에 처합니다. 우리나라는 다릅니다. 형법에는 일반적인 구조 의무가 없고, 응급의료에 관한 법률은 응급환자를 발견한 사람은 누구든지 의료기관에 신고해야 한다고 적어 놓았지만 어기면 처벌하는 규정이 없습니다. 대신 선의로 응급처치를 하다 생긴 사고에는 책임을 면제해 줍니다. 도와주는 사람을 보호하는 쪽으로만 법이 쓰여 있습니다.","opts":{"A":{"t":"처벌해야 한다 — 착한 사마리아인의 법","d":"프랑스와 독일은 이 법을 수십 년 동안 시행하고 있다. 사람이 어려운 처지에 있으면 쳐다만 보고 지나가면 안 된다는 것이 그 사회의 최소한의 약속이다. 도울 수 있었는데도 고의로 돕지 않았다면 그 대가를 물어야 한다.","w":{"u":2,"r":2,"s":2},"v":"E","badge":"의무와 책임에 무게","q":"성추행범이 칼을 들고 있었다면요? 법이 나를 처벌하면 그때는 누가 날 지켜 줍니까? 그리고 그 순간 내가 본 것, 잴 수 있었던 위험, 들었던 소리를 법원은 어떻게 압니까?","qb":"처벌을 반대하는 쪽이 묻습니다","think":[{"n":"칸트","l":"남을 돕는 일은 불완전한 의무다. 다만 사회가 그 의무를 최소한의 법으로 정할 수 있다고 본다면?"},{"n":"공동체의 원칙","l":"사람이 사람을 지나치지 않는 사회의 최소한의 약속을 법으로 확인한다."}],"cost":"법이 처벌한다고 해서 사람이 안전을 느끼며 나서게 되지는 않는다. 오히려 \"너는 왜 구하지 않았느냐\"고 사후에 심판하는 꼴이 된다.","ask":"처벌이 용기를 만들지 못한다면, 법은 무엇을 할 수 있는가?","src":"15장 · 6조: 지나간 사람들 · 프랑스 제223-6조·독일 제323c조"},"B":{"t":"처벌하지 않는다 — 도덕을 법으로 강제할 수 없다","d":"칸트는 도덕적 의무를 완전한 의무와 불완전한 의무로 나누었다. 남을 해치지 말라는 것은 완전한 의무이고, 남을 돕는 일은 불완전한 의무다. 불완전한 의무는 지켰을 때 칭찬을 받지, 어겼다고 벌을 받지는 않는다. 언제 얼마나 할 것인지는 스스로 정하는 일이다. 법이 이를 강제로 바꾸면, 법은 사람이 아니라 '용기가 없었던 행동'을 처벌하게 된다.","w":{"u":0,"r":3,"s":1},"v":"C","badge":"자유와 한계설정에 무게","q":"방관하는 사회가 좋은 사회입니까? 처벌이 답이 아니라 해도 지금 우리는 아무것도 하지 않고 있습니다. 신고를 쉽게 만들고, 신고한 사람을 지키고, 도와주는 사람이 피해를 보지 않게 하는 일은 처벌 없이도 법이 할 수 있습니다.","qb":"법이 나서야 한다는 쪽이 묻습니다","think":[{"n":"칸트","l":"완전한 의무와 불완전한 의무 — 남을 돕는 일은 어겼다고 벌을 받지는 않는다."},{"n":"밀","l":"간섭은 해악의 원칙 안에서만 정당하다. 돕지 않은 일은 해를 '준' 것이 아니다."}],"cost":"처벌하지 않으면, 지켜보기만 하는 일이 그대로 남는다.","ask":"처벌 대신 법이 할 수 있는 일은 무엇인가?","src":"15장 · 6조: 지나간 사람들 · 칸트의 완전한 의무와 불완전한 의무"},"C":{"t":"처벌 대신 바닥을 깐다 — 신고·보호·면책의 제도","d":"방관하는 사회가 좋은 사회인지 먼저 묻는다. 처벌보다 먼저 할 일이 있다. 신고를 쉽게 만들고, 신고한 사람을 지키고, 증인이 증언할 수 있는 제도를 만들고, 도와주는 사람이 오히려 피해를 보지 않게 하는 일이다. 응급의료법이 선의의 응급처치 사고를 면제해 주는 것처럼, 법이 도덕을 강제하는 대신 도덕이 나설 수 있는 바닥을 깐다.","w":{"u":1,"r":2,"s":3},"v":"D","badge":"제도 설계에 무게","q":"바닥을 깔아도 사람들은 여전히 무서울 수 있습니다. 신고 센터를 만드는 것과, 그 순간에 사람이 실제로 나서게 하는 것 사이의 거리는 무엇으로 메웁니까?","qb":"양쪽에서 동시에 묻습니다","think":[{"n":"하버마스","l":"정당한 결정은 당사자가 참여하고 절차를 검토할 수 있을 때 나온다."},{"n":"베이유","l":"처벌은 사람을 다시 사회 안으로 데려와야 한다. 법의 목적도 사람을 겁주는 데 있지 않다."}],"cost":"제도를 갖추는 동안에도 방관은 계속된다.","ask":"\"누가 착한 사마리아인인지 법이 정하는 건 이상하다\"는 말에 당신은 무엇으로 답하는가?","src":"15장 · 6조: 지나간 사람들 · 회색지대를 걷는 법"}},"deb":["길에서 성추행을 목격했다. 프랑스·독일처럼 구조하지 않은 사람을 처벌하는 법이 있다면 나설 것인가, 없어도 나설 것인가?","키티 제노비스 사건(1964)은 초기 보도의 '38명 목격'이 과장으로 밝혀졌지만 '방관자 효과'라는 말을 만들었다. 사람이 여럿일 때 왜 책임은 작아지는가?","\"법이 처벌한다고 해서 사람이 안전을 느끼며 나서게 되는 게 아니에요.\" — 법이 도덕을 강제할 수 있는가?"]}];
+
+var UNITS = {
+  p1: {key:'p1', no:'1부', name:'수단과 자격', en:'Means & Standing', glyph:'手',
+       topic:'무엇으로, 누구를 벌할 수 있는가',
+       axis:'1~4장 · 체벌과 효과·동의 / 법질서와 정의 / 나이·자격·비교형량 / 책임과 연좌의 경계',
+       q:'처벌이라는 힘을 무엇으로, 누구에게, 어디까지 쓸 수 있는가. 교실의 체벌에서 시작해 법질서와 연좌의 경계까지 묻는다.',
+       chs:[1,2,3,4]},
+  p2: {key:'p2', no:'2부', name:'착시와 역설', en:'Illusion & Paradox', glyph:'數',
+       topic:'우리의 직관은 왜 틀리는가',
+       axis:'5~8장 · 숫자의 착시 / 선의와 결과 / 처벌의 한계 / 낙인 이후의 삶',
+       q:'숫자와 선의, 처벌의 한계와 낙인이 만드는 착시를 지나며 우리의 직관이 어디서 어긋나는지 확인한다.',
+       chs:[5,6,7,8]},
+  p3: {key:'p3', no:'3부', name:'공존과 분배', en:'Coexistence & Distribution', glyph:'共',
+       topic:'누구를 돕고, 누가 불편을 견딜까',
+       axis:'9~12장 · 누가 약자인가 / 공존의 비용 / 사적 제재 / 국경과 역사의 빚',
+       q:'약자의 지도를 다시 그리고, 공존의 청구서를 누가 내는지, 국경 밖의 타자와 역사의 빚까지 묻는다.',
+       chs:[9,10,11,12]},
+  p4: {key:'p4', no:'4부', name:'미래와 회색지대', en:'Future & Gray Zone', glyph:'機',
+       topic:'낯선 세계의 정의를 묻다',
+       axis:'13~15장 · AI 판사와 첨단 무기 / 양극화와 분배 / 온라인 혐오·방관과 연대',
+       q:'기계가 심판하고 밥벌이의 선을 긋는 시대, 법이 멈추는 회색지대에서 우리가 무엇을 할 것인지 묻는다.',
+       chs:[13,14,15]}
+};
+var UORDER = ['p1','p2','p3','p4'];
+
+var CHS = {
+  1:{s:'1장 · 필요하다고 다 옳은가', t:'1장 · 필요하다고 다 옳은가 — 효과와 공정 사이'},
+  2:{s:'2장 · 질서라는 이름의 폭력', t:'2장 · 질서라는 이름의 폭력 — 법질서와 정의'},
+  3:{s:'3장 · 선을 긋는다는 것', t:'3장 · 선을 긋는다는 것 — 나이·자격·비교형량'},
+  4:{s:'4장 · 내 죄가 아닌 죄', t:'4장 · 내 죄가 아닌 죄 — 책임과 연좌의 경계'},
+  5:{s:'5장 · 숫자의 착시', t:'5장 · 숫자의 착시 — 눈앞의 분노와 전체 통계'},
+  6:{s:'6장 · 선의가 지옥을 만들 때', t:'6장 · 선의가 지옥을 만들 때 — 동기와 결과의 괴리'},
+  7:{s:'7장 · 빼앗을 수 없는 선', t:'7장 · 빼앗을 수 없는 선 — 처벌의 한계와 존엄'},
+  8:{s:'8장 · 낙인 이후의 삶', t:'8장 · 낙인 이후의 삶 — 무죄 추정과 사회 복귀'},
+  9:{s:'9장 · 누가 약자인가', t:'9장 · 누가 약자인가 — 숫자가 아닌 권력의 지도'},
+  10:{s:'10장 · 불편을 견딜 권리', t:'10장 · 불편을 견딜 권리 — 공존의 비용'},
+  11:{s:'11장 · 내가 칼을 들 때', t:'11장 · 내가 칼을 들 때 — 사법 불신과 사적 제재'},
+  12:{s:'12장 · 경계 밖의 타자', t:'12장 · 경계 밖의 타자 — 국경과 역사의 빚'},
+  13:{s:'13장 · 기계가 심판할 때', t:'13장 · 기계가 심판할 때 — AI 판사와 첨단 무기'},
+  14:{s:'14장 · 밥벌이의 선', t:'14장 · 밥벌이의 선 — 양극화와 분배의 기준'},
+  15:{s:'15장 · 법과 도덕의 회색지대', t:'15장 · 법과 도덕의 회색지대 — 온라인 혐오·방관과 연대'}
+};
+
+var VIEWS = {
+  A:{k:'A', name:'공리주의 + 소수 보호 단서형',
+     prem:'다수의 이익이 원칙, 소수 보호가 단서',
+     weak:'소수가 끝내 동의하지 않을 때 무엇이 양보하는지 미결정',
+     topics:'1장 체벌 효과 · 5장 4% 통계 · 10장 할당 · 13장 AI 판사',
+     stmts:['① 소수의 동의(필수)를 전제로 다수의 행복 추구 — 희생은 납득 가능할 것, 보편적 윤리 충족, 공익성 우선','② 다수의 행복과 인간의 존엄에 대한 동등한 고려와 조화','③ 소수자의 권리 보장을 전제로 한 다수의 행복']},
+  B:{k:'B', name:'법치·질서형',
+     prem:'법과 질서가 정의의 구성요소',
+     weak:'법 자체가 부정의하거나 작동하지 않을 가능성을 처리하지 못함',
+     topics:'2장 법질서 · 7장 처벌 한계 · 11장 사적 제재 · 14장 최저시급',
+     stmts:['④ 법질서를 통해 시민권리 보장(차등원칙·자유원칙 적용)','⑤ 인권보장을 전제로 한 법 준수와 질서 유지','⑥ 상호 윤리(준법·규범 준수)적 배려를 하는 사회','⑦ 공정·질서·사회안전·올바름·객관성 + 개인의 자유와 타인의 권리 보장']},
+  C:{k:'C', name:'안전·존엄형',
+     prem:'안전이 정의의 1차 목표',
+     weak:'안전을 위한 자유·신체에 대한 개입의 한계선이 없음',
+     topics:'6장 선의와 결과 · 8장 무죄 추정 · 13장 자율 살상 AI',
+     stmts:['⑧ 모두의 안전과 명예를 지켜주는 것','⑨ 삶의 질 향상을 전제로 한 안전']},
+  D:{k:'D', name:'공정·배분형',
+     prem:'같은 것은 같게, 다른 것은 다르게',
+     weak:'‘만인’의 범위가 미정의 — 수형자·소년범·난민이 그 안에 있는지 정한 적이 없음',
+     topics:'9장 노인 연금 · 10장 할당 · 12장 난민·역사 · 14장 분배',
+     stmts:['⑩ 만인에 대한 공평한 대우','⑪ 모두가 모두에게 공정한 것','⑫ 공정하고 효율적 자원 배분','⑬ 인간다운 삶을 위한 공정(차등원칙·신뢰·지속가능성)과 법치주의','⑭ 삶의 질의 공정한 보장']},
+  E:{k:'E', name:'책임·의무형',
+     prem:'성원 각자의 역할 수행',
+     weak:'책임능력이 불완전한 존재(아동·소년)를 다룰 수 없음',
+     topics:'4장 연좌 책임 · 9장 기초연금 · 14장 최저시급 · 15장 방관',
+     stmts:['⑮ 국가를 비롯하여 모두가 각자의 책임과 의무를 다하는 것','⑯ 타자에 대한 배려를 통한 책임과 의무의 균형','⑰ 자발적 참여를 전제로 한 공공선(평화·공정·기본권) 지향']},
+  F:{k:'F', name:'감정·직관형',
+     prem:'도덕 감정이 정의의 근거',
+     weak:'누구의 감정인지, 감정이 틀릴 수 있는지 미결정',
+     topics:'6장 자공의 선의 · 11장 사적 제재 · 15장 표현의 자유',
+     stmts:['⑱ 감정과 감각이 정의 판단에 중요한 요소']}
+};
+
+/* 내 선택 사이의 긴장 — 반성적 평형 질문 규칙
+   A/B: [장면 id, 고른 선택지] 목록 가운데 하나라도 고르면 성립. 양쪽이 모두 성립할 때 긴장이 잡힌다. */
+var TENSIONS = [
+  {id:'t1', title:'안전·효율과 존엄 — 어느 선에서 멈추는가',
+   A:[['p2s2','A'],['p4s1','A'],['p4s2','A']],
+   B:[['p1s2','B'],['p2s4','A'],['p3s4','B'],['p4s7','B']],
+   q:'‘안전과 효율’을 근거로 권리 제한을 받아들인 장면과, ‘효과가 있어도 존엄은 빼앗을 수 없다’며 처벌의 한계를 그은 장면이 함께 있습니다. 두 기준이 부딪칠 때 어느 선에서 멈추시겠습니까? 안전을 위해서라면 어디까지 권리를 제한해도 괜찮습니까?'},
+  {id:'t2', title:'가족의 책임과 연좌의 경계',
+   A:[['p1s6','B']], B:[['p3s6','B']],
+   q:'아이의 잘못에는 부모의 자유까지 제한할 수 있다고 하시면서, 친일파 후손에게는 죄를 물을 수 없다고 하셨습니다. 두 답이 모두 ‘연좌가 아니다’라고 하셨다면, 그 차이는 무엇입니까?'},
+  {id:'t3', title:'처벌을 강화하는데, 필요한 것은 형벌인가 수사인가',
+   A:[['p2s1','A']], B:[['p1s5','C']],
+   q:'촉법소년 96%에게도 처벌을 강화하자고 하시면서, 절충안에서는 형벌 대신 수사 권한만 늘리는 쪽을 고르셨습니다. 사실을 밝히지 못하는 문제와 죄를 묻지 않는 문제 가운데 무엇이 먼저입니까?'},
+  {id:'t4', title:'계약의 자유는 어디서 멈추는가',
+   A:[['p4s3','A']], B:[['p4s4','A'],['p3s1','A'],['p3s3','C']],
+   q:'50억 퇴직금 앞에서는 회사의 계약 자유를, 최저시급·연금·육아휴직 앞에서는 공동체가 선을 그어야 한다고 하셨습니다. 같은 ‘자유로운 계약’이 어디서 멈추고 어디서 공동체가 나서야 합니까?'},
+  {id:'t5', title:'공동체가 물어야 한다는데, 최저시급은 동결',
+   A:[['p4s3','B']], B:[['p4s4','B']],
+   q:'50억 퇴직금은 공동체가 물어야 할 일이라고 하시면서, 최저시급은 동결하는 쪽을 고르셨습니다. 필요·응분·평등 가운데 어느 자로 재면 두 답이 함께 성립합니까?'},
+  {id:'t6', title:'두 재정 — 노인 연금과 육아휴직',
+   A:[['p3s1','B']], B:[['p3s3','C']],
+   q:'노인 기초연금은 지속가능성 때문에 더 올리지 말자고 하시면서, 육아휴직은 국가가 재정으로 메워야 한다고 하셨습니다. 두 재정 지출의 우선순위는 무엇으로 정하십니까?'},
+  {id:'t7', title:'유죄 전과 후 — 존엄은 어디에 더 무거운가',
+   A:[['p2s5','A']], B:[['p2s4','A']],
+   q:'형을 받은 사람에게는 법이 정한 것까지만 빼앗아야 한다고 하시면서, 유죄가 확정되기 전 피의자의 얼굴은 공개해야 한다고 하셨습니다. ‘존엄’은 판결 전과 후 가운데 어느 쪽에서 더 무거운가요?'},
+  {id:'t8', title:'먼 곳의 타자와 시간의 타자',
+   A:[['p3s5','A']], B:[['p3s6','B']],
+   q:'난민에게는 인도주의를 내세우시면서, 친일파 후손에게는 죄를 물을 수 없다고 하셨습니다. 국경 밖의 타자와 시간의 타자에게 다른 잣대를 대는 이유는 무엇입니까?'},
+  {id:'t9', title:'직접 처벌의 확실성은 누가 확인하는가',
+   A:[['p3s4','A']], B:[['p4s1','B'],['p2s5','B']],
+   q:'법이 놓친 자리에서는 직접 처벌을 허용하시면서, AI 판사와 무죄 추정 앞에서는 절차와 이유를 지키자고 하셨습니다. 직접 처벌의 ‘확실성’은 누가, 어떤 절차로 확인해야 합니까?'},
+  {id:'t10', title:'표현의 자유와 처벌의 경계',
+   A:[['p4s5','A']], B:[['p4s6','B']],
+   q:'온라인 혐오 투표는 표현의 자유라고 하시면서, 게임 채팅 욕설은 법으로 처벌해야 한다고 하셨습니다. 두 말의 경계는 어디에 있습니까?'},
+  {id:'t11', title:'재판의 기계와 전장의 기계',
+   A:[['p4s1','B']], B:[['p4s2','A']],
+   q:'재판에서는 기계가 사람을 대신할 수 없다고 하시면서, 전장에서는 더 정확한 기계가 민간인 피해를 줄인다고 하셨습니다. 재판과 전장에서 기계를 보는 잣대가 다른 이유는 무엇입니까?'},
+  {id:'t12', title:'기록의 통제권은 누구에게',
+   A:[['p2s2','C']], B:[['p4s1','A']],
+   q:'기록의 주인을 학생에게 돌리자고 하시면서, 재판은 기계에 맡기는 쪽을 고르셨습니다. 내 데이터의 통제권을 내가 가져야 한다면, 재판의 데이터는 누가 가져야 합니까?'},
+  {id:'t13', title:'최저선은 국가의 몫인가 개인의 몫인가',
+   A:[['p3s1','A']], B:[['p3s3','A']],
+   q:'노인에게는 생활 최저선을 국가가 채워 주자고 하시면서, 육아휴직 같은 권리는 개인의 몫이라고 하셨습니다. 같은 ‘국가가 메워야 할 몫’을 두고 왜 달라집니까?'},
+  {id:'t14', title:'처벌 강화의 비용은 어디서 오나',
+   A:[['p2s1','A']], B:[['p3s1','B']],
+   q:'촉법소년은 모두 처벌을 강화하자고 하시면서, 기초연금은 재정을 이유로 억제하셨습니다. 늘어나는 처벌 비용과 늘어나는 복지 비용 가운데 어디에 먼저 써야 합니까?'},
+  {id:'t15', title:'같은 13세의 책임능력',
+   A:[['p1s4','A']], B:[['p1s5','A']],
+   q:'연령선은 자의적이어도 유지해야 한다고 하시면서, 중대범죄만 13세로 낮추는 절충안에는 찬성하셨습니다. 같은 13세가 살인에는 책임능력이 있고 절도에는 없는 것이 어떻게 성립합니까?'},
+  {id:'t16', title:'개별 심사와 전면 하향',
+   A:[['p1s4','B']], B:[['p1s5','B']],
+   q:'성숙도를 개별로 심사하자고 하시면서, 연령을 전면 하향하자고 하셨습니다. 개별 심사를 붙여 두면 연령선은 어느 쪽이든 같은 답이 나오는 것 아닙니까?'},
+  {id:'t17', title:'아이의 책임과 사회의 책임',
+   A:[['p1s6','C']], B:[['p1s5','B']],
+   q:'한 아이의 불장난 앞에서는 사회가 위험을 나누어 지자고 하시면서, 13세의 책임은 원칙대로 전면 물어야 한다고 하셨습니다. 사회의 책임과 아이의 책임은 서로 상쇄됩니까?'},
+  {id:'t18', title:'표현의 자유와 해악의 원칙',
+   A:[['p4s5','A']], B:[['p4s7','A']],
+   q:'표현의 자유를 지키자고 하시면서, 구조하지 않은 사람은 법으로 처벌해야 한다고 하셨습니다. 법이 개입하지 않아야 할 자유와 법이 개입해야 할 해악의 경계는 무엇입니까?'},
+  {id:'t19', title:'할당제와 능력주의',
+   A:[['p3s2','A']], B:[['p3s1','A']],
+   q:'능력으로만 뽑아야 한다고 하시면서, 약자에게는 최저선을 보장하자고 하셨습니다. 같은 출발선을 만드는 일과 결과를 맞추는 일 가운데 무엇이 먼저입니까?'},
+  {id:'t20', title:'재판에서는 믿는 기계, 전장에서는 못 믿는 기계',
+   A:[['p4s1','A']], B:[['p4s2','B']],
+   q:'재판에서는 기계가 더 공정하다고 하시면서, 전장에서는 사람의 결정이 형식이 되었다고 하셨습니다. 같은 기계인데 왜 재판에서는 믿고 전장에서는 믿지 못하십니까?'},
+  {id:'t21', title:'체벌의 선은 고통의 크기인가, 금지인가',
+   A:[['p1s1','B']], B:[['p1s2','B']],
+   q:'체벌의 선은 고통의 크기라고 하시면서, 다른 장면에서는 효과와 무관하게 금지해야 한다고 하셨습니다. 상한이 지켜지는 체벌은 허용하시겠다는 것입니까, 아니면 금지하시겠다는 것입니까?'}
+];
+
+var STMT_EXAMPLES = [
+  '정의는 나를 포함한 모두의 존엄을 지키는 것',
+  '정의는 누가 약자인지 묻지 않고는 시작할 수 없는 질문',
+  '정의는 내가 남에게 요구하는 기준이기도 하다는 것',
+  '정의는 남을 향한 질문인데, 그 질문은 결국 나에게 돌아온다'
+];
+
   /* =========================================================
-     데이터 — 4단원 · 16장면 · 각 3선택지
-     w: {u:공리적 조화, r:존엄과 권리, s:시스템적 공정}
-     v: 이 선택지가 기대는 정의관 유형 A~F
+     《정의란 무엇인가》 딜레마 수업 앱 — 4부 15장 · 24장면
+     (2026-12-19 《당신의 정의는 안녕하십니까》 4부 15장 초고 반영)
      ========================================================= */
-  var BASE = [
-/* ============ 1단원 · 수단 · 정의로운 체벌 ============ */
-  {
-    id:'m1', n:'01', k:'수단 · 강도 사다리', unit:'m',
-    title:'회초리와 손바닥 사이, 선은 어디인가',
-    frame:'강도 사다리 — 신체 접촉인가, 고통의 크기인가, 굴욕인가',
-    src:'1주차 주제 2 · 딜레마 A 강도 사다리 · 민법 제915조(징계권) 2021년 삭제 · 초·중등교육법 시행령 개정으로 직접체벌 금지',
-    sit:'중학교 교무실. 학생이 같은 수업을 세 번 방해했습니다. 규정에 있는 제재는 언어적 질책, 타임아웃, 반성문, 운동장 세 바퀴까지입니다. 손바닥을 때리는 것은 금지되어 있습니다. 옆 반 교사가 말합니다. “세 바퀴 뛰는 것과 손바닥 한 대가 뭐가 달라. 둘 다 아픈 건 같은데.” 학부모는 조용히 부탁합니다. “차라리 한 대 때려서 정신 차리게 해 주세요.”',
-    opts:{
-      A:{t:'선은 신체 접촉에 있다', d:'금지를 그대로 둔다. 고통을 주는 제재는 허용하되, 신체에 직접 손을 대는 순간 금지한다. 금지 이후의 공백은 학교가 절차와 대안으로 메운다.',
-        w:{u:0,r:3,s:1}, v:'C', badge:'존엄에 무게',
-        q:'세 바퀴 뛰기와 손바닥 한 대가 아이에게 남기는 것이 같다면, 신체 접촉이라는 선은 무엇을 지키는가? 형식만 지키면 되는 것인가?',
-        qb:'선을 다시 긋자는 쪽이 묻습니다',
-        think:[{n:'칸트', l:'사람을 자기 목적을 위한 수단으로만 대하지 말라. 손을 대는 순간 그 관계는 몸에 대한 처분이 된다.'},{n:'누스바움', l:'신체적 온전성은 보호되어야 할 역량의 하나다. 목록의 맨 앞에 몸이 있다.'}],
-        cost:'신체 접촉을 피한 제재가 오히려 더 오래, 더 촘촘하게 아플 수 있다. 세 바퀴는 사흘 뒤에도 기억난다.',
-        ask:'금지의 선을 형식에 두면, 형식만 바꿔 같은 것을 계속할 수 있지 않은가?',
-        src:'딜레마 A · 유엔 아동권리협약의 체벌 금지 권고'},
-      B:{t:'선은 고통의 크기다', d:'신체 접촉 자체를 기준으로 삼지 않는다. 고통과 굴욕의 크기가 정해진 상한을 넘지 않으면 손바닥 한 대도 허용한다. 상한과 절차는 문서로 고지한다.',
-        w:{u:2,r:0,s:1}, v:'E', badge:'공리 + 책임에 무게',
-        q:'고통의 크기를 누가 재는가? 맞는 학생이 “이 정도는 괜찮다”고 말할 수 있는 관계인가?',
-        qb:'신체 접촉 금지를 지키자는 쪽이 묻습니다',
-        think:[{n:'베카리아', l:'형벌의 힘은 잔혹함이 아니라 확실성에서 나온다. 크기를 키우는 것은 효과를 키우지 않는다.'},{n:'페팃', l:'문제는 아픔의 양이 아니라 자의적 권력에 종속된 상태다.'}],
-        cost:'상한이 있어도 그 상한을 재는 사람은 때리는 사람이다. 기준이 자기 손안에 있으면 기준은 없다.',
-        ask:'상한이 지켜지는지 확인할 사람은 누구이며, 그 사람은 교실에 있을 수 있는가?',
-        src:'딜레마 A·B · 베카리아 『범죄와 형벌』'},
-      C:{t:'선은 절차에 있다', d:'사전에 고지된 규칙, 제3자 입회, 기록, 이의제기 절차를 갖춘 신체적 제재만 허용한다. 절차를 갖추지 못한 제재는 고통이 작아도 금지한다.',
-        w:{u:1,r:2,s:2}, v:'B', badge:'절차와 존엄에 무게',
-        q:'절차를 갖추면 그것은 체벌이 아니라 다른 무엇이 되는가? 이름만 바꾼 것이라면 무엇이 달라진 것인가?',
-        qb:'금지를 유지하자는 쪽이 묻습니다',
-        think:[{n:'페팃', l:'지배는 자의성에서 온다. 규칙이 명확하고 이의를 제기할 수 있으면 종속은 줄어든다.'},{n:'하버마스', l:'규칙의 정당성은 영향을 받는 사람이 그 규칙을 정하는 자리에 있었는가에서 나온다.'}],
-        cost:'절차를 갖춘 체벌은 기록으로 남아, 학생에게 형기보다 오래 따라붙는다.',
-        ask:'초등학생이 이의제기 절차를 실제로 쓸 수 있는가? 쓸 수 없다면 그 절차는 누구를 위한 것인가?',
-        src:'딜레마 A·D · 3조 토론(절차적 공정성)'}
-    },
-    deb:['세 바퀴 뛰기와 손바닥 한 대 중 어느 쪽이 더 억압적인가?','금지 이후 교사에게 남은 수단은 무엇이고, 금지의 비용은 지금 누가 지고 있는가?','성인 사이에는 폭행죄인 행위가 아동에게는 왜 훈육인가 — 이 비대칭의 근거를 한 문장으로 쓸 것.']
-  },
-  {
-    id:'m2', n:'02', k:'수단 · 동의 변형', unit:'m',
-    title:'“차라리 맞는 게 낫다”는 선택은 동의인가',
-    frame:'동의 변형 — 권력관계 안에서 이루어진 선택',
-    src:'1주차 딜레마 B 동의 변형 · 밀의 해악원리와 아동 예외 · 페팃의 비지배 자유',
-    sit:'고등학교 2학년. 벌점이 30점을 넘으면 토요일 봉사 10시간입니다. 학생은 교무실에서 말합니다. “선생님, 차라리 손바닥 세 대 맞을게요. 토요일에 아르바이트해야 해요.” 규정에 없는 선택지를 학생이 먼저 꺼냈습니다. 교사는 그 말이 자유로운 선택인지, 형편이 만든 요구인지 구별하지 못합니다.',
-    opts:{
-      A:{t:'선택이 있다면 정당하다', d:'본인이 더 낫다고 판단한 제재를 고를 수 있게 한다. 선택지가 늘어나는 것은 학생의 자유를 넓히는 일이다.',
-        w:{u:2,r:1,s:1}, v:'A', badge:'공리에 무게',
-        q:'아르바이트를 해야 하는 형편이 그 선택을 만들었다면, 그 선택은 자유로운가? 선택지가 늘어난 것인가, 손해를 고른 것인가?',
-        qb:'존엄을 먼저 말하는 쪽이 묻습니다',
-        think:[{n:'밀', l:'남에게 해가 되지 않는 한, 자기 자신에 관한 결정은 스스로의 몫이다.'},{n:'벤담', l:'고통의 총량이 같다면, 본인이 덜 아프다고 여기는 쪽을 고르게 하는 것이 합리적이다.'}],
-        cost:'선택지가 된 체벌은 다시 표준이 된다. 다음 학생도, 그다음 학생도 같은 것을 요구한다.',
-        ask:'선택의 폭이 넓어진 것과 손해를 고르는 것 사이의 차이는 무엇인가?',
-        src:'딜레마 B · 밀 『자유론』'},
-      B:{t:'권력관계의 선택은 동의가 아니다', d:'아동의 동의로는 신체 제재를 정당화할 수 없다고 본다. 대신 학생의 형편(아르바이트)을 제재 설계에서 고려한다.',
-        w:{u:0,r:3,s:1}, v:'C', badge:'존엄에 무게',
-        q:'동의를 받을 수 없다면, 학생의 형편은 누가 어떻게 고려하는가? 고려하지 않으면 결국 형편이 어려운 학생만 더 무거운 벌을 받는다.',
-        qb:'선택을 인정하자는 쪽이 묻습니다',
-        think:[{n:'페팃', l:'한쪽이 다른 쪽을 때릴 수 있고 그 반대는 불가능한 관계에서 ‘동의’라는 말은 성립하지 않는다.'},{n:'밀', l:'해악원리는 성인에게만 적용된다고 밀 자신이 명시했다. 그렇다면 아동은 자유주의 정의론의 적용 밖인가.'}],
-        cost:'형편이 어려운 학생만 벌점을 몸으로 갚게 되어, 제재가 계층에 따라 달라진다.',
-        ask:'동의 없는 제재 중에서 학생의 형편을 반영하는 것은 무엇인가?',
-        src:'딜레마 B · 페팃의 비지배 자유 · 밀의 아동 예외'},
-      C:{t:'제재를 형편에 맞게 설계한다', d:'체벌은 금지하되, 봉사 시간을 쪼개거나 다른 날로 옮길 수 있게 한다. 제재의 종류가 아니라 이행 조건을 조정한다.',
-        w:{u:2,r:2,s:2}, v:'D', badge:'세 준거 균형',
-        q:'제재가 학생마다 달라지면, 같은 잘못에 같은 벌이라는 원칙이 흔들린다. 그 원칙은 누구를 보호하는가?',
-        qb:'양쪽에서 동시에 묻습니다',
-        think:[{n:'롤스', l:'불평등은 가장 불리한 사람에게 이익이 될 때만 정당하다. 제재의 이행 조건도 같은 시험을 받는다.'},{n:'로스', l:'일견 의무는 지켜야 하지만, 구체적 상황에서 더 무거운 의무와 부딪치면 저울질해야 한다.'}],
-        cost:'형편을 묻는 순간 교사는 학생의 집안 사정을 심사하게 된다. 그 심사는 누구에게 유리한가.',
-        ask:'제재를 맞춤형으로 만들 때, 기준은 누가 정하고 누가 확인하는가?',
-        src:'딜레마 B·D · 롤스의 차등원칙'}
-    },
-    deb:['권력관계 안의 선택을 동의라 부를 수 있는가?','벌점을 봉사로 갚는 학교에서, 봉사 10시간은 누구에게 더 비싼가?','아동은 자유주의 정의론의 적용 대상 밖인가?']
-  },
-  {
-    id:'m3', n:'03', k:'수단 · 효과 분리 검사', unit:'m',
-    title:'효과가 증명된 체벌을 금지할 근거',
-    frame:'효과 분리 검사 — 효과와 무관한 근거를 찾는 일',
-    src:'1주차 딜레마 C(핵심) · 칸트의 인간 존엄과 수단화 금지 · 누스바움의 역량접근',
-    sit:'교육청 연구 결과가 나왔습니다. 규칙을 사전에 고지하고, 제3자가 입회하고, 횟수와 강도를 제한한 신체 제재를 쓰는 학교에서 수업 방해가 32% 줄었고, 6개월 뒤 규칙 준수율이 18%포인트 높았습니다. 연구진은 “효과는 분명하다”고 씁니다. 청문회에서 한 교수가 묻습니다. “그래서 다시 허용하시겠습니까?”',
-    opts:{
-      A:{t:'효과가 있다면 허용한다', d:'증거가 있다면 제도로 묶어 허용한다. 고지·입회·횟수 제한·기록을 조건으로 붙인다.',
-        w:{u:3,r:0,s:1}, v:'A', badge:'공리에 무게',
-        q:'효과의 크기가 줄어들면 허용도 줄일 것인가? 그렇다면 당신의 근거는 효과뿐이다. 효과가 확인되지 않는 학생에게는 왜 쓰지 않는가?',
-        qb:'존엄을 근거로 반대하는 쪽이 묻습니다',
-        think:[{n:'벤담', l:'교화도 계산이다. 더 나은 결과를 내는 수단을 고르는 것이 합리적이다.'},{n:'베카리아', l:'형벌의 정당성은 잔혹성이 아니라 확실성에 있다. 확실한 규칙이 효과를 만든 것일 수 있다.'}],
-        cost:'효과가 확인된 순간, 효과가 약한 학생에게는 쓸 이유가 없어진다. 제재가 학습 성과에 따라 달라진다.',
-        ask:'효과를 재는 지표 안에 학생의 존엄은 들어 있는가?',
-        src:'딜레마 C · 벤담의 공리주의적 교화론'},
-      B:{t:'효과와 무관하게 금지한다', d:'체벌은 효과와 상관없이 금지한다. 금지의 근거는 성과가 아니라 사람을 수단으로 쓰지 않는다는 원칙이다.',
-        w:{u:0,r:3,s:1}, v:'C', badge:'존엄에 무게',
-        q:'효과가 없다면 금지의 비용은 누가 지는가? 수업이 무너진 교실의 교사와 다른 학생들은 원칙의 값으로 무엇을 내는가?',
-        qb:'효과를 근거로 허용하자는 쪽이 묻습니다',
-        think:[{n:'칸트', l:'인간은 수단이 아니라 목적 그 자체다. 효과가 아무리 커도 이 문장은 바뀌지 않는다.'},{n:'누스바움', l:'신체적 온전성은 다른 이익과 맞바꿀 수 있는 항목이 아니다.'}],
-        cost:'원칙을 지키는 동안 교실의 다른 학생들은 방해를 계속 견딘다. 원칙의 값은 원칙을 주장한 사람이 아니라 그 자리에 있는 사람이 낸다.',
-        ask:'원칙의 값을 다른 사람이 낼 때도 같은 원칙을 말할 수 있는가?',
-        src:'딜레마 C · 칸트의 정언명령'},
-      C:{t:'효과를 인정하되 수단을 바꾼다', d:'효과가 나온 이유를 분해한다. 실제 효과가 ‘예측 가능한 규칙과 즉각적 반응’에서 나왔다면, 신체 제재 대신 그 요소를 다른 제재로 옮긴다.',
-        w:{u:2,r:2,s:3}, v:'D', badge:'공정 + 존엄에 무게',
-        q:'효과의 원천이 신체 제재 그 자체였다면, 옮길 것이 남아 있는가? 그때는 무엇을 고를 것인가?',
-        qb:'양쪽에서 동시에 묻습니다',
-        think:[{n:'푸코', l:'규율은 형벌보다 촘촘하다. 신체형이 사라진 자리에 더 정교한 통제가 들어올 수 있다.'},{n:'롤스', l:'제도의 정당성은 그 제도가 가장 불리한 사람에게 어떤 몫을 주는가로 판정된다.'}],
-        cost:'요소를 분해해 옮기는 동안, 현장은 아무 제재도 없는 상태로 버틴다.',
-        ask:'효과를 만든 것이 규칙인지 고통인지 어떻게 가려낼 수 있는가?',
-        src:'딜레마 C·E · 푸코 『감시와 처벌』'}
-    },
-    deb:['효과가 입증된 체벌을 금지한다면, 당신의 근거는 무엇인가?','금지의 비용은 지금 누가 지고 있는가?','효과와 존엄이 충돌할 때 어느 쪽이 먼저인가?']
-  },
-  {
-    id:'m4', n:'04', k:'수단 · 푸코식 뒤집기', unit:'m',
-    title:'신체형이 사라진 자리에 들어온 것',
-    frame:'푸코식 뒤집기 — 신체형에서 규율권력으로',
-    src:'1주차 딜레마 E · 푸코 『감시와 처벌』 · 상벌점제·CCTV·생활기록부·상담 기록',
-    sit:'체벌이 금지된 지 5년. 학교에는 상벌점 앱, 교실 CCTV, 생활기록부의 행동특성란, 상담 기록, 학부모 알림 문자가 들어왔습니다. 학생은 하루에 여덟 번 점수가 매겨지고, 그 점수가 어디에 쌓이는지 알지 못합니다. 교사는 말합니다. “때리지는 않지만, 아이들은 이제 모든 순간을 기록당합니다.”',
-    opts:{
-      A:{t:'금지는 진전이다', d:'신체에 대한 폭력이 사라진 것은 분명한 진전이다. 남은 감시는 규칙을 투명하게 만드는 장치이며, 줄여야 할 것은 감시의 방식이지 금지 자체가 아니다.',
-        w:{u:1,r:2,s:2}, v:'B', badge:'절차에 무게',
-        q:'감시가 신체형보다 더 촘촘하다면, 덜 억압적인 학교를 얻었다고 말할 수 있는가? 무엇을 비교해야 그 답이 나오는가?',
-        qb:'다른 통제를 얻었다고 보는 쪽이 묻습니다',
-        think:[{n:'밀', l:'간섭의 최소화가 자유의 조건이다. 문제는 간섭이 몸에 닿는가가 아니라 얼마나 미치는가다.'},{n:'아렌트', l:'권력은 감시가 아니라 함께 행동하는 사람들 사이에서 생긴다.'}],
-        cost:'금지가 정당하다는 확신이 감시의 확장을 검토하지 않게 만든다.',
-        ask:'때리지 않으면서 모든 순간을 기록하는 학교는 자유로운 학교인가?',
-        src:'딜레마 E · 밀 『자유론』'},
-      B:{t:'다른 통제를 얻었을 뿐이다', d:'신체형이 사라진 자리에 규율이 들어왔다. 금지와 함께 감시의 총량을 줄이는 별도의 합의가 필요하다.',
-        w:{u:1,r:3,s:1}, v:'F', badge:'존엄에 무게',
-        q:'감시를 줄이면 교사는 무엇으로 교실을 유지하는가? 아무것도 없는 교실을 누가 감당하는가?',
-        qb:'금지를 지키자는 쪽이 묻습니다',
-        think:[{n:'푸코', l:'감옥의 원리는 학교로 옮겨 왔다. 벌하지 않고 관찰하는 것이 더 효율적인 통제다.'},{n:'누스바움', l:'역량은 감시 아래에서 자라지 않는다. 보호와 통제는 다르다.'}],
-        cost:'감시를 줄이는 동안 교권과 안전 문제는 그대로 남는다.',
-        ask:'감시를 줄일 때, 안전은 무엇으로 대체하는가?',
-        src:'딜레마 E · 푸코의 규율권력'},
-      C:{t:'기록의 주인을 바꾼다', d:'감시를 없애는 대신 기록의 소유와 열람 권한을 학생에게 돌린다. 학생이 자기 기록을 보고 이의를 제기하며, 졸업과 함께 지워진다.',
-        w:{u:2,r:2,s:3}, v:'D', badge:'공정과 절차에 무게',
-        q:'학생이 자기 기록을 지울 수 있다면, 그 기록은 무엇을 위해 존재하는가?',
-        qb:'양쪽에서 동시에 묻습니다',
-        think:[{n:'하버마스', l:'규칙의 정당성은 당사자가 그 규칙의 저자가 되었는가에서 나온다.'},{n:'롤스', l:'정보의 배분도 정의의 문제다. 누가 무엇을 알 수 있는지가 기회를 나눈다.'}],
-        cost:'기록이 협상 대상이 되면, 교사의 판단도 협상 대상이 된다.',
-        ask:'권한을 나누는 것과 책임을 나누는 것은 같은 일인가?',
-        src:'딜레마 E · 하버마스의 절차적 정당성'}
-    },
-    deb:['체벌 금지는 학교를 덜 억압적으로 만들었는가?','감시의 총량은 어떻게 재는가?','때리지 않는 학교와 기록하지 않는 학교 중 어느 쪽이 가능한가?']
-  },
-/* ============ 2단원 · 자격 · 촉법소년 ============ */
-  {
-    id:'j1', n:'05', k:'자격 · 연령선 검사', unit:'j',
-    title:'13세 11개월과 14세 0개월 사이',
-    frame:'연령선 검사 — 선명한 자의성과 흐릿한 자의성',
-    src:'2주차 딜레마 A · 형법 제9조(14세 미만 불벌) · 소년법상 촉법소년 10~14세 · 2026년 6월 정부 ‘조건부 하향’안',
-    sit:'사건은 생일이 갈랐습니다. 가해자는 13세 11개월, 피해자는 같은 반입니다. 스무 날만 지나면 형사미성년자에서 벗어납니다. 판사는 개별 성숙도 심사를 대안으로 검토했지만, 같은 또래의 다른 사건에서는 반대 결론이 나왔습니다. 법정에 남은 질문은 하나입니다. “생일로 가르는 것과, 사람이 가르는 것 중 어느 쪽이 덜 자의적인가.”',
-    opts:{
-      A:{t:'연령선을 유지한다', d:'14세 미만은 형사처벌하지 않는다. 선이 자의적이라는 것을 알지만, 모든 아이에게 같은 기준을 적용하는 것이 개별 심사보다 예측 가능하다.',
-        w:{u:1,r:0,s:3}, v:'B', badge:'법치에 무게',
-        q:'14세 0개월과 13세 11개월의 차이는 하루인데, 그 하루가 책임능력을 만드는가?',
-        qb:'개별 심사를 주장하는 쪽이 묻습니다',
-        think:[{n:'베카리아', l:'형벌은 예측 가능해야 한다. 자의적인 판단보다 명백한 선이 낫다.'},{n:'롤스', l:'제도의 정당성은 그 제도가 남기는 결과의 예측 가능성에서도 나온다.'}],
-        cost:'하루 차이로 한 아이는 교화되고 한 아이는 전과자가 된다. 그 하루는 아이가 고른 것이 아니다.',
-        ask:'연령선이 자의적이라는 것을 알면서도 유지할 근거는 무엇인가?',
-        src:'딜레마 A · 형법 제9조'},
-      B:{t:'개별 성숙도를 심사한다', d:'연령은 참고로만 쓰고, 사건 당시의 이해능력·판단능력을 전문가가 심사해 처벌 여부를 정한다.',
-        w:{u:0,r:2,s:1}, v:'E', badge:'책임에 무게',
-        q:'심사하는 전문가의 판단이 틀리면 누가 책임지는가? 심사 결과를 아이는 예측할 수 있는가?',
-        qb:'연령선을 지키자는 쪽이 묻습니다',
-        think:[{n:'칸트', l:'책임은 능력의 문제다. 능력이 있는지 먼저 물어야 한다.'},{n:'아렌트', l:'판단은 규칙의 적용이 아니라 사례를 보는 눈에서 나온다. 그 눈은 훈련된다.'}],
-        cost:'심사가 길어지고, 배경이 불리한 아이가 더 엄하게 심사받는다.',
-        ask:'성숙도는 무엇으로 재며, 그 측정 도구는 누구에게 유리한가?',
-        src:'딜레마 A · 책임능력 심사'},
-      C:{t:'연령선을 낮추되 조건을 좁힌다', d:'중대범죄에 한해 13세까지 처벌하되, 개별 심사를 함께 붙인다. 연령선과 심사를 겹쳐 자의성을 줄인다.',
-        w:{u:2,r:1,s:2}, v:'D', badge:'공정에 무게',
-        q:'같은 13세가 살인에는 책임능력이 있고 절도에는 없다는 것이 성립하는가? 두 기준을 겹치면 자의성이 줄어드는가, 판단의 여지만 늘어나는가?',
-        qb:'양쪽에서 동시에 묻습니다',
-        think:[{n:'로스', l:'여러 기준이 부딪치면 사례에서 더 무거운 것을 저울질해야 한다.'},{n:'롤스', l:'차등은 가장 불리한 사람에게 이익이 될 때만 정당하다.'}],
-        cost:'겹쳐 놓은 기준은 두 번의 자의성을 만들 수 있다.',
-        ask:'두 기준을 겹치면 자의성이 줄어드는가, 판단의 여지만 늘어나는가?',
-        src:'딜레마 A·B · 2026년 6월 정부안'}
-    },
-    deb:['하루 차이로 처벌 여부가 갈리는 제도는 정의로운가?','어떤 자의성도 없는 제도가 가능한가?','성숙도 심사는 연령선보다 덜 자의적인가?']
-  },
-  {
-    id:'j2', n:'06', k:'자격 · 범죄 종류 검사', unit:'j',
-    title:'중대범죄만 처벌하는 절충안',
-    frame:'범죄 종류 검사 — 책임능력은 행위자의 속성인가',
-    src:'2주차 딜레마 B(이번 입법의 핵심) · 형법·소년법 개정 국회 심사 · 사회적 대화협의체는 현행 14세 유지 권고',
-    sit:'국회 법제사법위원회. 정부안은 “중대범죄를 저지른 13세에 한해 형사처벌”입니다. 여당 의원은 “국민이 원하는 최소한”이라 하고, 야당 의원은 “책임능력은 죄의 종류가 아니라 사람의 능력”이라 합니다. 법무부 담당자는 “여론과 원칙 사이의 현실적 절충”이라고 답합니다.',
-    opts:{
-      A:{t:'절충안을 받아들인다', d:'중대범죄에 한해 13세를 처벌한다. 전면 하향의 충격을 줄이면서 피해가 큰 사건에는 책임을 묻는다.',
-        w:{u:3,r:0,s:1}, v:'A', badge:'공리에 무게',
-        q:'같은 아이가 살인에는 책임능력이 있고 절도에는 없다는 것이 어떻게 성립하는가? 그 구분은 원칙인가 여론인가?',
-        qb:'원칙을 지키자는 쪽이 묻습니다',
-        think:[{n:'벤담', l:'입법도 계산이다. 가장 큰 해악을 줄이는 선에서 멈추는 것이 합리적이다.'},{n:'베카리아', l:'처벌은 죄에 비례해야 한다. 그러나 책임의 유무는 죄의 종류가 정하지 않는다.'}],
-        cost:'책임능력이 범죄의 종류에 따라 달라지는 선례를 만든다.',
-        ask:'여론과 원칙의 타협은 부정의인가, 현실적 정의인가?',
-        src:'딜레마 B · 2026년 6월 정부안'},
-      B:{t:'원칙대로 전면 하향한다', d:'13세부터 모든 범죄에 형사처벌한다. 책임능력은 나이의 문제이므로 죄의 경중에 따라 달리 정할 수 없다.',
-        w:{u:1,r:1,s:2}, v:'B', badge:'법치에 무게',
-        q:'13세 전체를 처벌하면 절도로 전과자가 되는 아이들이 생긴다. 그 비용은 누가 지는가?',
-        qb:'절충안을 옹호하는 쪽이 묻습니다',
-        think:[{n:'칸트', l:'같은 원리는 같은 결론을 낳아야 한다. 예외를 두는 순간 원칙은 사라진다.'},{n:'롤스', l:'제도는 가장 불리한 사람의 몫으로 먼저 시험된다.'}],
-        cost:'경미한 범죄의 소년까지 형사처벌 체계로 들어와 교화의 길이 닫힌다.',
-        ask:'일관성을 지키는 값으로 몇 명의 아이가 전과자가 되는 것을 감수하는가?',
-        src:'딜레마 B · 칸트의 보편화 가능성'},
-      C:{t:'처벌 대신 수사 권한을 준다', d:'형사처벌 연령은 유지하고, 촉법소년에 대한 압수수색·포렌식·CCTV 열람 같은 강제수사 권한만 넓힌다. 사실관계를 가릴 수 없어 처벌로 가는 문제를 푼다.',
-        w:{u:1,r:3,s:2}, v:'D', badge:'존엄과 공정에 무게',
-        q:'수사만 하고 처벌하지 않으면 피해자가 얻는 것은 무엇인가? 진실이 밝혀지는 것과 처벌받는 것은 다른가?',
-        qb:'양쪽에서 동시에 묻습니다',
-        think:[{n:'롤스', l:'배경적 정의 — 국가가 보호 의무를 다하지 못한 뒤 처벌만 강화하는 것은 정의가 아니다.'},{n:'유엔 아동권리협약', l:'아동에 관한 모든 결정에서 아동의 최선의 이익이 우선 고려되어야 한다.'}],
-        cost:'수사 권한이 넓어지면, 보호받아야 할 아이가 수사의 대상이 된다.',
-        ask:'필요한 것이 형벌인지 권한인지 어떻게 구별하는가?',
-        src:'딜레마 B · 4단계 제도 설계 2안'}
-    },
-    deb:['책임능력은 행위자의 속성인가, 범죄의 속성인가?','여론과 원칙의 타협은 부정의인가?','처벌이 아니라 수사 권한만 넓히는 것으로 충분한가?']
-  },
-  {
-    id:'j3', n:'07', k:'자격 · 억제 효과 검사', unit:'j',
-    title:'처벌이 범죄를 줄이지 않는다면',
-    frame:'억제 효과 분리 검사 — 예방인가 응보인가',
-    src:'2주차 딜레마 C · 국가인권위(일본 16→14세 하향 후 소년범죄 미감소) · 검거 촉법소년 2021년 1만 1677명 → 2024년 2만 1095명(80.7%↑)',
-    sit:'토론 자료가 두 장 나눠졌습니다. 한 장에는 검거된 촉법소년이 3년 새 80.7% 늘었다고 적혀 있고, 다른 장에는 일본이 형사책임 연령을 낮춘 뒤 소년범죄가 줄지 않았다고 적혀 있습니다. 같은 현상을 두고 한쪽은 “처벌이 약해서”, 다른 쪽은 “처벌은 예방하지 못한다”고 읽습니다.',
-    opts:{
-      A:{t:'그래도 강화한다', d:'처벌 강화가 범죄를 줄인다는 증거가 없어도 강화한다. 근거는 예방이 아니라 응보다.',
-        w:{u:0,r:1,s:2}, v:'B', badge:'법치와 응보에 무게',
-        q:'아동에 대한 응보는 정당한가? 책임능력이 불완전한 존재에게 고통을 돌려주는 것이 정의인가?',
-        qb:'예방을 근거로 반대하는 쪽이 묻습니다',
-        think:[{n:'칸트', l:'처벌은 그를 책임 있는 인격으로 대우하는 방식이다. 처벌하지 않는 것이 오히려 모욕이다.'},{n:'노직', l:'응보는 잘못에 비례하고, 가해자의 고통 자체를 목적으로 삼지 않는다.'}],
-        cost:'응보를 근거로 삼으면, 효과가 확인되지 않는 형벌을 계속 키우게 된다.',
-        ask:'응보가 근거라면, 그 응보의 크기는 무엇으로 정하는가?',
-        src:'딜레마 C · 칸트의 응보형론'},
-      B:{t:'증거가 없으면 강화하지 않는다', d:'억제 효과가 확인되지 않으면 연령을 낮추지 않는다. 대신 보호처분과 피해자 지원을 강화한다.',
-        w:{u:3,r:2,s:1}, v:'A', badge:'공리에 무게',
-        q:'증거를 기다리는 동안 피해자는 무엇으로 구제받는가? 통계가 나올 때까지 기다리라는 요구는 누구에게 가장 비싼가?',
-        qb:'강화를 주장하는 쪽이 묻습니다',
-        think:[{n:'베카리아', l:'형벌의 효과는 잔혹성이 아니라 확실성에서 온다. 확실성을 높이는 일이 먼저다.'},{n:'낙인 이론', l:'조기 형사처벌은 보호·교육의 기회를 없애 장기적으로 재범 위험을 높인다.'}],
-        cost:'증거가 없다는 이유로 아무것도 하지 않으면 “아무 조치도 없다”는 인식이 더 커진다.',
-        ask:'효과가 없다는 증거와 효과가 있다는 증거 중 어느 쪽을 먼저 요구할 것인가?',
-        src:'딜레마 C · 국가인권위 지적'},
-      C:{t:'처벌이 아니라 보호처분을 바꾼다', d:'연령은 그대로 두고, 보호처분의 실효성을 높인다. 처분 이행을 확인하고, 피해자에게 이행 상황을 알린다.',
-        w:{u:2,r:2,s:3}, v:'D', badge:'공정에 무게',
-        q:'보호처분을 강화한다는 것도 결국 아이를 더 오래 통제하는 일 아닌가?',
-        qb:'양쪽에서 동시에 묻습니다',
-        think:[{n:'베이유', l:'처벌은 그를 다시 사회 안으로 데려와야 한다. 명예로운 복귀가 목적이다.'},{n:'회복적 사법', l:'피해자가 알아야 할 것은 형량이 아니라 회복의 진행이다.'}],
-        cost:'보호처분이 두터워질수록 아이의 시간은 더 많이 국가에 묶인다.',
-        ask:'“아무 조치도 없다”는 인식은 제도가 아니라 무엇을 고쳐야 바뀌는가?',
-        src:'4단계 제도 설계 3안 · 베이유'}
-    },
-    deb:['처벌이 범죄를 줄이지 않는다면, 강화의 근거는 무엇인가?','아동에 대한 응보는 정당한가?','같은 통계를 두고 해석이 갈리는 이유는 무엇인가?']
-  },
-  {
-    id:'j4', n:'08', k:'자격 · 피해자 관점 검사', unit:'j',
-    title:'가해자의 생일만큼 덜 구제받는 피해자',
-    frame:'피해자 관점 검사 — 손해는 가해자의 나이와 무관하다',
-    src:'2주차 딜레마 E · 형사절차상 피해자 권리(진술권·재정신청) · 소년부 송치와 배상',
-    sit:'피해자 유족이 진술합니다. “제 아이는 죽었습니다. 가해자는 생일이 지나지 않아 소년부로 갔습니다. 제가 이해해야 할 것은 가해자의 나이입니까, 제 아이의 나이입니까.” 법정에는 배상 명령도, 유족의 진술권도 제한되어 있습니다.',
-    opts:{
-      A:{t:'피해자 구제를 나이와 분리한다', d:'처벌 여부와 무관하게 피해자 배상·지원·진술권을 먼저 보장한다. 가해자가 소년이어도 피해자의 구제는 줄지 않는다.',
-        w:{u:1,r:3,s:2}, v:'D', badge:'존엄과 공정에 무게',
-        q:'배상은 누가 하는가? 가해 소년에게 재산이 없다면 결국 보호자가 내고, 그 비용은 가족에게 간다. 유족이 원하는 것이 돈이 아니라면?',
-        qb:'처벌을 우선하는 쪽이 묻습니다',
-        think:[{n:'롤스', l:'정의는 가장 불리한 사람의 몫으로 먼저 시험된다. 피해자는 그 자리에 있다.'},{n:'유엔 아동권리협약', l:'아동의 최선의 이익은 피해 아동에게도 적용된다.'}],
-        cost:'배상이 빨라져도 유족이 원하는 것은 돈이 아닐 수 있다.',
-        ask:'구제가 처벌을 대신할 수 있는 지점은 어디까지인가?',
-        src:'딜레마 E · 피해자 진술권'},
-      B:{t:'처벌이 곧 피해자 구제다', d:'가해자의 나이 때문에 처벌이 면제되면 피해자의 정의도 면제된다. 연령을 낮춰 처벌해야 유족이 답을 얻는다.',
-        w:{u:1,r:0,s:2}, v:'B', badge:'법치와 응보에 무게',
-        q:'처벌을 받으면 유족이 얻는 것은 무엇인가? 형량이 유족의 상실을 되돌리는가?',
-        qb:'구제를 분리하자는 쪽이 묻습니다',
-        think:[{n:'칸트', l:'처벌은 잘못에 대한 응답이다. 응답이 없으면 피해자는 법 밖에 남는다.'},{n:'노직', l:'응보는 잘못에 비례해야 하고, 그 집행은 절차를 따라야 한다.'}],
-        cost:'처벌에 구제를 걸면, 처벌이 어려운 사건의 피해자는 아무것도 받지 못한다.',
-        ask:'처벌이 유족의 상실을 갚는다고 믿는 근거는 무엇인가?',
-        src:'딜레마 E · 응보와 구제의 결합'},
-      C:{t:'두 길을 모두 연다', d:'형사처벌 연령은 그대로 두고, 소년부 결정에 유족이 참여하고 이의를 제기할 수 있는 절차를 만든다. 처벌과 구제를 각각의 절차로 보장한다.',
-        w:{u:2,r:2,s:3}, v:'D', badge:'공정과 절차에 무게',
-        q:'소년부 절차에 유족이 참여하면, 그 절차는 처벌의 대체물이 되는가? 참여가 인정이 되는가?',
-        qb:'양쪽에서 동시에 묻습니다',
-        think:[{n:'하버마스', l:'당사자가 참여한 절차에서 나온 결정만이 정당성을 얻는다.'},{n:'회복적 사법', l:'피해자의 자리는 형량 뒤가 아니라 절차 안에 있다.'}],
-        cost:'절차가 늘어나는 만큼 유족이 견뎌야 할 시간도 늘어난다.',
-        ask:'유족이 원하는 것이 처벌인지 인정인지, 제도는 어떻게 구별하는가?',
-        src:'딜레마 E·공통 질문 · 하버마스'}
-    },
-    deb:['피해자의 손해는 가해자의 나이와 무관하다 — 이 문장에 동의하는가?','구제와 처벌을 분리할 수 있는가?','이 물음에 답하지 못하면 하향 반대론은 무엇을 잃는가?']
-  },
-/* ============ 3단원 · 한계 · 범죄자 인권 ============ */
-  {
-    id:'l1', n:'09', k:'한계 · 박탈 사다리', unit:'l',
-    title:'선거권에서 생명까지, 어디서 멈추는가',
-    frame:'박탈 사다리 — 박탈의 상한선을 긋는 일',
-    src:'3주차 딜레마 A · 수형자 선거권 헌법재판소 결정 · 과밀수용 국가배상 · 신상공개·전자감독·사형제',
-    sit:'법무부가 형 확정과 동시에 자동으로 제한되는 권리 목록을 새로 만들라고 지시했습니다. 목록에는 선거권, 통신·접견, 노동 선택, 의료, 신체의 온전성, 생명이 나란히 있습니다. 실무자는 “어디서 끊어야 하는지 근거를 대라”고 요구받습니다. 근거를 대지 못하는 항목은 목록에서 빼야 합니다.',
-    opts:{
-      A:{t:'법이 정한 것까지만 박탈한다', d:'현행 법령이 명시한 권리만 제한하고, 목록에 없는 권리는 보장한다. 근거 없는 제한은 삭제한다.',
-        w:{u:1,r:3,s:2}, v:'C', badge:'존엄에 무게',
-        q:'법이 침묵하는 권리는 누가 지키는가? 법이 목록을 만들 때 빠뜨린 권리는 어떻게 되는가?',
-        qb:'더 넓게 제한하자는 쪽이 묻습니다',
-        think:[{n:'밀', l:'해악원리 — 남에게 해가 되지 않는 한 간섭할 근거가 없다. 형벌도 예외가 아니다.'},{n:'아렌트', l:'권리를 가질 권리 — 시민권의 일부를 잃은 자에게도 남는 권리가 있다.'}],
-        cost:'법이 오래된 채로 남으면, 그 사이 새로 생긴 권리는 보호받지 못한다.',
-        ask:'법이 정하지 않은 권리는 누구의 몫인가?',
-        src:'딜레마 A · 아렌트의 ‘권리를 가질 권리’'},
-      B:{t:'범죄의 중대성에 비례해 박탈한다', d:'형량과 죄질에 따라 박탈 범위를 정한다. 중대범죄에는 더 넓게, 경범죄에는 좁게.',
-        w:{u:1,r:0,s:3}, v:'B', badge:'법치에 무게',
-        q:'비례의 기준은 누가 정하는가? 같은 죄에 다른 박탈이 적용되면 그것은 권리인가 시혜인가?',
-        qb:'최소 박탈을 주장하는 쪽이 묻습니다',
-        think:[{n:'칸트', l:'응보는 잘못에 비례해야 한다. 비례가 형벌을 인격에 대한 존중으로 만든다.'},{n:'베카리아', l:'형벌은 범죄보다 조금 더 무거운 정도면 충분하다. 그 이상은 예방이 아니라 잔혹이다.'}],
-        cost:'비례를 세밀하게 만들수록 판정하는 사람의 재량이 커진다.',
-        ask:'비례의 눈금은 누가 만들고 누가 검증하는가?',
-        src:'딜레마 A·E · 베카리아의 비례'},
-      C:{t:'박탈 대신 교정에 쓴다', d:'권리 박탈을 최소화하고, 그 자원을 교정·교육·복귀 지원에 쓴다. 박탈은 형벌의 목적이 아니라 수단일 뿐이다.',
-        w:{u:2,r:3,s:1}, v:'D', badge:'존엄과 공정에 무게',
-        q:'교정이 잘 되어도 피해자와 사회가 안전하다고 느끼지 못하면, 그 비용은 누가 설명하는가?',
-        qb:'박탈을 주장하는 쪽이 묻습니다',
-        think:[{n:'베이유', l:'처벌은 그를 다시 사회 안으로 데려오는 일이어야 한다. 명예로운 복귀.'},{n:'회복적 사법', l:'처벌의 목적은 관계의 회복이고, 박탈은 그 수단이 될 수 없다.'}],
-        cost:'교정에는 시간이 걸리고, 그 시간 동안 재범 위험은 남는다.',
-        ask:'교정의 성과는 무엇으로 확인하는가?',
-        src:'사이먼 베이유 · 회복적 사법'}
-    },
-    deb:['어디까지 박탈할 수 있는가?','근거를 대지 못하는 항목은 목록에서 빼야 하는가?','박탈과 교정은 대체 관계인가?']
-  },
-  {
-    id:'l2', n:'10', k:'한계 · 제로섬 검사', unit:'l',
-    title:'가해자 인권과 피해자 지원은 제로섬인가',
-    frame:'제로섬 검사 — 같은 재원인가, 다른 재원인가',
-    src:'3주차 딜레마 B(반드시 먼저) · 교정 예산과 범죄피해자 지원 예산의 구분',
-    sit:'예산 심의. 한 의원이 말합니다. “가해자 인권 챙기느라 피해자는 누가 챙깁니까.” 담당자는 교정 예산과 피해자 지원 예산이 다른 항목이라고 답합니다. 의원은 다시 묻습니다. “그럼 둘 다 늘리겠다는 겁니까? 세금은 한 곳에서 나오는데요.”',
-    opts:{
-      A:{t:'별개 재원이면 둘 다 늘린다', d:'교정 예산과 피해자 지원 예산을 분리해 각각 확대한다. 가해자 처우 개선이 피해자 지원을 줄이지 않는다는 것을 제도로 보인다.',
-        w:{u:3,r:3,s:2}, v:'D', badge:'공리와 존엄에 무게',
-        q:'세금은 한 곳에서 나온다. 두 예산을 늘리면 다른 예산이 줄어든다. 그 줄어드는 곳은 어디인가?',
-        qb:'제로섬을 주장하는 쪽이 묻습니다',
-        think:[{n:'롤스', l:'차등원칙 — 가장 불리한 사람의 몫을 먼저 보는 것이 정의다.'},{n:'영', l:'구조적 부정의의 책임은 잘못한 사람을 벌하는 것이 아니라 연결된 모두가 나누어 지는 것이다.'}],
-        cost:'“둘 다”는 재정이 빠듯한 해에 가장 먼저 잘린다.',
-        ask:'둘 다 늘릴 재원을 어디서 가져오는가?',
-        src:'딜레마 B · 교정 예산과 피해자 지원'},
-      B:{t:'같은 재원이면 처벌 쪽을 줄인다', d:'재원이 하나라면 피해자 지원을 먼저 늘리고, 수용자 처우는 최소 기준까지만 유지한다.',
-        w:{u:0,r:1,s:3}, v:'B', badge:'법치와 공정에 무게',
-        q:'최소 기준을 낮추면 그 비용은 무고한 재소자가 함께 진다. 그 비용은 누구의 몫인가?',
-        qb:'둘 다 늘리자는 쪽이 묻습니다',
-        think:[{n:'벤담', l:'최대 다수의 최대 행복 — 자원은 더 큰 이익으로 가야 한다.'},{n:'칸트', l:'처벌은 인격에 대한 존중이다. 처우를 낮추는 것은 그 존중을 철회하는 일이다.'}],
-        cost:'처우를 낮춘 교정시설은 출소 뒤 재범으로 돌아온다.',
-        ask:'피해자 지원과 재범 억제 중 어느 쪽이 더 급한가?',
-        src:'딜레마 B · 벤담의 공리 계산'},
-      C:{t:'제로섬 프레임 자체를 검증한다', d:'두 예산의 실제 비중과 효과를 공개하고, 같은 재원에서 나오는 항목을 명시한다. 프레임이 사실과 다르면 그 사실을 먼저 바로잡는다.',
-        w:{u:1,r:2,s:3}, v:'D', badge:'공정과 절차에 무게',
-        q:'사실을 바로잡는다고 유족의 분노가 줄어드는가? 프레임을 반박하는 일이 유족을 다시 다치게 하지 않는가?',
-        qb:'양쪽에서 동시에 묻습니다',
-        think:[{n:'하버마스', l:'정당한 결정은 근거를 공개하고 당사자가 검토할 수 있을 때 나온다.'},{n:'아렌트', l:'감정의 언어를 사실로 반박하는 것이 항상 설득인 것은 아니다.'}],
-        cost:'프레임을 논박하는 데 쓰는 시간 동안 예산은 그대로다.',
-        ask:'감정의 프레임을 사실로 반박하는 것이 설득인가?',
-        src:'딜레마 B · 하버마스의 공론장'}
-    },
-    deb:['“가해자 인권 챙기느라 피해자는 누가 챙기나”는 주장에 무엇이 남는가?','재원이 별개라면 반대할 이유가 사라지는가?','피해자 지원이 충분하면 보복 요구는 줄어드는가?']
-  },
-  {
-    id:'l3', n:'11', k:'한계 · 오판 검사', unit:'l',
-    title:'무고한 재소자가 함께 치르는 비용',
-    frame:'오판 검사 — 되돌릴 수 없는 처우',
-    src:'3주차 딜레마 C · 재심 무죄와 국가배상 · 불가역성',
-    sit:'재심으로 무죄가 확정된 사람이 있습니다. 12년을 복역했습니다. 그는 말합니다. “형량은 보상받았습니다. 그런데 그 12년 동안의 처우는 아무도 보상하지 않습니다.” 교정 당국은 “처우는 죄의 경중과 무관하게 같았다”고 답합니다. 같은 대답이 두 가지로 들립니다 — 공정하다는 뜻과, 아무도 책임지지 않는다는 뜻.',
-    opts:{
-      A:{t:'처우를 낮추지 않는다', d:'오판 가능성이 있는 한, 처우 수준을 낮추지 않는다. 무고한 사람이 치를 비용을 감수하지 않는다.',
-        w:{u:1,r:3,s:2}, v:'C', badge:'존엄에 무게',
-        q:'오판이 0.1%라면 99.9%의 유죄자에게도 같은 수준을 보장해야 하는가? 그 비용은 누가 정당화하는가?',
-        qb:'처우를 낮추자는 쪽이 묻습니다',
-        think:[{n:'롤스', l:'원초적 입장 — 나도 수용자가 될 수 있다는 사실을 모른 채 규칙을 고른다면, 나는 최소한의 존엄을 고를 것이다.'},{n:'칸트', l:'인간은 결코 수단으로만 대우받지 않는다. 유죄 판결도 이 문장을 지운다.'}],
-        cost:'처우 수준이 높아지면 교정 비용이 커지고, 그 비용은 다른 곳에서 줄어든다.',
-        ask:'몇 퍼센트의 오판까지 감수할 수 있는가?',
-        src:'딜레마 C · 롤스의 원초적 입장'},
-      B:{t:'오판율에 비례해 조정한다', d:'오판율이 낮은 영역은 처우를 낮추고, 높은 영역은 높인다. 위험에 따라 다르게 설계한다.',
-        w:{u:3,r:1,s:2}, v:'A', badge:'공리에 무게',
-        q:'오판율을 계산하는 사람이 자기 처우를 정하게 되지 않는가?',
-        qb:'처우를 지키자는 쪽이 묻습니다',
-        think:[{n:'벤담', l:'자원은 더 큰 이익으로 가야 한다. 오판율은 계산 가능한 위험이다.'},{n:'베카리아', l:'형벌의 확실성을 높이는 일이 처우를 낮추는 일보다 먼저다.'}],
-        cost:'오판율은 늘 사후에 확인된다. 조정은 늘 늦다.',
-        ask:'오판율은 누가, 언제 측정하는가?',
-        src:'딜레마 C · 위험 기반 배분'},
-      C:{t:'처우를 낮추되 되돌릴 수 있게 한다', d:'처우를 조정하되, 무죄가 확인되면 그 기간의 처우 손실을 금전과 명예 회복으로 되돌린다. 불가역을 가역으로 바꾼다.',
-        w:{u:2,r:2,s:3}, v:'D', badge:'공정에 무게',
-        q:'되돌릴 수 있는 것은 시간이 아니다. 12년의 처우를 돈으로 갚는 것이 가능한가?',
-        qb:'양쪽에서 동시에 묻습니다',
-        think:[{n:'아렌트', l:'용서는 되돌릴 수 없는 것과 함께 사는 방식이다. 제도는 그 방식을 배워야 한다.'},{n:'회복적 사법', l:'배상은 계산이 아니라 관계의 회복이다.'}],
-        cost:'보상 절차가 길고, 보상을 받는 사람은 극소수다.',
-        ask:'돈으로 갚을 수 없는 손실은 무엇으로 갚는가?',
-        src:'딜레마 C · 불가역성'}
-    },
-    deb:['무고한 재소자의 비용을 몇 퍼센트까지 감수할 수 있는가?','처우 수준의 기준선은 일반 시민의 평균인가, 최저 생계인가?','불가역성을 가역으로 바꿀 수 있는가?']
-  },
-  {
-    id:'l4', n:'12', k:'한계 · 시민권 복귀', unit:'l',
-    title:'형기를 마친 사람은 언제 다시 시민인가',
-    frame:'시민권 복귀 시점 — 이중처벌인가 보안처분인가',
-    src:'3주차 딜레마 D · 신상공개·취업제한·전자감독 · 공무원연금법 제65조(형벌에 따른 급여 제한)',
-    sit:'출소 3년 뒤. 그는 취업 제한 목록에 있는 직종을 피해 일을 구합니다. 신상공개 사이트에는 여전히 그의 얼굴이 있고, 이웃은 압니다. 그는 묻습니다. “제 형은 끝났습니다. 그런데 제 시민권은 언제 끝난 겁니까.” 담당자는 “위험은 시간이 지나도 사라지지 않는다”고 답합니다.',
-    opts:{
-      A:{t:'형기가 끝나면 시민이다', d:'신상공개와 취업제한에 종료 시점을 명시한다. 형기가 끝난 뒤의 제한은 예외적이어야 하고, 사법부가 다시 판단해야 한다.',
-        w:{u:0,r:3,s:2}, v:'C', badge:'존엄에 무게',
-        q:'종료 시점을 정하면, 그 시점을 지나 재범한 사건은 누가 책임지는가?',
-        qb:'제한을 유지하자는 쪽이 묻습니다',
-        think:[{n:'밀', l:'간섭은 해악이 임박할 때로 한정된다. 형기가 끝났다는 것은 그 한정의 신호다.'},{n:'아렌트', l:'권리를 가질 권리는 시민의 자격 그 자체다. 그것을 빼앗으면 사람은 법 앞에 서지 못한다.'}],
-        cost:'제한이 사라진 직후의 위험은 이웃이 진다.',
-        ask:'재범 위험은 누구의 책임으로 남겨야 하는가?',
-        src:'딜레마 D · 이중처벌 금지'},
-      B:{t:'위험에 따라 무기한 제한한다', d:'재범 위험이 높은 사람은 신상공개와 거주 제한을 무기한 유지한다. 위험은 시간이 지나도 사라지지 않는다.',
-        w:{u:0,r:1,s:3}, v:'B', badge:'법치와 안전에 무게',
-        q:'무기한이라면 그것은 처벌이 아니라 신분이다. 신분에 의한 제한을 정의라 부를 수 있는가?',
-        qb:'복귀를 주장하는 쪽이 묻습니다',
-        think:[{n:'아감벤', l:'법의 적용을 받으면서 법의 보호에서는 배제된 존재 — 호모 사케르.'},{n:'벤담', l:'파놉티콘 — 보이지 않는 감시가 가장 효율적인 통제다.'}],
-        cost:'무기한 제한은 그 사람이 다시 사회의 일원이 될 가능성을 없앤다.',
-        ask:'위험이 사라졌다는 것을 누가 어떻게 확인하는가?',
-        src:'딜레마 D · 아감벤의 호모 사케르'},
-      C:{t:'제한을 단계적으로 줄인다', d:'위험 평가에 따라 제한을 단계적으로 해제한다. 해제 기준과 심사 절차를 공개하고, 당사자가 이의를 제기할 수 있게 한다.',
-        w:{u:2,r:2,s:3}, v:'D', badge:'공정과 절차에 무게',
-        q:'위험 평가 도구는 누가 만들었고, 그 도구가 편향되어 있다면 누가 다치는가?',
-        qb:'양쪽에서 동시에 묻습니다',
-        think:[{n:'롤스', l:'정보의 배분도 정의다. 누가 무엇을 알 수 있는지가 기회를 나눈다.'},{n:'낙인 이론', l:'낙인은 형기 뒤에도 계속되는 두 번째 처벌이다.'}],
-        cost:'단계적 해제는 행정 부담을 늘리고, 심사가 늘어날수록 사람은 더 오래 기다린다.',
-        ask:'평가 도구가 틀렸을 때, 그 결과는 누가 감당하는가?',
-        src:'딜레마 D·E · 낙인 이론'}
-    },
-    deb:['형기를 마치면 시민으로 돌아오는가?','신상공개가 무기한이면 이중처벌인가?','당사자에게 처벌과 보안처분의 구별은 의미가 있는가?']
-  },
-/* ============ 4단원 · 주체 · 사적 제재 ============ */
-  {
-    id:'a1', n:'13', k:'주체 · 확실성 사다리', unit:'a',
-    title:'확실성이 100에서 70으로 떨어질 때',
-    frame:'확실성 사다리 — 오인의 결과가 되돌릴 수 없다는 사실',
-    src:'4주차 딜레마 A · 로크의 자연법 집행권과 위임·회수 · 홉스의 자연상태 · 노직의 응보 4기준',
-    sit:'딸을 잃은 아버지가 법원에서 무죄 판결을 받았습니다. 증거는 정황뿐이었습니다. 그는 가해자를 찾아가 직접 처리하겠다고 말합니다. 인터넷에는 그의 편이 많습니다. “저 사람이 확실히 범인이라면, 법이 못 했으니 어쩔 수 없지 않나.” 그의 확신은 100에 가깝습니다. 법원의 확신은 그보다 낮았습니다.',
-    opts:{
-      A:{t:'100% 확실하면 정당하다', d:'가해자임이 확실하고 법이 처벌하지 못했다면, 유족의 집행을 정당하다고 본다.',
-        w:{u:1,r:2,s:0}, v:'F', badge:'존엄과 감정에 무게',
-        q:'100% 확실하다는 것을 누가 확인하는가? 법원도 100%를 확인하지 못해서 무죄를 선고했다.',
-        qb:'금지를 주장하는 쪽이 묻습니다',
-        think:[{n:'로크', l:'자연상태에서 각자는 자연법 집행권을 가진다. 사회계약은 그 권리를 위임한 것이지 소멸시킨 것이 아니다.'},{n:'노직', l:'응보는 집행자와 피해자의 개인적 관계를 요구하지 않는다. 관계가 개입하면 응보가 아니라 복수다.'}],
-        cost:'확실성의 판정을 개인에게 맡기면, 모든 사람이 자기 기준으로 집행한다.',
-        ask:'확실성은 누가 확인해야 하는가?',
-        src:'딜레마 A · 로크의 자연법 집행권'},
-      B:{t:'법이 실패해도 금지한다', d:'누구도 법 밖에서 집행할 수 없다. 법의 실패는 법을 고쳐서 해결한다.',
-        w:{u:0,r:1,s:3}, v:'B', badge:'법치에 무게',
-        q:'법을 고치는 데 10년이 걸린다면, 그 10년 동안 유족은 무엇을 하는가?',
-        qb:'예외를 인정하자는 쪽이 묻습니다',
-        think:[{n:'홉스', l:'각자가 자기 기준으로 집행하는 상태는 자유가 아니라 모두의 공포다.'},{n:'칸트', l:'처벌은 국가가 인격에 대해 지는 의무다. 개인이 대신할 수 없다.'}],
-        cost:'금지는 유족에게 아무것도 주지 않는다. 그들은 기다리는 것 외에 할 일이 없다.',
-        ask:'법을 고치는 동안의 공백은 무엇으로 메우는가?',
-        src:'딜레마 A · 홉스의 자연상태'},
-      C:{t:'법 안에서 예외를 만든다', d:'법이 미흡한 경우 유족에게 특별한 절차(재정신청·특별 검사·진상조사)를 열어 준다. 집행은 국가가 하되, 유족이 절차의 당사자가 된다.',
-        w:{u:1,r:3,s:3}, v:'D', badge:'존엄과 공정에 무게',
-        q:'특별 절차가 늘어날수록 법은 더 복잡해지고, 결국 돈과 정보가 있는 유족만 쓸 수 있게 된다.',
-        qb:'양쪽에서 동시에 묻습니다',
-        think:[{n:'하버마스', l:'당사자가 참여한 절차에서 나온 결정만이 정당성을 얻는다.'},{n:'베이유', l:'처벌은 그를 사회 안으로 데려오는 일이어야 한다. 절차는 그 통로다.'}],
-        cost:'절차를 설계하는 동안에도 상실은 남는다.',
-        ask:'절차를 여는 것이 처벌을 대신할 수 있는가?',
-        src:'4단계 제도 설계 1·3안'}
-    },
-    deb:['확실성이 70%라면 판단이 달라지는가?','꺾이는 지점의 근거는 확률인가, 되돌릴 수 없음인가?','법의 실패는 누가 판정하는가?']
-  },
-  {
-    id:'a2', n:'14', k:'주체 · 대칭성 검사', unit:'a',
-    title:'내가 오인으로 당할 자리를 받아들이는가',
-    frame:'대칭성 검사 — 허용은 나에게도 적용된다',
-    src:'4주차 딜레마 D(반드시 포함) · 대칭성 검사 · 응보와 복수의 구별',
-    sit:'토론이 뜨거워졌습니다. “법이 못하면 유족이 하는 수밖에 없다”는 쪽과 “그러면 아무나 처벌한다”는 쪽. 교수가 묻습니다. “사적 제재를 허용한다면, 당신이 오인으로 그 대상이 될 가능성도 함께 허용하는 겁니다. 그래도 허용하시겠습니까?”',
-    opts:{
-      A:{t:'그래도 허용한다', d:'오인 위험을 알지만, 법이 실패하는 경우가 더 큰 문제다. 위험은 감수한다.',
-        w:{u:2,r:1,s:0}, v:'F', badge:'공리와 감정에 무게',
-        q:'당신이 오인으로 죽을 확률이 1%라면 그래도 허용하는가? 10%라면? 그 숫자가 바뀌면 답도 바뀌는가?',
-        qb:'금지를 주장하는 쪽이 묻습니다',
-        think:[{n:'베카리아', l:'형벌의 정당성은 확실성에 있다. 확실성 없는 집행은 누구에게나 위험이다.'},{n:'홉스', l:'오인의 위험이 보편화되면 그것은 정의가 아니라 전쟁 상태다.'}],
-        cost:'감수한다는 결정은 결정한 사람이 아니라 다른 사람에게 떨어진다.',
-        ask:'감수의 대상이 나와 내 가족일 때도 같은가?',
-        src:'딜레마 D · 대칭성 검사'},
-      B:{t:'허용하지 않는다', d:'대칭성을 받아들일 수 없다면 허용할 수 없다. 오인의 위험은 어떤 효용으로도 상쇄되지 않는다.',
-        w:{u:0,r:2,s:3}, v:'D', badge:'공정과 존엄에 무게',
-        q:'그렇다면 법이 실패한 사건의 유족은 무엇으로 정의를 확인하는가?',
-        qb:'허용을 주장하는 쪽이 묻습니다',
-        think:[{n:'칸트', l:'나도 당할 수 있는 규칙만 보편화할 수 있다.'},{n:'롤스', l:'원초적 입장에서 내가 피해자가 될 가능성을 모른 채 규칙을 고른다면, 나는 사적 제재를 허용하지 않을 것이다.'}],
-        cost:'금지는 유족의 분노를 제도 밖으로 밀어낸다.',
-        ask:'분노를 제도 안으로 들이는 통로는 무엇인가?',
-        src:'딜레마 D · 칸트의 보편화'},
-      C:{t:'허용하되 대칭성을 제도로 보장한다', d:'예외적 집행을 허용하되, 오인으로 피해를 입은 사람에게 국가가 전액 배상하고, 집행자에게도 같은 절차를 적용한다.',
-        w:{u:1,r:2,s:3}, v:'D', badge:'공정에 무게',
-        q:'배상으로 목숨을 되돌릴 수 있는가? 되돌릴 수 없다면 그 보장은 무엇을 보장하는가?',
-        qb:'양쪽에서 동시에 묻습니다',
-        think:[{n:'로스', l:'여러 의무가 부딪치면 구체적 상황에서 무게를 저울질해야 한다.'},{n:'아렌트', l:'되돌릴 수 없는 것과 함께 사는 방식이 정치다.'}],
-        cost:'예외를 제도화하면, 그 예외를 판정하는 권한이 새로 생긴다.',
-        ask:'예외를 허용하는 권한은 누구에게 주는가?',
-        src:'딜레마 D · 보상과 예외의 제도화'}
-    },
-    deb:['내가 오인으로 당할 가능성을 받아들일 수 있는가?','사적 제재가 범죄율을 낮췄다는 증거가 있다면 답이 달라지는가?','달라진다면 당신의 근거는 정의인가 효용인가?']
-  },
-  {
-    id:'a3', n:'15', k:'주체 · 주체 변형', unit:'a',
-    title:'유족·제3자·자경단, 누가 하면 다른가',
-    frame:'주체 변형 — 정의는 행위의 속성인가 행위자의 자격인가',
-    src:'4주차 딜레마 C · 노직의 응보 4기준 · 주체 변형',
-    sit:'같은 사건에 세 가지 버전이 있습니다. 피해자 유족이 직접 한 경우, 사건을 인터넷에서 보고 무관한 사람이 한 경우, 조직화된 자경단이 한 경우. 법정은 세 경우를 다르게 다룹니다. 한 학생이 묻습니다. “행위는 같은데 왜 다릅니까?”',
-    opts:{
-      A:{t:'유족에게만 예외를 인정한다', d:'피해자 유족의 집행에만 예외를 인정한다. 관계가 정당성의 근거다.',
-        w:{u:0,r:3,s:0}, v:'F', badge:'존엄과 감정에 무게',
-        q:'관계가 정당성의 근거라면, 사랑이 깊을수록 더 많이 허용되는가? 유족이 아닌 피해자(친구·동료)는 왜 빠지는가?',
-        qb:'주체를 묻지 말자는 쪽이 묻습니다',
-        think:[{n:'노직', l:'응보는 집행자와 피해자의 개인적 관계를 요구하지 않는다. 관계가 들어오면 그것은 응보가 아니라 복수다.'},{n:'아렌트', l:'정의는 행위의 속성으로 판정되어야 한다. 누가 했는지가 판정을 바꾸면 특권이 생긴다.'}],
-        cost:'유족에게 예외를 주면, 유족이라는 자격을 둘러싼 다툼이 생긴다.',
-        ask:'유족의 범위는 어디까지인가?',
-        src:'딜레마 C · 노직의 응보 4기준'},
-      B:{t:'주체와 무관하게 금지한다', d:'누가 하든 법 밖의 집행은 금지한다. 행위의 속성만 본다.',
-        w:{u:0,r:1,s:3}, v:'B', badge:'법치에 무게',
-        q:'유족의 절박함과 제3자의 호기심을 같은 무게로 다룰 수 있는가?',
-        qb:'유족의 예외를 주장하는 쪽이 묻습니다',
-        think:[{n:'칸트', l:'같은 행위에는 같은 판정이 따라야 한다. 동기가 판정을 바꾸면 법은 사라진다.'},{n:'홉스', l:'법 밖 집행을 허용하는 순간, 누구나 자기 기준으로 집행하는 상태로 돌아간다.'}],
-        cost:'모든 동기를 같게 다루면, 제도는 유족의 절박함을 설명하지 못한다.',
-        ask:'동기를 고려하지 않는 법은 누구에게 불리한가?',
-        src:'딜레마 C · 칸트의 일관성'},
-      C:{t:'주체별로 다른 절차를 둔다', d:'법 밖 집행은 모두 금지하되, 유족에게는 절차 참여·정보 접근·진술권을 넓게 주고, 제3자의 개입은 엄격히 처벌한다.',
-        w:{u:2,r:2,s:3}, v:'D', badge:'공정과 절차에 무게',
-        q:'절차를 넓히는 것으로 집행을 대신할 수 있는가? 유족이 원하는 것이 절차인가?',
-        qb:'양쪽에서 동시에 묻습니다',
-        think:[{n:'하버마스', l:'당사자의 참여가 결정의 정당성을 만든다.'},{n:'회복적 사법', l:'피해자의 자리는 형량 뒤가 아니라 절차 안에 있다.'}],
-        cost:'절차가 권한이 되면, 유족은 다시 협상의 당사자가 된다.',
-        ask:'권한을 주는 것과 정의를 주는 것은 같은가?',
-        src:'딜레마 C · 4단계 제도 설계 2안'}
-    },
-    deb:['정의는 행위의 속성인가 행위자의 자격인가?','자격이라면 그 자격은 누가 부여하는가?','피해자 유족과 제3자를 같은 기준으로 다룰 수 있는가?']
-  },
-  {
-    id:'a4', n:'16', k:'주체 · 디지털 확장', unit:'a',
-    title:'좌표 찍기와 사이버 렉카',
-    frame:'디지털 확장 — 물리적 폭력이 없는 사적 제재',
-    src:'4주차 딜레마 E · 신상공개·좌표 찍기·사이버 렉카 · 국가의 신상공개와 개인의 신상공개',
-    sit:'법원이 무죄를 선고한 사건. 한 유튜버가 가해자의 얼굴과 집 주소를 공개하고, 구독자들이 좌표를 찍어 집 앞에 찾아갑니다. 방송은 “국민이 직접 정의를 세웠다”고 말합니다. 경찰은 신고를 받고 출동했지만, 아직 폭력은 없습니다. 문 앞에는 사람들이 서 있고, 며칠째입니다.',
-    opts:{
-      A:{t:'표현의 자유다', d:'공개된 정보를 알리는 것은 표현의 자유다. 폭력이 없는 한 규제하지 않는다.',
-        w:{u:2,r:1,s:0}, v:'F', badge:'공리와 자유에 무게',
-        q:'주소를 공개한 뒤 그 집에 누가 찾아갈지, 그 사람이 무엇을 할지는 누가 통제하는가?',
-        qb:'규제를 주장하는 쪽이 묻습니다',
-        think:[{n:'밀', l:'해악원리 — 해가 임박했을 때만 간섭할 수 있다. 문제는 ‘임박’을 언제로 보는가다.'},{n:'아렌트', l:'공적 영역의 말은 책임을 동반한다. 말이 집행이 되는 순간 그 책임은 누가 지는가.'}],
-        cost:'정보를 공개한 사람은 아무 일도 하지 않았는데, 결과는 다른 사람이 만든다.',
-        ask:'해악은 언제 시작되는가?',
-        src:'딜레마 E · 밀의 해악원리'},
-      B:{t:'국가만 신상공개할 수 있다', d:'개인의 신상공개를 금지하고, 국가의 신상공개 요건을 법으로 정한다. 공적 권한의 독점이 혼란을 막는다.',
-        w:{u:1,r:1,s:3}, v:'B', badge:'법치에 무게',
-        q:'국가가 하면 되고 개인이 하면 안 되는 근거는 무엇인가? 국가의 신상공개도 같은 해악을 만들지 않는가?',
-        qb:'표현의 자유를 주장하는 쪽이 묻습니다',
-        think:[{n:'홉스', l:'공권력의 독점이 혼란을 막는다. 다만 그 독점이 남용될 때 누가 견제하는가.'},{n:'로크', l:'권력은 신탁받은 것이다. 신탁의 범위를 넘으면 정당성을 잃는다.'}],
-        cost:'국가 독점은 국가의 실수도 독점하게 만든다.',
-        ask:'국가의 공개와 개인의 공개는 무엇이 다른가?',
-        src:'딜레마 E · 국가와 개인의 신상공개'},
-      C:{t:'공개와 확산을 나눠 규제한다', d:'이미 공개된 사실의 보도는 허용하되, 주거·위치·연락처의 공개와 반복 확산은 금지한다. 피해의 임박성에 따라 선을 긋는다.',
-        w:{u:2,r:2,s:3}, v:'D', badge:'공정과 절차에 무게',
-        q:'주소를 가린 채로도 사람들은 찾아간다. 규제가 형식만 남지 않는가?',
-        qb:'양쪽에서 동시에 묻습니다',
-        think:[{n:'밀', l:'간섭은 해악의 임박성에 비례해야 한다. 임박성을 판단하는 기준이 법이 되어야 한다.'},{n:'하버마스', l:'공론장의 규칙은 당사자들이 함께 정해야 한다. 플랫폼의 규칙도 같다.'}],
-        cost:'선을 긋는 기준이 매번 다투어지고, 그 사이 사람은 이미 노출된다.',
-        ask:'공개와 확산 중 어디서 해악이 시작되는가?',
-        src:'딜레마 E · 4단계 제도 설계 3안'}
-    },
-    deb:['물리적 폭력이 없으면 사적 제재가 아닌가?','국가가 하면 되고 개인이 하면 안 되는 근거는 무엇인가?','좌표 찍기는 여론인가 집행인가?']
-  },
-
-/* ============ 5단원 · 지원 · 소수자와 약자 (학습자료 ⑧ · ⑨) ============ */
-  {
-    id:'g1', n:'17', k:'지원 · 소수자의 자격', unit:'g',
-    title:'노인은 다수자인가, 소수자인가',
-    frame:'소수자의 자격 — 머릿수로 가르는가, 힘으로 가르는가',
-    src:'학습자료 ⑧ · 2조 노인 지원 · 소수자 정의(루이스 워스) · 생활의 최저선 · 무지의 베일 · 기초연금 2026',
-    sit:'65세 이상 소득 빈곤율은 40.4%(2020년)로 OECD 회원국 가운데 가장 높고, 평균(14.2%)의 세 배입니다. 76세 이상은 절반이 빈곤층입니다. 기초연금 예산은 2026년 23조 1천억 원, 2027년 정부안 25조 7천억 원입니다. 교실에서 “일을 하지 않아도 살아갈 최저선”을 물었더니 150만 원에서 시작해 60만 원까지 내려갔습니다. 한편 노인은 투표를 많이 하고 청년은 적게 합니다. “노인은 머릿수와 투표율로는 다수이지만, 소득으로는 가장 가난한 집단입니다.” 그런데도 노인 연금을 더 올려야 할까요.',
-    opts:{
-      A:{t:'힘으로 가른다 — 최저선을 채운다', d:'소수자는 머릿수가 아니라 힘이 약한 집단이다. 소득에서 약자인 노인에게는, 일을 하지 않아도 되는 생활 최저선(교실에서 가장 낮게 나온 60만 원)을 보충급여로 채워 준다. 지금 기초연금의 두 배가 들어도 감당한다.',
-        w:{u:0,r:3,s:2}, v:'D', badge:'존엄과 공정에 무게',
-        q:'최저선 60만 원은 청년이 정한 금액이다. 내가 그 돈으로 살아야 하는 사람이라면, 같은 금액을 불렀을까?',
-        qb:'지속가능성을 먼저 보자는 쪽이 묻습니다',
-        think:[{n:'롤스', l:'무지의 베일 뒤에서는 내가 노인일 수도 있다. 가장 불리한 사람도 견딜 수 있는 제도를 고르게 된다.'},{n:'루이스 워스', l:'소수자는 신체적·문화적 특징 때문에 불평등한 대우를 받고, 스스로를 차별의 대상으로 여기는 사람들이다. 숫자는 그 정의에 들어 있지 않다.'}],
-        cost:'예산은 제로섬이다. 노인에게 더 쓰면 다른 복지와 교육 예산이 줄어든다. 프랑스에서는 복지 지출이 늘어난 사이 교육 예산이 정체되어 학교 시설과 교사 부족이 드러났다.',
-        ask:'최저선은 누가, 얼마로 정하는가? 그 선을 정하는 사람이 그 선 아래에서 살아 본 적이 있는가?',
-        src:'학습자료 ⑧ · 생활의 최저선 · 무지의 베일'},
-      B:{t:'산수로 가른다 — 지금 수준을 지킨다', d:'노인은 머릿수와 투표율에서 다수자이고, 그 표를 듣는 정치가 연금을 계속 올린다. 지금도 노인이 늘어 해마다 2조 원 이상 늘어난다. 더 올리지 않고 자연 증가분만 인정해, 40년 뒤 노인이 될 세대의 몫을 남긴다.',
-        w:{u:1,r:0,s:3}, v:'E', badge:'지속가능성에 무게',
-        q:'지금 76세 이상의 절반이 빈곤층이다. “나중에 더 좋아진다”는 약속을 기다려 줄 수 있는 사람인가?',
-        qb:'최저선 보장을 주장하는 쪽이 묻습니다',
-        think:[{n:'롤스', l:'세대 간 정의는 앞 세대가 뒤 세대의 몫을 남기는 저축의 원칙을 요구한다. 다만 그 저축을 지금 누가 감당하는가.'},{n:'다운스', l:'정치인은 재선을 목표로 다수 표를 향해 움직인다. 연령대별 인구에 투표율을 곱하면 그 방향이 계산된다.'}],
-        cost:'지금의 빈곤 노인은 기다려 줄 수 없다. 유예의 비용은 가장 약한 사람이 먼저 낸다.',
-        ask:'“나중에”를 받아들일 수 있는 사람과 없는 사람은 각각 누구인가?',
-        src:'학습자료 ⑧ · 투표의 산수 · 기초연금 2026'},
-      C:{t:'면을 나눈다 — 소득은 보장, 영향력은 견제', d:'한 집단은 어떤 면에서는 강자이고 어떤 면에서는 약자다. 노인은 소득에서 약자이므로 최저선까지 지원하고, 투표에서 다수이므로 그 영향력이 다른 세대의 목소리를 지우지 않도록 제도를 따로 설계한다.',
-        w:{u:1,r:2,s:3}, v:'A', badge:'다수결 견제에 무게',
-        q:'현금은 주고 목소리는 줄이자는 제안이 된다. 노인에게 그것은 지원인가, 격인가?',
-        qb:'한쪽 면만 보자는 쪽이 묻습니다',
-        think:[{n:'아렌트', l:'정치적 행위는 함께 말하고 판단하는 데 있다. 누구의 목소리가 계산에서 빠지는지가 먼저다.'},{n:'페팃', l:'지배는 다수결의 문제가 아니라 자의적 권력의 문제다. 견제는 수의 균형이 아니라 자의성의 제거다.'}],
-        cost:'제도를 둘로 나누면 한 사람을 두 번 나누어 본다. 어느 쪽이 그 사람의 얼굴인가.',
-        ask:'노인에게 연금을 주면서 표의 무게를 줄이자는 제안은 설득될 수 있는가?',
-        src:'학습자료 ⑧ · 소수자 정의 · 다수결의 한계'}
-    },
-    deb:['노인은 소수자인가 다수자인가 — 두 답이 동시에 참일 수 있는가?','생활 최저선을 학생들이 정할 때 150만 원이 60만 원까지 내려간 이유는 무엇인가?','노인 유권자가 많아 정치인이 노인 말을 듣는다면, 그것은 민주주의의 작동인가 실패인가?']
-  },
-  {
-    id:'g2', n:'18', k:'지원 · 할당과 역차별', unit:'g',
-    title:'95점 남성과 85점 여성, 누구를 뽑는가',
-    frame:'할당과 역차별 — 출발선을 고르게 하는가, 결승선을 바꾸는가',
-    src:'학습자료 ⑧ 3조 여성 할당제 · 학습자료 ⑨ 3조 여성 지원 · 성별 임금 격차 29.0%(2024) · 양성평등채용목표제',
-    sit:'3조가 사례를 냈습니다. 지원자 A(남성)는 성과와 능력 95점, B(여성)는 85점입니다. 여성 할당제 때문에 B를 뽑아야 한다면? 자료도 함께 냈습니다. 성별 임금 격차 29.0%(2024년, OECD 평균 10.1%), 여성 국회의원 약 20%, 고위공무원 여성 12.9%. 3조의 결론은 “같은 출발선에서 출발하되, 유리천장 없이 오로지 능력으로만 평가받는 시스템”이었습니다. 교수는 “그건 (현실에서) 안 되는 얘기”라고 짧게 답했고, 3조는 문서로 답을 한 걸음 더 밀어 붙였습니다. “진입 장벽을 낮추는 것과 능력 평가의 기준을 낮추는 것은 다르다.”',
-    opts:{
-      A:{t:'점수가 답이다 — 능력으로만 뽑는다', d:'집단 소속은 채용의 근거가 아니다. 95점과 85점 사이에서 뽑을 사람은 정해져 있다. 같은 규칙, 같은 시험을 모두에게 적용하는 것이 공정이다.',
-        w:{u:1,r:1,s:2}, v:'D', badge:'공평한 대우에 무게',
-        q:'점수는 출발선이 같았다는 것을 전제한다. 경력 단절로 3년을 비운 사람에게 같은 시험은 공정한 시험인가?',
-        qb:'할당을 주장하는 쪽이 묻습니다',
-        think:[{n:'롤스', l:'형식적 기회 평등은 같은 규칙을 적용하는 것에 그친다. 비슷한 재능과 의지를 가진 사람이라면 출발 조건과 무관하게 비슷한 기회를 가져야 한다.'},{n:'노직', l:'능력과 노력으로 얻은 자리는 그 사람의 몫이다. 분배가 그것을 다시 가져갈 근거는 무엇인가.'}],
-        cost:'출발선이 다른 채로 같은 시험을 보게 하면, 그 시험은 이미 지난 불평등을 확인해 줄 뿐이다.',
-        ask:'A의 95점과 B의 85점은 각각 무엇을 재고 있는가?',
-        src:'학습자료 ⑨ · 형식적 기회 평등 · 3조 사례'},
-      B:{t:'결과를 맞춘다 — 할당으로 채운다', d:'과거의 차별은 스스로 고쳐지지 않는다. 자리와 기회를 성별로 배분해, 결과가 균형에 이를 때까지 밀어 준다. 같은 출발선은 저절로 생기지 않는다.',
-        w:{u:2,r:2,s:1}, v:'A', badge:'소수자 권리에 무게',
-        q:'할당으로 들어간 사람은 그 자리에서 매번 “할당으로 왔다”는 말을 듣는다. 지원이 낙인이 되는 조건은 무엇인가?',
-        qb:'능력 기준을 지키자는 쪽이 묻습니다',
-        think:[{n:'아리스토텔레스', l:'정의는 같은 것은 같게, 다른 것은 다르게 다루는 것이다. 다르게 다루려면 무엇이 다른지 먼저 말해야 한다.'},{n:'롤스', l:'차등의 원칙 — 가장 불리한 사람에게 실질적 이익이 돌아갈 때 그 불평등은 정당하다.'}],
-        cost:'지원을 받은 사람의 능력은 끝까지 의심받고, 받지 않은 사람은 억울함을 안는다.',
-        ask:'성별을 기준으로 나눈 배분과 과거의 성차별은 무엇이 다른가?',
-        src:'학습자료 ⑨ · 3조 여성 할당제 · 차등의 원칙'},
-      C:{t:'출발선을 고른다 — 진입 장벽만 낮춘다', d:'채용의 점수는 건드리지 않는다. 대신 재취업·보육·멘토·승진 경로에서 여성이 실제로 넘는 장벽을 없앤다. 진입 장벽을 낮추되 능력 기준은 낮추지 않는다.',
-        w:{u:1,r:2,s:3}, v:'D', badge:'공정한 기회에 무게',
-        q:'장벽을 없애는 데 10년이 걸린다면, 지금 85점인 사람은 기다려 줄 수 없다. 기다림의 비용은 누가 내는가?',
-        qb:'양쪽에서 동시에 묻습니다',
-        think:[{n:'롤스', l:'공정한 기회 평등은 출발 조건의 차이까지 줄이는 것이다. 결승선의 기준을 바꾸지 않고도 할 수 있다.'},{n:'센', l:'평등은 자원의 양이 아니라 실제로 무엇을 할 수 있는가(역량)로 재야 한다.'}],
-        cost:'장벽을 낮추는 일은 몇 년이 걸리고, 그동안의 불평등은 그대로 남는다.',
-        ask:'진입 장벽과 능력 기준 사이의 선은 누가 긋고, 누가 그 선을 확인하는가?',
-        src:'학습자료 ⑨ · 진입 장벽 대 능력 기준 · 공정한 기회 평등'}
-    },
-    deb:['점수는 출발선이 같았다는 것을 전제한다. 출발선이 달랐다면 그 점수는 무엇을 재는가?','양성평등채용목표제(한 성별 합격자가 30%에 못 미치면 추가 합격)는 할당제인가 아닌가?','“같은 대우”와 “공정한 대우”는 같은 것인가?']
-  },
-  {
-    id:'g3', n:'19', k:'지원 · 주체와 책임', unit:'g',
-    title:'제도는 있는데 쓸 수 없다면, 누구의 책임인가',
-    frame:'형식적 권리와 실질적 권리 — 육아휴직이라는 이름의 장벽',
-    src:'학습자료 ⑨ · 남성 육아휴직 38.8%(2026 상반기, 고용노동부) · 대체인력·업무분담 지원금 · 형식적/실질적 권리',
-    sit:'2026년 상반기 육아휴직급여 수급자 10만 3,983명 가운데 남성이 4만 320명, 38.8%입니다. 2024년 처음 30%대에 들어선 뒤 계속 오르고 있습니다. 그러나 대기업을 빼면, 중소기업에서는 특히 쓰기 어렵습니다. 한 학생이 물었습니다. “남녀 모두 육아휴직을 쓸 수 있는 제도가 이미 있지 않나요?” 교수는 질문을 바꿨습니다. “제도는 이미 있는데 쓰기 어렵다면, 이 문제는 어떻게 해결해야 하나?”',
-    opts:{
-      A:{t:'개인의 몫이다 — 권리는 이미 있다', d:'법이 권리를 보장하고 있다. 쓰지 않는 것은 개인의 선택이고, 회사의 눈치도 감수할 몫이다. 규정을 어기고 휴직을 막는 회사는 처벌하면 된다.',
-        w:{u:1,r:1,s:3}, v:'B', badge:'법질서에 무게',
-        q:'법에 적힌 권리와 실제로 쓸 수 있는 권리는 다르다. 형식적 권리가 지켜졌다는 것으로 충분한가?',
-        qb:'책임을 물으려는 쪽이 묻습니다',
-        think:[{n:'홉스', l:'법이 곧 권리의 보장이다. 다만 법이 종이 위에 있을 때 그것을 누가 집행하는가.'},{n:'베버', l:'지배는 규칙에 의한 지배다. 규칙이 있어도 예외가 관행이 되면 규칙은 남지 않는다.'}],
-        cost:'권리를 쓰지 못하는 사람은 매번 “내가 선택했다”고 말해야 한다. 선택이 아니었다면 그 말은 거짓이 된다.',
-        ask:'휴직을 막는 것이 위법이라면 왜 아직 막히는가?',
-        src:'학습자료 ⑨ · 형식적 권리와 실질적 권리'},
-      B:{t:'기업의 몫이다 — 비용을 회사가 진다', d:'휴직하면 동료가 일을 떠안고, 승진에서 밀리고, 작은 회사는 사람이 없다. 대체인력과 업무분담을 의무화하고, 휴직이 불이익이 되지 않도록 평가 규정을 바꾼다.',
-        w:{u:1,r:2,s:2}, v:'E', badge:'책임과 의무에 무게',
-        q:'대체인력을 구할 수 없는 5인 회사는 어떻게 하는가? 의무를 지면 그 회사는 사람을 뽑지 않는다.',
-        qb:'개인과 국가의 몫을 말하는 쪽이 묻습니다',
-        think:[{n:'아리스토텔레스', l:'정의는 각자에게 각자의 몫을 주는 것이다. 비용을 낸 사람과 이익을 얻는 사람이 같아야 한다.'},{n:'롤스', l:'제도의 규칙이 불평등을 만든다면, 고칠 것은 개인의 선택이 아니라 규칙이다.'}],
-        cost:'의무를 지는 회사는 그 비용을 다른 곳에서 줄인다. 신규 채용이 먼저 줄어든다.',
-        ask:'휴직을 쓰는 사람과 쓰지 않는 동료 사이의 공정은 누가 계산하는가?',
-        src:'학습자료 ⑨ · 3조 “육아는 남녀가 함께” · 대체인력 지원금'},
-      C:{t:'국가의 몫이다 — 격차를 재정으로 메운다', d:'부모가 함께 휴직하면 보너스를 주고, 중소기업에는 지원금을, 기업별 휴직률은 공시한다. 쓰는 사람이 손해를 보지 않게 만드는 것이 국가의 일이다.',
-        w:{u:1,r:1,s:2}, v:'D', badge:'배분 설계에 무게',
-        q:'재정으로 메우면 그 돈은 세금에서 온다. 아이를 낳지 않은 사람에게도 이 비용을 지우는 근거는 무엇인가?',
-        qb:'개인과 기업의 몫을 말하는 쪽이 묻습니다',
-        think:[{n:'롤스', l:'가장 불리한 사람의 몫이 늘어나도록 설계하는 것이 공정이다. 출산과 육아는 그 불리함이 몰리는 자리다.'},{n:'마셜', l:'시민권은 법적 권리에서 사회적 권리로 확장되어 왔다. 쓸 수 있는 권리까지가 시민권이다.'}],
-        cost:'보너스는 이미 혜택을 받는 대기업 정규직에게 더 유리하게 돌아갈 수 있다.',
-        ask:'국가가 메우는 방식이 가장 필요한 사람에게 실제로 닿는지 무엇으로 확인하는가?',
-        src:'학습자료 ⑨ · 부모 공동휴직 혜택 · 중소기업 지원'}
-    },
-    deb:['제도가 있는데 쓰지 못하는 책임은 개인·기업·국가 가운데 누구에게 있는가?','남성 육아휴직 38.8%는 “아빠가 된 남성 가운데 쓴 비율”이 아니다. 이 숫자로 무엇을 말할 수 있고, 무엇을 말할 수 없는가?','권리를 쓰는 사람이 손해를 보지 않게 하는 가장 값싼 방법은 무엇인가?']
-  },
-  {
-    id:'g4', n:'20', k:'지원 · 한계와 두 오류', unit:'g',
-    title:'일단 주고 환수할까, 처음부터 자립을 설계할까',
-    frame:'부정수급과 사각지대 — 두 오류 가운데 어느 쪽을 감수하는가',
-    src:'학습자료 ⑨ 4조 경제적 약자 지원 · 생계급여(중위소득 32%, 2026) · 근로소득 30% 공제 · 차액 지급',
-    sit:'생계급여는 소득인정액이 기준 중위소득의 32% 이하일 때 그 차액을 현금으로 줍니다. 2026년 1인 가구 82만 556원, 4인 가구 207만 8,316원입니다. 그런데 기준선보다 1만 원 더 버는 가구는 아무것도 받지 못합니다. 열심히 일해 기준선 근처를 버는 사람은 지원을 거의 못 받고, 아르바이트만 조금 하는 사람은 차액을 많이 받습니다. 소득을 가족 명의로 숨길 수도 있습니다. 교수는 말했습니다. “솔직히 다 역차별이다. 그러니 ‘역차별은 안 된다’에서 끝내지 말고, 어디까지가 정당한 차별이고 어디부터가 역차별인지를 정해야 한다.”',
-    opts:{
-      A:{t:'사각지대를 먼저 막는다 — 일단 주고 환수한다', d:'악용이 어느 정도 있더라도, 받아야 할 사람이 못 받는 것이 더 큰 문제다. 제도는 필요한 사람을 위해 있다. 일단 지급하고, 악용 사례는 나중에 조사해 환수한다.',
-        w:{u:1,r:3,s:1}, v:'E', badge:'국가의 책임에 무게',
-        q:'일단 주다 보면 예산이 바닥나 정작 필요한 사람이 못 받는다. 출생아가 늘었을 때 출산 지원 예산이 모자랐던 일이 그 예였다. 그때 누가 못 받는가?',
-        qb:'자립 설계를 주장하는 쪽이 묻습니다',
-        think:[{n:'롤스', l:'제도는 가장 불리한 사람의 몫으로 평가된다. 문턱을 높이면 그 사람이 먼저 떨어진다.'},{n:'센', l:'지원의 성과는 지급액이 아니라 그 사람이 실제로 무엇을 할 수 있게 되었는가로 재야 한다.'}],
-        cost:'환수는 몇 년 뒤에 오고, 그 사이 받은 돈은 이미 생활비로 나갔다. 돌려받을 것이 남아 있지 않은 사람이 많다.',
-        ask:'사각지대와 부정수급 가운데 어느 쪽 오류를 더 감수하겠는가? 그 이유를 정의관과 연결해 말해 보라.',
-        src:'학습자료 ⑨ · 부정수급과 사각지대 · “구더기 무서워 장 못 담글까”'},
-      B:{t:'부정수급을 먼저 막는다 — 자립을 설계한다', d:'돈에는 의도와 효과가 있어야 한다. 자립 계획서를 받고 기한 안에 자립하지 못하면 불이익을 주는 매칭 펀드식으로 설계한다. 근로소득 30% 공제처럼 일할수록 손해가 되지 않게 만든다.',
-        w:{u:2,r:1,s:2}, v:'D', badge:'효율적 배분에 무게',
-        q:'계획서를 쓸 수 없는 사람이 가장 어려운 사람이다. 알코올 의존, 질병, 돌봄 부담이 있는 사람에게 자립 계획은 무엇인가?',
-        qb:'일단 주자는 쪽이 묻습니다',
-        think:[{n:'베카리아', l:'형벌의 힘은 잔혹함이 아니라 확실성에 있다. 규칙이 확실하면 유인도 작동한다.'},{n:'밀', l:'해악을 막는 간섭은 최소한이어야 한다. 다만 최소한의 간섭도 누군가에게는 전부다.'}],
-        cost:'심사를 까다롭게 하면 사각지대가 늘어난다. 걸러 내는 시스템은 걸러져야 할 사람을 먼저 걸러 낸다.',
-        ask:'일하지 않는 사람이 더 받는다는 말은 사실인가? 근로소득 공제와 차액 지급은 그 말을 얼마나 줄이는가?',
-        src:'학습자료 ⑨ · 매칭 펀드·자립 설계 · 근로소득 30% 공제'},
-      C:{t:'절벽을 없앤다 — 기준선을 완만하게 만든다', d:'1만 원 더 벌어 전부 잃는 절벽이 문제다. 급여마다 기준선을 달리 두고(생계 32%·의료 40%·주거 48%·교육 50%), 소득이 늘수록 지원이 줄어드는 폭을 완만하게 설계한다.',
-        w:{u:1,r:2,s:3}, v:'D', badge:'시스템 설계에 무게',
-        q:'완만한 경사는 모두에게 조금씩 주는 것이 된다. 같은 예산으로 깊게 줄 사람과 얕게 줄 사람 가운데 누구를 택하는가?',
-        qb:'양쪽에서 동시에 묻습니다',
-        think:[{n:'롤스', l:'차등의 원칙은 가장 불리한 사람에게 실질적 이익이 돌아가는지를 묻는다. 절벽은 그 이익을 지운다.'},{n:'센', l:'빈곤은 소득의 부족이 아니라 역량의 박탈이다. 선을 어디에 긋든 그 선 아래에서 무엇을 할 수 있는지가 문제다.'}],
-        cost:'경사를 완만하게 하면 한 사람에게 가는 몫이 줄어, 가장 어려운 사람이 체감하는 지원은 오히려 작아진다.',
-        ask:'기준선 바로 아래와 바로 위의 차이는 얼마인가? 그 차이를 없애면 누가 무엇을 잃는가?',
-        src:'학습자료 ⑨ · 급여별 기준선 · 4조 발표'}
-    },
-    deb:['기준선보다 1만 원 더 벌어 지원을 받지 못하는 가구의 억울함은 정당한가?','부정수급과 사각지대 가운데 어느 오류를 더 감수하겠는가?','“솔직히 다 역차별이다” — 그렇다면 정당한 차별과 역차별의 선은 어디인가?']
-  },
-  {
-    id:'g5', n:'21', k:'지원 · 근거와 설득', unit:'g',
-    title:'세금을 가장 많이 내는 사람을 어떻게 설득하는가',
-    frame:'상호 이익과 불편부당성 — 왜 가난한 사람을 도와야 하는가',
-    src:'학습자료 ⑨ · 교수의 총수 역할 · 상호 이익(홉스)과 불편부당성(롤스) · 무지의 베일',
-    sit:'교수가 마지막 질문을 던졌습니다. “너희가 착한 마음을 가졌다는 건 안다. 그런데 왜 도와야 하나?” 그리고 세금을 가장 많이 내는 대기업 총수 역할을 맡아 학생들의 논거를 하나씩 반박했습니다. “내가 뼈 빠지게 번 돈으로 낸 세금을, 왜 노력하지 않은 사람에게 줘야 하나?” 기본권이라고 하면 “노력하지 않은 결과 아닌가”, 국가의 존재 이유라고 하면 “국가가 번 돈이 아니라 내가 낸 세금 아닌가”, 사회적 비용이라고 하면 “나는 병원 특실에 가고 전용기로 다닌다”고 답했습니다. “설득력이 있다”는 평가를 받은 것은 거래 하나였습니다. 여러분이라면 무엇으로 설득하겠습니까.',
-    opts:{
-      A:{t:'국가의 존재 이유다 — 보호는 권리다', d:'국가는 국민을 보호하기 위해 존재한다. 보호가 필요한 국민을 보호하지 않는다면 국가가 존재할 이유가 없다. 세금은 그 보호의 재원이고, 최저선은 그 재원이 하는 첫 번째 일이다.',
-        w:{u:1,r:3,s:2}, v:'E', badge:'국가의 의무에 무게',
-        q:'총수는 다시 묻는다. “국가가 번 돈이 아니라 내가 낸 세금 아닌가?” 세금을 낸 사람의 몫과 국가의 의무는 어떻게 나뉘는가?',
-        qb:'거래로 설득하자는 쪽이 묻습니다',
-        think:[{n:'홉스', l:'국가는 개인이 견딜 수 없는 상태를 벗어나기 위해 세운다. 보호는 그 계약의 첫 조항이다.'},{n:'로크', l:'권력은 신탁받은 것이다. 신탁의 목적은 국민의 보존이며, 그 목적을 저버리면 정당성을 잃는다.'}],
-        cost:'국가의 의무라고 답하면 그 의무의 한계는 누가 정하는가? 총수는 그 한계를 자기 세금으로 계산한다.',
-        ask:'“국가가 존재하는 이유”라는 논거는 왜 총수를 설득하지 못했는가?',
-        src:'학습자료 ⑨ · 국가의 존재 이유 · 사회계약'},
-      B:{t:'언젠가 내가 그 자리일 수 있다 — 무지의 베일', d:'나는 노숙자가 될 가능성이 없다고 총수는 말한다. 그러나 태어난 조건, 재능, 병은 스스로 고른 것이 아니다. 내가 누구인지 모르는 상태에서 규칙을 정하면, 가장 불리한 자리도 견딜 수 있는 규칙이 나온다.',
-        w:{u:0,r:3,s:2}, v:'D', badge:'불편부당성에 무게',
-        q:'총수는 “나는 이번 생에 그럴 가능성이 거의 없다”고 답했다. 가능성으로 설득할 수 없는 사람에게는 무엇이 남는가?',
-        qb:'상호 이익을 말하는 쪽이 묻습니다',
-        think:[{n:'롤스', l:'무지의 베일 뒤에서 자신의 처지를 모르게 만든 이유가 여기 있다. 총수인지 노숙인지 모른다면 총수도 다른 답을 낸다.'},{n:'칸트', l:'사람은 수단이 아니라 목적으로 대우받아야 한다. 도움을 받을 자격을 능력으로 심사하지 않는다.'}],
-        cost:'베일 뒤에서도 “현 수준 유지”가 나왔다. 지속가능성을 따지는 사람에게는 베일이 답을 주지 않는다.',
-        ask:'무지의 베일이 상호 이익의 약점을 어떻게 보완하는가? 반대로 베일의 약점은 무엇인가?',
-        src:'학습자료 ⑧ 무지의 베일 · 학습자료 ⑨ 불편부당성'},
-      C:{t:'거래하자 — 세금 대신 사업과 이미지를 준다', d:'총수가 이미 이해하는 언어로 말한다. 세금을 많이 내는 대신 사업 지원, 규제 완화, 민심과 좋은 이미지를 준다. 강자가 스스로 이익을 계산해 지키는 규칙이 오래간다.',
-        w:{u:3,r:0,s:1}, v:'A', badge:'상호 이익에 무게',
-        q:'거래할 것이 없는 사람은 어디에 서는가? 중증장애인과 아동은 무엇을 내놓고 거래하는가?',
-        qb:'불편부당성을 말하는 쪽이 묻습니다',
-        think:[{n:'홉스', l:'협력이 서로에게 이익이기 때문에 규칙을 지킨다. 다만 이익이 사라지면 규칙도 사라진다.'},{n:'흄', l:'정의는 이익의 인위적 협약에서 나온다. 이익이 얇아지는 자리에서 정의도 얇아진다.'}],
-        cost:'거래는 이익이 맞는 동안만 유지된다. 이익이 바뀌면 가장 약한 사람이 가장 먼저 잘린다.',
-        ask:'상호 이익으로서의 정의는 강자를 설득하는 데 유리하다. 그 약점은 무엇이고, 무엇이 그것을 보완하는가?',
-        src:'학습자료 ⑨ · “국가와 거래하라” · 상호 이익으로서의 정의'}
-    },
-    deb:['총수를 설득해야 한다면 어떤 논거를 쓰겠는가? 하나를 골라 그 약점을 보완하라.','상호 이익으로서의 정의와 불편부당성으로서의 정의는 각각 누구를 설득하는가?','“태어난 조건은 스스로 고른 것이 아니다”는 논거는 왜 총수에게 통하지 않았는가?']
-  }
-  ];
-
-  var UNITS = {
-    m:{key:'m', no:'01', name:'수단', en:'Means', glyph:'手',
-       topic:'중고등학교와 가정에서 정의로운 체벌은 가능한가',
-       axis:'무엇으로 처벌할 수 있는가',
-       q:'학생 자신이 최근까지 대상이었던 유일한 주제. 경험이 판단의 근거가 되는지부터 검토한다.',
-       note:['강도 사다리 — 어디서 선을 긋는가','동의 변형 — 권력관계 안의 선택','효과 분리 검사 — 효과가 증명되어도','푸코식 뒤집기 — 신체형에서 규율로']},
-    j:{key:'j', no:'02', name:'자격', en:'Standing', glyph:'少',
-       topic:'촉법소년 처벌 강화는 정의를 구현하는 수단인가',
-       axis:'누구를 처벌할 수 있는가',
-       q:'진행 중인 입법 사안. 처벌의 자격을 묻는 동시에 실시간 자료 추적을 훈련한다.',
-       note:['연령선 검사 — 하루 차이','범죄 종류 검사 — 조건부 하향','억제 효과 분리 검사 — 예방인가 응보인가','피해자 관점 검사 — 가해자의 생일']},
-    l:{key:'l', no:'03', name:'한계', en:'Limits', glyph:'限',
-       topic:'범죄자의 인권 보장은 정의로운가',
-       axis:'어디까지 처벌할 수 있는가',
-       q:'찬반이 아니라 ‘박탈의 상한선’을 그리는 작업. 4번에서 정한 대상 기준이 여기서도 유지되는지 확인한다.',
-       note:['박탈 사다리 — 선거권에서 생명까지','제로섬 검사 — 같은 재원인가','오판 검사 — 무고한 사람의 비용','시민권 복귀 시점 — 이중처벌인가']},
-    a:{key:'a', no:'04', name:'주체', en:'Agent', glyph:'主',
-       topic:'보복살인(사적 제재)은 정의를 구현할 수 있는가',
-       axis:'누가 처벌할 수 있는가',
-       q:'나머지 셋의 답을 전제한다. 국가의 처벌 권한이 흔들려야 비로소 논의되는 주제.',
-       note:['확실성 사다리 — 100에서 70으로','대칭성 검사 — 내가 당할 자리','주체 변형 — 유족·제3자·자경단','디지털 확장 — 좌표 찍기']},
-    g:{key:'g', no:'05', name:'지원', en:'Support', glyph:'援',
-       topic:'소수자·약자에 대한 보호와 지원은 옳은가 — 어디까지, 어떤 재원으로',
-       axis:'누구에게, 어떤 방식으로, 어디까지, 누가 책임지는가',
-       q:'형벌에 관한 네 단원 뒤에 붙는 다섯째 단원. 예산은 하나이고, 선을 그으면 그 바로 바깥의 사람이 억울해진다. 옳은가에서 멈추지 않고 어디까지인지를 묻는다.',
-       note:['소수자의 자격 — 노인은 다수자인가','할당과 역차별 — 95점과 85점','주체와 책임 — 남성 육아휴직','한계와 두 오류 — 부정수급과 사각지대','근거와 설득 — 총수를 어떻게 설득하는가']}
-  };
-  var UORDER = ['m','j','l','a','g'];
-
-  var VIEWS = {
-    A:{k:'A', name:'공리주의 + 소수 보호 단서형',
-       prem:'다수의 이익이 원칙, 소수 보호가 단서',
-       weak:'소수가 끝내 동의하지 않을 때 무엇이 양보하는지 미결정',
-       topics:'주제 4 · 촉법소년 · 주제 5 · 소수자 지원',
-       stmts:['① 소수의 동의(필수)를 전제로 다수의 행복 추구 — 희생은 납득 가능할 것, 보편적 윤리 충족, 공익성 우선','② 다수의 행복과 인간의 존엄에 대한 동등한 고려와 조화','③ 소수자의 권리 보장을 전제로 한 다수의 행복']},
-    B:{k:'B', name:'법치·질서형',
-       prem:'법과 질서가 정의의 구성요소',
-       weak:'법 자체가 부정의하거나 작동하지 않을 가능성을 처리하지 못함',
-       topics:'주제 1 · 주제 3 · 주제 5 · 소수자 지원',
-       stmts:['④ 법질서를 통해 시민권리 보장(차등원칙·자유원칙 적용)','⑤ 인권보장을 전제로 한 법 준수와 질서 유지','⑥ 상호 윤리(준법·규범 준수)적 배려를 하는 사회','⑦ 공정·질서·사회안전·올바름·객관성 + 개인의 자유와 타인의 권리 보장']},
-    C:{k:'C', name:'안전·존엄형',
-       prem:'안전이 정의의 1차 목표',
-       weak:'안전을 위한 자유·신체에 대한 개입의 한계선이 없음',
-       topics:'주제 2 · 촉법소년',
-       stmts:['⑧ 모두의 안전과 명예를 지켜주는 것','⑨ 삶의 질 향상을 전제로 한 안전']},
-    D:{k:'D', name:'공정·배분형',
-       prem:'같은 것은 같게, 다른 것은 다르게',
-       weak:'‘만인’의 범위가 미정의 — 수형자·소년범이 그 안에 있는지 정한 적이 없음',
-       topics:'주제 3 · 주제 1 · 주제 5 · 소수자 지원',
-       stmts:['⑩ 만인에 대한 공평한 대우','⑪ 모두가 모두에게 공정한 것','⑫ 공정하고 효율적 자원 배분','⑬ 인간다운 삶을 위한 공정(차등원칙·신뢰·지속가능성)과 법치주의','⑭ 삶의 질의 공정한 보장']},
-    E:{k:'E', name:'책임·의무형',
-       prem:'성원 각자의 역할 수행',
-       weak:'책임능력이 불완전한 존재(아동·소년)를 다룰 수 없음',
-       topics:'주제 2 · 주제 4 · 주제 5 · 소수자 지원',
-       stmts:['⑮ 국가를 비롯하여 모두가 각자의 책임과 의무를 다하는 것','⑯ 타자에 대한 배려를 통한 책임과 의무의 균형','⑰ 자발적 참여를 전제로 한 공공선(평화·공정·기본권) 지향']},
-    F:{k:'F', name:'감정·직관형',
-       prem:'도덕 감정이 정의의 근거',
-       weak:'누구의 감정인지, 감정이 틀릴 수 있는지 미결정',
-       topics:'주제 1 · 주제 2 · 주제 5 · 소수자 지원',
-       stmts:['⑱ 감정과 감각이 정의 판단에 중요한 요소']}
-  };
 
   var AXN = {u:'공리적 조화', r:'존엄과 권리', s:'시스템적 공정', x:'균형'};
   var AXSHORT = {u:'공리', r:'존엄', s:'공정', x:'균형'};
+  var EQ_LABELS = ['① 앞의 직관을 고친다', '② 뒤의 직관을 고친다', '③ 둘 다 두고 보류한다'];
 
   var BY = {};
   BASE.forEach(function(d){ BY[d.id] = d; });
@@ -1583,22 +1098,33 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
 
   var PRESET = {u:{u:3,r:1,s:0}, r:{u:0,r:3,s:1}, s:{u:1,r:1,s:2}, x:{u:1,r:1,s:1}};
 
-  var S = { order:[], idx:0, ans:{}, screen:'s0', shared:null };
-  var P = { list: BASE.slice(), idx:0, counts:{}, hist:[], hide:false, customN:0, filter:'' };
-  BASE.forEach(function(d){ P.counts[d.id] = {A:0,B:0,C:0}; });
+  var S = { order:[], idx:0, ans:{}, screen:'s0', shared:null, postMode:false, eq:{} };
+  var P = { list: BASE.slice(), idx:0, counts:{}, post:{}, round:'pre', hist:[], hide:false, customN:0, filter:'' };
+  BASE.forEach(function(d){ P.counts[d.id] = {A:0,B:0,C:0}; P.post[d.id] = {A:0,B:0,C:0}; });
+
+  /* ================= 로컬 저장 (수업 전/후·선언문) ================= */
+  var LS_PRE = 'what-is-justice:pre-v1';
+  var LS_POST = 'what-is-justice:post-v1';
+  var LS_STMT = 'what-is-justice:stmt-v1';
+  function lsGet(k){ try{ var raw = window.localStorage.getItem(k); return raw ? JSON.parse(raw) : null; }catch(e){ return null; } }
+  function lsSet(k, v){ try{ window.localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+  function lsDel(k){ try{ window.localStorage.removeItem(k); }catch(e){} }
 
   /* ================= 도우미 ================= */
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function keysOf(d){ return ['A','B','C'].filter(function(k){ return d.opts[k]; }); }
   function byId(id){ return BY[id] || null; }
-  function countOf(id){ if(!P.counts[id]) P.counts[id] = {A:0,B:0,C:0}; return P.counts[id]; }
-  function totalOf(c){ return (c.A||0)+(c.B||0)+(c.C||0); }
   function pad(n){ return (n<10?'0':'') + n; }
   function unitOf(d){ return (d && d.unit && UNITS[d.unit]) ? UNITS[d.unit] : null; }
   function unitName(d){ var u = unitOf(d); return u ? u.name : '직접 만든 질문'; }
+  function unitLabel(d){ var u = unitOf(d); return u ? (u.no + ' ' + u.name) : '직접 만든 질문'; }
   function unitCls(d){ var u = unitOf(d); return u ? u.key : 'x'; }
-  function subK(d){ return String(d.k||'').replace(/^(수단|자격|한계|주체|지원)\s*[①-⑳]?\s*·?\s*/, ''); }
+  function chOf(d){ return (d && d.ch && CHS[d.ch]) ? CHS[d.ch] : null; }
+  function subK(d){ return String(d.k||''); }
+  function countOf(id){ if(!P.counts[id]) P.counts[id] = {A:0,B:0,C:0}; return P.counts[id]; }
+  function postOf(id){ if(!P.post[id]) P.post[id] = {A:0,B:0,C:0}; return P.post[id]; }
+  function totalOf(c){ return (c.A||0)+(c.B||0)+(c.C||0); }
 
   function dominant(w){
     var a = [['u',w.u],['r',w.r],['s',w.s]].sort(function(x,y){ return y[1]-x[1]; });
@@ -1647,6 +1173,10 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     if(c < 0xAC00 || c > 0xD7A3) return withoutFinal;
     return ((c - 0xAC00) % 28) ? withFinal : withoutFinal;
   }
+  function prettyDate(ts){
+    var d = ts ? new Date(ts) : new Date();
+    return d.getFullYear() + '. ' + (d.getMonth()+1) + '. ' + d.getDate() + '.';
+  }
 
   /* ================= 인트로 채우기 ================= */
   function renderIntro(){
@@ -1655,11 +1185,18 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
       uh.innerHTML = UORDER.map(function(k){
         var u = UNITS[k];
         var ds = BASE.filter(function(d){ return d.unit === k; });
-        return '<article class="unit"><div class="u1"><span class="no">'+u.no+'</span><span class="chip">'+esc(u.name)+' · '+esc(u.en)+'</span>'+
+        var chs = (u.chs || []).map(function(ch){
+          var cds = ds.filter(function(d){ return d.ch === ch; });
+          return '<li class="chli"><span class="chno">'+ch+'장</span><span class="chtt">'+esc(CHS[ch].t.replace(/^\d+장 · /,''))+'</span>'+
+            '<span class="chcnt">'+cds.length+'</span>'+
+            '<div class="cht">'+cds.map(function(d){ return esc(d.title); }).join(' / ')+'</div></li>';
+        }).join('');
+        return '<article class="unit"><div class="u1"><span class="no">'+esc(u.no)+'</span><span class="chip">'+esc(u.name)+' · '+esc(u.en)+'</span>'+
           '<span class="chip" style="margin-left:auto">'+ds.length+'장면</span></div>'+
           '<b>'+esc(u.topic)+'</b>'+
           '<p class="q">'+esc(u.axis)+'</p>'+
-          '<ul>'+ds.map(function(d){ return '<li>'+esc(d.title)+'</li>'; }).join('')+'</ul></article>';
+          '<p class="uq">'+esc(u.q)+'</p>'+
+          '<ul>'+chs+'</ul></article>';
       }).join('');
     }
     var th = $('typeIntro');
@@ -1669,14 +1206,38 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
         return '<div><span class="lt">'+k+'</span><b>'+esc(v.name)+'</b>'+
           '<p>'+esc(v.prem)+'</p>'+
           '<p style="color:var(--clay);margin-top:4px">취약점 — '+esc(v.weak)+'</p>'+
-          '<p style="color:var(--ink-2);margin-top:4px">정면으로 시험받는 주제 — '+esc(v.topics)+'</p></div>';
+          '<p style="color:var(--ink-2);margin-top:4px">정면으로 시험받는 장면 — '+esc(v.topics)+'</p></div>';
       }).join('');
     }
     var uf = $('uFilter');
     if(uf){
       uf.innerHTML = '<button type="button" data-unit="all" class="on">전체</button>' +
-        UORDER.map(function(k){ return '<button type="button" data-unit="'+k+'">'+UNITS[k].name+'</button>'; }).join('');
+        UORDER.map(function(k){ return '<button type="button" data-unit="'+k+'">'+esc(UNITS[k].no + ' ' + UNITS[k].name)+'</button>'; }).join('');
     }
+    renderIntroPre();
+  }
+
+  function renderIntroPre(){
+    var box = $('introPre'); if(!box) return;
+    var pre = lsGet(LS_PRE), post = lsGet(LS_POST);
+    if(!pre || !pre.order || !pre.order.length || !pre.ans){ box.hidden = true; box.innerHTML = ''; return; }
+    var ids = pre.order.filter(function(id){ return byId(id); });
+    if(!ids.length){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    var html = '<b>수업 전 기록</b>이 이 브라우저에 있습니다 — ' + esc(prettyDate(pre.ts)) + ' · ' + ids.length + '장면' + (pre.name ? ' · ' + esc(pre.name) : '') + '.';
+    html += '<div class="pp-acts"><button type="button" id="introReVote">같은 장면으로 수업 후 재투표하기</button>';
+    if(post && post.ans){ html += '<button type="button" id="introSeeCmp">지난 수업 전·후 비교 보기</button>'; }
+    html += '<button type="button" id="introClearPre">기록 지우기</button></div>';
+    box.innerHTML = html;
+    $('introReVote').onclick = function(){ startStudent(ids, {post:true}); };
+    if($('introSeeCmp')) $('introSeeCmp').onclick = function(){
+      var po = lsGet(LS_POST); if(!po || !po.ans) return;
+      S.order = po.order.filter(function(id){ return byId(id); });
+      S.idx = 0; S.ans = {}; S.order.forEach(function(id){ if(po.ans[id]) S.ans[id] = po.ans[id]; });
+      S.postMode = false; S.eq = {};
+      renderResult();
+    };
+    $('introClearPre').onclick = function(){ lsDel(LS_PRE); lsDel(LS_POST); renderIntroPre(); toast('수업 전 기록을 지웠습니다.'); };
   }
 
   /* ================= 모드 ================= */
@@ -1686,20 +1247,24 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     $('mStudent').setAttribute('aria-selected', m === 'student' ? 'true' : 'false');
     $('mPres').setAttribute('aria-selected', m === 'pres' ? 'true' : 'false');
     if(m === 'pres'){ show('p0'); renderPres(); }
-    else { show(S.screen || 's0'); }
+    else { show(S.screen || 's0'); if(S.screen === 's0') renderIntroPre(); }
   }
 
   /* ================= 장면 고르기 ================= */
   var picked = {};
   var pickFilter = '';
   function pickVisible(){ return pickFilter ? BASE.filter(function(d){ return d.unit === pickFilter; }) : BASE.slice(); }
+  function pickUnitText(d){
+    var u = unitOf(d), c = chOf(d);
+    return (u ? u.no : '') + (c ? ' · ' + c.s : '');
+  }
   function renderPicks(){
     var host = $('picks'); if(!host) return;
     host.innerHTML = '';
     pickVisible().forEach(function(d){
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'pick' + (picked[d.id] ? ' on' : ''); b.setAttribute('data-id', d.id);
-      b.innerHTML = '<span class="bx">✓</span><span><span class="ub">'+unitName(d)+'</span><span class="num">'+d.n+'</span>'+
+      b.innerHTML = '<span class="bx">✓</span><span><span class="ub">'+esc(pickUnitText(d))+'</span><span class="num">'+d.n+'</span>'+
         esc(subK(d)) + '<br><span style="color:var(--ink-2)">' + esc(d.title) + '</span></span>';
       b.addEventListener('click', function(){
         if(picked[d.id]){ delete picked[d.id]; b.classList.remove('on'); }
@@ -1708,7 +1273,8 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
       });
       host.appendChild(b);
     });
-    Array.prototype.forEach.call($('uFilter').children, function(btn){
+    var uf = $('uFilter');
+    if(uf) Array.prototype.forEach.call(uf.children, function(btn){
       var u = btn.getAttribute('data-unit');
       btn.classList.toggle('on', (u === 'all' && !pickFilter) || u === pickFilter);
     });
@@ -1717,13 +1283,14 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
   function syncPick(){
     var n = pickedIds().length;
     $('pickCnt').textContent = n + '개 선택';
-    $('startPicked').disabled = n < 3;
+    $('startPicked').disabled = n < 1;
   }
 
   /* ================= 문항 화면 ================= */
-  function startStudent(order){
+  function startStudent(order, opts){
     S.order = order.slice();
-    S.idx = 0; S.ans = {}; S.shared = null;
+    S.idx = 0; S.ans = {}; S.shared = null; S.eq = {};
+    S.postMode = !!(opts && opts.post);
     $('sharedBar').hidden = true;
     $('extraBtn').hidden = true;
     renderQ(); show('s1');
@@ -1735,17 +1302,26 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     var sd = S.shared && S.shared === id;
     $('sharedBar').hidden = !sd;
     if(sd){
-      $('sharedBar').innerHTML = '선생님이 보낸 질문입니다. <b>' + esc(d.title) + '</b> — 답한 뒤 <b>나머지 장면도 하기</b>를 누르면 스물한 장면을 이어서 채울 수 있습니다.';
+      $('sharedBar').innerHTML = '선생님이 보낸 질문입니다. <b>' + esc(d.title) + '</b> — 답한 뒤 <b>나머지 장면도 하기</b>를 누르면 스물네 장면을 이어서 채울 수 있습니다.';
+    }
+    var pb = $('postBar');
+    pb.hidden = !S.postMode;
+    if(S.postMode){
+      pb.innerHTML = '수업 후 재투표입니다. 수업 전에 고른 답과 비교해, <b>지금 생각</b>을 새로 골라 보세요. 결과지에서 어디가 어떻게 옮겼는지 보여 드립니다.';
     }
     var u = unitOf(d);
     var uk = $('qUnit');
-    uk.textContent = u ? u.name : '직접';
+    uk.textContent = u ? (u.no + ' ' + u.name) : '직접';
     uk.className = 'uk ' + unitCls(d);
+    var ch = chOf(d);
+    var chEl = $('qCh');
+    if(ch && !d.custom){ chEl.hidden = false; chEl.textContent = ch.s; chEl.title = ch.t; }
+    else { chEl.hidden = true; chEl.textContent = ''; }
     $('qTag').textContent = d.custom ? '직접 만든 질문' : (d.n + ' · ' + subK(d));
     $('hQ').textContent = d.title;
     $('qFrame').textContent = d.frame || '정의란 무엇인가';
     var qs = $('qSrc');
-    if(d.src){ qs.hidden = false; qs.innerHTML = '<b>수업 원천</b>' + esc(d.src); }
+    if(d.src){ qs.hidden = false; qs.innerHTML = '<b>책과 수업 원천</b>' + esc(d.src); }
     else { qs.hidden = true; qs.innerHTML = ''; }
     $('qSit').innerHTML = String(d.sit||'').split('\n').filter(Boolean).map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('') || '<p>상황 설명 없이 질문으로 바로 토론합니다.</p>';
     $('qProg').textContent = pad(S.idx+1) + ' / ' + pad(S.order.length);
@@ -1820,7 +1396,7 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     }
     var src = $('rvSrc');
     var s = o.src || d.src;
-    if(s){ src.hidden = false; src.innerHTML = '<b>수업 원천</b>' + esc(s); }
+    if(s){ src.hidden = false; src.innerHTML = '<b>책과 수업 원천</b>' + esc(s); }
     else { src.hidden = true; src.innerHTML = ''; }
   }
   function syncNext(){
@@ -1831,11 +1407,10 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
 
   /* ================= 결과 계산 ================= */
   function answeredIds(){ return S.order.filter(function(id){ return !!S.ans[id]; }); }
-  function computeShares(ids){
-    ids = ids || answeredIds();
+  function calcShares(ids, ansMap){
     var t = {u:0,r:0,s:0};
     ids.forEach(function(id){
-      var d = byId(id); var o = d && d.opts[S.ans[id]];
+      var d = byId(id); var k = ansMap[id]; var o = d && d.opts[k];
       if(!o) return;
       t.u += o.w.u; t.r += o.w.r; t.s += o.w.s;
     });
@@ -1849,10 +1424,12 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     }
     return sh;
   }
-  function viewTally(ids){
+  function computeShares(ids){ return calcShares(ids || answeredIds(), S.ans); }
+  function viewTally(ids, ansMap){
+    var m = ansMap || S.ans;
     var c = {A:0,B:0,C:0,D:0,E:0,F:0};
     ids.forEach(function(id){
-      var d = byId(id); var o = d && d.opts[S.ans[id]];
+      var d = byId(id); var o = d && d.opts[m[id]];
       if(o && o.v && c[o.v] != null) c[o.v]++;
     });
     return c;
@@ -1907,11 +1484,177 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     var html = '';
     UORDER.forEach(function(u){
       var ids = answered.filter(function(id){ var d = byId(id); return d && d.unit === u; });
-      html += unitRowHTML(UNITS[u].name, ids, UNITS[u].topic + ' — ' + UNITS[u].axis);
+      html += unitRowHTML(UNITS[u].no + ' ' + UNITS[u].name, ids, UNITS[u].topic + ' — ' + UNITS[u].axis);
     });
     var custom = answered.filter(function(id){ var d = byId(id); return d && !d.unit; });
     if(custom.length) html += unitRowHTML('직접 만든 질문', custom, '');
     host.innerHTML = html;
+  }
+
+  /* ================= 반성적 평형 — 내 선택 사이의 긴장 ================= */
+  function findRuleMatch(list, ans){
+    for(var i=0;i<list.length;i++){ var p = list[i]; if(ans[p[0]] === p[1] && byId(p[0])) return {id:p[0], k:p[1]}; }
+    return null;
+  }
+  function detectTensions(answered, ansMap){
+    var ans = ansMap || S.ans;
+    var out = [];
+    TENSIONS.forEach(function(t){
+      if(out.length >= 4) return;
+      var a = findRuleMatch(t.A, ans), b = findRuleMatch(t.B, ans);
+      if(a && b && a.id !== b.id){
+        out.push({id:t.id, title:t.title, q:t.q, kind:'rule', pairs:[a, b]});
+      }
+    });
+    if(out.length < 2){
+      var groups = {u:[], r:[], s:[]};
+      answered.forEach(function(id){
+        var d = byId(id), o = d && d.opts[ans[id]]; if(!o) return;
+        var ax = dominant(o.w);
+        if(groups[ax]) groups[ax].push(id);
+      });
+      function addGen(x, y, title, q){
+        if(out.length >= 4) return;
+        if(!groups[x].length || !groups[y].length) return;
+        out.push({id:'gen-'+x+y, title:title, q:q, kind:'gen',
+          pairs:[{id:groups[x][0], k:ans[groups[x][0]]}, {id:groups[y][0], k:ans[groups[y][0]]}]});
+      }
+      addGen('u','r','공리적 조화 ↔ 존엄과 권리', '‘공리적 조화(결과와 효율)’에 무게를 실은 장면과 ‘존엄과 권리’에 무게를 실은 장면이 함께 있습니다. 두 기준이 부딪칠 때 어느 선에서 멈추시겠습니까?');
+      addGen('u','s','공리적 조화 ↔ 시스템적 공정', '‘공리적 조화(결과와 효율)’에 무게를 실은 장면과 ‘시스템적 공정’에 무게를 실은 장면이 함께 있습니다. 효율이 공정을 침해할 때 어느 쪽이 먼저입니까?');
+      addGen('r','s','존엄과 권리 ↔ 시스템적 공정', '‘존엄과 권리’에 무게를 실은 장면과 ‘시스템적 공정’에 무게를 실은 장면이 함께 있습니다. 개인의 권리와 제도의 공정이 부딪칠 때 어느 쪽으로 기울겠습니까?');
+    }
+    return out.slice(0, 4);
+  }
+  function tensionPairHTML(p){
+    var d = byId(p.id), o = d && d.opts[p.k];
+    if(!d) return '';
+    return '<div class="tq"><span class="tqno">'+esc(d.n)+'</span><div><b>'+esc(d.title)+'</b><span class="tt">'+esc(p.k + '. ' + (o ? o.t : ''))+'</span></div></div>';
+  }
+  function renderTensions(answered){
+    var host = $('tensionBox'), meta = $('tensionMeta');
+    var list = detectTensions(answered);
+    if(!list.length){
+      meta.textContent = '아직 드러난 긴장 없음';
+      host.innerHTML = '<p class="tnone">지금까지는 선택 사이에 뚜렷한 긴장이 드러나지 않았습니다. 장면을 더 고르면 다른 기준과 부딪히는 지점이 보입니다. 하나도 부딪히지 않는다면 스스로에게 물어보세요 — “아무것도 바꾸지 못한 이유는 무엇인가?”</p>';
+      return;
+    }
+    meta.textContent = list.length + '곳의 긴장';
+    host.innerHTML = list.map(function(t, i){
+      var st = S.eq[t.id] || 0;
+      return '<article class="titem" data-tid="'+esc(t.id)+'">'+
+        '<div class="thead"><span class="tno">긴장 '+(i+1)+'</span><span class="ttl">'+esc(t.title)+'</span></div>'+
+        '<div class="tquotes">'+tensionPairHTML(t.pairs[0])+'<span class="tvs" aria-hidden="true">↔</span>'+tensionPairHTML(t.pairs[1])+'</div>'+
+        '<p class="tqtext">'+esc(t.q)+'</p>'+
+        '<div class="teq" role="group" aria-label="평형 선택 — '+esc(t.title)+'">'+
+          EQ_LABELS.map(function(lbl, k){ return '<button type="button" data-e="'+(k+1)+'" class="'+(st===k+1?'on':'')+'">'+esc(lbl)+'</button>'; }).join('')+
+        '</div></article>';
+    }).join('');
+  }
+
+  /* ================= 수업 전 / 수업 후 비교 ================= */
+  function snapshotOf(order, ans){
+    var o = [], a = {};
+    order.forEach(function(id){ if(byId(id)) o.push(id); });
+    o.forEach(function(id){ if(ans[id]) a[id] = ans[id]; });
+    return {ts: Date.now(), name: ($('nameIn').value || '').trim(), order: o, ans: a};
+  }
+  function sharesFromSnap(sn, ids){
+    return calcShares(ids, sn.ans);
+  }
+  function moveText(a, b){
+    var d = b - a;
+    var cls = d > 0 ? 'up' : (d < 0 ? 'dn' : '');
+    var sign = d > 0 ? '▲' : (d < 0 ? '▼' : '–');
+    return '<span class="mv ' + cls + '">' + a + '% → ' + b + '% <small>' + sign + Math.abs(d) + '</small></span>';
+  }
+  function cmpHTML(preSnap, postAns, postOrder, live){
+    var ids = (postOrder || []).filter(function(id){ var d = byId(id); return d && preSnap.ans[id] && postAns[id]; });
+    if(!ids.length){
+      return '<p class="pp-lead">수업 전 기록과 겹치는 장면이 없습니다. <b>같은 장면으로 수업 후 재투표하기</b>를 눌러 주세요.</p>'+
+        '<div class="pp-acts"><button type="button" class="btn btn-primary btn-sm" id="ppReVote">같은 장면으로 수업 후 재투표하기</button>'+
+        '<button type="button" class="btn btn-ghost btn-sm" id="ppClear">수업 전 기록 지우기</button></div>';
+    }
+    var a = sharesFromSnap(preSnap, ids);
+    var b = calcShares(ids, postAns);
+    var changed = ids.filter(function(id){ return preSnap.ans[id] !== postAns[id]; });
+    var n = ids.length, k = changed.length;
+    var html = '<p class="pp-lead"><b>수업 전</b>(' + esc(prettyDate(preSnap.ts)) + (preSnap.name ? ' · ' + esc(preSnap.name) : '') + ')과 비교해, 공통 장면 <b>' + n + '개</b> 가운데 <b>' + k + '장면</b>에서 생각이 바뀌었습니다.</p>';
+    html += '<div class="pp-sum">'+
+      '<div><b>공리적 조화</b>' + moveText(a.u, b.u) + '</div>'+
+      '<div><b>존엄과 권리</b>' + moveText(a.r, b.r) + '</div>'+
+      '<div><b>시스템적 공정</b>' + moveText(a.s, b.s) + '</div></div>';
+    if(k){
+      html += '<ul class="pp-list">' + changed.map(function(id){
+        var d = byId(id), po = preSnap.ans[id], qo = postAns[id];
+        var a1 = d.opts[po], a2 = d.opts[qo];
+        return '<li><span class="no">'+esc(d.n)+'</span><div><b>'+esc(d.title)+'</b><span class="pp-tag chg">변경</span><br>'+
+          '전: '+esc(po + '. ' + (a1 ? a1.t : '')) + ' → 후: ' + esc(qo + '. ' + (a2 ? a2.t : '')) + '</div></li>';
+      }).join('') + '</ul>';
+    } else {
+      html += '<p class="pp-lead">바뀐 장면이 없습니다 — 같은 장면에서 같은 답을 고르셨습니다. 그렇다면 물어보세요. “아무것도 바꾸지 못한 이유는 무엇인가?”</p>';
+    }
+    html += '<div class="pp-acts">'+
+      '<button type="button" class="btn btn-primary btn-sm" id="ppReVote">수업 후 재투표 다시 하기</button>'+
+      '<button type="button" class="btn btn-ghost btn-sm" id="ppClear">수업 전 기록 지우기</button></div>';
+    if(live) html += '<p class="pp-who">이 결과는 이 브라우저에만 저장됩니다. 이름을 바꾸면 카드에도 반영됩니다.</p>';
+    return html;
+  }
+  function renderPrePost(answered){
+    var host = $('prePostBox'); if(!host) return;
+    var pre = lsGet(LS_PRE), post = lsGet(LS_POST);
+    var preValid = !!(pre && pre.order && pre.order.length && pre.ans);
+    function bindPP(){
+      var rv = $('ppReVote');
+      if(rv && preValid){
+        var ids = pre.order.filter(function(id){ return byId(id); });
+        rv.onclick = function(){ startStudent(ids, {post:true}); };
+      }
+      var cl = $('ppClear');
+      if(cl) cl.onclick = function(){
+        lsDel(LS_PRE); lsDel(LS_POST);
+        renderIntroPre();
+        renderPrePost(answered);
+        toast('수업 전·후 기록을 지웠습니다.');
+      };
+    }
+    if(!preValid){
+      host.innerHTML = '<p class="pp-lead">수업이 시작되기 전에 지금 선택을 <b>수업 전 기록</b>으로 저장해 보세요. 수업 뒤 같은 장면으로 다시 고르면, 이 결과지가 생각이 어디로 옮겼는지 보여 줍니다. (이 브라우저에만 저장됩니다.)</p>'+
+        '<div class="pp-acts"><button type="button" class="btn btn-primary btn-sm" id="ppSavePre"' + (answered.length ? '' : ' disabled') + '>이 선택을 ‘수업 전’으로 저장</button></div>'+
+        (answered.length ? '' : '<p class="pp-who">한 장면 이상 답하면 저장할 수 있습니다.</p>');
+      var sp = $('ppSavePre');
+      if(sp) sp.onclick = function(){
+        var sn = snapshotOf(S.order, S.ans);
+        lsDel(LS_POST);
+        lsSet(LS_PRE, sn);
+        renderIntroPre(); renderPrePost(answered);
+        toast('‘수업 전’ 선택을 저장했습니다. 수업 뒤 같은 장면으로 다시 골라 보세요.');
+      };
+      return;
+    }
+    var preIds = pre.order.filter(function(id){ return byId(id); });
+    var common = preIds.filter(function(id){ return !!S.ans[id]; });
+    var changed = common.filter(function(id){ return S.ans[id] !== pre.ans[id]; });
+    var isPostRound = S.postMode || changed.length > 0;
+    if(isPostRound){
+      if(common.length){
+        var sn = snapshotOf(S.order, S.ans);
+        sn.order = common.slice();
+        lsSet(LS_POST, sn);
+      }
+      host.innerHTML = cmpHTML(pre, S.ans, S.order, true);
+      bindPP();
+      return;
+    }
+    // 같은 답 · 수업 후 재투표 전
+    if(post && post.ans && post.order && post.order.some(function(id){ return post.ans[id] && pre.ans[id] && post.ans[id] !== pre.ans[id]; })){
+      host.innerHTML = '<p class="pp-lead"><b>수업 전·후 기록이 이 브라우저에 있습니다.</b></p>' + cmpHTML(pre, post.ans, post.order, false);
+      bindPP();
+      return;
+    }
+    host.innerHTML = '<p class="pp-lead"><b>수업 전 기록이 저장되어 있습니다</b> — ' + esc(prettyDate(pre.ts)) + ' · ' + preIds.length + '장면' + (pre.name ? ' · ' + esc(pre.name) : '') + '. 수업이 끝나면 같은 장면으로 다시 골라 보세요.</p>'+
+      '<div class="pp-acts"><button type="button" class="btn btn-primary btn-sm" id="ppReVote">같은 장면으로 수업 후 재투표하기</button>'+
+      '<button type="button" class="btn btn-ghost btn-sm" id="ppClear">수업 전 기록 지우기</button></div>';
+    bindPP();
   }
 
   function renderResult(){
@@ -1920,13 +1663,13 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     $('triHost').innerHTML = triSVG(sh);
 
     var order = [['u',sh.u],['r',sh.r],['s',sh.s]].sort(function(a,b){ return b[1]-a[1]; });
-    var topN = AXSHORT[order[0][0]];
     $('bars').innerHTML = barHTML('u','공리적 조화',sh.u) + barHTML('r','존엄과 권리',sh.r) + barHTML('s','시스템 공정',sh.s);
     $('lgLine').innerHTML = '<b>' + esc(AXN[order[0][0]]) + josa(AXN[order[0][0]],'이','가') + ' 가장 무겁습니다.</b> ' +
-      '이 무게는 정답이 아니라 지금의 출발점입니다. 같은 장면에서 다른 자리를 고르면 무게도 달라집니다. 기록지 4번에서 첫 판단과 정의관의 결론이 어긋났다면, 직관을 버릴 것인지 정의관을 고칠 것인지 선택해 보십시오.';
+      '이 무게는 정답이 아니라 지금의 출발점입니다. 같은 장면에서 다른 자리를 고르면 무게도 달라집니다. 아래 <b>내 선택 사이의 긴장</b>에서 두 기준이 부딪치는 자리를 확인하고, 기록지 4번에서 직관을 버릴 것인지 정의관을 고칠 것인지 선택해 보십시오.';
     $('rSub').textContent = answered.length + '장면 응답 · 공리 ' + sh.u + '% · 존엄 ' + sh.r + '% · 공정 ' + sh.s + '%';
 
     renderUnitBox(answered);
+    renderTensions(answered);
 
     var tal = viewTally(answered);
     var tv = topView(tal);
@@ -1946,7 +1689,7 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
         '<p class="tl">여러분의 선택은 <b>' + tv.count + '번</b> 이 유형의 문장에 기대었습니다. 정의관 검증에서 시험할 것은 이 문장입니다 — <b>취약점</b> ' + esc(v.weak) + '.</p>' +
         tieNote +
         '<ul class="stmts">' + v.stmts.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
-        '<div class="two"><div><b>정면으로 시험받는 주제</b>' + esc(v.topics) + '</div>' +
+        '<div class="two"><div><b>정면으로 시험받는 장면</b>' + esc(v.topics) + '</div>' +
         '<div><b>다른 유형의 기울기</b>' + (others ? esc(others) : '아직 뚜렷하지 않음') + '</div></div>' +
         '<div class="askme"><b>스스로에게</b> 우리 조의 정의관을 이 문장 그대로 적어 두고, 오늘 고른 장면에 적용해 보십시오. 답이 나오지 않는 지점이 곧 기록지 5번에 쓸 내용입니다.</div>';
     }
@@ -1954,10 +1697,11 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     var list = $('choices'); list.innerHTML = '';
     answered.forEach(function(id){
       var d = byId(id), o = d.opts[S.ans[id]];
+      var ch = chOf(d);
       var li = document.createElement('li');
       li.innerHTML = '<span class="no">' + (d.custom ? '✎' : d.n) + '</span>' +
         '<span class="q"><b>' + esc(d.title) + '</b>' +
-        '<span>' + esc(o.t) + '</span>' +
+        '<span>' + (ch ? esc(ch.s) + ' · ' : '') + esc(o.t) + '</span>' +
         '<span class="sel"> — ' + esc(o.badge || autoBadge(o.w)) + '</span></span>';
       list.appendChild(li);
     });
@@ -1971,7 +1715,7 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     });
     var show3 = mis.slice(0,3);
     if(!show3.length){
-      asks.innerHTML = '<li><b>어긋난 장면이 없습니다</b>첫 판단과 정의관이 같은 방향을 가리켰다는 뜻입니다. 그렇다면 다음 질문이 남습니다 — “여덟 개의 사례가 아무것도 바꾸지 못한 이유는 무엇인가?”(운영 메모의 마지막 질문)</li>';
+      asks.innerHTML = '<li><b>어긋난 장면이 없습니다</b>첫 판단과 정의관이 같은 방향을 가리켰다는 뜻입니다. 그렇다면 다음 질문이 남습니다 — “스물네 장면의 사례가 아무것도 바꾸지 못한 이유는 무엇인가?”</li>';
     } else {
       show3.forEach(function(m){
         var li = document.createElement('li');
@@ -1995,8 +1739,10 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
       vh.innerHTML = '<div>직접 만든 질문에는 사상가 카드가 붙지 않습니다. 동료의 답에서 가장 날카로운 문장을 골라 여기에 적어 보세요.</div>';
     }
 
-    var today = new Date();
-    $('dateTxt').textContent = today.getFullYear() + '. ' + (today.getMonth()+1) + '. ' + today.getDate() + '.';
+    renderPrePost(answered);
+    renderIntroPre();
+
+    $('dateTxt').textContent = prettyDate();
     show('s2');
   }
 
@@ -2006,9 +1752,10 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     var tal = viewTally(answered);
     var tv = topView(tal);
     var name = ($('nameIn').value || '').trim();
+    var stmt = ($('stmtIn').value || '').trim();
     var out = [];
     out.push('나의 정의 좌표 — 《정의란 무엇인가》');
-    out.push('대구대학교 균형교양 · 이용승 교수');
+    out.push('대구대학교 균형교양 · 이용승 교수 · 《당신의 정의는 안녕하십니까》 4부 15장');
     out.push(($('dateTxt').textContent || '') + (name ? ' · ' + name : ''));
     out.push('');
     out.push('공리적 조화 ' + sh.u + '% · 존엄과 권리 ' + sh.r + '% · 시스템적 공정 ' + sh.s + '%');
@@ -2016,28 +1763,42 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
       var v = VIEWS[tv.key];
       out.push('정의관 유형: ' + v.k + ' · ' + v.name + ' — ' + v.prem);
       out.push('취약점: ' + v.weak);
-      out.push('정면으로 시험받는 주제: ' + v.topics);
+      out.push('정면으로 시험받는 장면: ' + v.topics);
       out.push('문장: ' + v.stmts.join(' / '));
     }
     out.push('');
-    out.push('[단원별로 내가 선 자리]');
+    out.push('[부별로 내가 선 자리]');
     UORDER.forEach(function(u){
       var ids = answered.filter(function(id){ var d = byId(id); return d && d.unit === u; });
-      if(!ids.length){ out.push('· ' + UNITS[u].name + ' — 아직 답하지 않음'); return; }
+      if(!ids.length){ out.push('· ' + UNITS[u].no + ' ' + UNITS[u].name + ' — 아직 답하지 않음'); return; }
       var s2 = computeShares(ids);
       var top = [['u',s2.u],['r',s2.r],['s',s2.s]].sort(function(a,b){ return b[1]-a[1]; });
-      out.push('· ' + UNITS[u].name + '(' + ids.length + '장면) — 공리 ' + Math.round(s2.u) + ' / 존엄 ' + Math.round(s2.r) + ' / 공정 ' + Math.round(s2.s) + ' → 가장 무거운 축: ' + AXN[top[0][0]]);
+      out.push('· ' + UNITS[u].no + ' ' + UNITS[u].name + '(' + ids.length + '장면) — 공리 ' + Math.round(s2.u) + ' / 존엄 ' + Math.round(s2.r) + ' / 공정 ' + Math.round(s2.s) + ' → 가장 무거운 축: ' + AXN[top[0][0]]);
+    });
+    out.push('');
+    out.push('[내 선택 사이의 긴장 — 반성적 평형 질문]');
+    var tens = detectTensions(answered);
+    if(!tens.length) out.push('· 뚜렷한 긴장 없음 — “아무것도 바꾸지 못한 이유는 무엇인가?”');
+    tens.forEach(function(t, i){
+      out.push((i+1) + '. ' + t.title);
+      t.pairs.forEach(function(p){
+        var d = byId(p.id), o = d && d.opts[p.k];
+        out.push('   · ' + d.n + ' [' + (chOf(d) ? chOf(d).s : '') + '] ' + d.title + ' — ' + p.k + '. ' + (o ? o.t : ''));
+      });
+      out.push('   Q. ' + t.q);
+      if(S.eq[t.id]) out.push('   → 나의 평형 선택: ' + EQ_LABELS[S.eq[t.id]-1]);
     });
     out.push('');
     out.push('[내 선택]');
     answered.forEach(function(id){
       var d = byId(id), o = d.opts[S.ans[id]];
-      out.push((d.custom ? '✎' : d.n) + '. [' + unitName(d) + '] ' + d.title + ' → ' + S.ans[id] + ') ' + o.t + ' (' + (o.badge || autoBadge(o.w)) + ')');
+      var ch = chOf(d);
+      out.push((d.custom ? '✎' : d.n) + '. [' + (ch ? ch.s : '직접 만든 질문') + '] ' + d.title + ' → ' + S.ans[id] + ') ' + o.t + ' (' + (o.badge || autoBadge(o.w)) + ')');
       if(o.cost) out.push('    감수하는 것: ' + o.cost);
-      if(d.src) out.push('    수업 원천: ' + d.src);
+      if(d.src) out.push('    책과 수업 원천: ' + d.src);
     });
     out.push('');
-    out.push('[직관과 정의관이 어긋난 장면 — 기록지 4번]');
+    out.push('[유형과 어긋난 장면 — 기록지 4번]');
     var n = 0;
     answered.forEach(function(id){
       var d = byId(id), o = d.opts[S.ans[id]];
@@ -2046,7 +1807,26 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
         out.push(n + '. ' + d.n + ' ' + d.title + ' — ' + VIEWS[o.v].name + ' 쪽 선택. ① 직관을 버린다 ② 정의관을 고친다 ③ 보류한다 중 무엇인가?');
       }
     });
-    if(!n) out.push('· 없음 — 여덟 사례가 아무것도 바꾸지 못한 이유는 무엇인가?');
+    if(!n) out.push('· 없음 — 스물네 장면의 사례가 아무것도 바꾸지 못한 이유는 무엇인가?');
+    out.push('');
+    var pre = lsGet(LS_PRE), post = lsGet(LS_POST);
+    if(pre && pre.ans && (post && post.ans || S.postMode)){
+      var ids2 = pre.order.filter(function(id){ return byId(id) && S.ans[id] && pre.ans[id]; });
+      if(ids2.length){
+        var changed = ids2.filter(function(id){ return S.ans[id] !== pre.ans[id]; });
+        out.push('[수업 전 / 수업 후]');
+        out.push('수업 전' + (pre.name ? ' · ' + pre.name : '') + ' → 지금: 공통 ' + ids2.length + '장면 가운데 ' + changed.length + '장면 변경');
+        var a2 = sharesFromSnap(pre, ids2), b2 = calcShares(ids2, S.ans);
+        out.push('  공리 ' + a2.u + '% → ' + b2.u + '% · 존엄 ' + a2.r + '% → ' + b2.r + '% · 공정 ' + a2.s + '% → ' + b2.s + '%');
+        changed.slice(0,8).forEach(function(id){
+          var d = byId(id), a1 = d.opts[pre.ans[id]], a3 = d.opts[S.ans[id]];
+          out.push('  · ' + d.n + ' ' + d.title + ': ' + pre.ans[id] + ' → ' + S.ans[id] + ' (' + (a1?a1.t:'') + ' → ' + (a3?a3.t:'') + ')');
+        });
+        out.push('');
+      }
+    }
+    out.push('[한 줄, 나의 정의 기준]');
+    out.push(stmt || '· 아직 적지 않았습니다 — “정의는 ______이다.”');
     out.push('');
     out.push('[수업에서 내가 던져볼 질문]');
     var qs = [];
@@ -2059,17 +1839,18 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     });
     if(!qs.length) out.push('· 아직 질문이 없습니다. 한 장면 이상 골라 주세요.');
     out.push('');
-    out.push('※ 성격 검사가 아니라, 수업의 스물한 장면에서 고른 자리가 세 준거 가운데 어디에 무게를 실었는지 보여 주는 수업용 지도입니다.');
+    out.push('※ 성격 검사가 아니라, 수업의 스물네 장면에서 고른 자리가 세 준거 가운데 어디에 무게를 실었는지 보여 주는 수업용 지도입니다.');
     return out.join('\n');
   }
 
   /* ================= 수업 진행 모드 ================= */
   function pView(){ return P.filter ? P.list.filter(function(x){ return x.unit === P.filter; }) : P.list; }
+  function curCount(d){ return P.round === 'post' ? postOf(d.id) : countOf(d.id); }
   function renderPFilter(){
     var box = $('pFilter'); if(!box) return;
     if(!box.children.length){
       box.innerHTML = '<button type="button" data-punit="all" class="on">전체</button>' +
-        UORDER.map(function(k){ return '<button type="button" data-punit="'+k+'">'+UNITS[k].name+'</button>'; }).join('');
+        UORDER.map(function(k){ return '<button type="button" data-punit="'+k+'">'+esc(UNITS[k].no + ' ' + UNITS[k].name)+'</button>'; }).join('');
     }
     Array.prototype.forEach.call(box.children, function(btn){
       var u = btn.getAttribute('data-punit');
@@ -2083,8 +1864,8 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
       var b = document.createElement('button');
       b.type = 'button';
       b.textContent = d.custom ? '✎' : d.n;
-      b.title = unitName(d) + ' · ' + d.title;
-      b.className = (i === P.idx ? 'on ' : '') + (totalOf(countOf(d.id)) ? 'has' : '');
+      b.title = unitLabel(d) + (chOf(d) ? ' · ' + chOf(d).s : '') + ' · ' + d.title;
+      b.className = (i === P.idx ? 'on ' : '') + ((totalOf(countOf(d.id)) || totalOf(postOf(d.id))) ? 'has' : '');
       b.addEventListener('click', function(){ P.idx = i; renderPres(); });
       host.appendChild(b);
     });
@@ -2102,24 +1883,44 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     if(P.idx >= list.length) P.idx = Math.max(0, list.length - 1);
     if(P.idx < 0) P.idx = 0;
     var d = list[P.idx];
+    var rb = $('pRound');
+    if(rb) rb.textContent = '회차: ' + (P.round === 'post' ? '수업 후' : '수업 전');
     if(!d){
-      $('pH').textContent = '이 단원에는 아직 질문이 없습니다.';
+      $('pH').textContent = '이 부에는 아직 질문이 없습니다.';
       $('pSit').textContent = ''; $('pSrc').hidden = true; $('pNum').textContent = '—';
-      $('pTag').textContent = ''; $('pTot').textContent = '응답 0';
-      $('pCols').innerHTML = ''; $('pDeb').innerHTML = ''; renderChips(); return;
+      $('pCh').textContent = ''; $('pTag').textContent = ''; $('pTot').textContent = '응답 0';
+      $('pCols').innerHTML = ''; $('pDeb').innerHTML = ''; $('pCmp').innerHTML = ''; renderChips(); return;
     }
-    var c = countOf(d.id), pc = pcts(c), tot = totalOf(c);
+    var cPre = countOf(d.id), cPost = postOf(d.id);
+    var c = P.round === 'post' ? cPost : cPre;
+    var pc = pcts(c), tot = totalOf(c);
     $('pNum').textContent = d.custom ? '✎' : d.n;
-    $('pTag').textContent = d.custom ? '직접 만든 질문' : (unitName(d) + ' · ' + subK(d));
-    $('pTot').textContent = '응답 ' + tot;
+    var ch = chOf(d);
+    $('pCh').textContent = d.custom ? '직접 만든 질문' : (ch ? ch.s : '');
+    $('pCh').title = ch ? ch.t : '';
+    $('pTag').textContent = d.custom ? '수업 진행' : (unitLabel(d) + ' · ' + subK(d));
+    $('pTot').textContent = '수업 전 ' + totalOf(cPre) + ' · 수업 후 ' + totalOf(cPost);
     $('pH').textContent = d.title;
     $('pSit').textContent = d.sit || '상황 설명 없이 질문으로 바로 토론합니다.';
     var ps = $('pSrc');
-    if(d.src){ ps.hidden = false; ps.innerHTML = '<b>수업 원천</b>' + esc(d.src); }
+    if(d.src){ ps.hidden = false; ps.innerHTML = '<b>책과 수업 원천</b>' + esc(d.src); }
     else { ps.hidden = true; ps.innerHTML = ''; }
     $('pStack').className = 'stacked' + (tot ? '' : ' empty');
     $('pStack').innerHTML = '<i class="a" style="flex:0 0 ' + pc.A + '%"></i><i class="b" style="flex:0 0 ' + pc.B + '%"></i><i class="c" style="flex:0 0 ' + pc.C + '%"></i>';
-    $('pLegend').innerHTML = '<span><i style="background:var(--gold)"></i>A ' + pc.A + '%</span><span><i style="background:var(--green)"></i>B ' + pc.B + '%</span><span><i style="background:var(--navy)"></i>제3의 길 ' + pc.C + '%</span>';
+    $('pLegend').innerHTML = '<span><i style="background:var(--gold)"></i>A ' + pc.A + '%</span><span><i style="background:var(--green)"></i>B ' + pc.B + '%</span><span><i style="background:var(--navy)"></i>제3의 길 ' + pc.C + '%</span>' +
+      '<span style="margin-left:auto;color:var(--ink-2)"><b>' + (P.round === 'post' ? '수업 후' : '수업 전') + '</b> 회차 · 응답 ' + tot + '</span>';
+    // 수업 전 → 수업 후 비교
+    var cmp = $('pCmp');
+    if(totalOf(cPre) || totalOf(cPost)){
+      var pa = pcts(cPre), pb = pcts(cPost);
+      function dv(k){ var x = pb[k] - pa[k]; return (x>0?'+':'') + x; }
+      cmp.innerHTML = '<b>수업 전</b> A ' + pa.A + ' · B ' + pa.B + ' · C ' + pa.C + '%' +
+        ' <span style="color:var(--gold)">→</span> <b>수업 후</b> A ' + pb.A + ' · B ' + pb.B + ' · C ' + pb.C + '%' +
+        (totalOf(cPost) && totalOf(cPre) ? ' <span style="color:var(--muted)">(변화 A ' + dv('A') + ', B ' + dv('B') + ', C ' + dv('C') + '%p)</span>' : '') +
+        (totalOf(cPost) ? '' : ' <span style="color:var(--muted)">— ‘수업 후’ 회차를 세려면 회차 버튼을 누르세요.</span>');
+    } else {
+      cmp.innerHTML = '';
+    }
     var cols = $('pCols'); cols.innerHTML = '';
     keysOf(d).forEach(function(k){
       var o = d.opts[k];
@@ -2146,21 +1947,42 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
   }
   function addCount(k, delta){
     var d = pView()[P.idx]; if(!d) return;
-    var c = countOf(d.id);
+    var c = curCount(d);
     c[k] = Math.max(0, (c[k]||0) + delta);
-    P.hist.push({id:d.id, k:k, d:delta});
+    P.hist.push({id:d.id, k:k, d:delta, round:P.round});
     renderPres();
   }
   function undo(){
     var h = P.hist.pop();
     if(!h){ toast('되돌릴 기록이 없습니다.'); return; }
-    var c = countOf(h.id);
+    var c = h.round === 'post' ? postOf(h.id) : countOf(h.id);
     c[h.k] = Math.max(0, (c[h.k]||0) - h.d);
     P.filter = '';
     var i = P.list.findIndex(function(x){ return x.id === h.id; });
     if(i >= 0) P.idx = i;
     renderPres();
   }
+  function openCmp(){
+    var host = $('cmpBody'); if(!host) return;
+    var rows = P.list.filter(function(d){ return totalOf(countOf(d.id)) || totalOf(postOf(d.id)); });
+    if(!rows.length){
+      host.innerHTML = '<p class="cmpempty">아직 집계된 응답이 없습니다. 회차(수업 전/수업 후)를 골라 학생 손을 세어 보세요.</p>';
+    } else {
+      var body = rows.map(function(d){
+        var a = pcts(countOf(d.id)), b = pcts(postOf(d.id));
+        var tp = totalOf(countOf(d.id)), tq = totalOf(postOf(d.id));
+        function cell(pc, t){ return t ? ('A ' + pc.A + ' · B ' + pc.B + ' · C ' + pc.C + '%') : '—'; }
+        var chg = (tp && tq) ? ('A ' + (b.A-a.A>0?'+':'') + (b.A-a.A) + ', B ' + (b.B-a.B>0?'+':'') + (b.B-a.B) + ', C ' + (b.C-a.C>0?'+':'') + (b.C-a.C) + '%p') : '—';
+        return '<tr><td><b>' + esc(d.n) + '</b> ' + esc(d.title) + '</td>' +
+          '<td class="num">' + cell(a, tp) + (tp ? ' <span style="color:var(--muted)">(' + tp + ')</span>' : '') + '</td>' +
+          '<td class="num">' + cell(b, tq) + (tq ? ' <span style="color:var(--muted)">(' + tq + ')</span>' : '') + '</td>' +
+          '<td class="num">' + esc(chg) + '</td></tr>';
+      }).join('');
+      host.innerHTML = '<div class="cmpwrap"><table class="cmptable"><thead><tr><th>장면</th><th>수업 전</th><th>수업 후</th><th>변화</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+    }
+    var dl = $('cmpDlg'); if(dl.showModal) dl.showModal(); else dl.setAttribute('open','');
+  }
+  function closeCmp(){ var dl = $('cmpDlg'); if(dl.close) dl.close(); else dl.removeAttribute('open'); }
 
   /* ================= 직접 만든 딜레마 ================= */
   function mkOpt(t, w){
@@ -2183,7 +2005,8 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     var id = 'c' + (++P.customN) + Date.now().toString(36);
     var d = {
       id:id, n:'✎', k:'직접 만든 질문', custom:true,
-      title:title, frame:'직접 만든 질문 · 수단 · 자격 · 한계 · 주체', sit:sit || '상황 설명 없이 질문으로 바로 토론합니다.',
+      title:title, frame:'직접 만든 질문 · 수업 어디에서나',
+      sit:sit || '상황 설명 없이 질문으로 바로 토론합니다.',
       opts:{ A:mkOpt(a, weightOf($('ndWA').value, 'u')), B:mkOpt(b, weightOf($('ndWB').value, 'r')) },
       deb:deb
     };
@@ -2194,6 +2017,7 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     ALL.push(d); BY[d.id] = d;
     P.list.push(d);
     P.counts[d.id] = {A:0,B:0,C:0};
+    P.post[d.id] = {A:0,B:0,C:0};
     P.filter = '';
     P.idx = P.list.length - 1;
     renderPres();
@@ -2230,7 +2054,7 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
   function dilemmaFromPayload(p){
     var id = 'shared' + (++P.customN);
     var d = { id:id, n:'✎', k:'선생님이 보낸 질문', custom:true, title:p.t || '질문',
-      frame:'선생님이 보낸 질문 · 수단 · 자격 · 한계 · 주체',
+      frame:'선생님이 보낸 질문 · 수업 어디에서나',
       sit:p.s || '상황 설명 없이 질문으로 바로 토론합니다.', opts:{}, deb:p.b || [] };
     ['A','B','C'].forEach(function(k){
       var o = p.o && p.o[k];
@@ -2256,10 +2080,34 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     return false;
   }
   function openShared(d){
-    S.order = [d.id]; S.idx = 0; S.ans = {}; S.shared = d.id;
+    S.order = [d.id]; S.idx = 0; S.ans = {}; S.shared = d.id; S.postMode = false;
     setMode('student');
     renderQ(); show('s1');
     return true;
+  }
+
+  /* ================= 선언문 ================= */
+  function renderStmtChips(){
+    var host = $('stmtChips'); if(!host) return;
+    host.innerHTML = STMT_EXAMPLES.map(function(s,i){ return '<button type="button" data-i="'+i+'">'+esc(s)+'</button>'; }).join('');
+    host.onclick = function(e){
+      var b = e.target.closest ? e.target.closest('button[data-i]') : null;
+      if(!b) return;
+      var ta = $('stmtIn'); ta.value = STMT_EXAMPLES[+b.getAttribute('data-i')];
+      updateStmt(); ta.focus();
+    };
+  }
+  function updateStmt(){
+    var ta = $('stmtIn'); if(!ta) return;
+    var v = ta.value || '';
+    $('stmtCount').textContent = v.length + '자';
+    lsSet(LS_STMT, v);
+  }
+  function restoreStmt(){
+    var ta = $('stmtIn'); if(!ta) return;
+    var v = lsGet(LS_STMT);
+    if(typeof v === 'string') ta.value = v;
+    updateStmt();
   }
 
   /* ================= 이벤트 ================= */
@@ -2272,7 +2120,7 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     $('startAll2').addEventListener('click', startAll);
     $('startPick').addEventListener('click', function(){
       var p = $('picker'); p.hidden = !p.hidden;
-      $('startPick').textContent = p.hidden ? '단원·장면 골라서 하기' : '장면 고르기 접기';
+      $('startPick').textContent = p.hidden ? '부·장면 골라서 하기' : '장면 고르기 접기';
       if(!p.hidden) p.scrollIntoView({behavior:'smooth', block:'nearest'});
     });
     $('pickAll').addEventListener('click', function(){
@@ -2291,7 +2139,7 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     });
     $('startPicked').addEventListener('click', function(){
       var ids = pickedIds();
-      if(ids.length < 3){ toast('세 개 이상 골라 주세요.'); return; }
+      if(ids.length < 1){ toast('장면을 하나 이상 골라 주세요.'); return; }
       startStudent(ids);
     });
 
@@ -2302,7 +2150,7 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
       if(S.idx < S.order.length - 1){ S.idx++; renderQ(); }
       else { renderResult(); }
     });
-    $('qBack').addEventListener('click', function(){ show('s0'); });
+    $('qBack').addEventListener('click', function(){ show('s0'); renderIntroPre(); });
     $('qSkip').addEventListener('click', function(){
       if(!answeredIds().length){ toast('한 장면 이상 선택해야 결과지가 만들어집니다.'); return; }
       renderResult();
@@ -2319,6 +2167,23 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
 
     $('copyBtn').addEventListener('click', function(){ copyText(buildText(), '결과를 복사했습니다. 붙여넣기로 제출·공유할 수 있습니다.'); });
 
+    /* 평형 선택 (긴장 카드) */
+    $('tensionBox').addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.teq button[data-e]') : null;
+      if(!b) return;
+      var item = b.closest('.titem'); if(!item) return;
+      var tid = item.getAttribute('data-tid');
+      var eVal = parseInt(b.getAttribute('data-e'),10) || 0;
+      if(S.eq[tid] === eVal){ delete S.eq[tid]; } else { S.eq[tid] = eVal; }
+      Array.prototype.forEach.call(item.querySelectorAll('.teq button'), function(x){
+        x.classList.toggle('on', parseInt(x.getAttribute('data-e'),10) === S.eq[tid]);
+      });
+    });
+
+    /* 선언문 */
+    $('stmtIn').addEventListener('input', updateStmt);
+    $('stmtClear').addEventListener('click', function(){ $('stmtIn').value = ''; updateStmt(); $('stmtIn').focus(); });
+
     /* 결과 공유 · 이미지 카드 */
     function justiceParts(){
       var answered = answeredIds();
@@ -2327,7 +2192,9 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
       var tv = topView(tal);
       var name = ($('nameIn').value || '').trim();
       var v = tv.key ? VIEWS[tv.key] : null;
-      return { answered: answered, sh: sh, tv: tv, v: v, name: name, date: $('dateTxt').textContent || '' };
+      var stmt = ($('stmtIn').value || '').trim();
+      var tens = detectTensions(answered);
+      return { answered: answered, sh: sh, tv: tv, v: v, name: name, date: $('dateTxt').textContent || '', stmt: stmt, tens: tens };
     }
     function justiceDate(sep){
       var d = new Date();
@@ -2343,8 +2210,13 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
       if(r.v){
         L.push('정의관 유형: ' + r.v.k + ' · ' + r.v.name + ' — ' + r.v.prem);
         L.push('취약점: ' + r.v.weak);
-        L.push('정면으로 시험받는 주제: ' + r.v.topics);
+        L.push('정면으로 시험받는 장면: ' + r.v.topics);
       }
+      if(r.tens.length){
+        L.push('', '■ 내 선택 사이의 긴장 ' + r.tens.length + '곳 — ' + r.tens[0].title);
+        L.push('Q. ' + r.tens[0].q);
+      }
+      if(r.stmt){ L.push('', '■ 나의 정의 기준', r.stmt); }
       var qs = [];
       r.answered.forEach(function(id){
         var d = byId(id), o = d.opts[S.ans[id]];
@@ -2362,33 +2234,43 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
       var r = justiceParts();
       if(!r.answered.length){ toast('한 장면 이상 답하면 이미지 카드를 만들 수 있습니다.'); return; }
       var items = [];
-      if(r.v){
+      if(r.tens.length){
+        r.tens.slice(0,3).forEach(function(t, i){
+          var txt = t.title + ' — ' + t.q;
+          if(S.eq[t.id]) txt += ' → ' + EQ_LABELS[S.eq[t.id]-1].replace(/^[①-③]\s*/,'');
+          items.push({ tag: '긴장 ' + (i+1), text: txt });
+        });
+      } else if(r.v){
         items.push({ tag: '출발점', text: r.v.prem });
         items.push({ tag: '취약점', text: r.v.weak });
-        items.push({ tag: '시험받는 주제', text: r.v.topics });
-        if(r.v.stmts && r.v.stmts[0]) items.push({ tag: '정의관 문장', text: r.v.stmts[0].replace(/^[①-⑳]\s*/, '') });
+        items.push({ tag: '시험받는 장면', text: r.v.topics });
       }
-      SHARECARD.save({
+      var axesLine = '공리적 조화 ' + r.sh.u + '% · 존엄과 권리 ' + r.sh.r + '% · 시스템적 공정 ' + r.sh.s + '%';
+      var spec = {
         seal: ['定','義'],
         kicker: '나의 정의 좌표 · 《정의란 무엇인가》',
         title: r.v ? r.v.k + ' · ' + r.v.name : '나의 정의 좌표',
         meta: r.date + (r.name ? ' · ' + r.name : '') + ' · ' + r.answered.length + '장면',
-        worry: '공리적 조화 ' + r.sh.u + '% · 존엄과 권리 ' + r.sh.r + '% · 시스템적 공정 ' + r.sh.s + '%',
-        worryLabel: '세 준거의 무게',
-        sectionLabel: items.length ? '내 정의관의 결' : '',
+        worry: r.stmt ? r.stmt : axesLine,
+        worryLabel: r.stmt ? '나의 정의 기준' : '세 준거의 무게',
+        leadFirst: !!r.stmt,
+        lead: r.stmt ? [axesLine] : [],
+        sectionLabel: r.tens.length ? '내 선택 사이의 긴장 — 반성적 평형 질문' : '내 정의관의 결',
         items: items,
         footer: '《정의란 무엇인가》 딜레마 수업 · 대구대학교 이용승 교수',
         url: 'what-is-justice.surge.sh',
         filename: 'what-is-justice-' + justiceDate('') + '.png'
-      }, toast);
+      };
+      SHARECARD.save(spec, toast);
     });
     $('printBtn').addEventListener('click', function(){ try{ window.print(); }catch(e){ toast('인쇄 창을 열지 못했습니다.'); } });
-    $('restartBtn').addEventListener('click', function(){ S.order = []; S.idx = 0; S.ans = {}; S.shared = null; $('nameIn').value = ''; show('s0'); });
+    $('restartBtn').addEventListener('click', function(){ S.order = []; S.idx = 0; S.ans = {}; S.shared = null; S.postMode = false; S.eq = {}; show('s0'); renderIntroPre(); });
 
+    /* presentation */
     $('pPrev').addEventListener('click', function(){ if(P.idx > 0){ P.idx--; renderPres(); } });
     $('pNext').addEventListener('click', function(){
       if(P.idx < pView().length - 1){ P.idx++; renderPres(); }
-      else { toast('이 단원의 마지막 질문입니다. ‘단원’ 단추로 다른 단원을 열거나 ‘+ 새 딜레마’로 이어서 만드세요.'); }
+      else { toast('이 부의 마지막 질문입니다. ‘부’ 단추로 다른 부를 열거나 ‘+ 새 딜레마’로 이어서 만드세요.'); }
     });
     $('pFilter').addEventListener('click', function(e){
       var b = e.target.closest ? e.target.closest('button[data-punit]') : null;
@@ -2398,6 +2280,13 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
       P.idx = 0;
       renderPres();
     });
+    $('pRound').addEventListener('click', function(){
+      P.round = (P.round === 'post') ? 'pre' : 'post';
+      renderPres();
+      toast(P.round === 'post' ? '이제 ‘수업 후’ 회차의 손을 셉니다.' : '이제 ‘수업 전’ 회차의 손을 셉니다.');
+    });
+    $('pCmpAll').addEventListener('click', openCmp);
+    $('cmpClose').addEventListener('click', closeCmp);
     $('pCols').addEventListener('click', function(e){
       var b = e.target.closest ? e.target.closest('button[data-k]') : null;
       if(!b) return;
@@ -2409,7 +2298,7 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
       var k = inp.getAttribute('data-in');
       var v = Math.max(0, Math.min(999, parseInt(inp.value,10) || 0));
       var d = pView()[P.idx]; if(!d) return;
-      countOf(d.id)[k] = v;
+      curCount(d)[k] = v;
       renderPres();
     });
     $('pHide').addEventListener('click', function(){
@@ -2420,10 +2309,11 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
     $('pResetQ').addEventListener('click', function(){
       var d = pView()[P.idx]; if(!d) return;
       P.counts[d.id] = {A:0,B:0,C:0};
+      P.post[d.id] = {A:0,B:0,C:0};
       renderPres(); toast('이 문제의 집계를 0으로 되돌렸습니다.');
     });
     $('pResetAll').addEventListener('click', function(){
-      P.list.forEach(function(d){ P.counts[d.id] = {A:0,B:0,C:0}; });
+      P.list.forEach(function(d){ P.counts[d.id] = {A:0,B:0,C:0}; P.post[d.id] = {A:0,B:0,C:0}; });
       P.hist = []; renderPres(); toast('모든 문제의 집계를 0으로 되돌렸습니다.');
     });
     $('pNew').addEventListener('click', openNewDlg);
@@ -2473,9 +2363,12 @@ footer .r{margin-left:auto; text-align:right; line-height:1.7}
   renderIntro();
   renderPicks();
   syncPick();
+  renderStmtChips();
+  restoreStmt();
   bind();
   renderPres();
   if(!loadHash()) show('s0');
+
 })();
 </script>
 <!-- SHARECARD:BEGIN (결과 공유·이미지 카드 공용 블록 — 앱마다 같은 코드) -->
