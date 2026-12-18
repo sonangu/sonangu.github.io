@@ -1109,7 +1109,7 @@ function gwansangGenConfig_(p) {
   }
   if (!gc.temperature && gc.temperature !== 0) gc.temperature = 0.55;
   if (!gc.topP) gc.topP = 0.95;
-  if (!gc.maxOutputTokens) gc.maxOutputTokens = 8192;
+  if (!gc.maxOutputTokens) gc.maxOutputTokens = 4096;
   if (Number(gc.maxOutputTokens) > 16384) gc.maxOutputTokens = 16384;
   if (!gc.responseMimeType) gc.responseMimeType = 'application/json';
   return gc;
