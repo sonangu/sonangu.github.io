@@ -22,11 +22,13 @@
  *   admin_status       { token? }                                    → { ok, admin, files, server_time }
  *
  * 관상 분석실(/gwansang.html) 서버 프록시 — Gemini API 키를 코드·브라우저에 두지 않고 대행한다.
- *   gwansangStatus     {}                                            → { ok, key_set, key_masked?, daily_limit, used_today, remaining, date }
- *   gwansangSetKey     { token | password, key | remove, daily_limit? } → { ok, key_set, key_masked? }
- *   gwansangAnalyze    { models?, contents | (prompt+images), generationConfig?, safetySettings? }
+ *   gwansangStatus     {}                                            → { ok, key_set, key_masked?, daily_limit, used_today, remaining, date, invite_required }
+ *   gwansangSetKey     { token | password, key | remove, daily_limit?, invite_code? } → { ok, key_set, key_masked?, invite_required? }
+ *   gwansangAnalyze    { models?, contents | (prompt+images), generationConfig?, safetySettings?, invite_code?, token? }
  *                                                                    → { ok, model, text, finishReason, usage, tried, used_today, remaining }
  *   (키는 PropertiesService 스크립트 속성 GEMINI_API_KEY 에만 둔다. 일일 한도는 기본 50회, Asia/Seoul 날짜 기준.)
+ *   (초대 코드는 스크립트 속성 GWANSANG_INVITE_CODE. 속성이 없으면 기본값 '1010', 빈 문자열로 두면 잠금 해제.)
+ *   (초대 코드가 맞지 않으면 gwansangAnalyze 는 bad_invite. 유효한 관리자 token 이 함께 오면 예외로 통과한다.)
  *
  * 시트 탭
  *   Counters · DailyLog   방문·다운로드 통계 (2026-11-21부터 사용, 이번 개편에서 손대지 않음)
@@ -855,12 +857,14 @@ var GWANSANG_KEY_PROP = 'GEMINI_API_KEY';
 var GWANSANG_KEY_AT_PROP = 'GEMINI_API_KEY_SET_AT';
 var GWANSANG_USAGE_PROP = 'GWANSANG_USAGE';
 var GWANSANG_LIMIT_PROP = 'GWANSANG_DAILY_LIMIT';
+var GWANSANG_INVITE_PROP = 'GWANSANG_INVITE_CODE';
+var GWANSANG_INVITE_DEFAULT = '1010';           // 스크립트 속성이 없을 때 쓰는 기본 초대 코드(빈 문자열로 두면 요구하지 않는다)
 var GWANSANG_DAILY_LIMIT_DEFAULT = 50;          // 하루 공용 판독 횟수 상한(관리자가 GWANSANG_DAILY_LIMIT 또는 gwansangSetKey.daily_limit 으로 바꿀 수 있다)
 var GWANSANG_DAILY_LIMIT_MAX = 500;
 var GWANSANG_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-flash-latest'];
 var GWANSANG_MAX_MODELS = 6;
 var GWANSANG_MAX_BODY_CHARS = 20 * 1024 * 1024;  // 사진 포함 요청 본문 상한(20MB)
-var GWANSANG_DEADLINE_MS = 66000;                // 한 번의 대행 실행에서 Gemini 호출에 쓰는 전체 마감(앱의 75초 상한 안쪽)
+var GWANSANG_DEADLINE_MS = 80000;                // 한 번의 대행 실행에서 Gemini 호출에 쓰는 전체 마감(80초 · 앱의 요청 상한 안쪽)
 var GWANSANG_SECOND_PASS_BEFORE_MS = 40000;      // 한 바퀴 실패 뒤 혼잡 재시도는 이 시간 전에만
 var GWANSANG_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
 var GWANSANG_DEFAULT_SAFETY = [
@@ -878,6 +882,19 @@ function gwansangMaskKey_(key) {
   var k = String(key || '');
   if (k.length <= 8) return k ? '••••' : '';
   return k.slice(0, 4) + '…' + k.slice(-4);
+}
+
+/** 스크립트 속성 GWANSANG_INVITE_CODE 원문 — 속성이 없으면 null, 있으면 다듬은 문자열(빈 문자열이면 잠금 해제). */
+function gwansangInviteRaw_() {
+  var raw = props_().getProperty(GWANSANG_INVITE_PROP);
+  if (raw === null || raw === undefined) return null;
+  return String(raw).trim();
+}
+
+/** 지금 적용되는 초대 코드. 속성이 없으면 기본값 '1010', 빈 문자열이면 ''(요구하지 않음). */
+function gwansangInviteCode_() {
+  var raw = gwansangInviteRaw_();
+  return raw === null ? GWANSANG_INVITE_DEFAULT : raw;
 }
 
 function gwansangLimit_() {
@@ -945,6 +962,7 @@ function gwansangStatus_(p) {
   var out = {
     ok: true, action: 'gwansangStatus',
     key_set: !!key,
+    invite_required: !!gwansangInviteCode_(),
     daily_limit: limit,
     used_today: u.count,
     remaining: Math.max(0, limit - u.count),
@@ -959,6 +977,7 @@ function gwansangStatus_(p) {
     out.limit_default = GWANSANG_DAILY_LIMIT_DEFAULT;
     out.limit_max = GWANSANG_DAILY_LIMIT_MAX;
     out.key_updated_at = String(ps.getProperty(GWANSANG_KEY_AT_PROP) || '');
+    out.invite_default = gwansangInviteRaw_() === null;
     if (key) out.key_masked = gwansangMaskKey_(key);
   }
   return out;
@@ -1003,11 +1022,34 @@ function gwansangSetKey_(p) {
   if (p.remove === true || p.clear === true || String(p.mode || '') === 'clear') {
     ps.deleteProperty(GWANSANG_KEY_PROP);
     ps.deleteProperty(GWANSANG_KEY_AT_PROP);
-    return { ok: true, action: 'gwansangSetKey', key_set: false, removed: true, updated_at: now };
+    return { ok: true, action: 'gwansangSetKey', key_set: false, removed: true, updated_at: now, invite_required: !!gwansangInviteCode_() };
+  }
+
+  /* 초대 코드 변경(선택) — 미전달이면 기존 값 유지, 빈 문자열이면 초대 코드 요구를 끈다. */
+  var inviteTouched = false;
+  var inviteVal = '';
+  if (p.invite_code !== undefined && p.invite_code !== null) {
+    inviteVal = String(p.invite_code).trim();
+    if (inviteVal.length > 40 || /\s/.test(inviteVal)) {
+      return { ok: false, error: 'bad_invite_code', message: '초대 코드는 공백 없이 40자 이하로 정해 주세요.' };
+    }
+    inviteTouched = true;
   }
 
   var key = String(p.key == null ? '' : p.key).replace(/\s+/g, '');
-  if (!key) return { ok: false, error: 'no_key', message: '저장할 Gemini API 키를 입력해 주세요.' };
+  if (!key) {
+    /* 키 없이 초대 코드만 바꾸는 요청 */
+    if (inviteTouched) {
+      ps.setProperty(GWANSANG_INVITE_PROP, inviteVal);
+      return {
+        ok: true, action: 'gwansangSetKey', invite_updated: true,
+        key_set: !!String(ps.getProperty(GWANSANG_KEY_PROP) || '').trim(),
+        invite_required: !!gwansangInviteCode_(), invite_default: gwansangInviteRaw_() === null,
+        updated_at: now, daily_limit: gwansangLimit_()
+      };
+    }
+    return { ok: false, error: 'no_key', message: '저장할 Gemini API 키를 입력해 주세요.' };
+  }
   if (key.length < 20 || key.length > 200 || !/^[A-Za-z0-9_\-]+$/.test(key)) {
     return { ok: false, error: 'bad_key', message: 'Gemini API 키 형식이 아닙니다. AI Studio에서 복사한 키(AIza… 로 시작)를 넣어 주세요.' };
   }
@@ -1015,20 +1057,23 @@ function gwansangSetKey_(p) {
     return { ok: false, error: 'bad_key', message: 'Gemini API 키 형식이 아닙니다. AI Studio에서 복사한 키(AIza… 로 시작)를 넣어 주세요.' };
   }
 
-  ps.setProperty(GWANSANG_KEY_PROP, key);
-  ps.setProperty(GWANSANG_KEY_AT_PROP, now);
-
+  var lim = null;
   if (p.daily_limit !== undefined && p.daily_limit !== null && p.daily_limit !== '') {
-    var lim = Math.round(Number(p.daily_limit));
+    lim = Math.round(Number(p.daily_limit));
     if (!(lim >= 1 && lim <= GWANSANG_DAILY_LIMIT_MAX)) {
       return { ok: false, error: 'bad_limit', message: '하루 한도는 1~' + GWANSANG_DAILY_LIMIT_MAX + '회 사이로 정해 주세요.' };
     }
-    ps.setProperty(GWANSANG_LIMIT_PROP, String(lim));
   }
+
+  ps.setProperty(GWANSANG_KEY_PROP, key);
+  ps.setProperty(GWANSANG_KEY_AT_PROP, now);
+  if (lim !== null) ps.setProperty(GWANSANG_LIMIT_PROP, String(lim));
+  if (inviteTouched) ps.setProperty(GWANSANG_INVITE_PROP, inviteVal);
 
   return {
     ok: true, action: 'gwansangSetKey', key_set: true,
-    key_masked: gwansangMaskKey_(key), updated_at: now, daily_limit: gwansangLimit_()
+    key_masked: gwansangMaskKey_(key), updated_at: now, daily_limit: gwansangLimit_(),
+    invite_required: !!gwansangInviteCode_(), invite_default: gwansangInviteRaw_() === null
   };
 }
 
@@ -1268,6 +1313,19 @@ function gwansangTryModel_(key, model, base, started) {
 
 function gwansangAnalyze_(p) {
   p = p || {};
+  /* 초대 코드 — 적용 중인 코드가 있으면 요청의 invite_code 와 같아야 한다.
+     유효한 관리자 토큰이 함께 오면 예외로 통과한다. */
+  var expectedInvite = gwansangInviteCode_();
+  if (expectedInvite) {
+    var suppliedInvite = String(p.invite_code == null ? '' : p.invite_code).trim();
+    if (suppliedInvite !== expectedInvite) {
+      var admToken = String(p.token || '').trim();
+      if (!admToken || !!needToken_({ token: admToken })) {
+        return { ok: false, error: 'bad_invite', message: '초대 코드가 올바르지 않습니다.' };
+      }
+    }
+  }
+
   var key = String(props_().getProperty(GWANSANG_KEY_PROP) || '').trim();
   if (!key) {
     return {

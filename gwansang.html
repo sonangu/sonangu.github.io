@@ -351,6 +351,9 @@ main{padding-bottom:56px}
 .srv-box .sheet-actions{margin-top:10px}
 .srv-box .btn{font-size:12.5px; min-height:38px}
 .srv-box .msg{margin-top:8px}
+.srv-invite{margin-top:12px; padding-top:12px; border-top:1px solid #DCE5DC}
+.srv-invite .field{margin-top:8px}
+.srv-invite input{min-height:42px; font-size:14px; padding:9px 12px}
 
 /* 진행 */
 .busy{display:flex; align-items:center; gap:9px; font-size:13px; color:var(--ink-2); margin-top:12px}
@@ -587,7 +590,37 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       </div>
       <p class="msg" id="srvMsg" role="alert" aria-live="polite"></p>
       <p class="key-note" id="srvNote">관리자로 로그인하면 위 칸의 키를 서버 공용 키로 저장·교체할 수 있습니다.</p>
+      <div class="srv-invite" id="srvInviteRow" hidden>
+        <div class="srv-head"><b>초대 코드</b><span class="srv-tag" id="inviteTag">확인 중…</span></div>
+        <p class="srv-line" id="inviteStatus">지인 공유용 초대 코드입니다.</p>
+        <label class="field" style="margin-top:8px"><span>새 초대 코드 (바꿀 때만 입력)</span>
+          <input type="text" id="inviteCodeInput" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="새 초대 코드">
+        </label>
+        <div class="sheet-actions">
+          <button type="button" class="btn sm primary" id="srvSaveInviteBtn">초대 코드 바꾸기</button>
+          <button type="button" class="btn sm danger" id="srvClearInviteBtn">초대 코드 끄기</button>
+        </div>
+        <p class="msg" id="inviteAdminMsg" role="alert" aria-live="polite"></p>
+      </div>
     </div>
+  </div>
+</div>
+
+<!-- ================= 초대 코드 ================= -->
+<div class="modal" id="inviteModal" hidden>
+  <div class="modal-veil" data-invite-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="invTitle">
+    <button type="button" class="modal-x" data-invite-close="1" aria-label="닫기">×</button>
+    <h2 id="invTitle">🔑 초대 코드</h2>
+    <p class="hint">지인에게 공유하는 관상 분석실입니다. 받으신 초대 코드를 입력하면 이 기기에 기억해 두어 다음부터는 묻지 않습니다.</p>
+    <form id="inviteForm" novalidate>
+      <label class="field" for="inviteInput">
+        <span>초대 코드</span>
+        <input type="text" id="inviteInput" name="inviteInput" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="40" placeholder="초대 코드 입력">
+      </label>
+      <button type="submit" class="btn primary block" id="inviteSubmitBtn">확인</button>
+    </form>
+    <p class="msg" id="inviteMsg" role="alert" aria-live="polite"></p>
   </div>
 </div>
 
@@ -663,6 +696,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   var API = WORKROOM_API;                       // 작업실(admin.html) API 겸 관상 공용 키 대행(gwansangAnalyze) 주소
   var TOKEN_KEY = 'yslee.admin.token';          // admin.html과 같은 열쇠 — 한 번 로그인하면 둘 다 열린다
   var K_API = 'yslee.gwansang.geminiKey';
+  var K_INVITE = 'yslee.gwansang.invite';       /* 한 번 통과한 초대 코드 — 이 기기에만 기억한다(서버에서 검증) */
   var K_MODEL = 'yslee.gwansang.model';
   var K_META = 'yslee.gwansang.meta';           // 예전 버전이 이름·성별·나이대·특이사항을 저장해 둔 자리 — 지우기만 한다
   var K_HIST = 'ys_gwansang_history_v1';        // 관리자용 관상 기록(이 기기 localStorage)
@@ -926,7 +960,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     recordId: '', recordThumb: '', thumbOnly: false, openedRecord: false,
     mediaLoading: false, mediaJob: null, openSeq: 0,
     server: null, serverAt: 0,             /* 서버 공용 키 상태(gwansangStatus 응답 요약) */
-    serverDown: false                      /* 새 Code.gs가 아직 배포되지 않음(unknown_action) */
+    serverDown: false,                     /* 새 Code.gs가 아직 배포되지 않음(unknown_action) */
+    invite: ''                             /* 이 기기에 기억된(또는 방금 입력한) 초대 코드 — 서버가 검증한다 */
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -1470,6 +1505,41 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     analyze({ keepRecord: true });
   }
 
+  /* ================= 초대 코드 ================= */
+  /** 개인 키도 없고 관리자 로그인도 아닌 일반 방문자에게만 초대 코드를 묻는다. */
+  function inviteNeeded() {
+    if (lsGet(K_API, '')) return false;
+    if (S.adminUnlocked && S.token) return false;
+    return !!(S.server && S.server.key_set && S.server.invite_required);
+  }
+
+  function openInviteModal(msg) {
+    $('inviteInput').value = '';
+    $('inviteMsg').textContent = msg || '';
+    $('inviteMsg').className = 'msg';
+    $('inviteModal').hidden = false;
+    setTimeout(function () { try { $('inviteInput').focus(); } catch (e) {} }, 60);
+  }
+
+  function closeInviteModal() {
+    $('inviteModal').hidden = true;
+    $('inviteMsg').textContent = '';
+  }
+
+  /** 초대 코드 입력 확인 — 서버가 맞는지 판정하므로 여기서는 보내기만 한다. */
+  function submitInvite(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var v = String($('inviteInput').value || '').trim();
+    if (!v) {
+      $('inviteMsg').textContent = '초대 코드를 입력해 주세요.';
+      $('inviteInput').focus();
+      return;
+    }
+    S.invite = v;
+    closeInviteModal();
+    analyze();
+  }
+
   /* ================= 설정 ================= */
   function refreshKeyNotice() {
     var key = lsGet(K_API, '');
@@ -1491,6 +1561,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       S.serverDown = false;
       S.server = {
         key_set: !!d.key_set,
+        invite_required: !!d.invite_required,
+        invite_default: !!d.invite_default,
         key_masked: d.key_masked || '',
         daily_limit: Number(d.daily_limit) || 0,
         used_today: Number(d.used_today) || 0,
@@ -1527,8 +1599,10 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     if (!box) return;
     var tag = $('srvTag'), st = $('srvStatus'), us = $('srvUsage');
     var row = $('srvAdminRow'), note = $('srvNote');
+    var invRow = $('srvInviteRow');
     row.hidden = !S.adminUnlocked;
     note.hidden = S.adminUnlocked;
+    if (invRow) invRow.hidden = !S.adminUnlocked || !!failed || !S.server;
     if (failed === 'old') {
       tag.textContent = '배포 대기';
       tag.className = 'srv-tag bad';
@@ -1565,6 +1639,63 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     }
     us.textContent = '오늘 사용 ' + s.used_today + ' / ' + s.daily_limit + '회 · 남은 ' + s.remaining + '회'
       + (s.date ? ' (' + s.date + ' 기준)' : '');
+    /* 관리자용: 초대 코드 상태 */
+    var iTag = $('inviteTag'), iSt = $('inviteStatus');
+    if (iTag && iSt) {
+      if (s.invite_required) {
+        iTag.textContent = s.invite_default ? '기본값' : '사용 중';
+        iTag.className = 'srv-tag ok';
+        iSt.textContent = s.invite_default
+          ? '기본 초대 코드가 적용되어 있어, 초대 코드를 아는 사람만 판독합니다. 새 코드로 바꿀 수 있습니다.'
+          : '관리자가 정한 초대 코드가 적용되어 있어, 그 코드를 아는 사람만 판독합니다.';
+      } else {
+        iTag.textContent = '꺼짐';
+        iTag.className = 'srv-tag bad';
+        iSt.textContent = '초대 코드를 묻지 않습니다. 주소만 알면 누구나 판독할 수 있습니다.';
+      }
+    }
+  }
+
+  /** 관리자: 서버 초대 코드를 바꾼다(빈 값은 '끄기' 버튼으로만). */
+  function saveInviteCode() {
+    if (!S.adminUnlocked) { inviteAdminMsg('관리자로 로그인해 주세요.'); return; }
+    var v = String($('inviteCodeInput').value || '').trim();
+    if (!v) { inviteAdminMsg('새 초대 코드를 입력해 주세요. 초대를 끄려면 초대 코드 끄기를 누르세요.'); $('inviteCodeInput').focus(); return; }
+    if (/\s/.test(v) || v.length > 40) { inviteAdminMsg('초대 코드는 공백 없이 40자 이하로 정해 주세요.'); return; }
+    var btn = $('srvSaveInviteBtn');
+    btn.disabled = true;
+    inviteAdminMsg('저장하는 중…', true);
+    api('gwansangSetKey', { invite_code: v }).then(function () {
+      $('inviteCodeInput').value = '';
+      inviteAdminMsg('초대 코드를 바꿨습니다.', true);
+      toast('초대 코드를 바꿨습니다.');
+      return loadServerStatus();
+    }).catch(function (err) {
+      inviteAdminMsg((err && err.message) || '초대 코드를 저장하지 못했습니다.');
+    }).then(function () { btn.disabled = false; });
+  }
+
+  /** 관리자: 초대 코드 끄기(누구나 판독 가능). */
+  function clearInviteCode() {
+    if (!S.adminUnlocked) { inviteAdminMsg('관리자로 로그인해 주세요.'); return; }
+    if (!window.confirm('초대 코드를 끄면 주소만 알면 누구나 판독할 수 있습니다. 끌까요?')) return;
+    var btn = $('srvClearInviteBtn');
+    btn.disabled = true;
+    inviteAdminMsg('끄는 중…', true);
+    api('gwansangSetKey', { invite_code: '' }).then(function () {
+      inviteAdminMsg('초대 코드를 껐습니다.', true);
+      toast('초대 코드를 껐습니다.');
+      return loadServerStatus();
+    }).catch(function (err) {
+      inviteAdminMsg((err && err.message) || '초대 코드를 끄지 못했습니다.');
+    }).then(function () { btn.disabled = false; });
+  }
+
+  function inviteAdminMsg(text, ok) {
+    var m = $('inviteAdminMsg');
+    if (!m) return;
+    m.textContent = text || '';
+    m.className = 'msg' + (ok ? ' ok' : '');
   }
 
   /** 관리자: 키 입력 칸의 키를 서버 공용 키로 저장(또는 교체)한다. */
@@ -1609,6 +1740,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     $('keyState').textContent = '';
     $('keyState').className = 'key-state';
     srvMsg('');
+    inviteAdminMsg('');
+    if ($('inviteCodeInput')) $('inviteCodeInput').value = '';
     renderServerBox();
     $('settingsModal').hidden = false;
     loadServerStatus();
@@ -2796,7 +2929,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     });
   }
 
-  function serverAnalyze(model, prompt) {
+  function serverAnalyze(model, prompt, invite) {
     var startAt = Date.now();
     var order = modelOrder(model);
     var gc = {
@@ -2810,17 +2943,22 @@ footer.foot b{color:var(--ink-2); font-weight:500}
 
     function attempt(models) {
       var left = Math.max(5000, deadline - (Date.now() - startAt));
-      return serverPost({
+      var payload = {
         action: 'gwansangAnalyze', models: models, contents: contents,
         generationConfig: gc, safetySettings: safety
-      }, left).then(function (d) {
+      };
+      if (invite) payload.invite_code = invite;
+      if (S.token) payload.token = S.token;   /* 관리자 로그인 상태면 서버가 초대 코드 없이도 통과시킨다 */
+      return serverPost(payload, left).then(function (d) {
         try {
           var got = readServerCandidate(d);
           var usedModel = d.model || models[0];
           lsSet(K_LASTOK, usedModel);
+          /* 서버가 통과시킨 초대 코드만 이 기기에 기억한다. */
+          if (invite) { lsSet(K_INVITE, invite); S.invite = invite; }
           /* 서버가 돌려준 오늘 사용량을 화면 상태에도 반영한다. */
           if (d.used_today != null || d.daily_limit != null) {
-            if (!S.server) S.server = { key_set: true, key_masked: '', daily_limit: 0, used_today: 0, remaining: 0, date: '', admin: false, key_updated_at: '' };
+            if (!S.server) S.server = { key_set: true, key_masked: '', daily_limit: 0, used_today: 0, remaining: 0, date: '', admin: false, key_updated_at: '', invite_required: false, invite_default: false };
             S.server.key_set = true;
             if (d.daily_limit != null) S.server.daily_limit = Number(d.daily_limit) || S.server.daily_limit;
             if (d.used_today != null) S.server.used_today = Number(d.used_today) || 0;
@@ -2859,6 +2997,15 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     if (!S.front && !(S.videoFrames && S.videoFrames.length)) {
       setMsg('정면 사진이나 동영상 중 하나는 넣어 주세요.'); return;
     }
+    /* 개인 키 없이 서버 공용 키를 쓰면서 초대 코드가 필요한 곳이면,
+       코드가 비어 있을 때 판독을 보내지 않고 입력 칸을 띄운다. */
+    var viaServer = !key;
+    var invite = viaServer ? String(S.invite || lsGet(K_INVITE, '') || '').trim() : '';
+    if (viaServer && inviteNeeded() && !invite) {
+      setMsg('초대 코드를 입력해 주세요.');
+      openInviteModal('초대 코드를 입력해 주세요.');
+      return;
+    }
     setMsg('');
     busy(true);
     var model = S.model || DEFAULT_MODEL;
@@ -2866,9 +3013,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     var prompt;
     try { prompt = buildPrompt(); } catch (e) { busy(false); setMsg('요청을 만들지 못했습니다.'); return; }
     /* 개인 키가 있으면 예전처럼 브라우저에서 직접 호출하고, 없으면 서버 공용 키로 판독한다. */
-    var viaServer = !key;
     if (viaServer) busyNote('서버 공용 키로 판독 중…');
-    var job = viaServer ? serverAnalyze(model, prompt) : geminiCall(key, model, prompt);
+    var job = viaServer ? serverAnalyze(model, prompt, invite) : geminiCall(key, model, prompt);
     job.then(function (out) {
       var got = out.data;               /* 결과 읽기(JSON 파싱)까지 마쳤다 */
       var used = out.model || model;   /* 혼잡·형식 오류로 다른 모델로 넘어갔을 수 있다 */
@@ -2900,8 +3046,16 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     }).catch(function (err) {
       S.result = null;
       var c = (err && err.code) || '';
-      if (c === 'no_server_key') {
-        if (!S.server) S.server = { key_set: false, key_masked: '', daily_limit: 0, used_today: 0, remaining: 0, date: '', admin: false, key_updated_at: '' };
+      if (c === 'bad_invite') {
+        /* 저장해 둔 초대 코드가 서버와 맞지 않음 — 지우고 다시 입력받는다. */
+        lsDel(K_INVITE);
+        S.invite = '';
+        if (S.server) S.server.invite_required = true;
+        renderServerBox();
+        setMsg('초대 코드가 맞지 않습니다. 다시 입력해 주세요.');
+        openInviteModal('초대 코드가 맞지 않습니다. 다시 입력해 주세요.');
+      } else if (c === 'no_server_key') {
+        if (!S.server) S.server = { key_set: false, key_masked: '', daily_limit: 0, used_today: 0, remaining: 0, date: '', admin: false, key_updated_at: '', invite_required: false, invite_default: false };
         S.server.key_set = false;
         renderServerBox();
         refreshKeyNotice();
@@ -3671,6 +3825,11 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     $('gearTop').addEventListener('click', openSettings);
     $('openSettings').addEventListener('click', openSettings);
     $('noticeSetup').addEventListener('click', openSettings);
+    /* 초대 코드 모달 */
+    if ($('inviteForm')) $('inviteForm').addEventListener('submit', submitInvite);
+    document.querySelectorAll('#inviteModal [data-invite-close]').forEach(function (n) {
+      n.addEventListener('click', closeInviteModal);
+    });
     document.querySelectorAll('#settingsModal [data-close]').forEach(function (n) {
       n.addEventListener('click', closeSettings);
     });
@@ -3684,6 +3843,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     if ($('srvRefreshBtn')) $('srvRefreshBtn').addEventListener('click', function () { srvMsg(''); loadServerStatus(); });
     if ($('srvSaveKeyBtn')) $('srvSaveKeyBtn').addEventListener('click', saveServerKey);
     if ($('srvClearKeyBtn')) $('srvClearKeyBtn').addEventListener('click', clearServerKey);
+    if ($('srvSaveInviteBtn')) $('srvSaveInviteBtn').addEventListener('click', saveInviteCode);
+    if ($('srvClearInviteBtn')) $('srvClearInviteBtn').addEventListener('click', clearInviteCode);
     $('modelSelect').addEventListener('change', function () {
       S.model = this.value;
       lsSet(K_MODEL, S.model);
@@ -3740,6 +3901,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       if (e.key !== 'Escape') return;
       if (!$('settingsModal').hidden) closeSettings();
       if (!$('adminModal').hidden) closeAdminModal();
+      if (!$('inviteModal').hidden) closeInviteModal();
       if (!$('installModal').hidden) closeInstallModal();
     });
   }
@@ -3875,6 +4037,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     registerWorker();
     S.model = lsGet(K_MODEL, DEFAULT_MODEL);
     if (['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-flash-latest'].indexOf(S.model) < 0) S.model = DEFAULT_MODEL;
+    S.invite = lsGet(K_INVITE, '');
     $('modelSelect').value = S.model;
     $('saveDate').value = todayStr();
     syncAdminLock();
