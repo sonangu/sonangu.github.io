@@ -369,6 +369,36 @@ footer a:hover{color:var(--sage)}
   var saved = 'ko';
   try{ saved = localStorage.getItem('ys-lang') || 'ko'; }catch(e){}
   applyLang(['ko','en','zh'].indexOf(saved) > -1 ? saved : 'ko');
+
+  /* ---------- Supabase: 연구노트·추천 글 최신 내용·숨김 반영 (2026-12-18) ----------
+     페이지가 열린 뒤 ys_curations를 읽어 정적 목록(ITEMS)을 갈아 끼운다.
+     오프라인·장애일 때는 정적 빌드 HTML이 그대로 남는다. */
+  var SUPABASE_URL = '__SUPABASE_URL__';
+  var SUPABASE_ANON = '__SUPABASE_ANON__';
+  function sbRowToCur(r){
+    return {
+      id: r.id, date: r.date || '', lang: r.lang || '',
+      source: (r.source != null ? r.source : ''), title: (r.title != null ? r.title : {}),
+      url: r.url || '', urlEn: r.url_en || '',
+      cta: (r.cta != null ? r.cta : {}), quote: (r.quote != null ? r.quote : {}),
+      note: (r.note != null ? r.note : {}), tags: (r.tags != null ? r.tags : []),
+      author: (r.author != null ? r.author : {})
+    };
+  }
+  function loadSupabase(){
+    if(!SUPABASE_URL || !SUPABASE_ANON || !window.fetch) return;
+    fetch(SUPABASE_URL + '/rest/v1/ys_curations?select=*&hidden=eq.false&order=sort.asc', {
+      headers: {'apikey': SUPABASE_ANON, 'Authorization': 'Bearer ' + SUPABASE_ANON},
+      cache: 'no-store'
+    }).then(function(r){ if(!r.ok) throw new Error('sb ' + r.status); return r.json(); })
+      .then(function(rows){
+        if(!Array.isArray(rows) || !rows.length) return;
+        ITEMS.length = 0;
+        for(var i = 0; i < rows.length; i++) ITEMS.push(sbRowToCur(rows[i]));
+        render();
+      }).catch(function(){ /* 오프라인·장애: 정적 HTML 그대로 */ });
+  }
+  try{ loadSupabase(); }catch(e){}
 })();
 </script>
 </body>

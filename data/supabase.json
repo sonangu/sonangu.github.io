@@ -1,0 +1,5 @@
+{
+  "url": "https://hwkpqlninxxgogxeyeub.supabase.co",
+  "anon_key": "sb_publishable_3IsPx17jop5M2vFsfobzQg_4cjQkQyT",
+  "note": "홈페이지가 읽는 공개 설정입니다(publishable 키 — 공개되어도 되는 키). 비밀번호·service_role 키는 여기 두지 않습니다. 기존 teamplay-bridge 프로젝트 안의 ys_publications · ys_curations 테이블을 씁니다."
+}

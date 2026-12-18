@@ -521,8 +521,19 @@ html.paging-ready[data-page="contact"] footer{display:block}
   .ql-viewport.is-flowing{overflow-x:auto; -webkit-mask-image:none; mask-image:none}
   .ql-viewport.is-flowing .ql-track{animation:none !important; width:auto}
 }
+/* 관리자 로그인 바 · 관리자 전용 앱 카드 (2026-12-18) */
+body.adm-on{padding-bottom:64px}
+.adminbar{position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:90; display:none; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; max-width:calc(100% - 20px); padding:8px 12px 8px 16px; background:rgba(34,38,42,.93); color:#fff; border-radius:999px; box-shadow:0 6px 24px rgba(20,22,24,.3); font-size:13px; backdrop-filter:saturate(140%) blur(8px)}
+.adminbar.on{display:flex}
+.adminbar .ab-st{font-weight:600; white-space:nowrap}
+.adminbar a,.adminbar button{appearance:none; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.12); color:#fff; border-radius:999px; padding:6px 12px; font-size:12.5px; line-height:1.3; cursor:pointer; white-space:nowrap; font-family:inherit; text-decoration:none}
+.adminbar a:hover,.adminbar button:hover{background:rgba(255,255,255,.24)}
+.adminbar button#abLogout{border-color:rgba(255,170,150,.6); background:rgba(169,97,63,.62)}
+.app-row.admin-only{display:none}
+.app-row.admin-only.on{display:grid; border-color:#D8C7A8; background:linear-gradient(150deg,#FFFDF8 0%,#F7F1E4 100%)}
+@media (max-width:560px){ .adminbar{bottom:10px; border-radius:16px; padding:8px 10px; font-size:12px; gap:6px} .adminbar a,.adminbar button{padding:5px 10px; font-size:12px} }
 @media print{
-  .topbar,.langnote,.toolbar,.toast,.actions,.mml,.sec-toggle,.pager,.nextbar{display:none !important}
+  .topbar,.langnote,.toolbar,.toast,.actions,.mml,.sec-toggle,.pager,.nextbar,.adminbar{display:none !important}
   .page,.page.is-active,footer{display:block !important}
   .sec-body[hidden]{display:block !important}
   .book-list[hidden]{display:grid !important}
@@ -734,6 +745,14 @@ html.paging-ready[data-page="contact"] footer{display:block}
     </div>
   </div>
 </header>
+
+<!-- 관리자 로그인 바 (admin.html과 같은 yslee.admin.token — 로그인 상태가 살아 있을 때만 보인다) -->
+<div class="adminbar" id="adminBar" role="region" aria-label="관리자 로그인 상태">
+  <span class="ab-st">🔓 관리자 로그인됨</span>
+  <a href="admin.html">작업실</a>
+  <a href="gwansang.html">🔮 관상 분석실</a>
+  <button type="button" id="abLogout">로그아웃</button>
+</div>
 
 <div class="langnote" id="langnote">
   <div class="wrap">
@@ -1134,6 +1153,23 @@ html.paging-ready[data-page="contact"] footer{display:block}
             <span class="app-note" data-i18n="apps9.note">yslee.pe.kr/apps/lecture-translator.html · 설치 없이</span>
           </div>
         </article>
+        <!-- 관리자에게만 보이는 카드 — admin.html 로그인 상태일 때만 스크립트가 표시한다 (2026-12-18) -->
+        <article class="app-row admin-only" id="adminAppCard" hidden>
+          <div class="num">관리자</div>
+          <div class="app-body">
+            <div class="app-top">
+              <span class="k">관리자 전용 · 관상 판독</span>
+              <span class="app-badge soul">관리자</span>
+            </div>
+            <h3>🔮 관상 분석실</h3>
+            <p>사진을 올리면 전통 관상 기준으로 삼정·오악·오관과 얼굴의 점·흉터까지 판독해 주는 관리자 전용 앱입니다. 일반용은 누구나 바로 쓰고, 직설 분석이 담긴 관리자용은 같은 관리자 로그인으로 열립니다.</p>
+            <p class="meta">사진 판독 · 정면·측면·동영상 · 결과 PDF 저장·공유 · 관상 기록</p>
+          </div>
+          <div class="app-actions">
+            <a class="app-open" href="gwansang.html">관상 분석실 열기 →</a>
+            <span class="app-note">yslee.pe.kr/gwansang.html · 관리자 전용</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1476,7 +1512,7 @@ html.paging-ready[data-page="contact"] footer{display:block}
     if(slideHref) L.push('<a class="pdflink slides" href="'+esc(slideHref)+'" target="_blank" rel="noopener" title="'+esc(t('slide.tip'))+'">'
       + '<span class="tagpdf">PPT</span>'+(slideLbl ? esc(slideLbl)+' ' : ' ')+'<span aria-hidden="true">↗</span></a>');
     if(p.kind === 'article' && !p.pdf && !p.pdfEn && !p.pdfZh) L.push('<span class="soon">'+esc(t('pdf.soon'))+'</span>');
-    L.push('<a class="detail" href="p/'+esc(p.id)+'.html" title="'+esc(t('link.detail.title'))+'">'
+    if(!p._noDetail) L.push('<a class="detail" href="p/'+esc(p.id)+'.html" title="'+esc(t('link.detail.title'))+'">'
       + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.4.6l2.5-2.5a5 5 0 0 0-7-7L11.5 5.5"/><path d="M14 11a5 5 0 0 0-7.4-.6L4.1 12.9a5 5 0 0 0 7 7l1.4-1.4"/></svg>'
       + '<span>'+esc(t('link.detail'))+'</span></a>');
     L.push('<button type="button" class="citebtn" data-cite="'+esc(p.id)+'" title="'+esc(t('cite.btn'))+'">'
@@ -1491,6 +1527,8 @@ html.paging-ready[data-page="contact"] footer{display:block}
       /* pinBottom: 연도와 무관하게 목록 맨 아래에 고정 (박사학위논문) */
       if(a.pinBottom && !b.pinBottom) return 1;
       if(b.pinBottom && !a.pinBottom) return -1;
+      /* Supabase에서 읽은 목록은 작업실에서 정한 순서(_sort)를 따른다 (2026-12-18) */
+      if(typeof a._sort === 'number' && typeof b._sort === 'number' && a._sort !== b._sort) return a._sort - b._sort;
       if(b.year !== a.year) return b.year - a.year;
       return (b.month||0) - (a.month||0);
     });
@@ -1549,7 +1587,10 @@ html.paging-ready[data-page="contact"] footer{display:block}
   /* ---------- books ---------- */
   function renderBooks(){
     var box = document.getElementById('bookList');
-    var books = PUBS.filter(function(p){return p.kind==='book';}).sort(function(a,b){return b.year-a.year;});
+    var books = PUBS.filter(function(p){return p.kind==='book';}).sort(function(a,b){
+      if(typeof a._sort === 'number' && typeof b._sort === 'number' && a._sort !== b._sort) return a._sort - b._sort;
+      return b.year-a.year;
+    });
     box.innerHTML = books.map(function(p){
       var title = titleOf(p);
       var spine = esc(title.length > 22 ? title.slice(0,20) + '…' : title);
@@ -1564,9 +1605,9 @@ html.paging-ready[data-page="contact"] footer{display:block}
         +   '<p class="meta">' + authorsHTML(p) + ' <em>·</em> ' + esc(venueOf(p)) + (p.vol ? ' <em>·</em> ' + esc(p.vol) : '') + (p.pages ? ' <em>·</em> ' + esc(pagesTxt(p)) : '') + '</p>'
         +   (p.abs ? '<p class="note">' + esc(p.abs) + '</p>' : '')
         +   '<div class="links">'
-        +     '<a class="detail" href="p/' + esc(p.id) + '.html" title="' + esc(t('link.detail.title')) + '">'
+        +     (p._noDetail ? '' : '<a class="detail" href="p/' + esc(p.id) + '.html" title="' + esc(t('link.detail.title')) + '">'
         +       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.4.6l2.5-2.5a5 5 0 0 0-7-7L11.5 5.5"/><path d="M14 11a5 5 0 0 0-7.4-.6L4.1 12.9a5 5 0 0 0 7 7l1.4-1.4"/></svg>'
-        +       '<span>' + esc(t('link.detail')) + '</span></a>'
+        +       '<span>' + esc(t('link.detail')) + '</span></a>')
         +     '<button type="button" class="citebtn" data-cite="' + esc(p.id) + '" title="' + esc(t('cite.btn')) + '">'
         +       '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a2 2 0 0 0-2 2v9"/></svg>'
         +       '<span class="clabel">' + esc(t('cite.btn')) + '</span></button>'
@@ -2184,8 +2225,53 @@ html.paging-ready[data-page="contact"] footer{display:block}
     }
   });
 
+  /* ---------- Supabase: 홈페이지 최신 내용·숨김·순서 반영 (2026-12-18) ----------
+     페이지가 열린 뒤 Supabase의 ys_publications를 읽어 정적 데이터(PUBS)를 갈아 끼운다.
+     오프라인·장애일 때는 지금까지처럼 정적 빌드 HTML이 그대로 남는다(build.py가 주소·키를 넣는다). */
+  var SUPABASE_URL = 'https://hwkpqlninxxgogxeyeub.supabase.co';
+  var SUPABASE_ANON = 'sb_publishable_3IsPx17jop5M2vFsfobzQg_4cjQkQyT';
+  var STATIC_IDS = {};
+  (function(){ for(var si=0; si<PUBS.length; si++){ STATIC_IDS[PUBS[si].id] = true; } })();
+  function sbRowToPub(r){
+    var p = {
+      id: r.id, kind: r.kind || 'article', year: r.year, month: r.month || null,
+      grade: r.grade || '', t: r.t || '', te: r.te || '', tz: r.t_zh || '',
+      a: r.a || [], v: r.v || '', ve: r.ve || '', vol: r.vol || '', pages: r.pages || '',
+      doi: r.doi || '', kci: r.kci || '', dbpia: r.dbpia || '', isbn: r.isbn || '', riss: r.riss || '',
+      abs: r.abs || '', absEn: r.abs_en || '', absZh: r.abs_zh || '',
+      langs: r.langs || ['ko'],
+      pdf: r.pdf_url || '', pdfEn: r.pdf_en_url || '', pdfZh: r.pdf_zh_url || '',
+      cover: r.cover || '', slidesPdf: r.slides_pdf || '', slidesUrl: r.slides_url || '',
+      pinBottom: !!r.pin_bottom, noZh: !!r.no_zh,
+      pdfKoTrans: !!r.pdf_ko_trans, pdfEnOriginal: !!r.pdf_en_original,
+      pdfEnTrans: !!r.pdf_en_trans, pdfZhTrans: !!r.pdf_zh_trans,
+      _sort: (typeof r.sort === 'number' ? r.sort : 0)
+    };
+    if (r.extra && typeof r.extra === 'object') { for (var k in r.extra) { if (!(k in p)) p[k] = r.extra[k]; } }
+    if (!STATIC_IDS[p.id]) p._noDetail = true;   /* 상세 페이지(p/{id}.html)가 없는 새 글 */
+    return p;
+  }
+  function loadSupabase(){
+    if(!SUPABASE_URL || !SUPABASE_ANON || !window.fetch) return;
+    fetch(SUPABASE_URL + '/rest/v1/ys_publications?select=*&hidden=eq.false&order=sort.asc', {
+      headers: {'apikey': SUPABASE_ANON, 'Authorization': 'Bearer ' + SUPABASE_ANON},
+      cache: 'no-store'
+    }).then(function(r){ if(!r.ok) throw new Error('sb ' + r.status); return r.json(); })
+      .then(function(rows){
+        if(!Array.isArray(rows) || !rows.length) return;
+        var next = rows.map(sbRowToPub);
+        PUBS.length = 0;
+        for(var i = 0; i < next.length; i++) PUBS.push(next[i]);
+        try{ renderStats(); }catch(e){}
+        try{ renderPubs(); }catch(e){}
+        try{ renderBooks(); }catch(e){}
+        try{ renderStatCounts(); }catch(e){}
+      }).catch(function(){ /* 오프라인·장애: 정적 HTML 그대로 */ });
+  }
+
   try{ loadStats(); }catch(e){}
   try{ countVisit(); }catch(e){}
+  try{ loadSupabase(); }catch(e){}
 })();
 </script>
 <!-- ============================================================
@@ -2740,5 +2826,81 @@ html.paging-ready[data-page="contact"] footer{display:block}
   try{ init(); }catch(e){}
 })();
 </script>
+<!-- 관리자 로그인 상태 (2026-12-18) — admin.html이 localStorage 'yslee.admin.token'에 저장한 토큰을
+     Apps Script admin_status로 확인해, 살아 있을 때만 관리자 바와 관상 분석실 카드를 보여 준다.
+     로그아웃 버튼을 누르기 전까지 admin.html · index.html · gwansang.html에서 그대로 유지된다. -->
+<script id="adminSessionScript">
+(function(){
+  var TOKEN_KEY = 'yslee.admin.token';
+  var API = 'https://script.google.com/macros/s/AKfycbwlbVkWp7bvusaxoPKDwKhcPy60jMCJdYJckjJzIIs96UgjEZZMu4ZRg68uqQgHNY5O/exec';
+  function $(id){ return document.getElementById(id); }
+  function getToken(){ try{ return localStorage.getItem(TOKEN_KEY) || ''; }catch(e){ return ''; } }
+  function setToken(t){ try{ if(t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); }catch(e){} }
+  function show(on){
+    var bar = $('adminBar'), card = $('adminAppCard');
+    if(bar){ bar.className = 'adminbar' + (on ? ' on' : ''); }
+    if(card){ card.className = 'app-row admin-only' + (on ? ' on' : ''); }
+    try{
+      var b = document.body;
+      if(on){ if(b.classList) b.classList.add('adm-on'); else b.className += ' adm-on'; }
+      else { if(b.classList) b.classList.remove('adm-on'); else b.className = b.className.replace(/\s*adm-on/g, ''); }
+    }catch(e){}
+  }
+  function post(action, token, body){
+    var o = body || {};
+    o.action = action; o.token = token;
+    return fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(o),
+      redirect: 'follow',
+      cache: 'no-store'
+    }).then(function(r){ return r.text(); }).then(function(txt){
+      var d = null; try{ d = JSON.parse(txt); }catch(e){ d = null; }
+      return d;
+    });
+  }
+  /* true = 유효, false = 만료·무효, null = 확인 불가(오프라인) */
+  function verify(token){
+    return post('admin_status', token).then(function(d){
+      if(!d || typeof d !== 'object' || d.ok === false || d.admin !== true) return false;
+      /* admin_status는 토큰이 살아 있을 때만 notes(숫자)를 싣는다 — gwansang.html과 같은 판별법 */
+      return (typeof d.notes === 'number');
+    }).catch(function(){ return null; });
+  }
+  function sync(){
+    var token = getToken();
+    if(!token){ show(false); return; }
+    verify(token).then(function(ok){
+      if(ok === true){ show(true); }
+      else if(ok === false){ setToken(''); show(false); }
+      else { show(false); }   /* 오프라인·일시 오류: 토큰은 그대로 둔다 */
+    });
+  }
+  var btn = $('abLogout');
+  if(btn){
+    btn.addEventListener('click', function(){
+      var t = getToken();
+      show(false);
+      btn.disabled = true;
+      var done = function(){
+        setToken('');
+        btn.disabled = false;
+        try{ location.reload(); }catch(e){}
+      };
+      if(!t){ done(); return; }
+      post('admin_logout', t).then(done, done);
+    });
+  }
+  /* 다른 탭에서 로그인·로그아웃하면 이 화면도 맞춘다 */
+  try{
+    window.addEventListener('storage', function(e){
+      if(e && e.key === TOKEN_KEY){ sync(); }
+    });
+  }catch(e){}
+  sync();
+})();
+</script>
+
 </body>
 </html>

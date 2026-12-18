@@ -291,6 +291,20 @@ main{padding-bottom:60px}
 .badge.ok{background:var(--sage-soft); border-color:#D6E0D6; color:#456052}
 .badge.warn{background:#FDF8EF; border-color:#EBDCC0; color:#7A5A24}
 .badge.bad{background:#FDF6F2; border-color:#EBD5C8; color:#8E4F32}
+
+/* Supabase 편집 시트 (2026-12-18) */
+.ibtn.edit{font-size:13px}
+.edit-grid{display:grid; gap:11px}
+.edit-grid .field input,.edit-grid .field select,.edit-grid .field textarea{width:100%}
+.edit-grid textarea{resize:vertical; min-height:66px}
+.edit-grid .row2{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+.edit-grid .row3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px}
+.edit-check{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink-2)}
+.edit-check input{width:18px; height:18px}
+.edit-note{margin:0; font-size:11.5px; color:var(--muted); line-height:1.6}
+.edit-sec{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--sage); font-weight:600; margin:4px 0 -4px}
+@media (max-width:520px){ .edit-grid .row3{grid-template-columns:1fr 1fr} }
+
 .pwform{display:grid; gap:10px; margin-top:10px}
 .foot-note{margin:10px 0 0; font-size:11.5px; color:var(--muted); line-height:1.7; word-break:keep-all}
 .logout-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
@@ -406,17 +420,18 @@ main{padding-bottom:60px}
             <h2>논문·저서 순서 · 노출</h2>
             <button type="button" class="btn" id="pAllOn">전체 보이기</button>
           </div>
-          <p class="hint">▲▼로 홈페이지 목록 순서를 바꾸고, <b>보임/숨김</b>으로 노출을 정합니다. 저장한 내용은 구글 시트 <b>AdminOrderDrafts</b>에 보관됩니다.</p>
+          <p class="hint">▲▼로 홈페이지 목록 순서를 바꾸고, <b>보임/숨김</b>으로 노출을 정합니다. <b>✎</b>를 누르면 제목·초록 등을 고칠 수 있고, <b>저장</b>을 누르면 구글 시트와 함께 <b>홈페이지(Supabase)</b>에 바로 반영됩니다.</p>
           <div class="tool-row">
             <input type="text" id="pQ" placeholder="제목으로 찾기" autocomplete="off" aria-label="논문·저서 찾기">
+            <button type="button" class="btn" id="newPub">＋ 새 논문·저서</button>
           </div>
           <div class="subhead" id="pSub"></div>
           <div class="olist" id="pubList"></div>
         </div>
 
         <div class="card">
-          <div class="card-head"><h2>추천 글 순서</h2></div>
-          <p class="hint">추천 글 페이지(<b>curation.html</b>)에 실리는 순서입니다.</p>
+          <div class="card-head"><h2>연구노트 · 추천 글</h2><button type="button" class="btn" id="newCur">＋ 새 연구노트</button></div>
+          <p class="hint">연구노트·추천 글(<b>curation.html</b>)의 순서와 노출입니다. <b>✎</b>로 제목·한 줄 평을 고치거나 새 연구노트를 더하고, <b>저장</b>을 누르면 홈페이지에 바로 반영됩니다.</p>
           <div class="olist" id="curList"></div>
         </div>
 
@@ -445,7 +460,7 @@ main{padding-bottom:60px}
         <div class="save-bar">
           <span class="state" id="saveState">아직 저장하지 않았습니다.</span>
           <button type="button" class="btn" id="exportJson">JSON 내보내기</button>
-          <button type="button" class="btn primary" id="saveOrder">시트에 저장</button>
+          <button type="button" class="btn primary" id="saveOrder">저장하고 반영</button>
         </div>
       </div>
 
@@ -512,6 +527,7 @@ main{padding-bottom:60px}
           </div>
           <dl class="kv">
             <div><dt>관리자 API</dt><dd id="stAdmin">확인 중…</dd></div>
+            <div><dt>홈페이지 DB</dt><dd id="stSb">확인 중…</dd></div>
             <div><dt>방문 통계</dt><dd id="stStats">확인 중…</dd></div>
             <div><dt>구글 시트</dt><dd><a id="sheetLink" href="https://docs.google.com/spreadsheets/d/12beSAYPwUunsRVp7uX4oiqqthxd7BcHajMSMVje5pDM/edit" target="_blank" rel="noopener">이용승 홈페이지 방문·다운로드 통계 ↗</a></dd></div>
             <div><dt>Apps Script</dt><dd><a id="scriptLinkTab" href="https://script.google.com/d/1teDnW-2sfhYvs7Ooaib-CUdrb1l_58xQ-Z4bQVP9ZpILOC47RgpPKhs0/edit" target="_blank" rel="noopener">이용승 홈페이지 방문·다운로드 카운터 ↗</a></dd></div>
@@ -577,6 +593,24 @@ main{padding-bottom:60px}
       <button type="button" class="btn" data-close="1">취소</button>
       <button type="button" class="btn primary" id="nSave">저장</button>
       <p class="msg" id="noteMsg" role="alert" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<!-- 논문·연구노트 편집 시트 (Supabase에 바로 저장) -->
+<div class="modal" id="editModal" hidden>
+  <div class="modal-veil" data-edit-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="editHeadline">
+    <div class="sheet-head">
+      <h2 id="editHeadline">고치기</h2>
+      <button type="button" class="x" data-edit-close="1" aria-label="닫기">×</button>
+    </div>
+    <div class="sheet-body" id="editFields"></div>
+    <div class="sheet-foot">
+      <span class="sp"></span>
+      <button type="button" class="btn" data-edit-close="1">취소</button>
+      <button type="button" class="btn primary" id="editSave">홈페이지에 저장</button>
+      <p class="msg" id="editMsg" role="alert" aria-live="polite"></p>
     </div>
   </div>
 </div>
@@ -721,6 +755,203 @@ main{padding-bottom:60px}
     return d;
   }
 
+  /* ================= Supabase (홈페이지 DB · 2026-12-18) =================
+     홈페이지(yslee.pe.kr)는 Supabase의 ys_publications · ys_curations를 읽어 정적 HTML 위에
+     바로 반영한다. 작업실은 관리자 비밀번호로 Supabase Auth 세션을 열어(RLS: ys_admins)
+     고친 내용·순서·숨김을 저장한다. data/supabase.json에는 공개해도 되는 url과 publishable 키만 둔다. */
+  var SB = { url: '', key: '', email: 'yiyongseung@gmail.com', session: null, ready: false, cfgTried: false, lastErr: '' };
+  var SB_SESSION_KEY = 'yslee.sb.session';
+
+  function sbLoadCfg() {
+    if (SB.cfgTried) return Promise.resolve(SB.ready);
+    SB.cfgTried = true;
+    return fetch('data/supabase.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('cfg'); return r.json(); })
+      .then(function (d) {
+        if (d && d.url && d.anon_key) { SB.url = String(d.url).replace(/\/$/, ''); SB.key = d.anon_key; SB.ready = true; }
+        return SB.ready;
+      })
+      .catch(function () { SB.ready = false; return false; });
+  }
+  function sbLoadSession() {
+    var raw = '';
+    try { raw = localStorage.getItem(SB_SESSION_KEY) || ''; } catch (e) { raw = ''; }
+    var s = null;
+    if (raw) { try { s = JSON.parse(raw); } catch (e) { s = null; } }
+    SB.session = (s && s.access_token) ? s : null;
+    return SB.session;
+  }
+  function sbSaveSession(s) {
+    SB.session = s || null;
+    try { if (s) localStorage.setItem(SB_SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(SB_SESSION_KEY); } catch (e) {}
+  }
+  function sbStoreToken(d) {
+    if (!d || !d.access_token) return null;
+    var s = {
+      access_token: d.access_token,
+      refresh_token: d.refresh_token || '',
+      expires_at: (d.expires_at ? d.expires_at * 1000 : Date.now() + ((d.expires_in || 3600) * 1000)),
+      email: (d.user && d.user.email) || SB.email
+    };
+    sbSaveSession(s);
+    return s;
+  }
+  function sbSignIn(password) {
+    return sbLoadCfg().then(function (ok) {
+      if (!ok) throw new ApiError('sb_cfg', 'Supabase 설정을 읽지 못했습니다.');
+      return fetch(SB.url + '/auth/v1/token?grant_type=password', {
+        method: 'POST',
+        headers: { 'apikey': SB.key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: SB.email, password: password })
+      });
+    }).then(function (r) {
+      return r.json().then(function (d) {
+        if (!r.ok || !d || !d.access_token) throw new ApiError('sb_signin', (d && (d.error_description || d.msg || d.error)) || 'Supabase 로그인에 실패했습니다.');
+        return sbStoreToken(d);
+      });
+    });
+  }
+  function sbRefresh() {
+    var s = SB.session;
+    if (!s || !s.refresh_token) return Promise.reject(new ApiError('sb_session', 'Supabase 세션이 없습니다.'));
+    return fetch(SB.url + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      headers: { 'apikey': SB.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: s.refresh_token })
+    }).then(function (r) {
+      return r.json().then(function (d) {
+        if (!r.ok || !d || !d.access_token) { sbSaveSession(null); throw new ApiError('sb_session', 'Supabase 세션이 만료되었습니다. 로그아웃 후 다시 로그인해 주세요.'); }
+        return sbStoreToken(d);
+      });
+    });
+  }
+  function sbEnsureSession() {
+    return sbLoadCfg().then(function (ok) {
+      if (!ok) return null;
+      if (!SB.session) sbLoadSession();
+      var s = SB.session;
+      if (!s) return null;
+      if (s.expires_at && s.expires_at - 60000 > Date.now()) return s;
+      return sbRefresh().catch(function () { return null; });
+    });
+  }
+  function sbRest(method, path, body, extraHeaders) {
+    return sbEnsureSession().then(function (s) {
+      if (!s) throw new ApiError('sb_session', 'Supabase 로그인이 필요합니다. 로그아웃 후 다시 로그인해 주세요.');
+      var h = { 'apikey': SB.key, 'Authorization': 'Bearer ' + s.access_token, 'Content-Type': 'application/json' };
+      if (extraHeaders) for (var k in extraHeaders) h[k] = extraHeaders[k];
+      var init = { method: method, headers: h, cache: 'no-store' };
+      if (body !== undefined && body !== null) init.body = JSON.stringify(body);
+      return fetch(SB.url + '/rest/v1/' + path, init).then(function (r) {
+        return r.text().then(function (txt) {
+          var d = null; try { d = txt ? JSON.parse(txt) : null; } catch (e) { d = null; }
+          if (!r.ok) {
+            if (r.status === 401 || r.status === 403) SB.lastErr = '권한';
+            throw new ApiError('sb_http', (d && (d.message || d.hint)) || ('Supabase 응답 ' + r.status));
+          }
+          return d;
+        });
+      });
+    });
+  }
+
+  /* ---- 데이터 모양 바꾸기: Supabase 행 ↔ 사이트 data/*.json 항목 ---- */
+  function sbPubFromRow(r) {
+    var p = {
+      id: r.id, kind: r.kind || 'article', year: r.year, month: r.month,
+      grade: r.grade || '', t: r.t || '', te: r.te || '', tz: r.t_zh || '',
+      a: r.a || [], v: r.v || '', ve: r.ve || '', vol: r.vol || '', pages: r.pages || '',
+      doi: r.doi || '', kci: r.kci || '', dbpia: r.dbpia || '', isbn: r.isbn || '', riss: r.riss || '',
+      abs: r.abs || '', absEn: r.abs_en || '', absZh: r.abs_zh || '',
+      langs: r.langs || ['ko'],
+      pdf: r.pdf_url || '', pdfEn: r.pdf_en_url || '', pdfZh: r.pdf_zh_url || '',
+      cover: r.cover || '', slidesPdf: r.slides_pdf || '', slidesUrl: r.slides_url || '',
+      pinBottom: !!r.pin_bottom, noZh: !!r.no_zh,
+      pdfKoTrans: !!r.pdf_ko_trans, pdfEnOriginal: !!r.pdf_en_original,
+      pdfEnTrans: !!r.pdf_en_trans, pdfZhTrans: !!r.pdf_zh_trans,
+      hidden: !!r.hidden, sort: (typeof r.sort === 'number' ? r.sort : 0), _sb: true
+    };
+    if (r.extra && typeof r.extra === 'object') { for (var k in r.extra) { if (!(k in p)) p[k] = r.extra[k]; } }
+    return p;
+  }
+  function sbPubToRow(p, sort, hidden) {
+    var known = { id:1, kind:1, year:1, month:1, grade:1, t:1, te:1, tz:1, a:1, v:1, ve:1, vol:1, pages:1, doi:1, kci:1, dbpia:1, isbn:1, riss:1, abs:1, absEn:1, absZh:1, langs:1, pdf:1, pdfEn:1, pdfZh:1, cover:1, slidesPdf:1, slidesUrl:1, pinBottom:1, noZh:1, pdfKoTrans:1, pdfEnOriginal:1, pdfEnTrans:1, pdfZhTrans:1, hidden:1, sort:1, _sb:1 };
+    var extra = {};
+    for (var k in p) { if (!known[k]) extra[k] = p[k]; }
+    return {
+      id: p.id, kind: p.kind || 'article', year: Number(p.year) || 0, month: (p.month ? Number(p.month) : null),
+      grade: p.grade || null, t: p.t || '', te: p.te || null, t_zh: p.tz || null,
+      a: (p.a && p.a.length) ? p.a : [], v: p.v || null, ve: p.ve || null, vol: p.vol || null, pages: p.pages || null,
+      doi: p.doi || null, kci: p.kci || null, dbpia: p.dbpia || null, isbn: p.isbn || null, riss: p.riss || null,
+      abs: p.abs || null, abs_en: p.absEn || null, abs_zh: p.absZh || null,
+      langs: (p.langs && p.langs.length) ? p.langs : ['ko'],
+      pdf_url: p.pdf || null, pdf_en_url: p.pdfEn || null, pdf_zh_url: p.pdfZh || null,
+      cover: p.cover || null, slides_pdf: p.slidesPdf || null, slides_url: p.slidesUrl || null,
+      pin_bottom: !!p.pinBottom, no_zh: !!p.noZh,
+      pdf_ko_trans: !!p.pdfKoTrans, pdf_en_original: !!p.pdfEnOriginal,
+      pdf_en_trans: !!p.pdfEnTrans, pdf_zh_trans: !!p.pdfZhTrans,
+      extra: extra,
+      hidden: (hidden !== undefined) ? !!hidden : !!p.hidden,
+      sort: (sort !== undefined && sort !== null) ? sort : (Number(p.sort) || 0)
+    };
+  }
+  function sbCurFromRow(r) {
+    return {
+      id: r.id, date: r.date || '', lang: r.lang || '',
+      source: (r.source != null ? r.source : {}), title: (r.title != null ? r.title : {}),
+      url: r.url || '', urlEn: r.url_en || '',
+      cta: (r.cta != null ? r.cta : {}), quote: (r.quote != null ? r.quote : {}),
+      note: (r.note != null ? r.note : {}), tags: (r.tags != null ? r.tags : []),
+      author: (r.author != null ? r.author : {}), extra: (r.extra != null ? r.extra : {}),
+      hidden: !!r.hidden, sort: (typeof r.sort === 'number' ? r.sort : 0), _sb: true
+    };
+  }
+  function sbCurToRow(c, sort, hidden) {
+    return {
+      id: c.id, date: c.date || null, lang: c.lang || null,
+      source: c.source || {}, title: c.title || {}, url: c.url || null, url_en: c.urlEn || null,
+      cta: c.cta || {}, quote: c.quote || {}, note: c.note || {}, tags: c.tags || [], author: c.author || {},
+      extra: c.extra || {},
+      hidden: (hidden !== undefined) ? !!hidden : !!c.hidden,
+      sort: (sort !== undefined && sort !== null) ? sort : (Number(c.sort) || 0)
+    };
+  }
+  function sbLoadLists() {
+    return sbEnsureSession().then(function (s) {
+      if (!s) return null;
+      return Promise.all([
+        sbRest('GET', 'ys_publications?select=*&order=sort.asc'),
+        sbRest('GET', 'ys_curations?select=*&order=sort.asc')
+      ]).then(function (res) {
+        var pubs = (res[0] || []).map(sbPubFromRow);
+        var curs = (res[1] || []).map(sbCurFromRow);
+        if (!pubs.length && !curs.length) return null;
+        return { pubs: pubs, curs: curs };
+      });
+    }).catch(function (err) { SB.lastErr = (err && err.message) || ''; return null; });
+  }
+  function sbSaveOrder() {
+    return sbEnsureSession().then(function (s) {
+      if (!s) return false;
+      var jobs = [];
+      S.pubs.forEach(function (p, i) {
+        var h = !!S.hidePubs[p.id];
+        jobs.push(sbRest('PATCH', 'ys_publications?id=eq.' + encodeURIComponent(p.id), { sort: i, hidden: h }, { 'Prefer': 'return=representation' })
+          .then(function (d) {
+            if (!d || !d.length) return sbRest('POST', 'ys_publications?on_conflict=id', [sbPubToRow(p, i, h)], { 'Prefer': 'resolution=merge-duplicates,return=minimal' });
+          }));
+      });
+      S.curs.forEach(function (c, i) {
+        var h = !!S.hideCurs[c.id];
+        jobs.push(sbRest('PATCH', 'ys_curations?id=eq.' + encodeURIComponent(c.id), { sort: i, hidden: h }, { 'Prefer': 'return=representation' })
+          .then(function (d) {
+            if (!d || !d.length) return sbRest('POST', 'ys_curations?on_conflict=id', [sbCurToRow(c, i, h)], { 'Prefer': 'resolution=merge-duplicates,return=minimal' });
+          }));
+      });
+      return Promise.all(jobs).then(function () { return true; });
+    }).catch(function (err) { SB.lastErr = (err && err.message) || ''; return false; });
+  }
+
   /** 파일처럼 큰 본문을 올릴 때 — 올리는 진행률을 받으려고 XHR을 쓴다. */
   function postRaw(body, onProgress) {
     return new Promise(function (resolve, reject) {
@@ -796,8 +1027,11 @@ main{padding-bottom:60px}
       if (!d || !d.token) throw new ApiError('no_token', '로그인하지 못했습니다.');
       S.token = d.token;
       try { localStorage.setItem(TOKEN_KEY, d.token); } catch (e) {}
+      var pwUsed = pw;
       $('pw').value = '';
-      enterApp(true);
+      /* 같은 관리자 비밀번호로 Supabase 세션도 연다 — 실패해도 작업실은 그대로 쓸 수 있다 */
+      return sbSignIn(pwUsed).catch(function (e) { SB.lastErr = (e && e.message) || ''; sbSaveSession(null); return null; })
+        .then(function () { enterApp(true); });
     }).catch(function (err) {
       if (err.code === 'unknown_action') {
         showDeploy(true);
@@ -821,6 +1055,7 @@ main{padding-bottom:60px}
   function leaveApp(reason) {
     S.token = '';
     try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    try { sbSaveSession(null); } catch (e) {}
     $('noteModal').hidden = true;
     document.body.style.overflow = '';
     $('appView').hidden = true;
@@ -1119,12 +1354,28 @@ main{padding-bottom:60px}
       if (err.code === 'unauthorized' || err.code === 'session_expired') { leaveApp('로그인이 만료되었습니다. 다시 넣어 주세요.'); }
       return { order: {} };
     });
-    return Promise.all([p1, p2, p3]).then(function (res) {
+    var p4 = sbLoadLists();
+    return Promise.all([p1, p2, p3, p4]).then(function (res) {
       var pubs = (res[0].items || []), curs = (res[1].items || []), saved = (res[2] && res[2].order) || {};
-      var a = applySaved(pubs, saved.publications && saved.publications.data);
-      S.pubs = a.items; S.hidePubs = a.hide;
-      var b = applySaved(curs, saved.curations && saved.curations.data);
-      S.curs = b.items; S.hideCurs = b.hide;
+      var sbl = res[3];
+      if (sbl && sbl.pubs && sbl.pubs.length) {
+        /* 홈페이지가 실제로 읽는 Supabase 목록이 기준이다 */
+        S.pubs = sbl.pubs.slice();
+        S.hidePubs = {};
+        S.pubs.forEach(function (p) { if (p.hidden) S.hidePubs[p.id] = true; });
+      } else {
+        var a = applySaved(pubs, saved.publications && saved.publications.data);
+        S.pubs = a.items; S.hidePubs = a.hide;
+      }
+      if (sbl && sbl.curs && sbl.curs.length) {
+        S.curs = sbl.curs.slice();
+        S.hideCurs = {};
+        S.curs.forEach(function (c) { if (c.hidden) S.hideCurs[c.id] = true; });
+      } else {
+        var b = applySaved(curs, saved.curations && saved.curations.data);
+        S.curs = b.items; S.hideCurs = b.hide;
+      }
+      S.sbLoaded = !!(sbl && ((sbl.pubs && sbl.pubs.length) || (sbl.curs && sbl.curs.length)));
       S.savedAtP = saved.publications && saved.publications.updated_at;
       S.savedAtC = saved.curations && saved.curations.updated_at;
       S.drafts = (saved.drafts && saved.drafts.data) || [];
@@ -1172,7 +1423,12 @@ main{padding-bottom:60px}
     eye.setAttribute('aria-pressed', hideMap[item.id] ? 'false' : 'true');
     eye.setAttribute('aria-label', (hideMap[item.id] ? '숨김 — 누르면 보이게' : '보임 — 누르면 숨김'));
     eye.addEventListener('click', function () { toggleVis(kind, item.id); });
-    ctl.appendChild(up); ctl.appendChild(dn); ctl.appendChild(eye);
+    var ed = el('button', 'ibtn edit', '✎');
+    ed.type = 'button';
+    ed.setAttribute('aria-label', '고치기');
+    ed.title = '고치기';
+    ed.addEventListener('click', function () { openEditModal(kind, item); });
+    ctl.appendChild(up); ctl.appendChild(dn); ctl.appendChild(eye); ctl.appendChild(ed);
     row.appendChild(ctl);
     return row;
   }
@@ -1201,7 +1457,7 @@ main{padding-bottom:60px}
       var idx = S.pubs.indexOf(p);
       var row = orderRow(p, idx, S.pubs, S.hidePubs, 'pub');
       if (q) {  // 찾는 중에는 순서를 바꾸지 않도록 ▲▼를 잠근다
-        row.querySelectorAll('.ibtn').forEach(function (b) { if (!b.classList.contains('eye')) b.disabled = true; });
+        row.querySelectorAll('.ibtn').forEach(function (b) { if (!b.classList.contains('eye') && !b.classList.contains('edit')) b.disabled = true; });
       }
       list.appendChild(row);
     });
@@ -1317,9 +1573,11 @@ main{padding-bottom:60px}
       api('admin_order_save', { key: 'drafts', data: S.drafts }).then(function (d) { S.savedAtD = d.updated_at; })
     ];
     Promise.all(jobs).then(function () {
+      return sbSaveOrder();
+    }).then(function (sbOk) {
       S.dirty = false;
       renderSaveState();
-      toast('구글 시트에 저장했습니다.');
+      toast(sbOk ? '저장했습니다. 홈페이지에 바로 반영됐습니다.' : '구글 시트에 저장했습니다. (홈페이지 반영은 Supabase 세션을 연 뒤에 됩니다)');
     }).catch(function (err) {
       if (err.code === 'unauthorized' || err.code === 'session_expired') { leaveApp('로그인이 만료되었습니다. 다시 넣어 주세요.'); return; }
       toast(apiErrText(err));
@@ -1701,6 +1959,22 @@ main{padding-bottom:60px}
       }
       $('stChecked').textContent = nowStamp();
     });
+    loadSbStatus();
+  }
+
+  function loadSbStatus() {
+    if (!$('stSb')) return;
+    sbLoadCfg().then(function (ok) {
+      if (!ok) { badge('stSb', 'warn', '설정(data/supabase.json)을 읽지 못했습니다'); return; }
+      return sbEnsureSession().then(function (sess) {
+        if (!sess) { badge('stSb', 'warn', '세션 없음 — 로그아웃 후 다시 로그인해 주세요'); return; }
+        return sbRest('GET', 'ys_publications?select=id&hidden=eq.false&limit=1').then(function () {
+          badge('stSb', 'ok', '연결됨 — 홈페이지에 바로 반영합니다');
+        }).catch(function (err) {
+          badge('stSb', 'bad', '연결하지 못했습니다 — ' + ((err && err.message) || ''));
+        });
+      });
+    }).catch(function () { badge('stSb', 'bad', '확인하지 못했습니다'); });
   }
 
   function changePw(ev) {
@@ -1718,6 +1992,15 @@ main{padding-bottom:60px}
       $('pwCur').value = ''; $('pwNew').value = ''; $('pwNew2').value = '';
       say('비밀번호를 바꿨습니다. 다음부터 새 비밀번호로 들어오세요.', true);
       toast('비밀번호를 바꿨습니다.');
+      /* 홈페이지 DB(Supabase) 로그인 비밀번호도 같은 값으로 맞춰 둔다 */
+      sbEnsureSession().then(function (sess) {
+        if (!sess) return null;
+        return fetch(SB.url + '/auth/v1/user', {
+          method: 'PUT',
+          headers: { 'apikey': SB.key, 'Authorization': 'Bearer ' + sess.access_token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: n1 })
+        }).catch(function () {});
+      });
       loadStatus();
     }).catch(function (err) {
       if (err.code === 'unauthorized' || err.code === 'session_expired') { leaveApp('로그인이 만료되었습니다. 다시 넣어 주세요.'); return; }
@@ -1729,6 +2012,206 @@ main{padding-bottom:60px}
     var t = S.token;
     S.token = t;
     api('admin_logout').catch(function () {}).then(function () { leaveApp('로그아웃했습니다.'); });
+  }
+
+  /* ================= 논문·연구노트 편집 시트 (Supabase 저장) ================= */
+  var ED = { kind: '', isNew: false, orig: null };
+
+  function escA(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pickLang(v, lang) {
+    if (v == null) return '';
+    if (typeof v === 'object') return (v[lang] != null ? String(v[lang]) : '');
+    return String(v);
+  }
+  function todayYmd() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function fld(label, id, v, type, ph) {
+    type = type || 'text';
+    if (type === 'textarea') {
+      return '<label class="field"><span>' + escA(label) + '</span><textarea id="' + id + '" rows="3" placeholder="' + escA(ph || '') + '">' + escA(v) + '</textarea></label>';
+    }
+    return '<label class="field"><span>' + escA(label) + '</span><input type="' + type + '" id="' + id + '" value="' + escA(v) + '" placeholder="' + escA(ph || '') + '" autocomplete="off"></label>';
+  }
+  function selFld(label, id, v, opts) {
+    var h = '<label class="field"><span>' + escA(label) + '</span><select id="' + id + '">';
+    opts.forEach(function (o) { h += '<option value="' + escA(o[0]) + '"' + (o[0] === v ? ' selected' : '') + '>' + escA(o[1]) + '</option>'; });
+    return h + '</select></label>';
+  }
+  function val(id) { var n = $(id); return n ? String(n.value || '').trim() : ''; }
+
+  function editPubHTML(p) {
+    var isNew = !p;
+    p = p || { id: '', kind: 'article', year: (new Date()).getFullYear(), month: '', grade: '', t: '', te: '', tz: '', a: [], v: '', ve: '', vol: '', pages: '', doi: '', kci: '', isbn: '', abs: '', absEn: '', absZh: '', pdf: '', pdfEn: '', pdfZh: '', slidesPdf: '', hidden: false };
+    var kinds = [['article', '논문'], ['brief', '이슈브리프'], ['book', '저서'], ['review', '서평'], ['dissertation', '박사학위논문']];
+    var h = '<div class="edit-grid">';
+    if (isNew) h += fld('ID (영문·숫자·하이픈 — 주소에 쓰입니다)', 'eId', '', 'text', '예: 2026-new-paper');
+    h += fld('제목 (한국어)', 'eT', p.t, 'textarea');
+    h += fld('영문 제목', 'eTe', p.te);
+    h += fld('중문 제목', 'eTz', p.tz);
+    h += fld('저자 (쉼표로 구분)', 'eA', (p.a || []).join(', '));
+    h += '<div class="row3">' + selFld('종류', 'eKind', p.kind, kinds) + fld('연도', 'eYear', p.year, 'number') + fld('월', 'eMonth', p.month || '', 'number', '1~12') + '</div>';
+    h += fld('등급', 'eGrade', p.grade, 'text', 'KCI 등재 · 일반논문 · 저서(공저) …');
+    h += '<div class="row2">' + fld('학술지·출판사 (한국어)', 'eV', p.v) + fld('영문', 'eVe', p.ve) + '</div>';
+    h += '<div class="row2">' + fld('권·호', 'eVol', p.vol) + fld('쪽수', 'ePages', p.pages) + '</div>';
+    h += '<div class="row3">' + fld('DOI', 'eDoi', p.doi) + fld('KCI', 'eKci', p.kci) + fld('ISBN', 'eIsbn', p.isbn) + '</div>';
+    h += fld('초록 (한국어)', 'eAbs', p.abs, 'textarea');
+    h += fld('초록 (영문)', 'eAbsEn', p.absEn, 'textarea');
+    h += fld('초록 (중문)', 'eAbsZh', p.absZh, 'textarea');
+    h += '<div class="row2">' + fld('PDF (국문) 주소', 'ePdf', p.pdf) + fld('PDF (영문) 주소', 'ePdfEn', p.pdfEn) + '</div>';
+    h += '<div class="row2">' + fld('PDF (중문) 주소', 'ePdfZh', p.pdfZh) + fld('발표자료(PPT) 주소', 'eSlides', p.slidesPdf) + '</div>';
+    h += '<label class="edit-check"><input type="checkbox" id="eHidden"' + (p.hidden ? ' checked' : '') + '> 홈페이지에서 숨기기</label>';
+    h += '<p class="edit-note">주소는 사이트 안 상대 경로(예: papers/…pdf)나 https:// 주소를 그대로 적습니다. 저장하면 Supabase에 들어가 홈페이지 목록에 바로 반영됩니다.</p>';
+    return h + '</div>';
+  }
+
+  function editCurHTML(c) {
+    var isNew = !c;
+    c = c || { id: '', date: todayYmd(), lang: 'ko', title: {}, source: { ko: '이용승 교수 홈페이지 · 연구노트' }, note: {}, cta: { ko: '연구노트 읽기' }, url: '', urlEn: '', tags: [], hidden: false };
+    var h = '<div class="edit-grid">';
+    if (isNew) h += fld('ID (영문·숫자·하이픈 — 주소에 쓰입니다)', 'eId', '', 'text', '예: 2026-12-18-research-note');
+    h += '<div class="row2">' + fld('날짜', 'eDate', c.date, 'text', 'YYYY-MM-DD') + selFld('언어 배지', 'eLang', c.lang || 'ko', [['ko', '한국어'], ['en', 'English'], ['zh', '中文']]) + '</div>';
+    h += fld('제목 (한국어)', 'eCTitleKo', pickLang(c.title, 'ko'), 'textarea');
+    h += '<div class="row2">' + fld('제목 (영문)', 'eCTitleEn', pickLang(c.title, 'en')) + fld('제목 (중문)', 'eCTitleZh', pickLang(c.title, 'zh')) + '</div>';
+    h += fld('출처 (한국어)', 'eCSrcKo', pickLang(c.source, 'ko'), 'text', '이용승 교수 홈페이지 · 연구노트');
+    h += fld('한 줄 평 (한국어)', 'eCNoteKo', pickLang(c.note, 'ko'), 'textarea');
+    h += fld('한 줄 평 (영문)', 'eCNoteEn', pickLang(c.note, 'en'), 'textarea');
+    h += fld('한 줄 평 (중문)', 'eCNoteZh', pickLang(c.note, 'zh'), 'textarea');
+    h += fld('링크 (글 주소)', 'eCUrl', c.url, 'text', 'guides/…html 또는 https://…');
+    h += fld('영문판 링크 (선택)', 'eCUrlEn', c.urlEn || '');
+    h += '<div class="row2">' + fld('버튼 문구 (한국어)', 'eCCta', pickLang(c.cta, 'ko'), 'text', '연구노트 읽기') + fld('태그 (쉼표로 구분)', 'eCTags', (c.tags || []).map(function (x) { return pickLang(x, 'ko'); }).join(', ')) + '</div>';
+    h += '<label class="edit-check"><input type="checkbox" id="eHidden"' + (c.hidden ? ' checked' : '') + '> 큐레이션 페이지에서 숨기기</label>';
+    h += '<p class="edit-note">연구노트 본문 페이지(HTML)는 별도 파일이어야 링크가 열립니다. 여기서는 목록에 뜨는 카드 정보를 고치거나 새로 올립니다.</p>';
+    return h + '</div>';
+  }
+
+  function editMsg(text, ok) { var m = $('editMsg'); m.textContent = text || ''; m.className = 'msg' + (ok ? ' ok' : ''); }
+
+  function openEditModal(kind, item) {
+    ED.kind = kind; ED.isNew = !item; ED.orig = item || null;
+    $('editHeadline').textContent = item
+      ? (kind === 'pub' ? '논문·저서 고치기' : '연구노트·추천 글 고치기')
+      : (kind === 'pub' ? '새 논문·저서' : '새 연구노트');
+    $('editFields').innerHTML = kind === 'pub' ? editPubHTML(item) : editCurHTML(item);
+    editMsg('');
+    $('editModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () {
+      var f = $('editFields').querySelector('input,textarea,select');
+      if (f) { try { f.focus(); } catch (e) {} }
+    }, 60);
+  }
+  function closeEditModal() {
+    $('editModal').hidden = true;
+    document.body.style.overflow = '';
+    ED.kind = ''; ED.orig = null; ED.isNew = false;
+  }
+
+  function saveEdit() {
+    var btn = $('editSave');
+    busy(btn, true, '저장 중…');
+    editMsg('');
+    sbEnsureSession().then(function (sess) {
+      if (!sess) throw new ApiError('sb_session', 'Supabase 세션이 없습니다. 로그아웃한 뒤 다시 로그인해 주세요.');
+      if (ED.kind === 'pub') return saveEditPub();
+      return saveEditCur();
+    }).catch(function (err) {
+      if (err && (err.code === 'unauthorized' || err.code === 'session_expired')) { leaveApp('로그인이 만료되었습니다. 다시 넣어 주세요.'); return; }
+      editMsg((err && err.message) || '저장하지 못했습니다.');
+    }).then(function () { busy(btn, false); });
+  }
+
+  function saveEditPub() {
+    var orig = ED.orig;
+    var id = ED.isNew ? val('eId') : orig.id;
+    if (!id || !/^[a-z0-9][a-z0-9._-]*$/i.test(id)) throw new ApiError('bad', 'ID는 영문·숫자·하이픈으로 적어 주세요.');
+    var t = val('eT');
+    if (!t) throw new ApiError('bad', '제목을 적어 주세요.');
+    var year = parseInt(val('eYear'), 10);
+    if (!year) throw new ApiError('bad', '연도를 적어 주세요.');
+    var month = parseInt(val('eMonth'), 10);
+    var item = {};
+    if (orig) { for (var k in orig) item[k] = orig[k]; }
+    item.id = id; item.kind = val('eKind') || 'article'; item.year = year; item.month = isNaN(month) ? null : month;
+    item.grade = val('eGrade'); item.t = t; item.te = val('eTe'); item.tz = val('eTz');
+    item.a = val('eA') ? val('eA').split(/\s*,\s*/).filter(Boolean) : [];
+    item.v = val('eV'); item.ve = val('eVe'); item.vol = val('eVol'); item.pages = val('ePages');
+    item.doi = val('eDoi'); item.kci = val('eKci'); item.isbn = val('eIsbn');
+    item.abs = val('eAbs'); item.absEn = val('eAbsEn'); item.absZh = val('eAbsZh');
+    item.pdf = val('ePdf'); item.pdfEn = val('ePdfEn'); item.pdfZh = val('ePdfZh'); item.slidesPdf = val('eSlides');
+    item.hidden = $('eHidden').checked;
+    item.sort = (orig && typeof orig.sort === 'number') ? orig.sort : S.pubs.length;
+    if (!item.langs || !item.langs.length) item.langs = ['ko'];
+    var row = sbPubToRow(item, item.sort, item.hidden);
+    return sbRest('POST', 'ys_publications?on_conflict=id', [row], { 'Prefer': 'resolution=merge-duplicates,return=representation' })
+      .then(function (d) {
+        var saved = (d && d[0]) ? sbPubFromRow(d[0]) : item;
+        var idx = -1;
+        S.pubs.forEach(function (x, i) { if (x.id === id) idx = i; });
+        if (idx >= 0) S.pubs[idx] = saved; else S.pubs.push(saved);
+        if (saved.hidden) S.hidePubs[id] = true; else delete S.hidePubs[id];
+        S.dirty = false;
+        renderPubs(); renderSaveState(); closeEditModal();
+        toast('홈페이지에 반영했습니다.');
+      });
+  }
+
+  function saveEditCur() {
+    var orig = ED.orig;
+    var id = ED.isNew ? val('eId') : orig.id;
+    if (!id || !/^[a-z0-9][a-z0-9._-]*$/i.test(id)) throw new ApiError('bad', 'ID는 영문·숫자·하이픈으로 적어 주세요.');
+    var tk = val('eCTitleKo');
+    if (!tk) throw new ApiError('bad', '제목을 적어 주세요.');
+    var date = val('eDate');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new ApiError('bad', '날짜는 YYYY-MM-DD 형식으로 적어 주세요.');
+
+    var title;
+    if (orig && orig.title && typeof orig.title === 'object' && pickLang(orig.title, 'ko') === tk) {
+      title = {};
+      for (var kk in orig.title) title[kk] = orig.title[kk];
+    } else title = {};
+    title.ko = tk;
+    var te = val('eCTitleEn'); if (te) title.en = te; else if (!(orig && orig.title && typeof orig.title === 'object' && pickLang(orig.title, 'ko') === tk)) delete title.en;
+    var tz = val('eCTitleZh'); if (tz) title.zh = tz; else if (!(orig && orig.title && typeof orig.title === 'object' && pickLang(orig.title, 'ko') === tk)) delete title.zh;
+
+    var srcKo = val('eCSrcKo');
+    var source = (orig && orig.source && typeof orig.source === 'object' && pickLang(orig.source, 'ko') === srcKo) ? orig.source : (srcKo ? { ko: srcKo } : {});
+
+    var nKo = val('eCNoteKo'), nEn = val('eCNoteEn'), nZh = val('eCNoteZh');
+    var sameNote = orig && orig.note && typeof orig.note === 'object' && pickLang(orig.note, 'ko') === nKo && pickLang(orig.note, 'en') === nEn && pickLang(orig.note, 'zh') === nZh;
+    var note;
+    if (sameNote) note = orig.note;
+    else { note = {}; if (nKo) note.ko = nKo; if (nEn) note.en = nEn; if (nZh) note.zh = nZh; }
+
+    var ctaKo = val('eCCta');
+    var cta = (orig && orig.cta && typeof orig.cta === 'object' && pickLang(orig.cta, 'ko') === ctaKo) ? orig.cta : (ctaKo ? { ko: ctaKo } : {});
+
+    var rawTags = val('eCTags') ? val('eCTags').split(/\s*,\s*/).filter(Boolean) : [];
+    var oldTags = (orig && orig.tags) ? orig.tags : [];
+    var tags = rawTags.map(function (x) {
+      for (var i = 0; i < oldTags.length; i++) { if (pickLang(oldTags[i], 'ko') === x) return oldTags[i]; }
+      return x;
+    });
+
+    var item = orig ? JSON.parse(JSON.stringify(orig)) : {};
+    item.id = id; item.date = date; item.lang = val('eLang') || 'ko';
+    item.title = title; item.source = source; item.note = note; item.cta = cta;
+    item.url = val('eCUrl'); item.urlEn = val('eCUrlEn'); item.tags = tags;
+    item.hidden = $('eHidden').checked;
+    item.sort = (orig && typeof orig.sort === 'number') ? orig.sort : S.curs.length;
+    var row = sbCurToRow(item, item.sort, item.hidden);
+    return sbRest('POST', 'ys_curations?on_conflict=id', [row], { 'Prefer': 'resolution=merge-duplicates,return=representation' })
+      .then(function (d) {
+        var saved = (d && d[0]) ? sbCurFromRow(d[0]) : item;
+        var idx = -1;
+        S.curs.forEach(function (x, i) { if (x.id === id) idx = i; });
+        if (idx >= 0) S.curs[idx] = saved; else S.curs.push(saved);
+        if (saved.hidden) S.hideCurs[id] = true; else delete S.hideCurs[id];
+        S.dirty = false;
+        renderCurs(); renderSaveState(); closeEditModal();
+        toast('홈페이지에 반영했습니다.');
+      });
   }
 
   /* ================= 이벤트 ================= */
@@ -1764,6 +2247,7 @@ main{padding-bottom:60px}
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !$('noteModal').hidden) closeEditor();
+      if (e.key === 'Escape' && !$('editModal').hidden) closeEditModal();
       if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !$('noteModal').hidden) saveNote();
     });
 
@@ -1778,6 +2262,12 @@ main{padding-bottom:60px}
     $('addDraft').addEventListener('click', addDraft);
     $('saveOrder').addEventListener('click', saveOrder);
     $('exportJson').addEventListener('click', exportJson);
+    $('newPub').addEventListener('click', function () { openEditModal('pub', null); });
+    $('newCur').addEventListener('click', function () { openEditModal('cur', null); });
+    $('editSave').addEventListener('click', saveEdit);
+    document.querySelectorAll('#editModal [data-edit-close]').forEach(function (n) {
+      n.addEventListener('click', closeEditModal);
+    });
 
     $('recheck').addEventListener('click', loadStatus);
     $('pwForm').addEventListener('submit', changePw);
@@ -1801,6 +2291,8 @@ main{padding-bottom:60px}
   function boot() {
     fillSelects();
     bind();
+    sbLoadSession();
+    sbLoadCfg();
     pingVersion().then(function (state) {
       if (state === 'old') { setConn('warn', '새 버전 배포가 필요합니다'); showDeploy(true); }
       else if (state === 'offline') setConn('bad', '연결하지 못했습니다');
@@ -1815,12 +2307,13 @@ main{padding-bottom:60px}
         S.loaded.notes = true;
         enterApp(false);
       }).catch(function (err) {
-        S.token = '';
-        try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+        var dead = (err.code === 'unauthorized' || err.code === 'session_expired');
+        if (dead) { S.token = ''; try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
         if (err.code === 'session_expired') loginMsg('로그인이 만료되었습니다. 다시 넣어 주세요.');
         else if (err.code === 'unknown_action') { showDeploy(true); loginMsg('Apps Script 새 버전을 먼저 배포해 주세요.'); }
-        /* 토큰이 남아 있는데 연결이 안 되는 경우에는 조용히 로그인 화면만 보인다 */
-        setConn('', '로그인하지 않음');
+        else if (!dead) loginMsg('연결하지 못했습니다. 잠시 뒤 다시 열어 주세요. (로그인 상태는 그대로 남아 있습니다)');
+        /* 일시적 네트워크 오류로는 토큰을 지우지 않는다 — 홈페이지·관상 앱과 로그인 상태를 함께 유지한다 */
+        setConn(dead ? '' : 'bad', dead ? '로그인하지 않음' : '연결하지 못했습니다');
       });
     }
   }

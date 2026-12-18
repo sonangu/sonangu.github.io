@@ -61,9 +61,8 @@ GUIDES = [
     ("guides/migrant-suffrage.html", "0.8"),         # 2026-12-11
     ("guides/multicultural-receptivity.html", "0.8"),  # 2026-12-11
     ("guides/who-is-refugee.html", "0.8"),           # 2026-12-17
-    # 2026-12-16 칼럼(한국어판만) — 2026-12-17 교수님 지시로 비노출. 다시 올릴 때 이 줄과
-    # guides/column-2026-12-16-contribution-stay.html, data/curations.json 항목을 함께 되살린다.
-    # ("guides/column-2026-12-16-contribution-stay.html", "0.8"),
+    # 2026-12-16 첫 연구노트(당시 [칼럼]) — 2026-12-17 비노출 뒤 2026-12-18 [연구노트]로 복구
+    ("guides/column-2026-12-16-contribution-stay.html", "0.8"),
     ("guides/fake-news-en.html", "0.8"),             # 2026-12-11 영문판
     ("guides/poly-convivialism-en.html", "0.8"),
     ("guides/relational-citizenship-en.html", "0.8"),
@@ -151,6 +150,15 @@ HREFLANG = [("ko", SITE + "/"), ("en", SITE + "/en.html"),
 
 I18N = json.loads((BASE / "data" / "i18n.json").read_text(encoding="utf-8"))
 TEACH = json.loads((BASE / "data" / "teaching.json").read_text(encoding="utf-8"))
+
+# Supabase 공개 설정(2026-12-18) — url·publishable(anon) 키만 들어 있는 공개 파일이다.
+SUPABASE = {}
+try:
+    SUPABASE = json.loads((BASE / "data" / "supabase.json").read_text(encoding="utf-8"))
+except Exception:
+    SUPABASE = {}
+SB_URL = str(SUPABASE.get("url") or "")
+SB_ANON = str(SUPABASE.get("anon_key") or "")
 QL_I18N = {}   # build 시 data/quicklinks.json에서 채운다(바로가기 기관명)
 
 # 사람·사이트 이름의 언어별 표기 — 메타·JSON-LD alternateName에 함께 싣는다.
@@ -1969,7 +1977,9 @@ def main():
             .replace("__QUICKLINKS__", ql_html)
             .replace("__DATA__", js)
             .replace("__I18N__", i18n_js)
-            .replace("__TEACH__", teach_js))
+            .replace("__TEACH__", teach_js)
+            .replace("__SUPABASE_URL__", SB_URL)
+            .replace("__SUPABASE_ANON__", SB_ANON))
     sizes = {}
     for lang in LANGS:
         page = ssr(base, lang, items)
@@ -1997,7 +2007,9 @@ def main():
                      ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     cur_html = (ctpl
                 .replace("__CURATIONS__", cjs)
-                .replace("__CURATION_LD__", curation_ld(cur_items, SITE + "/curation.html")))
+                .replace("__CURATION_LD__", curation_ld(cur_items, SITE + "/curation.html"))
+                .replace("__SUPABASE_URL__", SB_URL)
+                .replace("__SUPABASE_ANON__", SB_ANON))
     (BASE / "curation.html").write_text(cur_html, encoding="utf-8")
 
     # 4) sitemap

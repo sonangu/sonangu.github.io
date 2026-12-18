@@ -1,7 +1,50 @@
 {
   "schema": 1,
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "items": [
+    {
+      "id": "2026-12-16-column-contribution-stay",
+      "date": "2026-12-16",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 연구노트",
+        "en": "Yongseung Lee's site · research note",
+        "zh": "李容承教授主页 · 研究笔记"
+      },
+      "title": {
+        "ko": "[연구노트] 기여를 증명해야 머물 수 있는가 — 최근 ‘재이주’와 체류 심사 흐름을 보며",
+        "en": "[Research Note] Must Migrants Prove Their Contribution in Order to Stay? — On ‘Re-migration’ and the Recent Turn in Stay Reviews",
+        "zh": "[研究笔记] 必须证明贡献才能留下吗——从最近的“再移民”与居留审查动向看"
+      },
+      "url": "guides/column-2026-12-16-contribution-stay.html",
+      "cta": {
+        "ko": "연구노트 읽기",
+        "en": "Read the research note",
+        "zh": "阅读研究笔记"
+      },
+      "note": {
+        "ko": "독일의 ‘재이주 조정사무소’와 난민 노동 의무, 호주 숙련이민 포인트제 개편, 칠레·니제르의 송환, 법무부의 사회통합프로그램 의무화 논의까지 — 체류를 ‘증명해야 하는 자격’으로 바꾸는 흐름을 관계적 시민권과 가짜뉴스 연구의 관점에서 다뤘습니다. 다문화 역차별에 동의한 44.8퍼센트 가운데 직접 겪은 사람은 27.1퍼센트뿐이라는 조사 결과도 함께 실었습니다.",
+        "en": "From Germany’s ‘re-migration office’ and labour duty for asylum seekers to Australia’s points-test overhaul, deportations in Chile and Niger, and the Korean Justice Ministry’s move to make social integration classes compulsory — a research note reading the turn toward stay as something migrants must keep proving, through the lenses of relational citizenship and fake-news research.",
+        "zh": "从德国设立“再移民协调办公室”与难民劳动义务、澳大利亚技术移民积分制改革、智利与尼日尔的遣返，到韩国法务部讨论将社会整合课程义务化——以关系性公民权与假新闻研究的观点，审视把居留变成“必须不断证明的资格”的动向。"
+      },
+      "tags": [
+        {
+          "ko": "재이주",
+          "en": "Re-migration",
+          "zh": "再移民"
+        },
+        {
+          "ko": "체류 심사",
+          "en": "Stay review",
+          "zh": "居留审查"
+        },
+        {
+          "ko": "관계적 시민권",
+          "en": "Relational citizenship",
+          "zh": "关系性公民权"
+        }
+      ]
+    },
     {
       "id": "2026-12-17-who-is-refugee-guide",
       "date": "2026-12-17",

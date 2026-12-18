@@ -1,18 +1,37 @@
 #!/usr/bin/env python3
-"""data/publications.json + tmp/teach.json -> supabase/seed.sql"""
+"""data/publications.json + data/curations.json -> supabase/seed.sql (2026-12-18)
+
+    2026-11-21 초안은 publications·books·courses로 나눠 담았으나, 실제 홈페이지 데이터는
+    data/publications.json 한 목록(저서는 kind='book')이므로 ys_publications 한 표에 그대로 담는다.
+    연구노트·추천 글은 data/curations.json -> ys_curations.
+
+    이미 들어 있는 행은 덮어쓰지 않는다(on conflict do nothing) — 교수님이 Supabase에서
+    고친 내용을 다시 심을 때 지우지 않기 위해서다.
+"""
 import json, pathlib
 
-base = pathlib.Path(__file__).parent.parent
-data = json.loads((base / "data" / "publications.json").read_text(encoding="utf-8"))
-teach = json.loads(pathlib.Path("/workspace/tmp/teach.json").read_text(encoding="utf-8"))
+base = pathlib.Path(__file__).resolve().parent.parent          # sites/leeyongseung
+here = pathlib.Path(__file__).resolve().parent                  # sites/leeyongseung/supabase
+pubs = json.loads((base / "data" / "publications.json").read_text(encoding="utf-8"))["items"]
+cur = json.loads((base / "data" / "curations.json").read_text(encoding="utf-8"))
+curs = cur.get("items") or []
+
+ADMIN_EMAIL = "yiyongseung@gmail.com"
 
 
 def q(v):
     if v is None:
         return "null"
-    if isinstance(v, int):
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, (int, float)):
         return str(v)
     return "'" + str(v).replace("'", "''") + "'"
+
+
+def j(v):
+    """jsonb 값"""
+    return q(json.dumps(v, ensure_ascii=False)) + "::jsonb"
 
 
 def arr(v):
@@ -21,71 +40,104 @@ def arr(v):
     return "array[" + ",".join(q(x) for x in v) + "]::text[]"
 
 
-def cols(vals, keys):
-    return ", ".join(vals.get(k) and q(vals.get(k)) or "null" for k in keys)
+# ---- ys_publications ----
+MAP = {
+    "tz": "t_zh", "absEn": "abs_en", "absZh": "abs_zh", "pdf": "pdf_url",
+    "pdfEn": "pdf_en_url", "pdfZh": "pdf_zh_url", "slidesPdf": "slides_pdf",
+    "slidesUrl": "slides_url", "pinBottom": "pin_bottom", "noZh": "no_zh",
+    "pdfKoTrans": "pdf_ko_trans", "pdfEnOriginal": "pdf_en_original",
+    "pdfEnTrans": "pdf_en_trans", "pdfZhTrans": "pdf_zh_trans",
+}
+PUB_COLS = ["id", "kind", "year", "month", "grade", "t", "te", "t_zh", "a", "v", "ve", "vol",
+            "pages", "doi", "kci", "dbpia", "isbn", "riss", "abs", "abs_en", "abs_zh", "langs",
+            "pdf_url", "pdf_en_url", "pdf_zh_url", "cover", "slides_pdf", "slides_url",
+            "pin_bottom", "no_zh", "pdf_ko_trans", "pdf_en_original", "pdf_en_trans",
+            "pdf_zh_trans", "extra", "hidden", "sort"]
+PUB_ARRAY = {"a", "langs"}
+PUB_BOOL = {"pin_bottom", "no_zh", "pdf_ko_trans", "pdf_en_original", "pdf_en_trans",
+            "pdf_zh_trans", "hidden"}
+PUB_JSON = {"extra"}
+KNOWN = set(MAP.values()) | {"id", "kind", "year", "month", "grade", "t", "te", "a", "v", "ve",
+                             "vol", "pages", "doi", "kci", "dbpia", "isbn", "riss", "abs", "langs",
+                             "cover"}
 
 
-PUB_COLS = ["id", "year", "month", "kind", "grade", "t", "te", "a", "v", "ve", "vol",
-            "pages", "doi", "kci", "dbpia", "isbn", "abs", "langs"]
-
-lines = ["-- 자동 생성: data/publications.json + 강의 6과목 (2026-11-21)", "begin;", ""]
-
-def pub_row(p):
-    vals = {
-        "id": p["id"], "year": p["year"], "month": p.get("month"), "kind": p["kind"],
-        "grade": p.get("grade"), "t": p.get("t"), "te": p.get("te"),
-        "a": p.get("a"), "v": p.get("v"), "ve": p.get("ve"), "vol": p.get("vol"),
-        "pages": p.get("pages"), "doi": p.get("doi"), "kci": p.get("kci"),
-        "dbpia": p.get("dbpia"), "isbn": p.get("isbn"), "abs": p.get("abs"),
-        "langs": p.get("langs") or ["ko"],
-    }
+def pub_row(i, p):
+    row = {}
+    extra = {}
+    for k, v in p.items():
+        if k in MAP:
+            row[MAP[k]] = v
+        elif k in KNOWN:
+            row[k] = v
+        else:
+            extra[k] = v
+    row["extra"] = extra
+    row["hidden"] = False
+    row["sort"] = i
+    row.setdefault("kind", "article")
+    row.setdefault("year", 0)
+    row.setdefault("t", "")
     out = []
-    for k in PUB_COLS:
-        v = vals[k]
-        out.append(arr(v) if k in ("a", "langs") else q(v))
+    for c in PUB_COLS:
+        v = row.get(c)
+        if c in PUB_ARRAY:
+            out.append(arr(v if isinstance(v, list) else ([v] if v else [])))
+        elif c in PUB_BOOL:
+            out.append("true" if v else "false")
+        elif c in PUB_JSON:
+            out.append(j(v or {}))
+        else:
+            out.append(q(v))
     return "(" + ", ".join(out) + ")"
 
-pubs = [p for p in data["items"] if p["kind"] != "book"]
-books = [p for p in data["items"] if p["kind"] == "book"]
 
-lines.append("insert into public.publications (" + ", ".join(PUB_COLS) + ") values")
-lines.append(",\n".join(pub_row(p) for p in pubs))
-lines.append("on conflict (id) do nothing;")
-lines.append("")
+# ---- ys_curations ----
+CUR_COLS = ["id", "date", "lang", "source", "title", "url", "url_en", "cta", "quote", "note",
+            "tags", "author", "extra", "hidden", "sort"]
+CUR_JSON = {"source", "title", "cta", "quote", "note", "tags", "author", "extra"}
+CUR_TXT = {"id", "date", "lang", "url", "url_en"}
+CUR_KNOWN = CUR_TXT | CUR_JSON
 
-BOOK_COLS = ["id", "year", "month", "grade", "t", "te", "a", "v", "ve", "vol", "pages", "isbn", "abs", "langs"]
-def book_row(p):
-    vals = {
-        "id": p["id"], "year": p["year"], "month": p.get("month"), "grade": p.get("grade"),
-        "t": p.get("t"), "te": p.get("te"), "a": p.get("a"), "v": p.get("v"), "ve": p.get("ve"),
-        "vol": p.get("vol"), "pages": p.get("pages"), "isbn": p.get("isbn"),
-        "abs": p.get("abs"), "langs": p.get("langs") or ["ko"],
-    }
+
+def cur_row(i, c):
+    row = {k: v for k, v in c.items() if k in CUR_KNOWN}
+    row["url_en"] = c.get("urlEn")
+    extra = {k: v for k, v in c.items() if k not in CUR_KNOWN and k != "urlEn"}
+    row["extra"] = extra
+    row["hidden"] = False
+    row["sort"] = i
     out = []
-    for k in BOOK_COLS:
-        v = vals[k]
-        out.append(arr(v) if k in ("a", "langs") else q(v))
+    for col in CUR_COLS:
+        v = row.get(col)
+        if col in CUR_JSON:
+            if col in ("source", "title", "cta", "quote", "note", "author"):
+                out.append(j(v if v is not None else {}))
+            else:
+                out.append(j(v if v is not None else []))
+        elif col == "hidden":
+            out.append("true" if v else "false")
+        elif col == "sort":
+            out.append(str(i))
+        else:
+            out.append(q(v))
     return "(" + ", ".join(out) + ")"
 
-lines.append("insert into public.books (" + ", ".join(BOOK_COLS) + ") values")
-lines.append(",\n".join(book_row(p) for p in books))
+
+lines = ["-- 자동 생성: data/publications.json + data/curations.json (2026-12-18, make_seed.py)", "begin;", ""]
+lines.append("insert into public.ys_publications (" + ", ".join(PUB_COLS) + ") values")
+lines.append(",\n".join(pub_row(i, p) for i, p in enumerate(pubs)))
 lines.append("on conflict (id) do nothing;")
 lines.append("")
-
-COURSE_COLS = ["sort", "t_ko", "k_ko", "d_ko", "t_en", "k_en", "d_en", "t_zh", "k_zh", "d_zh"]
-rows = []
-for i, c in enumerate(teach):
-    ko, en, zh = c.get("ko", {}), c.get("en", {}), c.get("zh", {})
-    rows.append("(" + ", ".join([
-        q(i), q(ko.get("t")), q(ko.get("k")), q(ko.get("d")),
-        q(en.get("t")), q(en.get("k")), q(en.get("d")),
-        q(zh.get("t")), q(zh.get("k")), q(zh.get("d")),
-    ]) + ")")
-lines.append("insert into public.courses (" + ", ".join(COURSE_COLS) + ") values")
-lines.append(",\n".join(rows) + ";")
+lines.append("insert into public.ys_curations (" + ", ".join(CUR_COLS) + ") values")
+lines.append(",\n".join(cur_row(i, c) for i, c in enumerate(curs)))
+lines.append("on conflict (id) do nothing;")
+lines.append("")
+lines.append("insert into public.ys_admins (email, name) values (%s, %s) on conflict (email) do nothing;"
+             % (q(ADMIN_EMAIL), q("이용승")))
 lines.append("")
 lines.append("commit;")
 
-out = pathlib.Path(__file__).parent / "seed.sql"
+out = here / "seed.sql"
 out.write_text("\n".join(lines) + "\n", encoding="utf-8")
-print(f"wrote {out} — {len(pubs)} publications, {len(books)} books, {len(teach)} courses, {out.stat().st_size} bytes")
+print("wrote %s — %d publications, %d curations, %d bytes" % (out, len(pubs), len(curs), out.stat().st_size))

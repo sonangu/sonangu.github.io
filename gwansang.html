@@ -3632,10 +3632,12 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       syncAdminLock();
       conn('ok');
       loadServerStatus();
-    }).catch(function () {
-      S.token = '';
+    }).catch(function (err) {
+      var c = (err && err.code) || '';
+      var dead = (c === 'unauthorized' || c === 'session_expired' || c === 'bad');
       S.adminUnlocked = false;
-      lsDel(TOKEN_KEY);
+      if (dead) { S.token = ''; lsDel(TOKEN_KEY); }
+      /* 일시적 네트워크 오류(unknown_action·network·bad_response)로는 토큰을 지우지 않는다 */
       syncAdminLock();
       conn('');
     });
