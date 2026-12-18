@@ -2057,8 +2057,8 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     '- headline: 이 얼굴의 인상과 전체 균형을 두세 문장. 덕담만 늘어놓지 말고 실제로 보이는 특징을 근거로 삼는다.\n' +
     '- five: 수·부·강녕·유호덕·고종명 다섯을 각각 0~100 점수와 한 줄 근거로. 사진으로 알 수 없는 항목은 50 전후로 두고 그 이유를 적는다.\n' +
     '- strengths: 눈에 띄는 좋은 점 3~5개. 원전 용어를 쓰되 괄호로 짧게 풀이한다.\n' +
-    '- cautions: 주의할 점 2~4개. part=부위, reading=어떻게 보이는지, fix=구체적 보완법. 겁주지 말고 "~하는 편이 좋겠다"로.\n' +
-    '- gaeun: 개운법 3~5개. title=한 줄 제목, how=실행 방법(눈두덩·태양기 스킨케어와 마사지 방향, 오행 색 옷·소품·음식, 산책·수면, 표정·말 습관, 머리 정돈 등 구체적으로), why=상학적 이유. 심상(매일 감사와 미소로 미간 명당을 여는 습관)은 반드시 한 가지 넣는다.\n' +
+    '- cautions: 주의할 점 2~4개. part=부위, reading=어떻게 보이는지, fix=그 부위의 관찰에 직결된 구체적 보완법(상투적 마사지·색상 추천 금지). 겁주지 말고 "~하는 편이 좋겠다"로.\n' +
+    '- gaeun: 이 사진에서 실제로 관찰된 부족하거나 막힌 부위·표정·습관(예: 가려진 이마, 흩어진 눈썹, 패인 삼각존, 처진 입꼬리, 뭉친 입술, 기색이 어두운 부위 등)에 1:1로 맞춘 맞춤형 개운법 3~4개. title=한 줄 제목, how=그 부위·습관을 바꾸는 구체적 실행법, why=이 얼굴의 어떤 특징 때문인지 상학적 이유. 어느 얼굴에나 똑같이 붙이는 상투적 조언(인당 마사지, 청색·특정 색 옷/소품, 추상적 명상·감사 등)은 사진에 직접 근거가 없으면 쓰지 않는다.\n' +
     '- talk: 이 관상을 소재로 학생과 대화를 여는 질문 2~3개. 가볍고 호기심을 끄는 말.\n' +
     '\n3) admin (관리자용 — 직설 분석)\n' +
     '- verdict: 가감 없는 총평 3~5문장. 좋은 점보다 실제로 문제가 되는 구조를 먼저.\n' +
@@ -2067,6 +2067,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     '- hyung: 흉으로 작용하는 구조 3~4개. 전통 상법이 말하는 시기와 부위를 함께.\n' +
     '- money, love, health, late: 재물·배우자·건강·말년을 각각 2문장 이내. 근거 부위를 함께.\n' +
     '- blunt: 이 사람이 가장 듣기 싫어할 핵심 한두 문장. 인신공격·외모 비하는 금지.\n' +
+    '- 관리자용 조언·보완(verdict·blunt·money·love·health·late에 섞어 쓰는 충고 포함): 실제로 판독에서 흉·약점으로 짚은 부위에 직결된 보완책만 쓰고, 상투적 마사지·특정 색상 추천은 쓰지 않는다.\n' +
     '\n4) limits\n' +
     '- seen: 사진에서 실제로 확인한 부위·요소 목록.\n' +
     '- unseen: 사진으로 판단할 수 없어 넘긴 항목 3~5개. what=항목, why=왜 사진으로 알 수 없는지, ask=무엇을 물어보거나 어떤 사진을 받으면 되는지.\n' +
@@ -2078,6 +2079,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     '- 일반용과 관리자용은 같은 판독에서 나온 것이어야 하고 서로 모순되지 않는다.\n' +
     '- 의학적 진단, 사망 시기·질병명의 단정은 하지 않는다. 전통 상법의 표현은 "전통 상법에서는 ~로 본다"로 적는다.\n' +
     '- 미신적 단정 대신 근거 부위를 밝힌다.\n' +
+    '- 보완책·조언(gaeun, cautions.fix, 관리자용 조언 등)은 실제로 판독에서 짚은 흉·약점 부위에 직결된 것만 쓰고, 인당 마사지·청색 계열 등 어느 얼굴에나 붙는 상투적 조언은 쓰지 않는다.\n' +
     '- 피부의 일시적 트러블은 상처·점으로 읽지 않는다. 고정된 흔적만 본다.\n' +
     '- 한국어로 쓴다. 번역투 대신 담백한 문장으로, 문장은 짧게. 전체 1,600~2,000자 안팎, 항목마다 1~2문장으로 핵심만.\n';
 
@@ -2999,16 +3001,21 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     }
     renderLimits(r);
     $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    /* 결과가 화면에 그려진 직후, 공유용 PDF 결과지를 백그라운드에서 미리 만들어 둔다. */
+    schedulePdfPreview();
   }
 
   function setMode(m) {
     if (m === 'admin' && !S.adminUnlocked) { openAdminModal(); return; }
+    var prevMode = reportMode();
     S.mode = m;
     var gen = m === 'general';
     $('modeGeneral').setAttribute('aria-selected', gen ? 'true' : 'false');
     $('modeAdmin').setAttribute('aria-selected', gen ? 'false' : 'true');
     $('paneGeneral').hidden = !gen;
     $('paneAdmin').hidden = gen;
+    /* 일반용↔관리자용을 바꾸면 결과지에 담기는 내용이 달라지므로 미리 만든 PDF도 다시 만든다. */
+    if (S.result && reportMode() !== prevMode) schedulePdfPreview();
   }
 
   /* ================= 복사 ================= */
@@ -3044,7 +3051,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       }
       if (g.strengths && g.strengths.length) { L.push(''); L.push('좋은 점: ' + g.strengths.join(' / ')); }
       (g.cautions || []).forEach(function (c) { L.push('주의(' + (c.part || '') + '): ' + c.reading + ' → ' + c.fix); });
-      (g.gaeun || []).forEach(function (x) { L.push('개운: ' + x.title + ' — ' + x.how); });
+      (g.gaeun || []).forEach(function (x) { L.push('개운: ' + x.title + ' — ' + (x.how || '') + (x.why ? ' (왜: ' + x.why + ')' : '')); });
       if (g.talk && g.talk.length) { L.push(''); L.push('대화 질문: ' + g.talk.join(' / ')); }
     }
     var dots = r.dots || [];
@@ -3058,10 +3065,15 @@ footer.foot b{color:var(--ink-2); font-weight:500}
       });
     }
     var lim = r.limits || {};
+    if (lim.seen && lim.seen.length) {
+      L.push('');
+      L.push('[확인한 부위]');
+      L.push('· ' + lim.seen.join(', '));
+    }
     if (lim.unseen && lim.unseen.length) {
       L.push('');
       L.push('[사진으로 확인 못 한 것]');
-      lim.unseen.forEach(function (u) { L.push('· ' + u.what + ' — ' + u.why); });
+      lim.unseen.forEach(function (u) { L.push('· ' + u.what + ' — ' + (u.why || '') + (u.ask ? ' → ' + u.ask : '')); });
     }
     return L.join('\n');
   }
@@ -3088,6 +3100,9 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   /* ================= PDF 저장 · 공유 ================= */
   var PDF_LIBS = null;        /* CDN 라이브러리 로드는 한 번만 시도한다 */
   var lastPdfBlob = null;     /* 방금 만든 PDF — 공유할 때 파일로 함께 보낸다 */
+  var lastPdfMode = '';       /* lastPdfBlob이 어느 모드(일반용/관리자용) 결과지인지 */
+  var pdfPreviewSeq = 0;      /* 미리 만들기 요청 세대 — 결과·모드가 바뀌면 옛 요청은 버린다 */
+  var pdfPreviewJob = null;   /* 지금 돌고 있는 미리 만들기(Promise) */
 
   function loadScriptOnce(src) {
     return new Promise(function (resolve, reject) {
@@ -3122,6 +3137,43 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     return String(s).replace(/[\\/:*?"<>|\s]+/g, '').slice(0, 40) || '이름없음';
   }
   function pdfFileName() { return '관상판독_' + fileSafe(reportPerson()) + '_' + todayStr() + '.pdf'; }
+
+  function setPdfPreview(blob) {
+    lastPdfBlob = blob || null;
+    lastPdfMode = blob ? reportMode() : '';
+    var sb = $('shareBtn');
+    if (sb) {
+      if (blob) sb.setAttribute('data-pdf-ready', '1');
+      else sb.removeAttribute('data-pdf-ready');
+    }
+  }
+
+  function clearPdfPreview() {
+    pdfPreviewSeq++;
+    pdfPreviewJob = null;
+    setPdfPreview(null);
+  }
+
+  /* 공유하기를 누르는 순간 사용자 동작(제스처)이 살아 있을 때 파일을 바로 보내도록,
+     결과가 그려지면 곧바로 PDF 결과지를 백그라운드에서 만들어 둔다. */
+  function schedulePdfPreview(delay) {
+    clearPdfPreview();
+    if (!S.result) return;
+    if ((S.result.face || {}).detected === false) return;
+    var token = pdfPreviewSeq;
+    pdfPreviewJob = new Promise(function (resolve) {
+      setTimeout(resolve, delay == null ? 120 : delay);
+    }).then(function () {
+      if (token !== pdfPreviewSeq || !S.result) return null;
+      return buildPdfBlob();
+    }).then(function (blob) {
+      if (token !== pdfPreviewSeq || !blob) return;
+      setPdfPreview(blob);
+    }).catch(function (err) {
+      if (token !== pdfPreviewSeq) return;
+      if (window.console && console.warn) console.warn('[gwansang] PDF 미리 만들기 실패', err);
+    });
+  }
 
   /* 지금 열려 있는 모드(일반용 또는 관리자용)만 담은 A4 리포트 조각. */
   function buildReportSheet() {
@@ -3218,27 +3270,52 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     }, 120);
   }
 
+  /* 결과지 PDF(Blob)만 만든다 — 다운로드는 savePdf, 미리 만들기는 schedulePdfPreview가 맡는다. */
+  function buildPdfBlob() {
+    return new Promise(function (resolve, reject) {
+      if (!S.result) { reject(new Error('no result')); return; }
+      var sheet = null;
+      function drop() { if (sheet && sheet.parentNode) sheet.parentNode.removeChild(sheet); }
+      ensurePdfLibs().then(function () {
+        sheet = buildReportSheet();
+        document.body.appendChild(sheet);
+        return window.html2canvas(sheet, { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false });
+      }).then(function (canvas) {
+        var cuts = pageCuts(sheet, canvas);
+        drop();
+        var pdf = renderPdf(canvas, cuts);
+        resolve(pdf.output('blob'));
+      }).catch(function (err) {
+        drop();
+        reject(err);
+      });
+    });
+  }
+
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename; a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      try { URL.revokeObjectURL(url); } catch (e) {}
+      if (a.parentNode) a.parentNode.removeChild(a);
+    }, 1500);
+  }
+
   function savePdf() {
     if (!S.result) return;
     var btn = $('pdfBtn');
     if (btn.disabled) return;
     var label = btn.textContent;
     btn.disabled = true; btn.textContent = 'PDF 만드는 중…';
-    var sheet = null;
-    function drop() { if (sheet && sheet.parentNode) sheet.parentNode.removeChild(sheet); }
-    ensurePdfLibs().then(function () {
-      sheet = buildReportSheet();
-      document.body.appendChild(sheet);
-      return window.html2canvas(sheet, { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false });
-    }).then(function (canvas) {
-      var cuts = pageCuts(sheet, canvas);
-      drop();
-      var pdf = renderPdf(canvas, cuts);
-      pdf.save(pdfFileName());
-      try { lastPdfBlob = pdf.output('blob'); } catch (e) { lastPdfBlob = null; }
+    var mode0 = reportMode();
+    buildPdfBlob().then(function (blob) {
+      downloadBlob(blob, pdfFileName());
+      if (reportMode() === mode0) setPdfPreview(blob);
       toast('PDF로 저장했습니다.');
     }).catch(function (err) {
-      drop();
       if (window.console && console.warn) console.warn('[gwansang] PDF 생성 실패', err);
       printFallback();
     }).then(function () {
@@ -3246,28 +3323,13 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     });
   }
 
-  /* 공유용 요약 — 카톡·문자에 붙기 좋게 짧게 줄인다. */
+  /* 공유 본문 — 결과지 전체 내용을 그대로 담는다. 웹주소는 넣지 않는다(링크 미리보기 방지). */
   function shareText() {
-    var r = S.result; if (!r) return '';
-    var L = [];
-    L.push('🔮 관상 판독 결과' + (S.ranAt ? ' (' + S.ranAt.toLocaleDateString('ko-KR') + ')' : ''));
-    if (reportMode() === 'admin' && r.admin) {
-      var a = r.admin;
-      if (a.verdict) L.push(a.verdict);
-      if (a.gil && a.gil.length) L.push('길: ' + a.gil.slice(0, 2).join(' / '));
-      if (a.hyung && a.hyung.length) L.push('흉: ' + a.hyung.slice(0, 2).join(' / '));
-    } else if (r.general) {
-      var g = r.general;
-      if (g.headline) L.push(g.headline);
-      if (g.strengths && g.strengths.length) L.push('좋은 점: ' + g.strengths.slice(0, 2).join(' / '));
-      if (g.gaeun && g.gaeun.length) L.push('개운: ' + g.gaeun.slice(0, 2).map(function (x) { return x.title; }).join(' / '));
-    }
-    L.push('— yslee.pe.kr/gwansang.html');
-    return L.join('\n');
+    return resultText();
   }
 
   function copyShareFallback(txt) {
-    function done() { toast('공유를 지원하지 않아 결과 요약을 복사했습니다. 붙여넣어 보내세요.'); }
+    function done() { toast('공유를 지원하지 않아 결과지 내용을 복사했습니다. 붙여넣어 보내세요.'); }
     function fallback() {
       var ta = document.createElement('textarea');
       ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -3283,21 +3345,41 @@ footer.foot b{color:var(--ink-2); font-weight:500}
   function shareResult() {
     if (!S.result) return;
     var txt = shareText();
-    var payload = { title: '관상 판독 결과', text: txt };
-    if (navigator.share) {
-      try {
-        if (lastPdfBlob && navigator.canShare && window.File) {
-          var f = new File([lastPdfBlob], pdfFileName(), { type: 'application/pdf' });
-          if (navigator.canShare({ files: [f] })) payload.files = [f];
-        }
-      } catch (e) {}
-      navigator.share(payload).catch(function (err) {
-        if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return;
-        copyShareFallback(txt);
-      });
+    var title = '관상 판독 결과';
+    if (!navigator.share) { copyShareFallback(txt); return; }
+
+    function go() {
+      var file = null;
+      if (lastPdfBlob && lastPdfMode === reportMode() && window.File) {
+        try { file = new File([lastPdfBlob], pdfFileName(), { type: 'application/pdf' }); } catch (e) { file = null; }
+      }
+      var canFile = false;
+      if (file && navigator.canShare) {
+        try { canFile = !!navigator.canShare({ files: [file] }); } catch (e) { canFile = false; }
+      }
+      function shareTextOnly() {
+        navigator.share({ title: title, text: txt }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyShareFallback(txt);
+        });
+      }
+      if (canFile) {
+        /* PDF 결과지 파일 자체를 보낸다. 파일 공유가 실패(NotAllowedError 등)하면 글로 한 번 더 시도한다. */
+        navigator.share({ title: title, text: txt, files: [file] }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          shareTextOnly();
+        });
+        return;
+      }
+      shareTextOnly();
+    }
+
+    /* 미리 만들기가 아직 끝나지 않았으면 잠깐 기다렸다가 파일로 보낸다(제스처 유효 시간 안). */
+    if (!lastPdfBlob && pdfPreviewJob) {
+      Promise.race([pdfPreviewJob, new Promise(function (res) { setTimeout(res, 1500); })]).then(go, go);
       return;
     }
-    copyShareFallback(txt);
+    go();
   }
 
   /* ================= 사전 ================= */
@@ -3509,6 +3591,7 @@ footer.foot b{color:var(--ink-2); font-weight:500}
     S.front = null;
     S.side = null;
     S.result = null;
+    clearPdfPreview();
     S.recordId = '';
     S.recordThumb = '';
     drawShot('front');
