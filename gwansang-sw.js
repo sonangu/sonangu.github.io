@@ -3,10 +3,14 @@
    - 다루는 범위: /gwansang 으로 시작하는 같은 주소의 GET 요청만. 홈페이지 다른 페이지와
      외부 API(Google Gemini·Apps Script) 요청은 respondWith를 하지 않고 그대로 네트워크로 보냅니다.
    - 전략: network-first — 온라인일 때는 늘 최신 파일을 받아 오고, 오프라인일 때만 캐시로 엽니다.
-     (gwansang.html은 자주 고치므로 캐시 우선이면 옛 화면이 남습니다.) */
+     (gwansang.html은 자주 고치므로 캐시 우선이면 옛 화면이 남습니다.)
+   - v2(2026-12-19): 페이지를 여는 요청(req.mode === 'navigate' 또는 /gwansang.html)은
+     fetch(req)만 하면 브라우저 HTTP 캐시(깃허브 페이지스 Cache-Control: max-age=600)의 옛 본이
+     올 수 있어(cache: 'no-cache')로 보내 늘 서버 최신본을 확인합니다. 캐시 이름도 올려
+     예전 v1 캐시는 활성화 때 지웁니다. */
 'use strict';
 
-var CACHE = 'gwansang-v1';
+var CACHE = 'gwansang-v2';
 var SHELL = [
   '/gwansang.html',
   '/gwansang-manifest.json',
@@ -58,11 +62,32 @@ self.addEventListener('fetch', function (e) {
   try { url = new URL(req.url); } catch (err) { return; }
   if (!inAppScope(url)) return;              // 관상 앱 밖은 손대지 않는다
   if (url.pathname === '/gwansang-sw.js') return;
-  e.respondWith(networkFirst(req));
+  e.respondWith(networkFirst(req, url));
 });
 
-function networkFirst(req) {
-  return fetch(req).then(function (res) {
+/* 페이지를 여는 요청은 브라우저 HTTP 캐시를 건너뛰고 서버에 조건부 요청을 보낸다.
+   (탐색 요청은 Request 생성자가 mode:'navigate' 복사에 예외를 낼 수 있어 try/catch로
+   일반 새 요청을 만들고, 그것도 안 되면 원래 요청 그대로 보낸다.) */
+function freshRequest(req, url) {
+  var isNav = req.mode === 'navigate' || url.pathname === '/gwansang.html' || url.pathname === '/gwansang';
+  if (!isNav) return req;
+  try {
+    return new Request(req, { cache: 'no-cache' });
+  } catch (err) {
+    try {
+      return new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' });
+    } catch (err2) {
+      return req;
+    }
+  }
+}
+
+function networkFirst(req, url) {
+  if (!url) {
+    try { url = new URL(req.url); } catch (err) { url = null; }
+  }
+  var target = url ? freshRequest(req, url) : req;
+  return fetch(target).then(function (res) {
     if (res && res.status === 200 && res.type === 'basic') {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) {
