@@ -197,6 +197,7 @@ main{padding-bottom:56px}
   body.print-only-result #resultCard{position:absolute; left:0; top:0; width:100%; border:0; border-radius:0;
     box-shadow:none; padding:0; background:#fff}
   body.print-only-result #resultCard .res-tools,
+  body.print-only-result #resultCard .res-tools-bottom,
   body.print-only-result #resultCard .font-bar,
   body.print-only-result #resultCard .savebar,
   body.print-only-result #resultCard .modes,
@@ -359,8 +360,12 @@ main{padding-bottom:56px}
 .dot-where{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-weight:600; color:var(--ink)}
 .dot-mode{flex:none; font-size:var(--fs-tiny); font-weight:500; border-radius:6px; padding:1px 6px; background:#F2EBDC; color:#7A5A24}
 .dot-mean{display:block; font-size:var(--fs-body-3); color:var(--ink-2); line-height:1.7}
+/* 결과 하단 저장·공유 도구 — 긴 관리자용 분석을 끝까지 읽고 내려와 바로 누를 수 있게 */
+.res-tools-bottom{margin-top:16px; padding-top:14px; border-top:1px solid var(--line-soft); display:flex; gap:6px; flex-wrap:wrap; justify-content:stretch}
+.res-tools-bottom .btn{flex:1 1 auto; min-height:42px; justify-content:center}
 /* 하단 새로 분석 */
 .res-again{margin-top:16px; padding-top:14px; border-top:1px solid var(--line-soft); display:grid; gap:8px}
+.res-tools-bottom + .res-again{margin-top:10px; padding-top:0; border-top:0}
 .res-again .btn.block{margin-top:0}
 
 /* 사전 */
@@ -556,7 +561,7 @@ try{var _gf=localStorage.getItem('ys_gwansang_font_v1');document.body.setAttribu
           </div>
           <div class="res-tools">
             <button type="button" class="btn sm" id="pdfBtn">📄 PDF 저장</button>
-            <button type="button" class="btn sm" id="shareBtn">📤 공유하기</button>
+            <button type="button" class="btn sm" id="shareBtn">📤 PDF 공유</button>
             <button type="button" class="btn sm" id="copyBtn">복사</button>
             <button type="button" class="btn sm" id="againBtn">새로</button>
           </div>
@@ -588,6 +593,11 @@ try{var _gf=localStorage.getItem('ys_gwansang_font_v1');document.body.setAttribu
         <div class="pane" id="paneAdmin" role="tabpanel" aria-labelledby="modeAdmin" hidden></div>
         <div class="limits" id="limitsBox"></div>
         <p class="usage" id="usageLine"></p>
+        <div class="res-tools-bottom no-print" id="resultToolsBottom" role="group" aria-label="결과 저장·공유">
+          <button type="button" class="btn sm" id="pdfBtnBottom">📄 PDF 저장</button>
+          <button type="button" class="btn sm" id="shareBtnBottom">📤 PDF 공유</button>
+          <button type="button" class="btn sm" id="copyBtnBottom">복사</button>
+        </div>
         <div class="res-again no-print">
           <button type="button" class="btn primary block" id="reanalyzeBtn">🔄 다시 분석</button>
           <button type="button" class="btn block" id="againBottomBtn">🔄 새로 분석</button>
@@ -3926,17 +3936,45 @@ try{var _gf=localStorage.getItem('ys_gwansang_font_v1');document.body.setAttribu
   function setPdfPreview(blob) {
     lastPdfBlob = blob || null;
     lastPdfMode = blob ? reportMode() : '';
-    var sb = $('shareBtn');
-    if (sb) {
+    shareActionButtons().forEach(function (sb) {
       if (blob) sb.setAttribute('data-pdf-ready', '1');
       else sb.removeAttribute('data-pdf-ready');
-    }
+    });
+  }
+
+  var PDF_BTN_LABEL = '📄 PDF 저장';
+  var SHARE_BTN_LABEL = '📤 PDF 공유';
+  function pdfActionButtons() {
+    return [$('pdfBtn'), $('pdfBtnBottom')].filter(function (b) { return !!b; });
+  }
+  function shareActionButtons() {
+    return [$('shareBtn'), $('shareBtnBottom')].filter(function (b) { return !!b; });
   }
 
   function clearPdfPreview() {
     pdfPreviewSeq++;
     pdfPreviewJob = null;
     setPdfPreview(null);
+  }
+
+  /* 지금 활성 모드(일반용/관리자용)에 맞는 공유용 PDF를 반드시 하나 확보한다.
+     미리 만들어 둔 것이 있으면 그대로, 진행 중인 미리 만들기가 있으면 끝날 때까지 기다리고,
+     실패했거나 없으면 그 자리에서 새로 만든다. */
+  function ensurePdfBlobForShare() {
+    var mode0 = reportMode();
+    function ready() { return (lastPdfBlob && lastPdfMode === mode0) ? lastPdfBlob : null; }
+    var have = ready();
+    if (have) return Promise.resolve(have);
+    var job = pdfPreviewJob;
+    var wait = job ? job.catch(function () {}) : Promise.resolve();
+    return wait.then(function () {
+      var got = ready();
+      if (got) return got;
+      return buildPdfBlob().then(function (blob) {
+        if (blob && reportMode() === mode0) setPdfPreview(blob);
+        return blob;
+      });
+    });
   }
 
   /* 공유하기를 누르는 순간 사용자 동작(제스처)이 살아 있을 때 파일을 바로 보내도록,
@@ -4091,10 +4129,9 @@ try{var _gf=localStorage.getItem('ys_gwansang_font_v1');document.body.setAttribu
 
   function savePdf() {
     if (!S.result) return;
-    var btn = $('pdfBtn');
-    if (btn.disabled) return;
-    var label = btn.textContent;
-    btn.disabled = true; btn.textContent = 'PDF 만드는 중…';
+    var btns = pdfActionButtons();
+    if (btns.some(function (b) { return b.disabled; })) return;
+    btns.forEach(function (b) { b.disabled = true; b.textContent = 'PDF 만드는 중…'; });
     var mode0 = reportMode();
     buildPdfBlob().then(function (blob) {
       downloadBlob(blob, pdfFileName());
@@ -4104,7 +4141,7 @@ try{var _gf=localStorage.getItem('ys_gwansang_font_v1');document.body.setAttribu
       if (window.console && console.warn) console.warn('[gwansang] PDF 생성 실패', err);
       printFallback();
     }).then(function () {
-      btn.disabled = false; btn.textContent = label;
+      btns.forEach(function (b) { b.disabled = false; b.textContent = PDF_BTN_LABEL; });
     });
   }
 
@@ -4133,20 +4170,32 @@ try{var _gf=localStorage.getItem('ys_gwansang_font_v1');document.body.setAttribu
     var title = '관상 판독 결과';
     if (!navigator.share) { copyShareFallback(txt); return; }
 
-    function go() {
+    var btns = shareActionButtons();
+    if (btns.some(function (b) { return b.disabled; })) return;
+
+    function setBusy(on) {
+      btns.forEach(function (b) {
+        b.disabled = on;
+        b.textContent = on ? 'PDF 준비 중…' : SHARE_BTN_LABEL;
+      });
+    }
+
+    function shareTextOnly() {
+      navigator.share({ title: title, text: txt }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyShareFallback(txt);
+      });
+    }
+
+    function sendWithPdf(blob) {
+      setBusy(false);
       var file = null;
-      if (lastPdfBlob && lastPdfMode === reportMode() && window.File) {
-        try { file = new File([lastPdfBlob], pdfFileName(), { type: 'application/pdf' }); } catch (e) { file = null; }
+      if (blob && window.File) {
+        try { file = new File([blob], pdfFileName(), { type: 'application/pdf' }); } catch (e) { file = null; }
       }
       var canFile = false;
       if (file && navigator.canShare) {
         try { canFile = !!navigator.canShare({ files: [file] }); } catch (e) { canFile = false; }
-      }
-      function shareTextOnly() {
-        navigator.share({ title: title, text: txt }).catch(function (err) {
-          if (err && err.name === 'AbortError') return;
-          copyShareFallback(txt);
-        });
       }
       if (canFile) {
         /* PDF 결과지 파일 자체를 보낸다. 파일 공유가 실패(NotAllowedError 등)하면 글로 한 번 더 시도한다. */
@@ -4159,12 +4208,14 @@ try{var _gf=localStorage.getItem('ys_gwansang_font_v1');document.body.setAttribu
       shareTextOnly();
     }
 
-    /* 미리 만들기가 아직 끝나지 않았으면 잠깐 기다렸다가 파일로 보낸다(제스처 유효 시간 안). */
-    if (!lastPdfBlob && pdfPreviewJob) {
-      Promise.race([pdfPreviewJob, new Promise(function (res) { setTimeout(res, 1500); })]).then(go, go);
-      return;
-    }
-    go();
+    if (lastPdfBlob && lastPdfMode === reportMode()) { sendWithPdf(lastPdfBlob); return; }
+
+    /* 아직 이 모드의 PDF가 없으면(모드 전환 직후 등) 실제로 만들어서 PDF 파일로 공유한다. */
+    setBusy(true);
+    ensurePdfBlobForShare().then(sendWithPdf, function (err) {
+      if (window.console && console.warn) console.warn('[gwansang] 공유용 PDF 생성 실패', err);
+      sendWithPdf(null);
+    });
   }
 
   /* ================= 사전 ================= */
@@ -4270,6 +4321,9 @@ try{var _gf=localStorage.getItem('ys_gwansang_font_v1');document.body.setAttribu
     $('copyBtn').addEventListener('click', copyResult);
     $('pdfBtn').addEventListener('click', savePdf);
     $('shareBtn').addEventListener('click', shareResult);
+    if ($('copyBtnBottom')) $('copyBtnBottom').addEventListener('click', copyResult);
+    if ($('pdfBtnBottom')) $('pdfBtnBottom').addEventListener('click', savePdf);
+    if ($('shareBtnBottom')) $('shareBtnBottom').addEventListener('click', shareResult);
     function againReset() {
       resetInputs();
       /* 사진을 올리는 자리로 돌아가 다음 사람을 바로 넣을 수 있게 */
