@@ -4164,12 +4164,14 @@ try{var _gf=localStorage.getItem('ys_gwansang_font_v1');document.body.setAttribu
     } else fallback();
   }
 
+  /* PDF 결과지 파일 하나만 공유한다.
+     - navigator.share에 text를 함께 넣지 않는다(카카오톡 등에서 PDF와 함께 결과 글이 전송되는 것 방지).
+     - 공유가 안 되는 환경·실패 시에는 글로 대신하지 않고 PDF 파일을 내려받게 한다.
+     - PDF를 비동기로 만든 뒤 공유하면 제스처가 만료되어 거부(NotAllowedError)될 수 있다.
+       이때는 PDF가 캐시에 준비된 것을 알리고 한 번 더 누르게 한다(다음 탭은 동기로 바로 공유). */
   function shareResult() {
     if (!S.result) return;
-    var txt = shareText();
     var title = '관상 판독 결과';
-    if (!navigator.share) { copyShareFallback(txt); return; }
-
     var btns = shareActionButtons();
     if (btns.some(function (b) { return b.disabled; })) return;
 
@@ -4180,41 +4182,44 @@ try{var _gf=localStorage.getItem('ys_gwansang_font_v1');document.body.setAttribu
       });
     }
 
-    function shareTextOnly() {
-      navigator.share({ title: title, text: txt }).catch(function (err) {
-        if (err && err.name === 'AbortError') return;
-        copyShareFallback(txt);
-      });
+    function savePdfInstead(blob) {
+      if (!blob) { toast('PDF를 만들지 못했습니다.'); return; }
+      downloadBlob(blob, pdfFileName());
+      toast('파일 공유가 어려워 PDF로 저장했습니다.');
     }
 
-    function sendWithPdf(blob) {
+    function sendWithPdf(blob, usedAsync) {
       setBusy(false);
+      if (!blob) { toast('PDF를 만들지 못했습니다.'); return; }
       var file = null;
-      if (blob && window.File) {
+      if (window.File) {
         try { file = new File([blob], pdfFileName(), { type: 'application/pdf' }); } catch (e) { file = null; }
       }
       var canFile = false;
-      if (file && navigator.canShare) {
+      if (file && navigator.share && navigator.canShare) {
         try { canFile = !!navigator.canShare({ files: [file] }); } catch (e) { canFile = false; }
       }
-      if (canFile) {
-        /* PDF 결과지 파일 자체를 보낸다. 파일 공유가 실패(NotAllowedError 등)하면 글로 한 번 더 시도한다. */
-        navigator.share({ title: title, text: txt, files: [file] }).catch(function (err) {
-          if (err && err.name === 'AbortError') return;
-          shareTextOnly();
-        });
-        return;
-      }
-      shareTextOnly();
+      if (!canFile) { savePdfInstead(blob); return; }
+      /* 파일 공유에는 title·files만 넘긴다 — text는 넣지 않는다. */
+      navigator.share({ title: title, files: [file] }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        if (usedAsync && lastPdfBlob && lastPdfMode === reportMode()) {
+          toast('PDF가 준비되었습니다. PDF 공유를 한 번 더 눌러 주세요.');
+          return;
+        }
+        savePdfInstead(blob);
+      });
     }
 
-    if (lastPdfBlob && lastPdfMode === reportMode()) { sendWithPdf(lastPdfBlob); return; }
+    if (lastPdfBlob && lastPdfMode === reportMode()) { sendWithPdf(lastPdfBlob, false); return; }
 
     /* 아직 이 모드의 PDF가 없으면(모드 전환 직후 등) 실제로 만들어서 PDF 파일로 공유한다. */
     setBusy(true);
-    ensurePdfBlobForShare().then(sendWithPdf, function (err) {
+    ensurePdfBlobForShare().then(function (blob) {
+      sendWithPdf(blob, true);
+    }, function (err) {
       if (window.console && console.warn) console.warn('[gwansang] 공유용 PDF 생성 실패', err);
-      sendWithPdf(null);
+      sendWithPdf(null, true);
     });
   }
 
