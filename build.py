@@ -61,6 +61,9 @@ GUIDES = [
     ("guides/migrant-suffrage.html", "0.8"),         # 2026-12-11
     ("guides/multicultural-receptivity.html", "0.8"),  # 2026-12-11
     ("guides/who-is-refugee.html", "0.8"),           # 2026-12-17
+    # 2026-12-21 연구노트 2편 — 「'31%의 함정'」·「기계적 처분과 일괄 배제 사이에서」
+    ("guides/note-2026-12-21-uk-31percent.html", "0.8"),
+    ("guides/note-2026-12-21-court-student-crackdown.html", "0.8"),
     # 2026-12-18 두 번째 연구노트 — 「보호 폐기 전에 물어야 할 것」
     ("guides/note-2026-12-18-membership-protection.html", "0.8"),
     # 2026-12-16 첫 연구노트(당시 [칼럼]) — 2026-12-17 비노출 뒤 2026-12-18 [연구노트]로 복구
@@ -1232,6 +1235,22 @@ LLMS_GUIDES_EN = [
      "The Refugee Act’s definition and screening criteria, a recognition rate stuck near two per cent, the structure of hostility behind the 2018 Jeju arrivals, and three grounds for receiving refugees — with the 2025 statistics"),
 ]
 
+# 연구노트(정기 칼럼 아카이브) — 2026-12-18 첫 정비 때 llms에서 빠져 있던 12-16·12-18 두 편을 2026-12-21에 함께 보완.
+LLMS_NOTES = [
+    ("'31%의 함정' — 영국 보수·극우 정당은 왜 숫자 하나만 오려 냈을까",
+     "/guides/note-2026-12-21-uk-31percent.html",
+     "영국 법무부의 2020~2025년 국적별 유죄 판결 통계에서 개혁당·보수당이 ‘여성 성폭행 유죄의 31%’만 떼어 내 망명 제도 중단과 유럽인권협약 탈퇴를 거론한 일을, 「가짜뉴스는 어떻게 확산되는가?」의 ‘부분적 사실’ 분석으로 읽은 연구노트"),
+    ("기계적 처분과 일괄 배제 사이에서 — 법원 판결과 유학생 단속이 묻는 것",
+     "/guides/note-2026-12-21-court-student-crackdown.html",
+     "서울행정법원의 강제퇴거·출국정지 연장 동시 처분 위법 판결과 외국인 불법 배달 라이더 단속의 ‘유학생 원칙적 강제퇴거’ 기준을 「다공존주의」의 최소공존조건 사전적 우선성과 당사자 협상력 보전으로 살핀 연구노트"),
+    ("보호 폐기 전에 물어야 할 것 — 독일의 시리아인 보호지위 재심사와 ‘성원의 자격’",
+     "/guides/note-2026-12-18-membership-protection.html",
+     "독일 연방이주난민청(BAMF)의 시리아 여성·가족 보호지위 재심사 확대와 사회급여 수급자 우선 결정을 2022년 「어느 난민 가족의 한국살이」의 ‘성원의 자격’과 한나 아렌트의 ‘권리를 가질 권리’로 살핀 연구노트"),
+    ("기여를 증명해야 머물 수 있는가 — 최근 ‘재이주’와 체류 심사 흐름을 보며",
+     "/guides/column-2026-12-16-contribution-stay.html",
+     "독일 ‘재이주 조정사무소’와 난민 노동 의무, 호주 포인트제 개편, 칠레·니제르의 송환, 한국 사회통합프로그램 의무화 논의를 관계적 시민권과 가짜뉴스 연구의 관점에서 살핀 첫 연구노트"),
+]
+
 
 def _llms_venue(p):
     """학술지·출판사 + 권·총서 + 쪽수/ISBN을 한 줄로."""
@@ -1271,7 +1290,7 @@ def llms_txt(items):
     a(LLMS_SUMMARY_EN)
     a("")
     a("이 문서는 %s 의 AI용 안내입니다. 논문 %d편, 저서·교재 %d종, 이슈브리프 1편, 박사학위논문 1편, "
-      "서평 %d편의 서지와 초록, 한국어·영어·중국어 PDF, 해설 글, 수업·연구용 앱이 있습니다. "
+      "서평 %d편의 서지와 초록, 한국어·영어·중국어 PDF, 해설 글, 연구노트, 수업·연구용 앱이 있습니다. "
       "전체 서지·초록은 [llms-full.txt](%s/llms-full.txt) 한 파일로 받을 수 있습니다."
       % (SITE, len(arts), len(books), len(reviews), SITE))
     a("")
@@ -1290,6 +1309,11 @@ def llms_txt(items):
     a("### English explainers (same seven guides, in English)")
     a("")
     for title, path, note in LLMS_GUIDES_EN:
+        a("- [%s](%s%s): %s" % (title, SITE, path, note))
+    a("")
+    a("## 연구노트 (Research notes)")
+    a("")
+    for title, path, note in LLMS_NOTES:
         a("- [%s](%s%s): %s" % (title, SITE, path, note))
     a("")
     a("## 대표 논문 (Selected papers)")
@@ -1428,6 +1452,11 @@ def llms_full_txt(items):
     a("### 6.1 English explainers")
     a("")
     for title, path, note in LLMS_GUIDES_EN:
+        a("- [%s](%s%s): %s" % (title, SITE, path, note))
+    a("")
+    a("### 6.2 연구노트 (Research notes)")
+    a("")
+    for title, path, note in LLMS_NOTES:
         a("- [%s](%s%s): %s" % (title, SITE, path, note))
     a("")
     a("## 7. 수업·연구 앱")

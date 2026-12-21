@@ -1,7 +1,93 @@
 {
   "schema": 1,
-  "updated": "2026-12-18",
+  "updated": "2026-12-21",
   "items": [
+    {
+      "id": "2026-12-21-note-uk-31percent",
+      "date": "2026-12-21",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 연구노트",
+        "en": "Yongseung Lee's site · research note",
+        "zh": "李容承教授主页 · 研究笔记"
+      },
+      "title": {
+        "ko": "[연구노트] '31%의 함정' — 영국 보수·극우 정당은 왜 숫자 하나만 오려 냈을까",
+        "en": "[Research Note] The ‘31% Trap’ — Why Britain’s Conservative and Far-Right Parties Cut Out a Single Number",
+        "zh": "[研究笔记] “31%的陷阱”——英国保守派与极右政党为何只剪下这一个数字"
+      },
+      "url": "guides/note-2026-12-21-uk-31percent.html",
+      "cta": {
+        "ko": "연구노트 읽기",
+        "en": "Read the research note",
+        "zh": "阅读研究笔记"
+      },
+      "note": {
+        "ko": "영국 법무부가 2020~2025년 국적별 유죄 판결 통계를 공개하자 개혁당과 보수당은 ‘여성 성폭행 유죄의 31%’만 앞세워 망명 제도 중단과 유럽인권협약 탈퇴를 거론했습니다. 전체로 합치면 성범죄 유죄의 14%에 불과하고 법무부 스스로 ‘비교에 쓸 수 없다’고 적은 자료를 어떻게 오려 냈는지, ‘외국인 건보 먹튀’ 논란과 같은 구조로 살폈습니다.",
+        "en": "After Britain’s Ministry of Justice published 2020–2025 conviction statistics by nationality, Reform UK and the Conservatives seized on a single figure — ‘31% of female rape convictions’ — to call for halting asylum and leaving the European Convention on Human Rights. Read through the same lens as Korea’s ‘foreigners’ health insurance free-riding’ affair, the note shows how a figure the ministry itself says cannot be used for comparison was cut out of the whole.",
+        "zh": "英国司法部公开2020~2025年按国籍统计的有罪判决数据后，改革党与保守党只抓住“女性强奸罪有罪判决的31%”，主张停止庇护制度并退出《欧洲人权公约》。把全期合计后性犯罪仅占14%，而司法部自己也写明“不能用于比较”——本笔记以与韩国“外国人健康保险白吃”争议相同的结构，审视这个数字是如何被剪下来的。"
+      },
+      "tags": [
+        {
+          "ko": "31%의 함정",
+          "en": "The 31% trap",
+          "zh": "31%陷阱"
+        },
+        {
+          "ko": "부분적 사실",
+          "en": "Selective facts",
+          "zh": "片面事实"
+        },
+        {
+          "ko": "가짜뉴스",
+          "en": "Fake news",
+          "zh": "假新闻"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-note-court-student-crackdown",
+      "date": "2026-12-21",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 연구노트",
+        "en": "Yongseung Lee's site · research note",
+        "zh": "李容承教授主页 · 研究笔记"
+      },
+      "title": {
+        "ko": "[연구노트] 기계적 처분과 일괄 배제 사이에서 — 법원 판결과 유학생 단속이 묻는 것",
+        "en": "[Research Note] Between Mechanical Orders and Blanket Exclusion — What the Court Ruling and the Student Crackdown Ask",
+        "zh": "[研究笔记] 在机械处分与一律排除之间——法院判决与留学生查处所追问的"
+      },
+      "url": "guides/note-2026-12-21-court-student-crackdown.html",
+      "cta": {
+        "ko": "연구노트 읽기",
+        "en": "Read the research note",
+        "zh": "阅读研究笔记"
+      },
+      "note": {
+        "ko": "서울행정법원이 추징금 미납 F-2 체류자의 강제퇴거명령과 출국정지 연장 처분을 모두 위법하다고 판결한 일과, 12월 21일부터 시작된 외국인 불법 배달 라이더 단속의 ‘유학생 적발 횟수 불문 원칙적 강제퇴거’ 기준을 「다공존주의」의 ‘최소공존조건의 사전적 우선성’과 ‘당사자 협상력의 보전’으로 살폈습니다.",
+        "en": "The Seoul Administrative Court struck down both a forced-departure order and an extension of a departure ban on an F-2 resident who had not paid a fine, criticising the agencies for failing to weigh his family and life in Korea. The same day a crackdown on foreign delivery riders began, with students facing deportation on a first offence. The note reads both through the ‘prior priority of minimum conditions of coexistence’ and ‘preservation of the parties’ bargaining power’ in poly-convivialism.",
+        "zh": "首尔行政法院裁定，对未缴纳追征金的F-2居留者下达强制驱逐令并延长出境禁止处分均属违法，指出两机关未比较衡量其家庭与在韩生活基础。同日启动的外籍非法配送骑手查处，对留学生实行“不问次数、原则上强制驱逐”。本笔记以「多元共存主义」中“最小共存条件的先在优先性”与“当事人协商力的保全”加以审视。"
+      },
+      "tags": [
+        {
+          "ko": "다공존주의",
+          "en": "Poly-convivialism",
+          "zh": "多元共存主义"
+        },
+        {
+          "ko": "강제퇴거",
+          "en": "Forced departure",
+          "zh": "强制驱逐"
+        },
+        {
+          "ko": "유학생 단속",
+          "en": "Student crackdown",
+          "zh": "留学生查处"
+        }
+      ]
+    },
     {
       "id": "2026-12-18-note-membership-protection",
       "date": "2026-12-18",
