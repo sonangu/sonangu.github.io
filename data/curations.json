@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "items": [
     {
       "id": "2026-12-21-note-migration-20years",
@@ -483,6 +483,182 @@
           "ko": "다문화 민주주의",
           "en": "Multicultural democracy",
           "zh": "多元文化民主主义"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-cultural-rights-guide",
+      "date": "2026-12-22",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "언어장벽과 이주배경 주민의 문화권",
+        "en": "Language Barriers and the Cultural Rights of Migrants",
+        "zh": "语言与移住背景住民的文化权"
+      },
+      "url": "guides/cultural-rights.html",
+      "urlEn": "guides/cultural-rights-en.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "문화권은 자기 문화를 편견 없이 드러내고 향유할 권리이자 주류 문화에 차별 없이 접근하고 향유할 권리입니다. 2021년 전국다문화가족실태조사의 언어생활 통계와 언어의 정치성, ‘다문화 공간’ 기획과 한국어 교육의 관점 전환을 5분으로 풀었습니다.",
+        "en": "Cultural rights mean the right to express and enjoy one’s own culture without prejudice and the right to access mainstream culture without discrimination. A five-minute guide to the 2021 survey of migrant language life, the politics of language, multicultural spaces and a shift in Korean language education.",
+        "zh": "文化权是毫无偏见地表达并享有自身文化的权利，也是无歧视地接近并享有主流文化的权利。以五分钟梳理2021年全国多元文化家庭实况调查中的语言生活统计、语言的政治性、“多元文化空间”构想与韩语教育的视角转变。"
+      },
+      "tags": [
+        {
+          "ko": "문화권",
+          "en": "Cultural rights",
+          "zh": "文化权"
+        },
+        {
+          "ko": "이주배경 주민",
+          "en": "Migrants",
+          "zh": "移住背景住民"
+        },
+        {
+          "ko": "한국어 교육",
+          "en": "Korean language education",
+          "zh": "韩语教育"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-refugee-family-guide",
+      "date": "2026-12-22",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "어느 난민 가족의 한국살이: ‘권리를 가질 권리’로서 성원의 자격",
+        "en": "A Refugee Family’s Life in Korea: Regarding the Qualifications for Members as a ‘Right to Have Rights’",
+        "zh": "一个难民家庭的韩国生活：论作为“拥有权利的权利”的成员资格"
+      },
+      "url": "guides/refugee-family.html",
+      "urlEn": "guides/refugee-family-en.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "‘이미’ 난민이지만 ‘아직’ 난민은 아닌 대구의 한 가족을 통해 지위·공동체 친숙함·사회적 연결·권리라는 네 가지 성원의 자격을 살핍니다. 이용승·이은정의 연구를 5분으로 풀었습니다.",
+        "en": "Through one family in Daegu who are ‘already’ refugees but ‘not yet’ recognised, a five-minute guide to the four elements of membership — status, familiarity, social connectedness and rights — from the 2022 study by Yongseung Lee and Lee Eun-jung.",
+        "zh": "通过一个“已是”难民却“尚非”难民的大邱家庭，用五分钟梳理成员资格的四个要素——地位、共同体熟悉度、社会联系与权利。研究由李容承、李恩贞合作完成。"
+      },
+      "tags": [
+        {
+          "ko": "성원의 자격",
+          "en": "Membership",
+          "zh": "成员资格"
+        },
+        {
+          "ko": "난민",
+          "en": "Refugees",
+          "zh": "难民"
+        },
+        {
+          "ko": "권리를 가질 권리",
+          "en": "Right to have rights",
+          "zh": "拥有权利的权利"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-nation-nationalism-guide",
+      "date": "2026-12-22",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "이음체의 관점에 기초한 민족과 민족주의의 한국적 재구성",
+        "en": "Reconceptualization of Nation and Nationalism in the Korean Context Based on the View of Seriality",
+        "zh": "基于接续体视角的民族与民族主义的韩国式重构"
+      },
+      "url": "guides/nation-nationalism.html",
+      "urlEn": "guides/nation-nationalism-en.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "2018년 평창 올림픽 남북 단일팀 논란에서 출발해, 아이리스 영의 ‘이음체’와 사르트르, 시몽동의 개체화 이론으로 민족을 본질이나 실체가 아닌 과정으로 다시 생각합니다. 다문화주의와 민족주의의 공존 가능성도 5분으로 풀었습니다.",
+        "en": "Starting from the 2018 Pyeongchang inter-Korean single-team controversy, a five-minute guide rethinking the nation as seriality and process — Iris M. Young, Sartre and Simondon’s individuation — and asking how nationalism and multiculturalism might coexist.",
+        "zh": "从2018年平昌奥运会南北单一队争议出发，借助艾里斯·扬的“接续体”以及萨特、西蒙东的个体化理论，把民族重新思考为过程而非本质或实体。以五分钟探讨多元文化主义与民族主义共存的可能性。"
+      },
+      "tags": [
+        {
+          "ko": "민족",
+          "en": "Nation",
+          "zh": "民族"
+        },
+        {
+          "ko": "민족주의",
+          "en": "Nationalism",
+          "zh": "民族主义"
+        },
+        {
+          "ko": "이음체",
+          "en": "Seriality",
+          "zh": "接续体"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-politics-violence-guide",
+      "date": "2026-12-22",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "정치와 폭력: 공존의 (불)가능성 모색",
+        "en": "Politics and Violence: Groping for the (Im)possibility of Coexistence",
+        "zh": "政治与暴力：共存的（不）可能性探索"
+      },
+      "url": "guides/politics-violence.html",
+      "urlEn": "guides/politics-violence-en.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "폭력을 선악으로 나누지 않고 모순이자 논리적 난점(aporia)으로 보며, 보이는 폭력과 구조적·문화적 폭력, 국가와 폭력, 저항 폭력, 비폭력과 ‘바틀비’들의 연대를 통해 폭력의 총량을 줄이는 방안을 5분으로 풀었습니다.",
+        "en": "Violence as contradiction and aporia rather than good or evil: direct and structural violence, the state and violence, counter-violence, nonviolence and the solidarity of many Bartlebys — a five-minute guide to reducing the total amount of violence.",
+        "zh": "不把暴力分为善恶，而视之为矛盾与逻辑难题（aporia）——以五分钟梳理可见的暴力与结构性、文化性暴力，国家与暴力，抵抗暴力，非暴力以及众多“巴特比”的连带。"
+      },
+      "tags": [
+        {
+          "ko": "정치와 폭력",
+          "en": "Politics and violence",
+          "zh": "政治与暴力"
+        },
+        {
+          "ko": "비폭력",
+          "en": "Nonviolence",
+          "zh": "非暴力"
+        },
+        {
+          "ko": "국가 폭력",
+          "en": "State violence",
+          "zh": "国家暴力"
         }
       ]
     },

@@ -60,6 +60,10 @@ GUIDES = [
     ("guides/us-local-immigration.html", "0.8"),     # 2026-12-11
     ("guides/study-abroad-capital.html", "0.8"),    # 2026-12-21
     ("guides/migrant-suffrage.html", "0.8"),         # 2026-12-11
+    ("guides/cultural-rights.html", "0.8"),          # 2026-12-22
+    ("guides/refugee-family.html", "0.8"),           # 2026-12-22
+    ("guides/nation-nationalism.html", "0.8"),       # 2026-12-22
+    ("guides/politics-violence.html", "0.8"),        # 2026-12-22
     ("guides/multicultural-receptivity.html", "0.8"),  # 2026-12-11
     ("guides/who-is-refugee.html", "0.8"),           # 2026-12-17
     # 2026-12-21 연구노트 2편 — 「'31%의 함정'」·「기계적 처분과 일괄 배제 사이에서」
@@ -77,6 +81,10 @@ GUIDES = [
     ("guides/us-local-immigration-en.html", "0.8"),
     ("guides/study-abroad-capital-en.html", "0.8"),  # 2026-12-21 영문판
     ("guides/migrant-suffrage-en.html", "0.8"),
+    ("guides/cultural-rights-en.html", "0.8"),       # 2026-12-22 영문판
+    ("guides/refugee-family-en.html", "0.8"),
+    ("guides/nation-nationalism-en.html", "0.8"),
+    ("guides/politics-violence-en.html", "0.8"),
     ("guides/multicultural-receptivity-en.html", "0.8"),
     ("guides/who-is-refugee-en.html", "0.8"),        # 2026-12-17 영문판
     # 2026-12-21 연구노트 4편 영문판 — 한국어판과 hreflang 교차 링크
@@ -91,6 +99,7 @@ GUIDES = [
 GUIDE_SLUGS = ["fake-news", "poly-convivialism", "relational-citizenship",
                "us-local-immigration", "migrant-suffrage", "multicultural-receptivity",
                "who-is-refugee", "study-abroad-capital",
+               "cultural-rights", "refugee-family", "nation-nationalism", "politics-violence",  # 2026-12-22
                # 2026-12-21 연구노트 4편 영문판
                "column-2026-12-16-contribution-stay",
                "note-2026-12-18-membership-protection",
@@ -1229,9 +1238,21 @@ LLMS_GUIDES = [
     ("전공지식이냐 한국어 능력이냐 — 유학 관련 자본의 경합과 경쟁",
      "/guides/study-abroad-capital.html",
      "한국 대학에서 인문·사회과학 학위를 받고 귀국한 유학생 8명의 인터뷰로, 전공지식과 한국어 능력이라는 두 문화자본의 경합을 다섯 갈래와 유학정책 제언으로 5분으로 풀어 쓴 글"),
+    ("언어장벽과 이주배경 주민의 문화권",
+     "/guides/cultural-rights.html",
+     "문화권의 두 가지 의미와 문화다양성·다문화주의, 2021년 전국다문화가족실태조사의 언어생활 통계, 언어의 정치성, ‘다문화 공간’ 기획과 한국어 교육의 관점 전환을 5분으로 풀어 쓴 글"),
+    ("어느 난민 가족의 한국살이: ‘권리를 가질 권리’로서 성원의 자격",
+     "/guides/refugee-family.html",
+     "이용승·이은정 공동연구. 대구의 한 난민 가족의 삶을 통해 지위·공동체 친숙함·사회적 연결성·권리라는 네 가지 성원의 자격을 살피고, ‘이미’와 ‘아직’ 사이의 성원권을 5분으로 풀어 쓴 글"),
+    ("이음체의 관점에 기초한 민족과 민족주의의 한국적 재구성",
+     "/guides/nation-nationalism.html",
+     "2018년 평창 올림픽 남북 단일팀 논란에서 출발해 아이리스 영의 이음체와 사르트르, 시몽동의 개체화 이론으로 민족을 실체가 아닌 과정으로 재구성하고 다문화주의와 민족주의의 공존을 모색한 5분 해설"),
+    ("정치와 폭력: 공존의 (불)가능성 모색",
+     "/guides/politics-violence.html",
+     "폭력을 선악의 범주가 아니라 모순이자 아포리아로 보고, 보이는 폭력과 구조적·문화적 폭력, 국가와 폭력, 저항 폭력, 비폭력과 ‘바틀비’들의 연대를 통해 폭력의 총량을 줄이는 방안을 5분으로 풀어 쓴 글"),
 ]
 
-# 영문 해설 글 — 영어권 검색 유입·AI 인용을 위한 같은 여덟 편의 영문판(2026-12-11, 2026-12-17, 2026-12-21).
+# 영문 해설 글 — 영어권 검색 유입·AI 인용을 위한 같은 열두 편의 영문판(2026-12-11, 2026-12-17, 2026-12-21, 2026-12-22).
 LLMS_GUIDES_EN = [
     ("What Is Poly-convivialism? — Coexisting with Neighbours That ‘Multiculturalism’ Alone Cannot Hold",
      "/guides/poly-convivialism-en.html",
@@ -1257,6 +1278,18 @@ LLMS_GUIDES_EN = [
     ("Major Knowledge or Korean? — Competition and Struggle over Study-Abroad-Related Capital",
      "/guides/study-abroad-capital-en.html",
      "Eight international students who earned social science or humanities degrees in Korea, and how their major knowledge and Korean ability contested for a job — five forms of contestation and six study-abroad policy proposals in five minutes"),
+    ("Language Barriers and the Cultural Rights of Migrants",
+     "/guides/cultural-rights-en.html",
+     "Cultural rights as the right to express one’s own culture and to access mainstream culture — the 2021 national survey of migrant language life, the politics of language, multicultural spaces and a shift in Korean language education"),
+    ("A Refugee Family’s Life in Korea: Regarding the Qualifications for Members as a ‘Right to Have Rights’",
+     "/guides/refugee-family-en.html",
+     "Yongseung Lee and Lee Eun-jung’s study of one refugee family in Daegu, examining membership through status, community familiarity, social connectedness and rights — between ‘already’ and ‘not yet’"),
+    ("Reconceptualizing Nation and Nationalism in the Korean Context Based on the View of Seriality",
+     "/guides/nation-nationalism-en.html",
+     "From the 2018 Pyeongchang single-team controversy, Iris M. Young’s seriality supplemented by Sartre and Simondon’s individuation — rethinking the nation as process and exploring the coexistence of nationalism and multiculturalism"),
+    ("Politics and Violence: Groping for the (Im)possibility of Coexistence",
+     "/guides/politics-violence-en.html",
+     "Violence as contradiction and aporia: direct and structural-cultural violence, the state, counter-violence, nonviolence and the solidarity of many Bartlebys — in search of reducing the total amount of violence"),
 ]
 
 # 연구노트(정기 칼럼 아카이브) — 2026-12-18 첫 정비 때 llms에서 빠져 있던 12-16·12-18 두 편을 2026-12-21에 함께 보완.
@@ -1353,7 +1386,7 @@ def llms_txt(items):
     for title, path, note in LLMS_GUIDES:
         a("- [%s](%s%s): %s" % (title, SITE, path, note))
     a("")
-    a("### English explainers (same eight guides, in English)")
+    a("### English explainers (same twelve guides, in English)")
     a("")
     for title, path, note in LLMS_GUIDES_EN:
         a("- [%s](%s%s): %s" % (title, SITE, path, note))
