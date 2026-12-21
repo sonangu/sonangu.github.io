@@ -193,6 +193,9 @@ main{padding-bottom:60px}
 .card-head h2{font-size:15px; flex:1 1 auto; min-width:0}
 .card-head .btn{min-height:34px; padding:6px 12px; font-size:12px}
 .card .hint{margin:6px 0 10px; font-size:11.5px; color:var(--muted); line-height:1.65; word-break:keep-all}
+.card.slide-now{border-color:#CFDCCB; background:linear-gradient(180deg,#F4F8F2 0%,#FFFFFF 100%)}
+.card.slide-now .hint{margin-bottom:12px}
+.card.slide-now .slide-dl{font-size:14px; padding:11px 20px; min-height:46px; white-space:normal; text-align:center}
 .tool-row{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px}
 .tool-row input[type=text]{flex:1 1 160px; min-width:0; font-size:13px; padding:8px 11px; min-height:38px; border-radius:9px}
 .olist{display:grid; gap:4px}
@@ -466,6 +469,12 @@ main{padding-bottom:60px}
 
       <!-- ---------- 탭3 ---------- -->
       <div id="tab3" class="panel" role="tabpanel" aria-labelledby="tabBtn3" hidden>
+        <div class="card slide-now" id="todaySlide">
+          <div class="card-head"><h2>🎤 오늘 발표 PPT — 한국 이주민정책 20년</h2></div>
+          <p class="hint">2026년 12월 21일(월) 15:40 전남대 학술회의 발표자료입니다. 아래 버튼을 누르면 바로 내려받습니다.</p>
+          <a class="btn primary slide-dl" href="papers/slides/2026-12-21-migration-20years.pptx" download="이민정책 20년 회고와 전망.pptx">⬇ 이민정책 20년 회고와 전망.pptx 내려받기</a>
+        </div>
+
         <div class="card" id="fDeploy" hidden>
           <div class="card-head"><h2>새 Code.gs 배포가 필요합니다</h2></div>
           <p class="hint" id="fDeployWhy">파일 보관함은 이번에 새로 붙인 기능입니다. 구글 시트의 Apps Script에 새 <b>Code.gs</b>를 한 번 배포하면 켜집니다.</p>
@@ -952,26 +961,42 @@ main{padding-bottom:60px}
     }).catch(function (err) { SB.lastErr = (err && err.message) || ''; return false; });
   }
 
-  /** 파일처럼 큰 본문을 올릴 때 — 올리는 진행률을 받으려고 XHR을 쓴다. */
-  function postRaw(body, onProgress) {
-    return new Promise(function (resolve, reject) {
-      var xhr = new XMLHttpRequest();
-      xhr.open('POST', API, true);
-      xhr.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
-      xhr.timeout = 180000;
-      if (xhr.upload && onProgress) {
-        xhr.upload.onprogress = function (e) { if (e.lengthComputable) onProgress(e.loaded / e.total); };
+  /** 파일처럼 큰 본문을 올릴 때 — fetch POST(text/plain)로 보낸다.
+   *  XHR에 upload.onprogress를 붙이면 브라우저가 CORS 사전요청(OPTIONS)을 보내는데
+   *  Apps Script /exec는 OPTIONS를 받지 않아 차단된다. 그래서 업로드 진행률 리스너 없이 보낸다. */
+  function postRaw(body) {
+    var ctrl, timer;
+    var init = {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body),
+      redirect: 'follow',
+      cache: 'no-store'
+    };
+    if (window.AbortController) {
+      ctrl = new AbortController();
+      init.signal = ctrl.signal;
+      timer = setTimeout(function () { ctrl.abort(); }, 180000);
+    }
+    return fetch(API, init).then(function (res) {
+      return res.text().then(function (txt) { return { status: res.status, txt: txt }; });
+    }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      var d = null;
+      if (r.txt) { try { d = JSON.parse(r.txt); } catch (e) { d = null; } }
+      if (!d || typeof d !== 'object') {
+        var looksHtml = String(r.txt || '').trim().charAt(0) === '<';
+        if (looksHtml || r.status === 404 || r.status === 405 || r.status === 400) {
+          throw new ApiError('unknown_action', 'Apps Script가 업로드 요청에 응답하지 않았습니다.');
+        }
+        throw new ApiError('bad_response', '응답을 읽지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
       }
-      xhr.onload = function () {
-        var d = null;
-        if (xhr.responseText) { try { d = JSON.parse(xhr.responseText); } catch (e) { d = null; } }
-        try { resolve(readApiJson(d)); } catch (err) { reject(err); }
-      };
-      xhr.onerror = function () { reject(new ApiError('network', '서버에 연결하지 못했습니다. 연결을 확인해 주세요.')); };
-      xhr.ontimeout = function () { reject(new ApiError('timeout', '응답이 없습니다. 잠시 뒤 다시 시도해 주세요.')); };
-      try { xhr.send(JSON.stringify(body)); } catch (err) {
-        reject(new ApiError('network', '올리지 못했습니다. 연결을 확인해 주세요.'));
-      }
+      return readApiJson(d);
+    }).catch(function (err) {
+      if (timer) clearTimeout(timer);
+      if (err && err.name === 'AbortError') throw new ApiError('timeout', '응답이 없습니다. 잠시 뒤 다시 시도해 주세요.');
+      if (err instanceof ApiError) throw err;
+      throw new ApiError('network', '서버에 연결하지 못했습니다. 연결을 확인해 주세요.');
     });
   }
 
@@ -1849,11 +1874,13 @@ main{padding-bottom:60px}
         action: 'admin_files_upload', token: S.token,
         name: f.name, mime: f.type || '', data_base64: b64, note: note
       };
-      postRaw(body, function (p) {
-        var pct = 25 + Math.round(p * 75);
-        setBar(pct);
-        fileMsg('올리는 중… ' + pct + '%');
-      }).then(function () {
+      /* 업로드 진행률 이벤트를 받을 수 없으므로 응답을 기다리는 동안 표시만 천천히 올린다 */
+      var pct = 25;
+      var creep = setInterval(function () {
+        if (pct < 90) { pct += 1; setBar(pct); fileMsg('올리는 중… ' + pct + '%'); }
+      }, 900);
+      postRaw(body).then(function () {
+        clearInterval(creep);
         uploadBusy(false);
         setBar(100);
         setTimeout(function () { $('fBarWrap').hidden = true; setBar(0); }, 500);
@@ -1867,6 +1894,7 @@ main{padding-bottom:60px}
         S.loaded.files = false;
         return loadFiles();
       }).catch(function (err) {
+        clearInterval(creep);
         if (err.code === 'unauthorized' || err.code === 'session_expired') { leaveApp('로그인이 만료되었습니다. 다시 넣어 주세요.'); return; }
         if (err.code === 'unknown_action') { uploadBusy(false); S.filesCap = 'old'; showFileDeploy('old'); return; }
         if (err.code === 'file_too_large') { failUpload('15MB를 넘는 파일은 올릴 수 없습니다. (' + fmtSize(f.size) + ')'); return; }
