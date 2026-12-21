@@ -75,12 +75,22 @@ GUIDES = [
     ("guides/migrant-suffrage-en.html", "0.8"),
     ("guides/multicultural-receptivity-en.html", "0.8"),
     ("guides/who-is-refugee-en.html", "0.8"),        # 2026-12-17 영문판
+    # 2026-12-21 연구노트 4편 영문판 — 한국어판과 hreflang 교차 링크
+    ("guides/column-2026-12-16-contribution-stay-en.html", "0.8"),
+    ("guides/note-2026-12-18-membership-protection-en.html", "0.8"),
+    ("guides/note-2026-12-21-uk-31percent-en.html", "0.8"),
+    ("guides/note-2026-12-21-court-student-crackdown-en.html", "0.8"),
 ]
 
 # 한국어판 ↔ 영문판 짝 — 사이트맵 xhtml:link(hreflang)과 영문 홈 카드 링크에 쓴다.
 GUIDE_SLUGS = ["fake-news", "poly-convivialism", "relational-citizenship",
                "us-local-immigration", "migrant-suffrage", "multicultural-receptivity",
-               "who-is-refugee"]
+               "who-is-refugee",
+               # 2026-12-21 연구노트 4편 영문판
+               "column-2026-12-16-contribution-stay",
+               "note-2026-12-18-membership-protection",
+               "note-2026-12-21-uk-31percent",
+               "note-2026-12-21-court-student-crackdown"]
 GUIDE_ALTERNATES = {}
 for _slug in GUIDE_SLUGS:
     GUIDE_ALTERNATES["guides/%s.html" % _slug] = "guides/%s-en.html" % _slug
@@ -1252,6 +1262,23 @@ LLMS_NOTES = [
 ]
 
 
+# 영문 연구노트 4편(2026-12-21 제작) — llms.txt·llms-full.txt의 English research notes 절에 싣는다.
+LLMS_NOTES_EN = [
+    ("The ‘31% Trap’ — Why Britain’s Conservative and Far-Right Parties Cut Out a Single Number",
+     "/guides/note-2026-12-21-uk-31percent-en.html",
+     "Research note on how Reform UK and the Conservatives cut out a single figure — ‘31% of female rape convictions’ — from Britain’s 2020–2025 conviction statistics by nationality to call for halting asylum and leaving the European Convention on Human Rights, read through the ‘partial facts’ analysis of ‘How Does Fake News Spread?’"),
+    ("Between Mechanical Orders and Blanket Exclusion — What the Court Ruling and the Student Crackdown Ask",
+     "/guides/note-2026-12-21-court-student-crackdown-en.html",
+     "Research note reading the Seoul Administrative Court’s ruling against simultaneous forced-departure and departure-ban extension orders and the ‘in principle forced deportation’ standard for international students caught delivering illegally, through the prior priority of minimum conditions of coexistence and preservation of the parties’ bargaining power in poly-convivialism"),
+    ("What to Ask Before Withdrawing Protection — Germany’s Review of Syrian Protection Status and the ‘Qualifications of Membership’",
+     "/guides/note-2026-12-18-membership-protection-en.html",
+     "Research note on BAMF’s widening of the review of Syrian protection status to women and families, with social welfare recipients first, read through the ‘qualifications of membership’ of ‘A Refugee Family’s Life in Korea’ (2022) and Hannah Arendt’s ‘right to have rights’"),
+    ("Must Migrants Prove Their Contribution in Order to Stay? — On ‘Re-migration’ and the Recent Turn in Stay Reviews",
+     "/guides/column-2026-12-16-contribution-stay-en.html",
+     "First research note: Germany’s ‘re-migration office’ and labour duty, Australia’s points-test overhaul, deportations in Chile and Niger, and Korea’s move to make the Social Integration Programme compulsory — read through relational citizenship and fake-news research"),
+]
+
+
 def _llms_venue(p):
     """학술지·출판사 + 권·총서 + 쪽수/ISBN을 한 줄로."""
     bits = [p.get("v") or ""]
@@ -1314,6 +1341,11 @@ def llms_txt(items):
     a("## 연구노트 (Research notes)")
     a("")
     for title, path, note in LLMS_NOTES:
+        a("- [%s](%s%s): %s" % (title, SITE, path, note))
+    a("")
+    a("### English research notes")
+    a("")
+    for title, path, note in LLMS_NOTES_EN:
         a("- [%s](%s%s): %s" % (title, SITE, path, note))
     a("")
     a("## 대표 논문 (Selected papers)")
@@ -1457,6 +1489,11 @@ def llms_full_txt(items):
     a("### 6.2 연구노트 (Research notes)")
     a("")
     for title, path, note in LLMS_NOTES:
+        a("- [%s](%s%s): %s" % (title, SITE, path, note))
+    a("")
+    a("### 6.3 English research notes")
+    a("")
+    for title, path, note in LLMS_NOTES_EN:
         a("- [%s](%s%s): %s" % (title, SITE, path, note))
     a("")
     a("## 7. 수업·연구 앱")
