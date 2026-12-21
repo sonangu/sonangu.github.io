@@ -107,6 +107,15 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yslee.pe.kr/guides/note-2026-12-21-migration-20years.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/note-2026-12-21-migration-20years.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/note-2026-12-21-migration-20years-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/note-2026-12-21-migration-20years.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yslee.pe.kr/guides/note-2026-12-18-membership-protection.html</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/note-2026-12-18-membership-protection.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/note-2026-12-18-membership-protection-en.html"/>
@@ -224,6 +233,15 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yslee.pe.kr/guides/note-2026-12-21-migration-20years-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/note-2026-12-21-migration-20years.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/note-2026-12-21-migration-20years-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/note-2026-12-21-migration-20years.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yslee.pe.kr/papers/poly-coexistence-ko.pdf</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -243,6 +261,18 @@
   </url>
   <url>
     <loc>https://yslee.pe.kr/papers/book-review-compatriots-ko.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/papers/slides/2026-12-21-migration-20years-ko.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/papers/slides/2026-12-21-migration-20years-en.pdf</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

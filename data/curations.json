@@ -3,6 +3,50 @@
   "updated": "2026-12-21",
   "items": [
     {
+      "id": "2026-12-21-note-migration-20years",
+      "date": "2026-12-21",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 연구노트",
+        "en": "Yongseung Lee's site · research note",
+        "zh": "李容承教授主页 · 研究笔记"
+      },
+      "title": {
+        "ko": "[연구노트] 정주를 막는 원칙, 쌓여 온 예외 — 한국 이민정책 20년의 회고와 전망",
+        "en": "[Research Note] A Principle Against Settlement, and Accumulated Exceptions — Twenty Years of Korean Immigration Policy",
+        "zh": "[研究笔记] 阻碍定居的原则之上积累的例外——韩国移民政策二十年回顾与展望"
+      },
+      "url": "guides/note-2026-12-21-migration-20years.html",
+      "urlEn": "guides/note-2026-12-21-migration-20years-en.html",
+      "cta": {
+        "ko": "연구노트 읽기",
+        "en": "Read the research note",
+        "zh": "阅读研究笔记"
+      },
+      "note": {
+        "ko": "2006년 빈부격차·차별시정위원회의 결혼이민자 사회통합 지원대책과 제1회 외국인정책위원회에서 출발한 한국 이민정책 20년을 네 시기로 나누어 검토했습니다. 이념의 형해화, 다문화 수용성의 정체, 도구적 관점과 선별적 포섭, 거버넌스의 분절을 평가하고 새로운 통합이념·정주 경로의 예측 가능성·사회통합의 상호성·다층 거버넌스의 과제를 제시했습니다. 발표 자료 한·영 PDF도 함께 볼 수 있습니다.",
+        "en": "Twenty years of Korean immigration policy began in 2006 with support measures for marriage-immigrant families and the first Foreigner Policy Committee. The note divides the period into four stages, assesses the hollowing out of the integration ideology, stagnant multicultural receptivity, the instrumental view and selective incorporation, and fragmented governance, and sets out tasks for a new integration ideology, predictable settlement paths, reciprocity in social integration and multi-level governance. Korean and English slide decks (PDF) are attached.",
+        "zh": "2006年贫富差距·歧视纠正委员会推出婚姻移民家庭社会融合支援对策、第一届外国人政策委员会出台基本方向，由此起步的韩国移民政策二十年被分为四个时期加以考察。笔记评估了理念的空壳化、多元文化接受性的停滞、工具主义视角与选择性吸纳、治理的割裂，并提出新融合理念、定居路径的可预测性、社会融合的相互性与多层治理等课题。另附韩文、英文发表资料PDF。"
+      },
+      "tags": [
+        {
+          "ko": "한국 이민정책",
+          "en": "Korean immigration policy",
+          "zh": "韩国移民政策"
+        },
+        {
+          "ko": "다문화주의",
+          "en": "Multiculturalism",
+          "zh": "多元文化主义"
+        },
+        {
+          "ko": "이민정책 20년",
+          "en": "Twenty years of immigration policy",
+          "zh": "移民政策20年"
+        }
+      ]
+    },
+    {
       "id": "2026-12-21-note-uk-31percent",
       "date": "2026-12-21",
       "lang": "ko",

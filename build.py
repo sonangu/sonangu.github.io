@@ -64,6 +64,8 @@ GUIDES = [
     # 2026-12-21 연구노트 2편 — 「'31%의 함정'」·「기계적 처분과 일괄 배제 사이에서」
     ("guides/note-2026-12-21-uk-31percent.html", "0.8"),
     ("guides/note-2026-12-21-court-student-crackdown.html", "0.8"),
+    # 2026-12-21 전남대 학술회의 발표 연구노트 — 「정주를 막는 원칙, 쌓여 온 예외」
+    ("guides/note-2026-12-21-migration-20years.html", "0.8"),
     # 2026-12-18 두 번째 연구노트 — 「보호 폐기 전에 물어야 할 것」
     ("guides/note-2026-12-18-membership-protection.html", "0.8"),
     # 2026-12-16 첫 연구노트(당시 [칼럼]) — 2026-12-17 비노출 뒤 2026-12-18 [연구노트]로 복구
@@ -80,6 +82,7 @@ GUIDES = [
     ("guides/note-2026-12-18-membership-protection-en.html", "0.8"),
     ("guides/note-2026-12-21-uk-31percent-en.html", "0.8"),
     ("guides/note-2026-12-21-court-student-crackdown-en.html", "0.8"),
+    ("guides/note-2026-12-21-migration-20years-en.html", "0.8"),
 ]
 
 # 한국어판 ↔ 영문판 짝 — 사이트맵 xhtml:link(hreflang)과 영문 홈 카드 링크에 쓴다.
@@ -90,7 +93,8 @@ GUIDE_SLUGS = ["fake-news", "poly-convivialism", "relational-citizenship",
                "column-2026-12-16-contribution-stay",
                "note-2026-12-18-membership-protection",
                "note-2026-12-21-uk-31percent",
-               "note-2026-12-21-court-student-crackdown"]
+               "note-2026-12-21-court-student-crackdown",
+               "note-2026-12-21-migration-20years"]
 GUIDE_ALTERNATES = {}
 for _slug in GUIDE_SLUGS:
     GUIDE_ALTERNATES["guides/%s.html" % _slug] = "guides/%s-en.html" % _slug
@@ -104,6 +108,8 @@ PDFS = [
     ("papers/poly-coexistence-en.pdf", "0.8"),
     ("papers/poly-coexistence-zh.pdf", "0.8"),
     ("papers/book-review-compatriots-ko.pdf", "0.6"),   # 2026-12-08 서평(현대사회와 다문화 5(1))
+    ("papers/slides/2026-12-21-migration-20years-ko.pdf", "0.6"),   # 2026-12-21 전남대 발표 자료(국문)
+    ("papers/slides/2026-12-21-migration-20years-en.pdf", "0.6"),   # 2026-12-21 전남대 발표 자료(영문)
 ]
 
 GRADE_EN = {
@@ -1247,6 +1253,9 @@ LLMS_GUIDES_EN = [
 
 # 연구노트(정기 칼럼 아카이브) — 2026-12-18 첫 정비 때 llms에서 빠져 있던 12-16·12-18 두 편을 2026-12-21에 함께 보완.
 LLMS_NOTES = [
+    ("정주를 막는 원칙, 쌓여 온 예외 — 한국 이민정책 20년의 회고와 전망",
+     "/guides/note-2026-12-21-migration-20years.html",
+     "2026-12-21 전남대학교 글로벌 디아스포라 연구소 학술회의 「한국 이주민정책 20년」 발표를 정리한 연구노트. 2006년 빈부격차·차별시정위원회 대책과 제1회 외국인정책위원회에서 출발한 20년을 네 시기로 나누어 검토하고, 이념의 형해화·다문화 수용성의 정체·도구적 관점과 선별적 포섭·거버넌스의 분절을 평가하며, 새로운 통합이념·정주 경로의 예측 가능성·사회통합의 상호성·다층 거버넌스의 과제를 제시한다. 한국어·영문 발표 자료 PDF 포함"),
     ("'31%의 함정' — 영국 보수·극우 정당은 왜 숫자 하나만 오려 냈을까",
      "/guides/note-2026-12-21-uk-31percent.html",
      "영국 법무부의 2020~2025년 국적별 유죄 판결 통계에서 개혁당·보수당이 ‘여성 성폭행 유죄의 31%’만 떼어 내 망명 제도 중단과 유럽인권협약 탈퇴를 거론한 일을, 「가짜뉴스는 어떻게 확산되는가?」의 ‘부분적 사실’ 분석으로 읽은 연구노트"),
@@ -1264,6 +1273,9 @@ LLMS_NOTES = [
 
 # 영문 연구노트 4편(2026-12-21 제작) — llms.txt·llms-full.txt의 English research notes 절에 싣는다.
 LLMS_NOTES_EN = [
+    ("A Principle Against Settlement, and Accumulated Exceptions — Twenty Years of Korean Immigration Policy",
+     "/guides/note-2026-12-21-migration-20years-en.html",
+     "Research note based on a talk at the Chonnam National University Global Diaspora Institute conference ‘Twenty Years of Korean Immigration Policy’ (21 December 2026): divides the period since the 2006 support measures for marriage-immigrant families into four stages, assesses the hollowing out of the integration ideology, stagnant multicultural receptivity, the instrumental view and selective incorporation, and fragmented governance, and sets out tasks for a new integration ideology, predictable settlement paths, reciprocity in social integration and multi-level governance. Korean and English slide decks (PDF) included"),
     ("The ‘31% Trap’ — Why Britain’s Conservative and Far-Right Parties Cut Out a Single Number",
      "/guides/note-2026-12-21-uk-31percent-en.html",
      "Research note on how Reform UK and the Conservatives cut out a single figure — ‘31% of female rape convictions’ — from Britain’s 2020–2025 conviction statistics by nationality to call for halting asylum and leaving the European Convention on Human Rights, read through the ‘partial facts’ analysis of ‘How Does Fake News Spread?’"),
