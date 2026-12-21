@@ -58,6 +58,7 @@ GUIDES = [
     ("guides/poly-convivialism.html", "0.8"),
     ("guides/relational-citizenship.html", "0.8"),   # 2026-12-11
     ("guides/us-local-immigration.html", "0.8"),     # 2026-12-11
+    ("guides/study-abroad-capital.html", "0.8"),    # 2026-12-21
     ("guides/migrant-suffrage.html", "0.8"),         # 2026-12-11
     ("guides/multicultural-receptivity.html", "0.8"),  # 2026-12-11
     ("guides/who-is-refugee.html", "0.8"),           # 2026-12-17
@@ -74,6 +75,7 @@ GUIDES = [
     ("guides/poly-convivialism-en.html", "0.8"),
     ("guides/relational-citizenship-en.html", "0.8"),
     ("guides/us-local-immigration-en.html", "0.8"),
+    ("guides/study-abroad-capital-en.html", "0.8"),  # 2026-12-21 영문판
     ("guides/migrant-suffrage-en.html", "0.8"),
     ("guides/multicultural-receptivity-en.html", "0.8"),
     ("guides/who-is-refugee-en.html", "0.8"),        # 2026-12-17 영문판
@@ -88,7 +90,7 @@ GUIDES = [
 # 한국어판 ↔ 영문판 짝 — 사이트맵 xhtml:link(hreflang)과 영문 홈 카드 링크에 쓴다.
 GUIDE_SLUGS = ["fake-news", "poly-convivialism", "relational-citizenship",
                "us-local-immigration", "migrant-suffrage", "multicultural-receptivity",
-               "who-is-refugee",
+               "who-is-refugee", "study-abroad-capital",
                # 2026-12-21 연구노트 4편 영문판
                "column-2026-12-16-contribution-stay",
                "note-2026-12-18-membership-protection",
@@ -1224,9 +1226,12 @@ LLMS_GUIDES = [
     ("난민은 누구인가 — 난민법의 정의, 인정률, 그리고 우리의 태도",
      "/guides/who-is-refugee.html",
      "난민법 제2조의 정의와 심사 기준, 2%대에 머무는 인정률과 그 이유, 제주 예멘 난민 논쟁에서 드러난 혐오의 구조, 수용의 근거 세 가지와 한계, 2025년 통계를 5분으로 풀어 쓴 글"),
+    ("전공지식이냐 한국어 능력이냐 — 유학 관련 자본의 경합과 경쟁",
+     "/guides/study-abroad-capital.html",
+     "한국 대학에서 인문·사회과학 학위를 받고 귀국한 유학생 8명의 인터뷰로, 전공지식과 한국어 능력이라는 두 문화자본의 경합을 다섯 갈래와 유학정책 제언으로 5분으로 풀어 쓴 글"),
 ]
 
-# 영문 해설 글 — 영어권 검색 유입·AI 인용을 위한 같은 일곱 편의 영문판(2026-12-11, 2026-12-17).
+# 영문 해설 글 — 영어권 검색 유입·AI 인용을 위한 같은 여덟 편의 영문판(2026-12-11, 2026-12-17, 2026-12-21).
 LLMS_GUIDES_EN = [
     ("What Is Poly-convivialism? — Coexisting with Neighbours That ‘Multiculturalism’ Alone Cannot Hold",
      "/guides/poly-convivialism-en.html",
@@ -1249,6 +1254,9 @@ LLMS_GUIDES_EN = [
     ("Who Is a Refugee? — South Korea’s Refugee Act, the Jeju Yemeni Arrivals, and What Our Attitude Should Be",
      "/guides/who-is-refugee-en.html",
      "The Refugee Act’s definition and screening criteria, a recognition rate stuck near two per cent, the structure of hostility behind the 2018 Jeju arrivals, and three grounds for receiving refugees — with the 2025 statistics"),
+    ("Major Knowledge or Korean? — Competition and Struggle over Study-Abroad-Related Capital",
+     "/guides/study-abroad-capital-en.html",
+     "Eight international students who earned social science or humanities degrees in Korea, and how their major knowledge and Korean ability contested for a job — five forms of contestation and six study-abroad policy proposals in five minutes"),
 ]
 
 # 연구노트(정기 칼럼 아카이브) — 2026-12-18 첫 정비 때 llms에서 빠져 있던 12-16·12-18 두 편을 2026-12-21에 함께 보완.
@@ -1345,7 +1353,7 @@ def llms_txt(items):
     for title, path, note in LLMS_GUIDES:
         a("- [%s](%s%s): %s" % (title, SITE, path, note))
     a("")
-    a("### English explainers (same seven guides, in English)")
+    a("### English explainers (same eight guides, in English)")
     a("")
     for title, path, note in LLMS_GUIDES_EN:
         a("- [%s](%s%s): %s" % (title, SITE, path, note))

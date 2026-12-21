@@ -62,6 +62,15 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yslee.pe.kr/guides/study-abroad-capital.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/study-abroad-capital.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/study-abroad-capital-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/study-abroad-capital.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yslee.pe.kr/guides/migrant-suffrage.html</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/migrant-suffrage.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/migrant-suffrage-en.html"/>
@@ -165,6 +174,15 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/us-local-immigration.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/us-local-immigration-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/us-local-immigration.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/guides/study-abroad-capital-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/study-abroad-capital.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/study-abroad-capital-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/study-abroad-capital.html"/>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
