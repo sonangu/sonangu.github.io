@@ -42,7 +42,7 @@ Yongseung Lee is a political scientist and professor at the College of Liberal A
 
 ### 통합이념 (Integration ideology) — 동화주의·다문화주의·상호문화주의와 다공존주의
 
-이민정책에서 통합이념(사회통합이념)은 이주민을 사회와 어떻게 함께 살아가게 할 것인가에 답하는 원칙이다. 동화주의(assimilationism)는 동화를 통해 평등을 구현한다고 보고, 다문화주의(multiculturalism)는 문화적 다양성 자체를 가치 있는 사회적 자산으로 인정하며, 상호문화주의(interculturalism)는 다수 문화와 소수 문화의 접촉·대화·상호작용을 통해 공통의 공적 문화를 형성하려 한다. 완화된 동화주의(softened assimilationism)의 형태로는 언어 교육·시민 가치 교육·노동시장 참여 같은 적응 요건을 통합의 조건으로 결합한 시민통합모델(civic integration model)이 있다. 다공존주의는 이 세 이념을 경쟁적으로 대체하는 또 하나의 이념이 아니라 조건과 스케일에 따라 선택적으로 동원하는 지붕개념이자 2차 규범이며, 최소공존조건(MCC)의 사전적 우선성·당사자 협상력의 보전과 증진·비본질화 원칙의 준수·다중공존을 향한 이행 가능성이라는 네 가지 판별 기준으로 선택을 규율한다. 원 논문: 이용승, 「다공존주의(Poly-convivialism): 이주민 지역 정주를 위한 새로운 통합이념의 모색」, 『민족연구』 88호(2026), 226–254쪽, KCI ART003376140, DOI 10.35431/minjok.88.8. 비교표·FAQ: https://yslee.pe.kr/guides/poly-convivialism.html#compare (English: https://yslee.pe.kr/guides/poly-convivialism-en.html#compare)
+이민정책에서 통합이념(사회통합이념)은 이주민을 사회와 어떻게 함께 살아가게 할 것인가에 답하는 원칙이다. 동화주의(assimilationism)는 동화를 통해 평등을 구현한다고 보고, 다문화주의(multiculturalism)는 문화적 다양성 자체를 가치 있는 사회적 자산으로 인정하며, 상호문화주의(interculturalism)는 다수 문화와 소수 문화의 접촉·대화·상호작용을 통해 공통의 공적 문화를 형성하려 한다. 시민통합모델(civic integration model)도 동화주의의 한 지류라고 할 수 있으며, 언어 교육·시민 가치 교육·노동시장 참여 같은 적응 요건을 통합의 조건으로 결합한 형태이다. 다공존주의는 이 세 이념을 경쟁적으로 대체하는 또 하나의 이념이 아니라 조건과 스케일에 따라 선택적으로 동원하는 지붕개념이자 2차 규범이며, 최소공존조건(MCC)의 사전적 우선성·당사자 협상력의 보전과 증진·비본질화 원칙의 준수·다중공존을 향한 이행 가능성이라는 네 가지 판별 기준으로 선택을 규율한다. 원 논문: 이용승, 「다공존주의(Poly-convivialism): 이주민 지역 정주를 위한 새로운 통합이념의 모색」, 『민족연구』 88호(2026), 226–254쪽, KCI ART003376140, DOI 10.35431/minjok.88.8. 비교표·FAQ: https://yslee.pe.kr/guides/poly-convivialism.html#compare (English: https://yslee.pe.kr/guides/poly-convivialism-en.html#compare)
 
 - 관련 페이지: https://yslee.pe.kr/guides/poly-convivialism.html
 
@@ -660,7 +660,7 @@ Yongseung Lee is a political scientist and professor at the College of Liberal A
 - [다문화 수용성은 왜, 어떻게 높여야 할까 — 53.95점이라는 숫자에서 출발하는 이야기](https://yslee.pe.kr/guides/multicultural-receptivity.html): 다문화수용성 정체의 지표와 사실·당위·이익·옳음 네 가지 정당화, 담론·교육·정책의 대안을 5분으로 풀어 쓴 글
 - [이주민은 이미 시민이다: 관계적 시민권에 대하여](https://yslee.pe.kr/guides/relational-citizenship.html): 검색·일반 독자를 위한 5분 해설. 시민권을 관계와 배치로 읽는 여섯 가지 렌즈와 지역 정책의 질문을 논문 밖에서 풀어 쓴 글
 - [미국 지방정부는 어떻게 이민정책을 만들까 — 캘리포니아와 샌프란시스코에서 배우는 다섯 가지](https://yslee.pe.kr/guides/us-local-immigration.html): 캘리포니아 주와 샌프란시스코 시의 이민정책 사례와 한국 지방정부에 주는 다섯 가지 함의를 5분으로 풀어 쓴 글
-- [다공존주의(Poly-convivialism)란 무엇인가 — 이민정책 통합이념과 ‘다문화’ 하나로 다 담기지 않는 우리의 이웃과 공존](https://yslee.pe.kr/guides/poly-convivialism.html): 검색·일반 독자를 위한 5분 해설. 이민정책의 통합이념(동화주의·완화된 동화주의와 시민통합모델·다문화주의·상호문화주의)과 비교한 다공존주의의 문제의식, 지붕개념·2차 규범, 네 가지 판별 기준을 논문 밖에서 풀어 쓴 글. 원 논문: 『민족연구』 88호(2026), 226–254쪽, KCI ART003376140
+- [다공존주의(Poly-convivialism)란 무엇인가 — 이민정책 통합이념과 ‘다문화’ 하나로 다 담기지 않는 우리의 이웃과 공존](https://yslee.pe.kr/guides/poly-convivialism.html): 검색·일반 독자를 위한 5분 해설. 이민정책의 통합이념(동화주의(시민통합모델 포함)·다문화주의·상호문화주의)과 비교한 다공존주의의 문제의식, 지붕개념·2차 규범, 네 가지 판별 기준을 논문 밖에서 풀어 쓴 글. 원 논문: 『민족연구』 88호(2026), 226–254쪽, KCI ART003376140
 - [가짜뉴스는 왜 팩트체크를 해도 사라지지 않을까? — ‘외국인 건보 먹튀’ 사례로 본 확산의 메커니즘](https://yslee.pe.kr/guides/fake-news.html): 건강보험 외국인 수지 흑자 통계와 행위자-네트워크 이론(ANT)으로 가짜뉴스 확산의 메커니즘을 5분으로 풀어 쓴 글
 - [난민은 누구인가 — 난민법의 정의, 인정률, 그리고 우리의 태도](https://yslee.pe.kr/guides/who-is-refugee.html): 난민법 제2조의 정의와 심사 기준, 2%대에 머무는 인정률과 그 이유, 제주 예멘 난민 논쟁에서 드러난 혐오의 구조, 수용의 근거 세 가지와 한계, 2025년 통계를 5분으로 풀어 쓴 글
 - [전공지식이냐 한국어 능력이냐 — 유학 관련 자본의 경합과 경쟁](https://yslee.pe.kr/guides/study-abroad-capital.html): 한국 대학에서 인문·사회과학 학위를 받고 귀국한 유학생 8명의 인터뷰로, 전공지식과 한국어 능력이라는 두 문화자본의 경합을 다섯 갈래와 유학정책 제언으로 5분으로 풀어 쓴 글
@@ -671,7 +671,7 @@ Yongseung Lee is a political scientist and professor at the College of Liberal A
 
 ### 6.1 English explainers
 
-- [What Is Poly-convivialism? Integration Ideology Beyond ‘Multiculturalism’ — Coexisting with Neighbours](https://yslee.pe.kr/guides/poly-convivialism-en.html): Five-minute English explainer on poly-convivialism (Poly-Convivialism) as a social integration ideology for migrants' local settlement in South Korea: compared with assimilationism (including softened assimilationism and the civic integration model), multiculturalism and interculturalism, with its four criteria — source article Minjok Yeonku 88 (2026), pp. 226–254, KCI ART003376140
+- [What Is Poly-convivialism? Integration Ideology Beyond ‘Multiculturalism’ — Coexisting with Neighbours](https://yslee.pe.kr/guides/poly-convivialism-en.html): Five-minute English explainer on poly-convivialism (Poly-Convivialism) as a social integration ideology for migrants' local settlement in South Korea: compared with assimilationism (including the civic integration model), multiculturalism and interculturalism, with its four criteria — source article Minjok Yeonku 88 (2026), pp. 226–254, KCI ART003376140
 - [Why Does Fake News Survive Fact-Checking? — Korea’s ‘Foreigners’ Health Insurance’ Case](https://yslee.pe.kr/guides/fake-news-en.html): How the ‘foreigners' health insurance free-riding’ story spread despite a 943.9 billion won surplus, read through actor-network theory (ANT) — health insurance figures and platform dynamics in five minutes
 - [Migrants Are Already Citizens: On Relational Citizenship in South Korea](https://yslee.pe.kr/guides/relational-citizenship-en.html): Six lenses on relational citizenship — action, mediation, arrangement, scale, justification rules, cut-off points — through interviews with nine migrants in Daegu, Gyeongsan, Gyeongju and Gimhae
 - [How Do U.S. Local Governments Make Immigration Policy? — Five Lessons from California and San Francisco](https://yslee.pe.kr/guides/us-local-immigration-en.html): California and San Francisco immigration policy — municipal IDs, sanctuary rules, non-citizen voting — and five lessons for local immigration policy in South Korea
@@ -686,8 +686,8 @@ Yongseung Lee is a political scientist and professor at the College of Liberal A
 
 ### 통합이념 (Integration ideology) — 동화주의·다문화주의·상호문화주의·다공존주의 비교
 
-- [기존 통합이념과 다공존주의 비교 (한국어)](https://yslee.pe.kr/guides/poly-convivialism.html#compare): 동화주의(완화된 동화주의·시민통합모델 포함) · 다문화주의 · 상호문화주의 · 다공존주의 비교표, 네 가지 판별 기준, FAQ — 통합이념·사회통합이념·이민정책 통합이념
-- [Integration ideologies compared (English)](https://yslee.pe.kr/guides/poly-convivialism-en.html#compare): assimilationism (including softened assimilationism and the civic integration model), multiculturalism, interculturalism and poly-convivialism — comparison table, four criteria, FAQ
+- [기존 통합이념과 다공존주의 비교 (한국어)](https://yslee.pe.kr/guides/poly-convivialism.html#compare): 동화주의(시민통합모델 포함) · 다문화주의 · 상호문화주의 · 다공존주의 비교표, 네 가지 판별 기준, FAQ — 통합이념·사회통합이념·이민정책 통합이념
+- [Integration ideologies compared (English)](https://yslee.pe.kr/guides/poly-convivialism-en.html#compare): assimilationism (including the civic integration model), multiculturalism, interculturalism and poly-convivialism — comparison table, four criteria, FAQ
 - 원 논문: [다공존주의(Poly-convivialism): 이주민 지역 정주를 위한 새로운 통합이념의 모색](https://yslee.pe.kr/p/2026-poly-convivialism.html) — 『민족연구』 88호(2026), 226–254쪽, KCI ART003376140, DOI 10.35431/minjok.88.8
 
 ### 6.2 연구노트 (Research notes)
