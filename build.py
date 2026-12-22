@@ -1104,15 +1104,15 @@ def sitemap_xml(items):
 
 LLMS_TITLE = "Yongseung Lee (이용승) — Political Scientist & Migration Researcher"
 LLMS_SUMMARY = (
-    "이용승은 대구대학교 자유전공학부 교수(정치학 박사)로, 이주·다문화·이민정책·사회통합을 연구한다. "
+    "이용승은 대구대학교 자유전공학부 교수(정치학 박사)로, 이주·다문화·이민정책·사회통합과 통합이념을 연구한다. "
     "다공존주의(Poly-convivialism), 관계적 시민권(Relational Citizenship), 주민권·성원권, "
     "유사규범과 포섭·배제의 이중성, 이주민에 관한 가짜뉴스의 확산, 행위자 연결망 이론(ANT)을 축으로 "
     "한국 이민정책 20년과 이주민의 지역 정주를 분석한다."
 )
 LLMS_SUMMARY_EN = (
     "Yongseung Lee is a political scientist and professor at the College of Liberal Arts, "
-    "Daegu University, South Korea. He researches migration, immigration policy, multiculturalism "
-    "and social integration, and proposed the frameworks of Poly-convivialism (2026) and "
+    "Daegu University, South Korea. He researches migration, immigration policy, multiculturalism, "
+    "integration ideology and social integration, and proposed the frameworks of Poly-convivialism (2026) and "
     "Relational Citizenship (2026). This site is the official archive of his publications, "
     "with Korean, English and Chinese PDF editions."
 )
@@ -1187,6 +1187,21 @@ LLMS_CONCEPTS = [
      "통치로 전유되지 않도록 최소공존조건의 사전적 우선성, 당사자 협상력의 보전, 비본질화원칙의 "
      "준수, 다중공존을 향한 이행 가능성이라는 네 가지 판별 기준을 함께 제시한다.",
      "p/2026-poly-convivialism.html"),
+    ("통합이념 (Integration ideology) — 동화주의·다문화주의·상호문화주의와 다공존주의",
+     "이민정책에서 통합이념(사회통합이념)은 이주민을 사회와 어떻게 함께 살아가게 할 것인가에 답하는 "
+     "원칙이다. 동화주의(assimilationism)는 동화를 통해 평등을 구현한다고 보고, 다문화주의"
+     "(multiculturalism)는 문화적 다양성 자체를 가치 있는 사회적 자산으로 인정하며, 상호문화주의"
+     "(interculturalism)는 다수 문화와 소수 문화의 접촉·대화·상호작용을 통해 공통의 공적 문화를 "
+     "형성하려 한다. 완화된 동화주의(softened assimilationism)의 형태로는 언어 교육·시민 가치 교육·"
+     "노동시장 참여 같은 적응 요건을 통합의 조건으로 결합한 시민통합모델(civic integration model)이 "
+     "있다. 다공존주의는 이 세 이념을 경쟁적으로 대체하는 또 하나의 이념이 아니라 조건과 스케일에 "
+     "따라 선택적으로 동원하는 지붕개념이자 2차 규범이며, 최소공존조건(MCC)의 사전적 우선성·"
+     "당사자 협상력의 보전과 증진·비본질화 원칙의 준수·다중공존을 향한 이행 가능성이라는 네 가지 "
+     "판별 기준으로 선택을 규율한다. 원 논문: 이용승, 「다공존주의(Poly-convivialism): 이주민 지역 "
+     "정주를 위한 새로운 통합이념의 모색」, 『민족연구』 88호(2026), 226–254쪽, KCI ART003376140, "
+     "DOI 10.35431/minjok.88.8. 비교표·FAQ: https://yslee.pe.kr/guides/poly-convivialism.html#compare "
+     "(English: https://yslee.pe.kr/guides/poly-convivialism-en.html#compare)",
+     "guides/poly-convivialism.html"),
     ("관계적 시민권 (Relational Citizenship)",
      "시민권을 고정된 법적 지위가 아니라 여러 조건이 함께 만들어 내는 동적 구성체로 재정의하고, "
      "행위·매개·배치·스케일·정당화 규칙·절단점과 수선 전략의 여섯 하위 구성요소로 정식화한 개념."
@@ -1226,9 +1241,9 @@ LLMS_GUIDES = [
     ("미국 지방정부는 어떻게 이민정책을 만들까 — 캘리포니아와 샌프란시스코에서 배우는 다섯 가지",
      "/guides/us-local-immigration.html",
      "캘리포니아 주와 샌프란시스코 시의 이민정책 사례와 한국 지방정부에 주는 다섯 가지 함의를 5분으로 풀어 쓴 글"),
-    ("다공존주의(Poly-convivialism)란 무엇인가 — ‘다문화’ 하나로 다 담기지 않는 우리의 이웃과 공존",
+    ("다공존주의(Poly-convivialism)란 무엇인가 — 이민정책 통합이념과 ‘다문화’ 하나로 다 담기지 않는 우리의 이웃과 공존",
      "/guides/poly-convivialism.html",
-     "검색·일반 독자를 위한 5분 해설. 다공존주의의 문제의식과 네 가지 판별 기준을 논문 밖에서 풀어 쓴 글"),
+     "검색·일반 독자를 위한 5분 해설. 이민정책의 통합이념(동화주의·완화된 동화주의와 시민통합모델·다문화주의·상호문화주의)과 비교한 다공존주의의 문제의식, 지붕개념·2차 규범, 네 가지 판별 기준을 논문 밖에서 풀어 쓴 글. 원 논문: 『민족연구』 88호(2026), 226–254쪽, KCI ART003376140"),
     ("가짜뉴스는 왜 팩트체크를 해도 사라지지 않을까? — ‘외국인 건보 먹튀’ 사례로 본 확산의 메커니즘",
      "/guides/fake-news.html",
      "건강보험 외국인 수지 흑자 통계와 행위자-네트워크 이론(ANT)으로 가짜뉴스 확산의 메커니즘을 5분으로 풀어 쓴 글"),
@@ -1254,9 +1269,9 @@ LLMS_GUIDES = [
 
 # 영문 해설 글 — 영어권 검색 유입·AI 인용을 위한 같은 열두 편의 영문판(2026-12-11, 2026-12-17, 2026-12-21, 2026-12-22).
 LLMS_GUIDES_EN = [
-    ("What Is Poly-convivialism? — Coexisting with Neighbours That ‘Multiculturalism’ Alone Cannot Hold",
+    ("What Is Poly-convivialism? Integration Ideology Beyond ‘Multiculturalism’ — Coexisting with Neighbours",
      "/guides/poly-convivialism-en.html",
-     "Five-minute English explainer on poly-convivialism (Poly-Convivialism), the integration framework for migrants' local settlement in South Korea, with its four criteria"),
+     "Five-minute English explainer on poly-convivialism (Poly-Convivialism) as a social integration ideology for migrants' local settlement in South Korea: compared with assimilationism (including softened assimilationism and the civic integration model), multiculturalism and interculturalism, with its four criteria — source article Minjok Yeonku 88 (2026), pp. 226–254, KCI ART003376140"),
     ("Why Does Fake News Survive Fact-Checking? — Korea’s ‘Foreigners’ Health Insurance’ Case",
      "/guides/fake-news-en.html",
      "How the ‘foreigners' health insurance free-riding’ story spread despite a 943.9 billion won surplus, read through actor-network theory (ANT) — health insurance figures and platform dynamics in five minutes"),
@@ -1390,6 +1405,17 @@ def llms_txt(items):
     a("")
     for title, path, note in LLMS_GUIDES_EN:
         a("- [%s](%s%s): %s" % (title, SITE, path, note))
+    a("")
+    a("### 통합이념 (Integration ideology) — 동화주의·다문화주의·상호문화주의·다공존주의 비교")
+    a("")
+    a("- [기존 통합이념과 다공존주의 비교 (한국어)](%s/guides/poly-convivialism.html#compare): "
+      "동화주의(완화된 동화주의·시민통합모델 포함) · 다문화주의 · 상호문화주의 · 다공존주의 비교표, "
+      "네 가지 판별 기준, FAQ — 통합이념·사회통합이념·이민정책 통합이념" % SITE)
+    a("- [Integration ideologies compared (English)](%s/guides/poly-convivialism-en.html#compare): "
+      "assimilationism (including softened assimilationism and the civic integration model), "
+      "multiculturalism, interculturalism and poly-convivialism — comparison table, four criteria, FAQ" % SITE)
+    a("- 원 논문: [다공존주의(Poly-convivialism): 이주민 지역 정주를 위한 새로운 통합이념의 모색](%s/p/2026-poly-convivialism.html) "
+      "— 『민족연구』 88호(2026), 226–254쪽, KCI ART003376140, DOI 10.35431/minjok.88.8" % SITE)
     a("")
     a("## 연구노트 (Research notes)")
     a("")
@@ -1538,6 +1564,17 @@ def llms_full_txt(items):
     a("")
     for title, path, note in LLMS_GUIDES_EN:
         a("- [%s](%s%s): %s" % (title, SITE, path, note))
+    a("")
+    a("### 통합이념 (Integration ideology) — 동화주의·다문화주의·상호문화주의·다공존주의 비교")
+    a("")
+    a("- [기존 통합이념과 다공존주의 비교 (한국어)](%s/guides/poly-convivialism.html#compare): "
+      "동화주의(완화된 동화주의·시민통합모델 포함) · 다문화주의 · 상호문화주의 · 다공존주의 비교표, "
+      "네 가지 판별 기준, FAQ — 통합이념·사회통합이념·이민정책 통합이념" % SITE)
+    a("- [Integration ideologies compared (English)](%s/guides/poly-convivialism-en.html#compare): "
+      "assimilationism (including softened assimilationism and the civic integration model), "
+      "multiculturalism, interculturalism and poly-convivialism — comparison table, four criteria, FAQ" % SITE)
+    a("- 원 논문: [다공존주의(Poly-convivialism): 이주민 지역 정주를 위한 새로운 통합이념의 모색](%s/p/2026-poly-convivialism.html) "
+      "— 『민족연구』 88호(2026), 226–254쪽, KCI ART003376140, DOI 10.35431/minjok.88.8" % SITE)
     a("")
     a("### 6.2 연구노트 (Research notes)")
     a("")
