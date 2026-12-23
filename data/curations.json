@@ -1,7 +1,51 @@
 {
   "schema": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "items": [
+    {
+      "id": "2026-12-23-note-hard-line-already-citizens",
+      "date": "2026-12-23",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 연구노트",
+        "en": "Yongseung Lee's site · research note",
+        "zh": "李容承教授主页 · 研究笔记"
+      },
+      "title": {
+        "ko": "[연구노트] 출신국으로 긋는 ‘딱딱한 선’ 앞에서 흔들리는 ‘이미 시민’의 일상 — 독일의 재이주 논쟁과 영국의 5개국 비자 금지",
+        "en": "[Research Note] The Everyday Life of ‘Already Citizens’ Shaken Before the ‘Hard Line’ Drawn by Country of Origin — Germany’s Remigration Debate and Britain’s Five-Country Visa Ban",
+        "zh": "[研究笔记] 在按出身国划下的“硬线”前动摇的“已是公民”的日常——德国再移民争论与英国五国签证禁令"
+      },
+      "url": "guides/note-2026-12-23-hard-line-already-citizens.html",
+      "urlEn": "guides/note-2026-12-23-hard-line-already-citizens-en.html",
+      "cta": {
+        "ko": "연구노트 읽기",
+        "en": "Read the research note",
+        "zh": "阅读研究笔记"
+      },
+      "note": {
+        "ko": "독일대안당(AfD)의 ‘재이주청’ 구상에 메르츠 총리가 “인종청소나 다름없다”고 비판한 일과, 영국 개혁당이 법무부 통계를 근거로 소말리아·이라크·알바니아·이란·아프가니스탄 5개국 신규 비자 금지를 공약한 일을, 이용승·이은정(2026) 「이주민의 ‘관계적 시민권’과 지역적 삶」의 ‘관계적 시민권’으로 살폈습니다. 출신국과 피부색으로 긋는 배제의 선 앞에서 이미 일하고 돌보며 살아가는 ‘이미 시민’의 일상과 한국 체류 외국인 298만 8,070명 시대의 과제를 함께 다뤘습니다.",
+        "en": "Chancellor Merz’s charge that AfD’s ‘remigration office’ plan amounts to ‘ethnic cleansing’, and Reform UK’s pledge to ban new visas from five countries on the strength of Ministry of Justice conviction statistics, read through the ‘relational citizenship’ of Yongseung Lee and Eunjung Lee (2026), ‘Migrants’ ‘Relational Citizenship’ and Local Life’. The note asks what happens to the everyday life of ‘already citizens’ who work, care and live beside us when exclusion is drawn by country of origin and skin colour, alongside Korea’s 2,988,070 foreign residents.",
+        "zh": "德国选择党（AfD）的“再移民局”构想被默茨总理批评为“无异于种族清洗”，英国改革党以司法部统计为依据承诺全面禁止索马里、伊拉克、阿尔巴尼亚、伊朗、阿富汗五国新签证——本笔记以李容承、李恩贞（2026）《移民的“关系性公民权”与地方生活》中的“关系性公民权”加以审视，并关注在按出身国与肤色划下的排除线前已经工作、照护并生活着的“已是公民”的日常，以及韩国在留外国人298万8,070名时代的课题。"
+      },
+      "tags": [
+        {
+          "ko": "관계적 시민권",
+          "en": "Relational citizenship",
+          "zh": "关系性公民权"
+        },
+        {
+          "ko": "재이주",
+          "en": "Remigration",
+          "zh": "再移民"
+        },
+        {
+          "ko": "이미 시민",
+          "en": "Already citizens",
+          "zh": "已是公民"
+        }
+      ]
+    },
     {
       "id": "2026-12-21-note-migration-20years",
       "date": "2026-12-21",

@@ -134,6 +134,15 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yslee.pe.kr/guides/note-2026-12-23-hard-line-already-citizens.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/note-2026-12-23-hard-line-already-citizens.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/note-2026-12-23-hard-line-already-citizens-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/note-2026-12-23-hard-line-already-citizens.html"/>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yslee.pe.kr/guides/note-2026-12-21-uk-31percent.html</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/note-2026-12-21-uk-31percent.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/note-2026-12-21-uk-31percent-en.html"/>
@@ -282,6 +291,15 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/who-is-refugee.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/who-is-refugee-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/who-is-refugee.html"/>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/guides/note-2026-12-23-hard-line-already-citizens-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/note-2026-12-23-hard-line-already-citizens.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/note-2026-12-23-hard-line-already-citizens-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/note-2026-12-23-hard-line-already-citizens.html"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
