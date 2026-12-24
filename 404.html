@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>페이지를 찾을 수 없습니다 | 이용승 교수</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#FAF8F5; --surface:#FFFFFF; --ink:#22262A; --ink-2:#4A5057; --muted:#7E7A73;
+  --line:#E8E1D6; --line-soft:#F0EAE1; --sage:#5F7767; --sage-soft:#EDF1EC; --terra:#A9613F;
+  --shadow:0 1px 2px rgba(52,44,34,.04), 0 8px 24px rgba(52,44,34,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+  background:var(--bg); color:var(--ink); line-height:1.75; letter-spacing:-.01em;
+  font-family:"Noto Sans KR","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background-image:radial-gradient(1200px 600px at 78% -10%, #F3EDE2 0%, rgba(243,237,226,0) 60%),
+                   radial-gradient(900px 500px at 6% 8%, #EFF3EE 0%, rgba(239,243,238,0) 55%);
+  background-repeat:no-repeat;
+}
+a{color:inherit; text-decoration:none}
+.wrap{width:100%; max-width:680px; padding:40px 24px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:44px 40px 40px; text-align:center}
+.brand{display:inline-flex; align-items:baseline; gap:8px; font-family:"Noto Serif KR",Georgia,"Times New Roman",serif; font-size:17px; font-weight:600; margin:0 0 22px}
+.brand span{font-family:"Noto Sans KR",sans-serif; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:500}
+.code{font-family:"Noto Serif KR",Georgia,"Times New Roman",serif; font-size:clamp(58px,14vw,86px); line-height:1; letter-spacing:.04em; color:var(--sage); font-weight:600; margin:0 0 14px}
+.eyebrow{font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--sage); font-weight:600; margin:0 0 8px}
+h1{font-family:"Noto Serif KR",Georgia,"Times New Roman",serif; font-size:clamp(22px,4.2vw,28px); line-height:1.35; font-weight:600; letter-spacing:-.02em; margin:0 0 12px; word-break:keep-all}
+p{margin:0 auto; max-width:31em; color:var(--ink-2); font-size:15px; word-break:keep-all}
+.en{margin-top:10px; color:var(--muted); font-size:13.5px; line-height:1.65}
+.acts{margin:28px 0 0; display:flex; flex-wrap:wrap; justify-content:center; gap:10px}
+.btn{display:inline-flex; align-items:center; gap:7px; font-size:14px; font-weight:500; border-radius:999px; padding:10px 20px; border:1px solid var(--line); background:var(--bg); color:var(--ink-2); transition:background .16s ease,color .16s ease,border-color .16s ease}
+.btn:hover,.btn:focus-visible{color:var(--sage); background:var(--sage-soft); border-color:#DDE6DD}
+.btn.primary{background:var(--sage); border-color:var(--sage); color:#fff}
+.btn.primary:hover,.btn.primary:focus-visible{background:#4F6557; border-color:#4F6557; color:#fff}
+.hint{margin:24px 0 0; font-size:12px; color:var(--muted); letter-spacing:.01em}
+.hint a{border-bottom:1px solid var(--line); padding-bottom:1px}
+.hint a:hover{color:var(--sage); border-bottom-color:var(--sage)}
+@media (max-width:480px){
+  .card{padding:34px 22px 30px}
+  .btn{width:100%; justify-content:center}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="card">
+    <div class="brand">이용승 <span>Lee, Yongseung</span></div>
+    <div class="code" aria-hidden="true">404</div>
+    <p class="eyebrow">Page not found</p>
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p>요청하신 주소가 없거나 바뀌었습니다. 아래에서 홈이나 논문 목록으로 이동하실 수 있습니다.</p>
+    <p class="en" lang="en">The page you requested could not be found. It may have been moved or removed.<br>Use the links below to return to the home page or the publication list.</p>
+    <div class="acts">
+      <a class="btn primary" href="https://yslee.pe.kr/">홈으로 <span aria-hidden="true">→</span></a>
+      <a class="btn" href="https://yslee.pe.kr/#pubs">논문 목록 <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="hint">추천 글 · 큐레이션은 <a href="https://yslee.pe.kr/curation.html">curation.html</a>에서 보실 수 있습니다.</p>
+  </div>
+</main>
+</body>
+</html>
