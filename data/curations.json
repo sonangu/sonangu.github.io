@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "items": [
     {
       "id": "2026-12-23-note-hard-line-already-citizens",
@@ -747,6 +747,50 @@
           "ko": "난민 인정률",
           "en": "Refugee recognition rate",
           "zh": "难民认定率"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-north-korean-migrants-guide",
+      "date": "2026-12-24",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "북한이탈주민 통합, 어떻게 가능할 것인가 — 차별의 작동방식과 ‘품위 있는 사회’",
+        "en": "How Can the Integration of North Korean Defectors Be Possible? — Discrimination, Denizenship and a Decent Society",
+        "zh": "脱北居民的统合，如何可能？——歧视的运作方式与“有尊严的社会”"
+      },
+      "url": "guides/north-korean-migrants.html",
+      "urlEn": "guides/north-korean-migrants-en.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "2016년 3월 국내 체류 북한이탈주민 2만 9,137명에서 출발해, 같은 국민이면서 이주민이고 소수자인 이들의 두 가지 이중성과 다섯 가지 의미, 차별의 여덟 가지 작동방식과 세 가지 후과, 일곱 가지 대안(주민권·북한이주 주민·열린 민족주의 등)과 ‘품위 있는 사회’를 5분으로 풀었습니다. 2025년 누적 입국 3만 4,537명 통계와 ‘북향민’ 명칭 논의도 담았습니다.",
+        "en": "From 29,137 North Korean defectors in South Korea in March 2016: two dualities and five meanings, eight ways in which discrimination works and three consequences, seven alternatives — denizenship, ‘North Korean migrant residents’, open nationalism — and a decent society, with the 2025 cumulative figure of 34,537 and the ‘bukhyangmin’ naming debate — in five minutes.",
+        "zh": "从2016年3月在韩居留的脱北居民29,137名出发，用五分钟梳理：同为国民却在移住民与少数者之间夹处的大小双重性、五重意义、歧视的八种运作方式与三种后果、七项替代方案（居民权、北韩移住居民、开放民族主义等）与“有尊严的社会”，并附2025年累计入境34,537名统计与“北乡民”名称争论。"
+      },
+      "tags": [
+        {
+          "ko": "북한이탈주민",
+          "en": "North Korean defectors",
+          "zh": "脱北居民"
+        },
+        {
+          "ko": "사회통합",
+          "en": "Social integration",
+          "zh": "社会整合"
+        },
+        {
+          "ko": "주민권",
+          "en": "Denizenship",
+          "zh": "居民权"
         }
       ]
     },

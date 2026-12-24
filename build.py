@@ -66,6 +66,7 @@ GUIDES = [
     ("guides/politics-violence.html", "0.8"),        # 2026-12-22
     ("guides/multicultural-receptivity.html", "0.8"),  # 2026-12-11
     ("guides/who-is-refugee.html", "0.8"),           # 2026-12-17
+    ("guides/north-korean-migrants.html", "0.8"),    # 2026-12-24
     # 2026-12-23 연구노트 — 「출신국으로 긋는 ‘딱딱한 선’ 앞에서 흔들리는 ‘이미 시민’의 일상」
     ("guides/note-2026-12-23-hard-line-already-citizens.html", "0.8"),
     # 2026-12-21 연구노트 2편 — 「'31%의 함정'」·「기계적 처분과 일괄 배제 사이에서」
@@ -89,6 +90,7 @@ GUIDES = [
     ("guides/politics-violence-en.html", "0.8"),
     ("guides/multicultural-receptivity-en.html", "0.8"),
     ("guides/who-is-refugee-en.html", "0.8"),        # 2026-12-17 영문판
+    ("guides/north-korean-migrants-en.html", "0.8"),  # 2026-12-24 영문판
     # 2026-12-23 연구노트 영문판 — 한국어판과 hreflang 교차 링크
     ("guides/note-2026-12-23-hard-line-already-citizens-en.html", "0.8"),
     # 2026-12-21 연구노트 4편 영문판 — 한국어판과 hreflang 교차 링크
@@ -110,7 +112,8 @@ GUIDE_SLUGS = ["fake-news", "poly-convivialism", "relational-citizenship",
                "note-2026-12-21-uk-31percent",
                "note-2026-12-21-court-student-crackdown",
                "note-2026-12-21-migration-20years",
-               "note-2026-12-23-hard-line-already-citizens"]  # 2026-12-23
+               "note-2026-12-23-hard-line-already-citizens",  # 2026-12-23
+               "north-korean-migrants"]  # 2026-12-24
 GUIDE_ALTERNATES = {}
 for _slug in GUIDE_SLUGS:
     GUIDE_ALTERNATES["guides/%s.html" % _slug] = "guides/%s-en.html" % _slug
@@ -1272,6 +1275,9 @@ LLMS_GUIDES = [
     ("정치와 폭력: 공존의 (불)가능성 모색",
      "/guides/politics-violence.html",
      "폭력을 선악의 범주가 아니라 모순이자 아포리아로 보고, 보이는 폭력과 구조적·문화적 폭력, 국가와 폭력, 저항 폭력, 비폭력과 ‘바틀비’들의 연대를 통해 폭력의 총량을 줄이는 방안을 5분으로 풀어 쓴 글"),
+    ("북한이탈주민 통합, 어떻게 가능할 것인가 — 차별의 작동방식과 ‘품위 있는 사회’",
+     "/guides/north-korean-migrants.html",
+     "2016년 3월 국내 체류 북한이탈주민 2만 9,137명에서 출발해, 같은 국민이면서 이주민이고 소수자인 이들의 두 가지 이중성과 다섯 가지 의미, 차별의 여덟 가지 작동방식과 세 가지 후과, 일곱 가지 대안(주민권·북한이주 주민·열린 민족주의 등)과 ‘품위 있는 사회’를 5분으로 풀어 쓴 글. 2025년 통계와 ‘북향민’ 명칭 논의 포함. 원 논문: 『민족연구』 66호(2016), 4–23쪽, KCI ART002132680"),
 ]
 
 # 영문 해설 글 — 영어권 검색 유입·AI 인용을 위한 같은 열두 편의 영문판(2026-12-11, 2026-12-17, 2026-12-21, 2026-12-22).
@@ -1312,6 +1318,9 @@ LLMS_GUIDES_EN = [
     ("Politics and Violence: Groping for the (Im)possibility of Coexistence",
      "/guides/politics-violence-en.html",
      "Violence as contradiction and aporia: direct and structural-cultural violence, the state, counter-violence, nonviolence and the solidarity of many Bartlebys — in search of reducing the total amount of violence"),
+    ("How Can the Integration of North Korean Defectors Be Possible? — Discrimination, Denizenship and a Decent Society",
+     "/guides/north-korean-migrants-en.html",
+     "From 29,137 North Korean defectors in South Korea in March 2016: two dualities and five meanings, eight ways in which discrimination works (negative perception, pity, reverse discrimination arising from similarity, dual exclusion), three consequences, seven alternatives — denizenship, ‘North Korean migrant residents’, open nationalism — and a decent society; with the 2025 statistics and the ‘bukhyangmin’ naming debate — source article Minjok Yeonku 66 (2016), pp. 4–23, KCI ART002132680"),
 ]
 
 # 연구노트(정기 칼럼 아카이브) — 2026-12-18 첫 정비 때 llms에서 빠져 있던 12-16·12-18 두 편을 2026-12-21에 함께 보완.
