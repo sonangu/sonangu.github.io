@@ -67,6 +67,8 @@ GUIDES = [
     ("guides/multicultural-receptivity.html", "0.8"),  # 2026-12-11
     ("guides/who-is-refugee.html", "0.8"),           # 2026-12-17
     ("guides/north-korean-migrants.html", "0.8"),    # 2026-12-24
+    # 2026-12-25 연구노트 — 「통보의무 면제와 난민 의무노동」
+    ("guides/note-2026-12-25-notification-exemption.html", "0.8"),
     # 2026-12-23 연구노트 — 「출신국으로 긋는 ‘딱딱한 선’ 앞에서 흔들리는 ‘이미 시민’의 일상」
     ("guides/note-2026-12-23-hard-line-already-citizens.html", "0.8"),
     # 2026-12-21 연구노트 2편 — 「'31%의 함정'」·「기계적 처분과 일괄 배제 사이에서」
@@ -91,6 +93,8 @@ GUIDES = [
     ("guides/multicultural-receptivity-en.html", "0.8"),
     ("guides/who-is-refugee-en.html", "0.8"),        # 2026-12-17 영문판
     ("guides/north-korean-migrants-en.html", "0.8"),  # 2026-12-24 영문판
+    # 2026-12-25 연구노트 영문판 — 한국어판과 hreflang 교차 링크
+    ("guides/note-2026-12-25-notification-exemption-en.html", "0.8"),
     # 2026-12-23 연구노트 영문판 — 한국어판과 hreflang 교차 링크
     ("guides/note-2026-12-23-hard-line-already-citizens-en.html", "0.8"),
     # 2026-12-21 연구노트 4편 영문판 — 한국어판과 hreflang 교차 링크
@@ -113,7 +117,8 @@ GUIDE_SLUGS = ["fake-news", "poly-convivialism", "relational-citizenship",
                "note-2026-12-21-court-student-crackdown",
                "note-2026-12-21-migration-20years",
                "note-2026-12-23-hard-line-already-citizens",  # 2026-12-23
-               "north-korean-migrants"]  # 2026-12-24
+               "north-korean-migrants",  # 2026-12-24
+               "note-2026-12-25-notification-exemption"]  # 2026-12-25
 GUIDE_ALTERNATES = {}
 for _slug in GUIDE_SLUGS:
     GUIDE_ALTERNATES["guides/%s.html" % _slug] = "guides/%s-en.html" % _slug
@@ -1325,6 +1330,9 @@ LLMS_GUIDES_EN = [
 
 # 연구노트(정기 칼럼 아카이브) — 2026-12-18 첫 정비 때 llms에서 빠져 있던 12-16·12-18 두 편을 2026-12-21에 함께 보완.
 LLMS_NOTES = [
+    ("통보의무 면제와 난민 의무노동 — 지역 행정이 이주민의 일상에 닿는 두 가지 방향",
+     "/guides/note-2026-12-25-notification-exemption.html",
+     "어린이집까지 통보의무 면제를 넓히려는 출입국관리법 일부개정법률안과 독일 작센안할트주 독일대안당(AfD) 주정부의 망명 신청자 의무노동·현물급여·송환 확대 검토를 이용승(2024) 「미국 지방정부의 이민정책과 그 함의: 캘리포니아와 샌프란시스코를 중심으로」의 한국형 피난처 정책과 지역 행정 관점에서 살핀 연구노트. 지역 행정의 권한 확대가 이주민에게 유리한 결과를 보장하지 않으므로 중앙 법령의 통합 하한선과 돌봄·보육의 체류 단속 분리를 제안한다"),
     ("출신국으로 긋는 ‘딱딱한 선’ 앞에서 흔들리는 ‘이미 시민’의 일상 — 독일의 재이주 논쟁과 영국의 5개국 비자 금지",
      "/guides/note-2026-12-23-hard-line-already-citizens.html",
      "독일대안당(AfD)의 ‘재이주청’ 구상에 메르츠 총리가 ‘인종청소나 다름없다’고 비판한 일과 영국 개혁당이 법무부 통계를 근거로 소말리아·이라크·알바니아·이란·아프가니스탄 5개국 신규 비자 금지를 공약한 일을 이용승·이은정(2026) 「이주민의 ‘관계적 시민권’과 지역적 삶」의 ‘관계적 시민권’으로 살핀 연구노트. 출신국과 피부색으로 긋는 배제의 선 앞에서 이미 일하고 돌보며 살아가는 ‘이미 시민’의 일상과 한국 체류 외국인 298만 8,070명 시대의 과제를 다룬다"),
@@ -1348,6 +1356,9 @@ LLMS_NOTES = [
 
 # 영문 연구노트 4편(2026-12-21 제작) — llms.txt·llms-full.txt의 English research notes 절에 싣는다.
 LLMS_NOTES_EN = [
+    ("Exemption from the Duty to Notify and Compulsory Labour for Refugees — Two Directions in Which Local Administration Reaches Migrants’ Daily Lives",
+     "/guides/note-2026-12-25-notification-exemption-en.html",
+     "Research note reading a Korean amendment to the Immigration Act that would write exemption from the duty to notify into the Act and add daycare centres, and the AfD state government of Saxony-Anhalt’s examination of compulsory labour, benefits in kind and wider returns for asylum applicants through administrative discretion, through Yongseung Lee (2024), ‘Immigration Policies and Implications of State and Local Government in the U.S.: Focusing on California and San Francisco’ — local administration does not by itself guarantee outcomes favourable to migrants, so central legislation must uphold a floor for integration and separate care and childcare from stay enforcement"),
     ("The Everyday Life of ‘Already Citizens’ Shaken Before the ‘Hard Line’ Drawn by Country of Origin — Germany’s Remigration Debate and Britain’s Five-Country Visa Ban",
      "/guides/note-2026-12-23-hard-line-already-citizens-en.html",
      "Research note reading Chancellor Merz’s criticism of AfD’s ‘remigration office’ plan as ‘nothing short of ethnic cleansing’ and Reform UK’s pledge to ban new visas from Somalia, Iraq, Albania, Iran and Afghanistan on the strength of Ministry of Justice conviction statistics, through the ‘relational citizenship’ of Yongseung Lee and Eunjung Lee (2026), ‘Migrants’ ‘Relational Citizenship’ and Local Life’ — the everyday life of ‘already citizens’ and Korea’s 2,988,070 foreign residents"),

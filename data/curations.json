@@ -1,7 +1,51 @@
 {
   "schema": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "items": [
+    {
+      "id": "2026-12-25-note-notification-exemption",
+      "date": "2026-12-25",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 연구노트",
+        "en": "Yongseung Lee's site · research note",
+        "zh": "李容承教授主页 · 研究笔记"
+      },
+      "title": {
+        "ko": "[연구노트] 통보의무 면제와 난민 의무노동 — 지역 행정이 이주민의 일상에 닿는 두 가지 방향",
+        "en": "[Research Note] Exemption from the Duty to Notify and Compulsory Labour for Refugees — Two Directions in Which Local Administration Reaches Migrants’ Daily Lives",
+        "zh": "[研究笔记] 免除通报义务与难民义务劳动——地方行政触及移民日常的两个方向"
+      },
+      "url": "guides/note-2026-12-25-notification-exemption.html",
+      "urlEn": "guides/note-2026-12-25-notification-exemption-en.html",
+      "cta": {
+        "ko": "연구노트 읽기",
+        "en": "Read the research note",
+        "zh": "阅读研究笔记"
+      },
+      "note": {
+        "ko": "어린이집까지 통보의무 면제를 넓히려는 출입국관리법 개정안을 2024년 「미국 지방정부의 이민정책과 그 함의」의 한국형 피난처 정책과 견주고, 독일 작센안할트주 AfD 주정부가 행정 재량으로 망명 신청자에게 의무노동·현물급여·송환 확대를 검토하는 것을 같은 관점에서 살폈습니다. 지역 행정의 권한이 커지는 것만으로는 이주민에게 유리한 결과가 보장되지 않으며, 중앙 법령의 통합 하한선과 돌봄·보육의 체류 단속 분리를 제안합니다.",
+        "en": "The proposed amendment to Korea’s Immigration Act, which would extend exemption from the duty to notify to daycare centres, is set against the Korea-style sanctuary policy of Yongseung Lee (2024), ‘Immigration Policies and Implications of State and Local Government in the U.S.’, and the AfD state government of Saxony-Anhalt’s use of administrative discretion to examine compulsory labour, benefits in kind and wider returns for asylum applicants is read from the same standpoint. Greater authority for local administration does not by itself guarantee outcomes favourable to migrants; the note argues for a floor of integration in central legislation and the separation of care and childcare from stay enforcement.",
+        "zh": "将拟把通报义务豁免扩大至幼儿园的《出入境管理法》修正案，与李容承（2024）《美国地方政府的移民政策及其启示》中的韩国型避难所政策相对照，并从同一视角审视德国萨克森-安哈尔特州AfD州政府以行政裁量对寻庇者拟议义务劳动、实物给付与扩大遣返的动向。地方行政权限扩大本身并不保证对移民有利的结果；本笔记主张中央法令应守住整合的下限，并将照护与保育同滞留管制分离。"
+      },
+      "tags": [
+        {
+          "ko": "통보의무 면제",
+          "en": "Duty to notify",
+          "zh": "通报义务豁免"
+        },
+        {
+          "ko": "피난처 정책",
+          "en": "Sanctuary policy",
+          "zh": "避难所政策"
+        },
+        {
+          "ko": "지역 행정",
+          "en": "Local administration",
+          "zh": "地方行政"
+        }
+      ]
+    },
     {
       "id": "2026-12-23-note-hard-line-already-citizens",
       "date": "2026-12-23",
