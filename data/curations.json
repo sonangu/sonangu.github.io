@@ -1,7 +1,50 @@
 {
   "schema": 1,
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "items": [
+    {
+      "id": "2026-12-27-imaeil-daehyeon-mosque-factcheck",
+      "date": "2026-12-27",
+      "lang": "ko",
+      "source": {
+        "ko": "매일신문 · 팩트체크",
+        "en": "Maeil Shinmun · Fact Check",
+        "zh": "每日新闻 · 事实核查"
+      },
+      "title": {
+        "ko": "[팩트체크]왜 대현동서만 6년째 갈등?…\"행정력 투입, 중재 나섰어야\"",
+        "en": "[Fact Check] Why Six Years of Conflict Only in Daehyeon-dong?… \"Administrative Muscle Should Have Stepped In to Mediate\"",
+        "zh": "[事实核查]为何只有大岘洞矛盾持续六年？……“应该投入行政力量出面调解”"
+      },
+      "url": "https://www.imaeil.com/page/view/2026122418522887385",
+      "cta": {
+        "ko": "기사 원문 보기",
+        "en": "Read the article",
+        "zh": "阅读原文"
+      },
+      "note": {
+        "ko": "대구 북구 대현동 이슬람 사원 건립 갈등이 6년째 이어진 배경으로 입지 여건, 이슬람 문화에 대한 낯섦, 상권 쇠퇴와 개발 소외에서 쌓인 주민 불만, 행정기관의 중재 부재를 함께 들었습니다. 종교시설은 본래 사람들이 생활하는 곳에 있어야 하며, 이슬람 문화권 유학생을 유치한 대학과 북구청·대구시는 기도 공간 마련과 대현동의 대학 관련 시설 조성까지 갈등 초기부터 맡았어야 했다고 했습니다.",
+        "en": "Six years of conflict over the Islamic mosque in Daehyeon-dong, Buk-gu, Daegu: the article places it in site conditions, unfamiliarity with Islamic culture, residents’ pent-up grievances over a declining commercial district and exclusion from development, and the absence of administrative mediation. Religious facilities belong where people live, and the universities that recruited students from Islamic countries, together with Buk-gu Office and Daegu City, should have provided prayer space and university-related facilities in Daehyeon-dong from the start.",
+        "zh": "大邱北区大岘洞伊斯兰清真寺建设矛盾持续六年，文章将其原因归为选址条件、对伊斯兰文化的陌生感、商圈衰退与开发受冷落所积累的居民不满，以及行政机构调解的缺位。宗教设施本就应在人们生活的地方；文章指出，吸引伊斯兰文化圈留学生的大学与北区厅、大邱市本应从矛盾初期就着手安排祈祷空间，并考虑在大岘洞建设大学相关设施。"
+      },
+      "tags": [
+        {
+          "ko": "대현동 이슬람 사원",
+          "en": "Daehyeon-dong mosque",
+          "zh": "大岘洞清真寺"
+        },
+        {
+          "ko": "종교시설 갈등",
+          "en": "Conflict over religious facilities",
+          "zh": "宗教设施矛盾"
+        },
+        {
+          "ko": "행정 중재",
+          "en": "Administrative mediation",
+          "zh": "行政调解"
+        }
+      ]
+    },
     {
       "id": "2026-12-25-note-notification-exemption",
       "date": "2026-12-25",
