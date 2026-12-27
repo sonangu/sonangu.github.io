@@ -925,6 +925,45 @@ main{padding-bottom:60px}
       sort: (sort !== undefined && sort !== null) ? sort : (Number(c.sort) || 0)
     };
   }
+  /** 정적 data/curations.json(24편)과 Supabase ys_curations 행을 병합한다 (2026-12-27).
+   *  curation.html의 mergeSupabase와 같은 규칙이다.
+   *  - Supabase 행(숨김 포함)이 있으면 그 값·순서를 기준으로 삼는다.
+   *  - 아직 Supabase에 행이 없는 정적 항목은 버리지 않고, 정적 순서를 지켜
+   *    '다음에 오는 Supabase 항목' 앞에 끼워 넣는다. 저장할 때 upsert(새 행)로 올라간다.
+   *  - 관리자 목록에는 숨김 행도 그대로 보여야 하므로 숨김 행도 기준 목록에 남긴다.
+   *  - 결과 순서대로 sort를 0..N-1로 다시 매긴다. */
+  function mergeCursForAdmin(staticItems, sbRows) {
+    var sb = (sbRows || []).slice().sort(function (a, b) { return (Number(a.sort) || 0) - (Number(b.sort) || 0); });
+    var sbIdx = {};
+    sb.forEach(function (c, i) { sbIdx[c.id] = i; });
+    var inserts = {}, nextAnchor = sb.length;
+    for (var k = staticItems.length - 1; k >= 0; k--) {
+      var it = staticItems[k];
+      if (!it || !it.id) continue;
+      if (Object.prototype.hasOwnProperty.call(sbIdx, it.id)) { nextAnchor = sbIdx[it.id]; continue; }
+      if (!inserts[nextAnchor]) inserts[nextAnchor] = [];
+      inserts[nextAnchor].unshift(it);
+    }
+    var out = [], n = 0;
+    function pushNew(it) {
+      var c = {};
+      for (var key in it) c[key] = it[key];
+      c.id = it.id; c.date = it.date || ''; c.lang = it.lang || '';
+      c.source = (it.source != null ? it.source : {}); c.title = (it.title != null ? it.title : {});
+      c.url = it.url || ''; c.urlEn = it.urlEn || '';
+      c.cta = (it.cta != null ? it.cta : {}); c.quote = (it.quote != null ? it.quote : {});
+      c.note = (it.note != null ? it.note : {}); c.tags = (it.tags != null ? it.tags : []);
+      c.author = (it.author != null ? it.author : {}); c.extra = (it.extra != null ? it.extra : {});
+      c.hidden = !!it.hidden; c.sort = n++; c._sb = false; c._new = true;
+      out.push(c);
+    }
+    for (var p = 0; p <= sb.length; p++) {
+      var ins = inserts[p];
+      if (ins) { for (var q = 0; q < ins.length; q++) pushNew(ins[q]); }
+      if (p < sb.length) { sb[p].sort = n++; out.push(sb[p]); }
+    }
+    return out;
+  }
   function sbLoadLists() {
     return sbEnsureSession().then(function (s) {
       if (!s) return null;
@@ -1393,7 +1432,8 @@ main{padding-bottom:60px}
         S.pubs = a.items; S.hidePubs = a.hide;
       }
       if (sbl && sbl.curs && sbl.curs.length) {
-        S.curs = sbl.curs.slice();
+        /* Supabase에 아직 행이 없는 정적 신규 항목도 data/curations.json에서 합쳐 24편을 모두 보여 준다 */
+        S.curs = mergeCursForAdmin(curs, sbl.curs);
         S.hideCurs = {};
         S.curs.forEach(function (c) { if (c.hidden) S.hideCurs[c.id] = true; });
       } else {
@@ -1427,7 +1467,7 @@ main{padding-bottom:60px}
     var main = el('div', 'omain');
     main.appendChild(el('b', '', kind === 'cur' ? pick(item.title) : pick(item.t)));
     if (kind === 'cur') {
-      var d = el('span', '', pick(item.source) + (item.date ? ' · ' + item.date : ''));
+      var d = el('span', '', pick(item.source) + (item.date ? ' · ' + item.date : '') + (item._new ? ' · 저장하면 홈페이지에 반영' : ''));
       main.appendChild(d);
     } else {
       main.appendChild(el('span', '', item.year + ' · ' + (KIND[item.kind] || '글') + (item.v ? ' · ' + pick(item.v) : '')));
