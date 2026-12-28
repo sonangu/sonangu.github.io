@@ -67,6 +67,8 @@ GUIDES = [
     ("guides/multicultural-receptivity.html", "0.8"),  # 2026-12-11
     ("guides/who-is-refugee.html", "0.8"),           # 2026-12-17
     ("guides/north-korean-migrants.html", "0.8"),    # 2026-12-24
+    # 2026-12-28 연구노트 — 「같은 작업복을 입고도 왜 불안은 남는가」
+    ("guides/note-2026-12-28-minimum-coexistence-conditions.html", "0.8"),
     # 2026-12-25 연구노트 — 「통보의무 면제와 난민 의무노동」
     ("guides/note-2026-12-25-notification-exemption.html", "0.8"),
     # 2026-12-23 연구노트 — 「출신국으로 긋는 ‘딱딱한 선’ 앞에서 흔들리는 ‘이미 시민’의 일상」
@@ -93,6 +95,8 @@ GUIDES = [
     ("guides/multicultural-receptivity-en.html", "0.8"),
     ("guides/who-is-refugee-en.html", "0.8"),        # 2026-12-17 영문판
     ("guides/north-korean-migrants-en.html", "0.8"),  # 2026-12-24 영문판
+    # 2026-12-28 연구노트 영문판 — 한국어판과 hreflang 교차 링크
+    ("guides/note-2026-12-28-minimum-coexistence-conditions-en.html", "0.8"),
     # 2026-12-25 연구노트 영문판 — 한국어판과 hreflang 교차 링크
     ("guides/note-2026-12-25-notification-exemption-en.html", "0.8"),
     # 2026-12-23 연구노트 영문판 — 한국어판과 hreflang 교차 링크
@@ -118,7 +122,8 @@ GUIDE_SLUGS = ["fake-news", "poly-convivialism", "relational-citizenship",
                "note-2026-12-21-migration-20years",
                "note-2026-12-23-hard-line-already-citizens",  # 2026-12-23
                "north-korean-migrants",  # 2026-12-24
-               "note-2026-12-25-notification-exemption"]  # 2026-12-25
+               "note-2026-12-25-notification-exemption",  # 2026-12-25
+               "note-2026-12-28-minimum-coexistence-conditions"]  # 2026-12-28
 GUIDE_ALTERNATES = {}
 for _slug in GUIDE_SLUGS:
     GUIDE_ALTERNATES["guides/%s.html" % _slug] = "guides/%s-en.html" % _slug
@@ -1330,6 +1335,9 @@ LLMS_GUIDES_EN = [
 
 # 연구노트(정기 칼럼 아카이브) — 2026-12-18 첫 정비 때 llms에서 빠져 있던 12-16·12-18 두 편을 2026-12-21에 함께 보완.
 LLMS_NOTES = [
+    ("같은 작업복을 입고도 왜 불안은 남는가 — 김제 공장과 경주의 계절근로자가 보여 준 최소공존조건의 문제",
+     "/guides/note-2026-12-28-minimum-coexistence-conditions.html",
+     "전북 김제 자동차부품 공장에서 이주노동자와 한국인 조합원이 93일 농성 끝에 평가제도 개선 합의를 이끌어 낸 사례와, 경주에서 외국인 계절근로자 48명 가운데 21명의 입국이 멈춘 사례를 이용승(2026) 「다공존주의(Poly-convivialism): 이주민 지역 정주를 위한 새로운 통합이념의 모색」의 최소공존조건(MCC)·당사자 협상력·비본질화 원칙으로 살핀 연구노트. 계절근로자 배정이 2017년 1,547명에서 2027년 11만 7,064명으로 늘고 법무부 점검에서 61곳 84건의 위반이 확인된 가운데, 최소공존조건과 당사자 협상력이 현장에서 실제로 보장되어야 함을 제안한다"),
     ("통보의무 면제와 난민 의무노동 — 지역 행정이 이주민의 일상에 닿는 두 가지 방향",
      "/guides/note-2026-12-25-notification-exemption.html",
      "어린이집까지 통보의무 면제를 넓히려는 출입국관리법 일부개정법률안과 독일 작센안할트주 독일대안당(AfD) 주정부의 망명 신청자 의무노동·현물급여·송환 확대 검토를 이용승(2024) 「미국 지방정부의 이민정책과 그 함의: 캘리포니아와 샌프란시스코를 중심으로」의 한국형 피난처 정책과 지역 행정 관점에서 살핀 연구노트. 지역 행정의 권한 확대가 이주민에게 유리한 결과를 보장하지 않으므로 중앙 법령의 통합 하한선과 돌봄·보육의 체류 단속 분리를 제안한다"),
@@ -1356,6 +1364,9 @@ LLMS_NOTES = [
 
 # 영문 연구노트 4편(2026-12-21 제작) — llms.txt·llms-full.txt의 English research notes 절에 싣는다.
 LLMS_NOTES_EN = [
+    ("Why Does Anxiety Remain Even When Wearing the Same Work Clothes? — The Problem of Minimum Conditions of Coexistence Shown by the Gimje Factory and Seasonal Workers in Gyeongju",
+     "/guides/note-2026-12-28-minimum-coexistence-conditions-en.html",
+     "Research note reading the case of an auto parts factory in Gimje, where migrant workers and Korean union members won an agreement to improve the evaluation system after a 93-day sit-in, and the case in Gyeongju, where the entry of 21 of 48 assigned foreign seasonal workers was halted, through the minimum conditions of coexistence (MCC), the parties’ bargaining power and the principle of non-essentialisation in Yongseung Lee (2026), ‘Poly-Convivialism: Toward a New Integration Ideology for the Local Settlement of Migrants’ — with Korea’s seasonal worker quota rising from 1,547 in 2017 to 117,064 for 2027 and 84 violations confirmed at 61 sites in a Ministry of Justice inspection, the minimum conditions of coexistence and the parties’ bargaining power must be actually guaranteed in the field"),
     ("Exemption from the Duty to Notify and Compulsory Labour for Refugees — Two Directions in Which Local Administration Reaches Migrants’ Daily Lives",
      "/guides/note-2026-12-25-notification-exemption-en.html",
      "Research note reading a Korean amendment to the Immigration Act that would write exemption from the duty to notify into the Act and add daycare centres, and the AfD state government of Saxony-Anhalt’s examination of compulsory labour, benefits in kind and wider returns for asylum applicants through administrative discretion, through Yongseung Lee (2024), ‘Immigration Policies and Implications of State and Local Government in the U.S.: Focusing on California and San Francisco’ — local administration does not by itself guarantee outcomes favourable to migrants, so central legislation must uphold a floor for integration and separate care and childcare from stay enforcement"),

@@ -1,7 +1,51 @@
 {
   "schema": 1,
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "items": [
+    {
+      "id": "2026-12-28-note-minimum-coexistence-conditions",
+      "date": "2026-12-28",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 연구노트",
+        "en": "Yongseung Lee's site · research note",
+        "zh": "李容承教授主页 · 研究笔记"
+      },
+      "title": {
+        "ko": "[연구노트] 같은 작업복을 입고도 왜 불안은 남는가 — 김제 공장과 경주의 계절근로자가 보여 준 최소공존조건의 문제",
+        "en": "[Research Note] Why Does Anxiety Remain Even When Wearing the Same Work Clothes? — The Problem of Minimum Conditions of Coexistence Shown by the Gimje Factory and Seasonal Workers in Gyeongju",
+        "zh": "[研究笔记] 穿着同样的工作服，为何不安依然存在——金堤工厂与庆州季节工所揭示的最小共存条件问题"
+      },
+      "url": "guides/note-2026-12-28-minimum-coexistence-conditions.html",
+      "urlEn": "guides/note-2026-12-28-minimum-coexistence-conditions-en.html",
+      "cta": {
+        "ko": "연구노트 읽기",
+        "en": "Read the research note",
+        "zh": "阅读研究笔记"
+      },
+      "note": {
+        "ko": "전북 김제 자동차부품 공장에서 이주노동자와 한국인 조합원이 93일 농성 끝에 평가제도 개선 합의를 이끌어 낸 일과, 경주에서 외국인 계절근로자 48명 가운데 21명의 입국이 멈춘 일을 이용승(2026) 「다공존주의」의 최소공존조건(MCC)과 당사자 협상력, 비본질화 원칙으로 살폈습니다. 한국의 계절근로자 배정 인원이 2017년 1,547명에서 2027년 11만 7,064명으로 늘고 법무부 점검에서 61곳 84건의 위반이 확인된 가운데, 제도의 성패는 현장에서 최소공존조건과 당사자 협상력이 실제로 보장되는지에 달려 있음을 강조합니다.",
+        "en": "A 93-day sit-in by migrant workers and Korean union members at an auto parts factory in Gimje, North Jeolla Province, ended in an agreement to improve the evaluation system; in Gyeongju, the entry of 21 of 48 assigned foreign seasonal workers was halted. The note reads both through the minimum conditions of coexistence (MCC), the parties’ bargaining power and the principle of non-essentialisation in Yongseung Lee (2026), ‘Poly-Convivialism’. With Korea’s seasonal worker quota rising from 1,547 in 2017 to 117,064 for 2027 and 84 violations confirmed at 61 sites in a Ministry of Justice inspection, it stresses that the scheme’s success depends on whether the minimum conditions of coexistence and the parties’ bargaining power are actually guaranteed in the field.",
+        "zh": "全北金堤的一家汽车零部件工厂里，移民劳动者与韩国工会成员经过93天静坐，促成评估制度改善协议；庆州则有48名获配外国季节工中的21人入境中断。本笔记以李容承（2026）《多元共存主义》中的最小共存条件（MCC）、当事人协商力的保全与非本质化原则审视这两件事。韩国季节工配额从2017年的1,547人增至2027年的11万7,064人，法务部检查在61处确认84项违规；笔记强调，制度成败取决于最小共存条件与当事人协商力能否在现场真正得到保障。"
+      },
+      "tags": [
+        {
+          "ko": "최소공존조건",
+          "en": "Minimum conditions of coexistence",
+          "zh": "最小共存条件"
+        },
+        {
+          "ko": "다공존주의",
+          "en": "Poly-convivialism",
+          "zh": "多元共存主义"
+        },
+        {
+          "ko": "계절근로자",
+          "en": "Seasonal workers",
+          "zh": "外国季节工"
+        }
+      ]
+    },
     {
       "id": "2026-12-27-imaeil-daehyeon-mosque-factcheck",
       "date": "2026-12-27",
