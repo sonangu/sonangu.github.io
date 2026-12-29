@@ -1014,6 +1014,182 @@
       ]
     },
     {
+      "id": "2026-12-29-local-integration-denizenship-guide",
+      "date": "2026-12-29",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "누가 주민인가 — 이주민 지역사회통합과 주민권의 기능",
+        "en": "Who Is a Resident? — Local Integration of Migrants and the Function of Denizenship",
+        "zh": "谁是居民？——移民的地区社会整合与居民权的功能"
+      },
+      "url": "guides/local-integration-denizenship.html",
+      "urlEn": "guides/local-integration-denizenship-en.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "체류자격이 아니라 ‘이 지역에 사는 사람’이라는 이유만으로 갖는 권리·지위·정체성, 주민권. 사회통합의 의미와 지역, 이주민 당사자성, 주민권의 내용과 정당화, 구현 방안을 5분으로 풀었습니다.",
+        "en": "Denizenship — the rights, status and identity owed simply because one is a resident of the locality, not because of legal status. Social integration and the local, migrants’ agency, and the content, justification and realisation of denizenship in five minutes.",
+        "zh": "居民权——不问居留资格，仅因是该地区居民而应获承认的权利、地位与认同。五分钟梳理社会整合与地区、移住民的当事者性、居民权的内容、正当化与实践方案。"
+      },
+      "tags": [
+        {
+          "ko": "주민권",
+          "en": "Denizenship",
+          "zh": "居民权"
+        },
+        {
+          "ko": "지역사회통합",
+          "en": "Local integration",
+          "zh": "地区社会整合"
+        },
+        {
+          "ko": "사회통합",
+          "en": "Social integration",
+          "zh": "社会整合"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-gakushuin-anti-multiculturalism-guide",
+      "date": "2026-12-29",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "한국 사회의 다문화와 ‘반’ 다문화 현상 — 다문화정책은 왜 후퇴하는가",
+        "en": "Multiculturalism and Anti-multiculturalism in South Korea — Why Does Multicultural Policy Retreat?",
+        "zh": "韩国社会的多元文化与“反”多元文化现象——多元文化政策为何后退？"
+      },
+      "url": "guides/gakushuin-anti-multiculturalism.html",
+      "urlEn": "guides/gakushuin-anti-multiculturalism-en.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "2016년 무렵 한국 다문화정책의 후퇴 징후에서 출발해, 반다문화주의의 세 가지 논리와 정책 피로감·미디어 보도라는 두 원인, 그리고 ‘새로운 정치’의 가능성을 5분으로 풀었습니다.",
+        "en": "From signs of backlash in Korean multicultural policy around 2016: three logics of anti-multiculturalism, its two causes in policy fatigue and negative media reporting, and the possibility of a ‘new politics’ — in five minutes.",
+        "zh": "从2016年前后韩国多元文化政策的后退迹象出发，用五分钟梳理反多元文化主义的三种逻辑、政策疲劳与媒体负面报道两大原因，以及“新政治”的可能性。"
+      },
+      "tags": [
+        {
+          "ko": "다문화정책",
+          "en": "Multicultural policy",
+          "zh": "多元文化政策"
+        },
+        {
+          "ko": "반다문화주의",
+          "en": "Anti-multiculturalism",
+          "zh": "反多元文化主义"
+        },
+        {
+          "ko": "새로운 정치",
+          "en": "New politics",
+          "zh": "新政治"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-migrant-social-capital-guide",
+      "date": "2026-12-29",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "누구를 아느냐가 관건이다 — 대구·경북 이주민 6명의 인터뷰로 본 사회자본",
+        "en": "It Is Not What You Know but Whom You Know — Social Capital of Migrants in Daegu and Gyeongbuk",
+        "zh": "关键不在于知道什么，而在于认识谁——通过大邱·庆北六位移民的访谈看社会资本"
+      },
+      "url": "guides/migrant-social-capital.html",
+      "urlEn": "guides/migrant-social-capital-en.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "대구·경북 이주민 6명의 심층 인터뷰로, 출신국 공동체에서 노동조합·시민단체·정당까지 연결망이 쌓는 결속형·가교형·연계형 사회자본과 그 기능을 5분으로 풀었습니다. 이은정·이용승의 공동 연구.",
+        "en": "In-depth interviews with six migrants in Daegu and Gyeongbuk: bonding, bridging and linking social capital built through homeland communities, trade unions, civic groups and political parties — and what it does — in five minutes. A study by Lee Eun-jung and Lee Yongseung.",
+        "zh": "通过对大邱·庆北六位移民的深度访谈，用五分钟梳理从出身国共同体到工会、市民团体、政党的联结网所积累的纽带型、桥梁型、连接型社会资本及其功能。李恩贞、李容承的合著研究。"
+      },
+      "tags": [
+        {
+          "ko": "사회자본",
+          "en": "Social capital",
+          "zh": "社会资本"
+        },
+        {
+          "ko": "이주민 공동체",
+          "en": "Migrant communities",
+          "zh": "移民共同体"
+        },
+        {
+          "ko": "대구·경북",
+          "en": "Daegu–Gyeongbuk",
+          "zh": "大邱·庆北"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-citizenship-aporia-guide",
+      "date": "2026-12-29",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "다문화시대의 시민권 아포리아 — 누가 시민이며, 누가 시민권을 누리는가",
+        "en": "Citizenship Aporia in the Age of Multiculturalism — Who Are Citizens, and Who Enjoys Citizenship?",
+        "zh": "多元文化时代的公民权阿波利亚——谁是公民，享有公民权的主体是谁？"
+      },
+      "url": "guides/citizenship-aporia.html",
+      "urlEn": "guides/citizenship-aporia-en.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "시민권의 보편성과 다문화주의의 특수성이 서로 배제하면서도 서로를 필요로 하는 ‘시민권 아포리아’. 그 긴장을 풀어낼 대안으로 구성원권과 주민권을 제시한 논문을 5분으로 풀었습니다.",
+        "en": "Where the universality of citizenship and the particularity of multiculturalism mutually exclude yet need each other — the ‘citizenship aporia’. A five-minute guide to the article that proposes membership and denizenship as alternatives.",
+        "zh": "公民权的普遍性与多元文化主义的特殊性相互排斥却又彼此需要——“公民权阿波利亚”。用五分钟解读以成员资格与居民权作为解方的那篇论文。"
+      },
+      "tags": [
+        {
+          "ko": "시민권",
+          "en": "Citizenship",
+          "zh": "公民权"
+        },
+        {
+          "ko": "다문화주의",
+          "en": "Multiculturalism",
+          "zh": "多元文化主义"
+        },
+        {
+          "ko": "주민권",
+          "en": "Denizenship",
+          "zh": "居民权"
+        }
+      ]
+    },
+    {
       "id": "2026-12-01-kyosu-education-budget",
       "date": "2026-12-01",
       "lang": "ko",

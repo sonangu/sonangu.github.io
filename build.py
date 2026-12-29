@@ -159,6 +159,11 @@ GUIDES = [
     ("guides/multicultural-receptivity.html", "0.8"),  # 2026-12-11
     ("guides/who-is-refugee.html", "0.8"),           # 2026-12-17
     ("guides/north-korean-migrants.html", "0.8"),    # 2026-12-24
+    # 2026-12-29 해설 글 4편 — 「이주민 지역사회통합과 주민권의 기능」·「한국 사회의 다문화와 ‘반’ 다문화 현상」·「이주민 사회자본에 관한 연구」·「다문화시대의 시민권 아포리아」
+    ("guides/local-integration-denizenship.html", "0.8"),
+    ("guides/gakushuin-anti-multiculturalism.html", "0.8"),
+    ("guides/migrant-social-capital.html", "0.8"),
+    ("guides/citizenship-aporia.html", "0.8"),
     # 2026-12-29 연구노트 — 「언어 교육은 권리인가, 심사 문턱인가」
     ("guides/note-2026-12-29-language-education-right-or-hurdle.html", "0.8"),
     # 2026-12-28 연구노트 — 「같은 작업복을 입고도 왜 불안은 남는가」
@@ -189,6 +194,11 @@ GUIDES = [
     ("guides/multicultural-receptivity-en.html", "0.8"),
     ("guides/who-is-refugee-en.html", "0.8"),        # 2026-12-17 영문판
     ("guides/north-korean-migrants-en.html", "0.8"),  # 2026-12-24 영문판
+    # 2026-12-29 해설 글 4편 영문판 — 한국어판과 hreflang 교차 링크
+    ("guides/local-integration-denizenship-en.html", "0.8"),
+    ("guides/gakushuin-anti-multiculturalism-en.html", "0.8"),
+    ("guides/migrant-social-capital-en.html", "0.8"),
+    ("guides/citizenship-aporia-en.html", "0.8"),
     # 2026-12-29 연구노트 영문판 — 한국어판과 hreflang 교차 링크
     ("guides/note-2026-12-29-language-education-right-or-hurdle-en.html", "0.8"),
     # 2026-12-28 연구노트 영문판 — 한국어판과 hreflang 교차 링크
@@ -220,7 +230,11 @@ GUIDE_SLUGS = ["fake-news", "poly-convivialism", "relational-citizenship",
                "north-korean-migrants",  # 2026-12-24
                "note-2026-12-25-notification-exemption",  # 2026-12-25
                "note-2026-12-28-minimum-coexistence-conditions",  # 2026-12-28
-               "note-2026-12-29-language-education-right-or-hurdle"]  # 2026-12-29
+               "note-2026-12-29-language-education-right-or-hurdle",  # 2026-12-29
+               "local-integration-denizenship",  # 2026-12-29 해설
+               "gakushuin-anti-multiculturalism",  # 2026-12-29 해설
+               "migrant-social-capital",  # 2026-12-29 해설
+               "citizenship-aporia"]  # 2026-12-29 해설
 GUIDE_ALTERNATES = {}
 for _slug in GUIDE_SLUGS:
     GUIDE_ALTERNATES["guides/%s.html" % _slug] = "guides/%s-en.html" % _slug
@@ -1386,6 +1400,18 @@ LLMS_GUIDES = [
     ("북한이탈주민 통합, 어떻게 가능할 것인가 — 차별의 작동방식과 ‘품위 있는 사회’",
      "/guides/north-korean-migrants.html",
      "2016년 3월 국내 체류 북한이탈주민 2만 9,137명에서 출발해, 같은 국민이면서 이주민이고 소수자인 이들의 두 가지 이중성과 다섯 가지 의미, 차별의 여덟 가지 작동방식과 세 가지 후과, 일곱 가지 대안(주민권·북한이주 주민·열린 민족주의 등)과 ‘품위 있는 사회’를 5분으로 풀어 쓴 글. 2025년 통계와 ‘북향민’ 명칭 논의 포함. 원 논문: 『민족연구』 66호(2016), 4–23쪽, KCI ART002132680"),
+    ("누가 주민인가 — 이주민 지역사회통합과 주민권의 기능",
+     "/guides/local-integration-denizenship.html",
+     "이용승 「이주민 지역사회통합과 주민권의 기능」(『민족연구』 65호, 2016, 4–25쪽, KCI ART002132634)의 5분 해설. 체류자격·국적과 무관하게 ‘이 지역의 주민’이라는 이유만으로 인정되어야 하는 권리·지위·정체성인 주민권의 정의, 사회통합의 의미와 지역·이주민 당사자성, 주민권의 내용(지위·공민권·정치적 권리·사회적 권리·정체성·덕성)과 정당화(보편성·다문화주의·인권), 구현 방안"),
+    ("한국 사회의 다문화와 ‘반’ 다문화 현상 — 다문화정책은 왜 후퇴하는가",
+     "/guides/gakushuin-anti-multiculturalism.html",
+     "이용승 “Multiculturalism and Anti-multiculturalism Phenomena in South Korea”(The Gakushuin Journal of International Studies 3, 2016, 17–36쪽)의 5분 해설. 2016년 무렵 한국 다문화정책의 후퇴 징후, 한국 다문화정책의 전개와 특징(동화정책과 겹치는 내용·주체성의 문턱·국가주도성), 반다문화주의의 세 가지 논리(민족성·국가정체성 훼손, 일자리 잠식과 역차별, 외국인 혐오), 두 원인(정책 피로감과 담론의 과잉, 미디어의 부정적 보도), ‘새로운 정치’의 가능성"),
+    ("누구를 아느냐가 관건이다 — 대구·경북 이주민 6명의 인터뷰로 본 사회자본",
+     "/guides/migrant-social-capital.html",
+     "이은정(제1저자)·이용승(교신저자) 「이주민 사회자본에 관한 연구: 대구·경북 이주민과의 인터뷰를 중심으로」(『오토피아』 30권 1호, 2015, 93–134쪽, KCI ART001993930)의 5분 해설. 대구·경북 이주민 6명의 심층 인터뷰로 본 결속형·가교형·연계형 사회자본 — 출신국 공동체(경산 필리핀 공동체 KFCSA 등), 노동조합(성서공단노조), 시민사회단체, 정당. 강한 연계의 강점, 한국어 능력·종교·초국적 순환, ‘친절한 무시’와 ‘긍정적 차별’"),
+    ("다문화시대의 시민권 아포리아 — 누가 시민이며, 누가 시민권을 누리는가",
+     "/guides/citizenship-aporia.html",
+     "이용승 「다문화시대의 시민권 아포리아: 누가 시민이며, 시민권 향유의 주체는 누구인가?」(『한국정치학회보』 48권 5호, 2014, 185–206쪽, KCI ART001953559)의 5분 해설. 시민권(보편성·국가 경계)과 다문화주의(특수성·문화집단의 차별적 권리)가 서로 배제하면서도 서로를 필요로 하는 아포리아를 정식화하고, 대안으로 정의로운 구성원권(membership)과 주민권(denizenship)을 제시한 논문"),
 ]
 
 # 영문 해설 글 — 영어권 검색 유입·AI 인용을 위한 같은 열두 편의 영문판(2026-12-11, 2026-12-17, 2026-12-21, 2026-12-22).
@@ -1429,6 +1455,18 @@ LLMS_GUIDES_EN = [
     ("How Can the Integration of North Korean Defectors Be Possible? — Discrimination, Denizenship and a Decent Society",
      "/guides/north-korean-migrants-en.html",
      "From 29,137 North Korean defectors in South Korea in March 2016: two dualities and five meanings, eight ways in which discrimination works (negative perception, pity, reverse discrimination arising from similarity, dual exclusion), three consequences, seven alternatives — denizenship, ‘North Korean migrant residents’, open nationalism — and a decent society; with the 2025 statistics and the ‘bukhyangmin’ naming debate — source article Minjok Yeonku 66 (2016), pp. 4–23, KCI ART002132680"),
+    ("Who Is a Resident? — Local Integration of Migrants and the Function of Denizenship",
+     "/guides/local-integration-denizenship-en.html",
+     "Five-minute English explainer on Yongseung Lee’s ‘Social Integration of Migrants in a Local Community and the Function of Denizenship’ (Minjok Yeonku 65, 2016, pp. 4–25, KCI ART002132634): what denizenship is (rights, status and identity owed simply because one is a resident of the locality), the meaning of social integration and the local, migrants’ agency, and the content, justification (universality, multiculturalism, human rights) and realisation of denizenship"),
+    ("Multiculturalism and Anti-multiculturalism in South Korea — Why Does Multicultural Policy Retreat?",
+     "/guides/gakushuin-anti-multiculturalism-en.html",
+     "Five-minute English explainer on Yongseung Lee’s ‘Multiculturalism and Anti-multiculturalism Phenomena in South Korea’ (The Gakushuin Journal of International Studies 3, 2016, pp. 17–36): signs of backlash in Korean multicultural policy around 2016, its development and characteristics, three logics of anti-multiculturalism, its two causes in policy fatigue and negative media reporting, and the possibility of a ‘new politics’"),
+    ("It Is Not What You Know but Whom You Know — Social Capital of Migrants in Daegu and Gyeongbuk",
+     "/guides/migrant-social-capital-en.html",
+     "Five-minute English explainer on Lee Eun-jung and Lee Yongseung’s ‘A Study on the Social Capital of Migrants: Focusing on Interviews with Migrants in Daegu and Gyeongbuk’ (Oughtopia 30(1), 2015, pp. 93–134, KCI ART001993930): bonding, bridging and linking social capital of six migrants across homeland communities, trade unions, civic organisations and political parties — the strength of strong ties, Korean ability, religion and transnational circulation"),
+    ("Citizenship Aporia in the Age of Multiculturalism — Who Are Citizens, and Who Enjoys Citizenship?",
+     "/guides/citizenship-aporia-en.html",
+     "Five-minute English explainer on Yongseung Lee’s ‘Citizenship Aporia in the Age of Multiculturalism’ (Korean Political Science Review 48(5), 2014, pp. 185–206, KCI ART001953559): the aporia between the universality of citizenship and the particularity of multiculturalism, and the alternatives of just membership and denizenship with their justification"),
 ]
 
 # 연구노트(정기 칼럼 아카이브) — 2026-12-18 첫 정비 때 llms에서 빠져 있던 12-16·12-18 두 편을 2026-12-21에 함께 보완.
@@ -1549,7 +1587,7 @@ def llms_txt(items):
     for title, path, note in LLMS_GUIDES:
         a("- [%s](%s%s): %s" % (title, SITE, path, note))
     a("")
-    a("### English explainers (same twelve guides, in English)")
+    a("### English explainers (same %d guides, in English)" % len(LLMS_GUIDES_EN))
     a("")
     for title, path, note in LLMS_GUIDES_EN:
         a("- [%s](%s%s): %s" % (title, SITE, path, note))

@@ -143,6 +143,42 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yslee.pe.kr/guides/local-integration-denizenship.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/local-integration-denizenship.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/local-integration-denizenship-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/local-integration-denizenship.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/guides/gakushuin-anti-multiculturalism.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/gakushuin-anti-multiculturalism.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/gakushuin-anti-multiculturalism-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/gakushuin-anti-multiculturalism.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/guides/migrant-social-capital.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/migrant-social-capital.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/migrant-social-capital-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/migrant-social-capital.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/guides/citizenship-aporia.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/citizenship-aporia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/citizenship-aporia-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/citizenship-aporia.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yslee.pe.kr/guides/note-2026-12-29-language-education-right-or-hurdle.html</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/note-2026-12-29-language-education-right-or-hurdle.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/note-2026-12-29-language-education-right-or-hurdle-en.html"/>
@@ -336,6 +372,42 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/north-korean-migrants.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/north-korean-migrants-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/north-korean-migrants.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/guides/local-integration-denizenship-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/local-integration-denizenship.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/local-integration-denizenship-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/local-integration-denizenship.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/guides/gakushuin-anti-multiculturalism-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/gakushuin-anti-multiculturalism.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/gakushuin-anti-multiculturalism-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/gakushuin-anti-multiculturalism.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/guides/migrant-social-capital-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/migrant-social-capital.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/migrant-social-capital-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/migrant-social-capital.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yslee.pe.kr/guides/citizenship-aporia-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yslee.pe.kr/guides/citizenship-aporia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yslee.pe.kr/guides/citizenship-aporia-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yslee.pe.kr/guides/citizenship-aporia.html"/>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
