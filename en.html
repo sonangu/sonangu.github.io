@@ -1749,22 +1749,8 @@ body.adm-on{padding-bottom:64px}
       .catch(function(){});
   }
 
-  /* 한 브라우저 세션(sessionStorage) 당 1회 방문 집계 */
-  function countVisit(){
-    try{
-      if(sessionStorage.getItem('ys-visit-counted')) return;
-      sessionStorage.setItem('ys-visit-counted', '1');
-    }catch(e){}
-    fetch(STATS_API + '?action=visit', {keepalive: true})
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        if(!d || !d.ok) return;
-        if(typeof d.visits === 'number') stats.visits = d.visits;
-        if(d.downloads) stats.downloads = d.downloads;
-        renderStatCounts();
-      })
-      .catch(function(){});
-  }
+  /* 방문 집계(countVisit)는 assets/ref-track.js로 옮겼다(2026-12-29).
+     세션당 1회 site_visits 증가 + 익명 유입경로(RefLog)·경로(path)를 함께 보낸다. */
 
   function countDownload(key){
     if(!key) return;
@@ -2358,7 +2344,6 @@ body.adm-on{padding-bottom:64px}
   }
 
   try{ loadStats(); }catch(e){}
-  try{ countVisit(); }catch(e){}
   try{ loadSupabase(); }catch(e){}
 })();
 </script>
@@ -2989,6 +2974,7 @@ body.adm-on{padding-bottom:64px}
   sync();
 })();
 </script>
+<script src="assets/ref-track.js" defer></script>
 
 </body>
 </html>

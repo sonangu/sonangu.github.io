@@ -5,7 +5,14 @@
  * 웹 앱(GET·POST) 엔드포인트 — 배포: 실행 주체 '나', 액세스 '모든 사용자'
  *   ?action=stats                          현재 통계 { ok, visits, downloads:{key:count} }
  *   ?action=visit                          site_visits 1 증가 후 최신 통계
+ *   ?action=visit&ref=<bucket>&path=<상대경로>  + 익명 유입경로 RefLog 1 증가 (ref·path는 선택)
+ *   ?action=ref&ref=<bucket>&path=<상대경로>    RefLog만 1 증가 (site_visits는 그대로)
+ *   ?action=refstats&days=30               RefLog 읽기 전용 요약 { ok, since, total, sources, paths }
  *   ?action=download&key=paper:<id>:<lang> 해당 논문·판본 1 증가 후 최신 통계
+ *
+ * 익명 유입경로(2026-12-29 추가): 쿠키·IP 주소·전체 쿼리스트링·사용자 식별자 없이
+ * document.referrer의 호스트만 버킷(ref)으로, 현재 경로(pathname)만 path로 받는다.
+ * ref 파라미터가 없는 예전 클라이언트는 RefLog를 건드리지 않는다(하위 호환).
  *
  * 관리자 작업실(/admin.html)은 같은 주소로 POST(Content-Type: text/plain, JSON 본문)한다.
  *   admin_login        { password }                                  → { ok, token, expires_at }
@@ -32,6 +39,7 @@
  *
  * 시트 탭
  *   Counters · DailyLog   방문·다운로드 통계 (2026-11-21부터 사용, 이번 개편에서 손대지 않음)
+ *   RefLog                date · source · path · count · updated_at  (익명 유입경로, 하루×출처×경로 한 줄)
  *   AdminConfig           key · value · updated_at   (pw_hash · files_folder_id 등)
  *   AdminNotes            id · title · category · status · starred · content · updated_at
  *   AdminOrderDrafts      key · data(JSON) · updated_at  (publications / curations / drafts)
@@ -48,7 +56,15 @@
 var SHEET_ID = '12beSAYPwUunsRVp7uX4oiqqthxd7BcHajMSMVje5pDM';
 var COUNTERS = 'Counters';
 var DAILY = 'DailyLog';
+var REFLOG = 'RefLog';
 var TZ = 'Asia/Seoul';
+
+/* 익명 유입경로(RefLog) — 쿠키·IP·식별자 없음. 서버에서도 허용 버킷만 받는다. */
+var REFLOG_HEAD = ['date', 'source', 'path', 'count', 'updated_at'];
+var REF_SOURCES = ['direct', 'google', 'naver', 'daum', 'bing', 'yahoo', 'duckduckgo', 'scholar',
+  'kci', 'riss', 'orcid', 'linkedin', 'youtube', 'facebook', 'x', 'instagram', 'threads',
+  'kakaotalk', 'internal'];
+var REF_PATH_MAX = 120;
 
 /* ---------------- 관리자 탭 · 상수 ---------------- */
 var A_CONFIG = 'AdminConfig';
@@ -79,7 +95,9 @@ function doGet(e) {
   var action = String(p.action || 'stats');
   try {
     if (action === 'stats') return json(stats('stats'));
-    if (action === 'visit') return json(bump('site_visits'));
+    if (action === 'visit') return json(bump('site_visits', normRef_(p.ref), normPath_(p.path)));
+    if (action === 'ref') return json(countRef_(normRef_(p.ref), normPath_(p.path)));
+    if (action === 'refstats') return json(refStats_(p.days));
     if (action === 'download') {
       var key = String(p.key || '').trim();
       if (!/^paper:[a-z0-9_-]+:(ko|en|zh)$/.test(key)) return json({ ok: false, error: 'bad_key' });
@@ -150,7 +168,7 @@ function stats(action) {
   return { ok: true, action: action || 'stats', visits: visits, downloads: downloads, updated_at: stamp() };
 }
 
-function bump(key) {
+function bump(key, ref, path) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   var count = 0;
@@ -169,6 +187,8 @@ function bump(key) {
     if (row > 0) sh.getRange(row, 2, 1, 2).setValues([[count, stamp()]]);
     else sh.appendRow([key, count, stamp()]);
     logDaily(key);
+    /* RefLog 기록이 실패해도 방문·다운로드 카운터 응답은 깨지지 않게 조용히 넘긴다 */
+    try { if (ref) refLog_(ref, path); } catch (errRef) {}
   } finally {
     lock.releaseLock();
   }
@@ -221,6 +241,107 @@ function logDaily(key) {
     sh.getRange(next, 1).setNumberFormat('@');
     sh.getRange(next, 1, 1, 5).setValues([[today, visits, dls, stamp(), '']]);
   }
+}
+
+/* ---------------- 익명 유입경로 RefLog (2026-12-29) ---------------- */
+
+/** 클라이언트가 보낸 ref를 서버에서 한 번 더 검증한다.
+ *  - 파라미터가 없으면 '' → 기록하지 않음(예전 클라이언트와 호환)
+ *  - 빈 값은 direct, 허용 버킷은 그대로, 그 밖에는 안전한 'other:<host>'만 허용 */
+function normRef_(raw) {
+  if (raw === undefined || raw === null) return '';
+  var s = String(raw).trim().toLowerCase();
+  if (!s) return 'direct';
+  if (REF_SOURCES.indexOf(s) > -1) return s;
+  if (s.indexOf('other:') === 0) {
+    var h = s.slice(6).replace(/[^a-z0-9.\-]/g, '');
+    h = h.replace(/^\.+|\.+$/g, '');
+    if (!h || h.length > 60 || h.indexOf('.') < 1 || h.indexOf('..') > -1) return '';
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(h)) return '';   /* IP 주소 형태는 버린다 */
+    return 'other:' + h;
+  }
+  return '';
+}
+
+/** 경로는 상대 경로(pathname)만, 쿼리·해시를 떼고 안전한 문자만 남겨 120자로 자른다 */
+function normPath_(raw) {
+  var s = String(raw === undefined || raw === null ? '' : raw);
+  s = s.split('#')[0].split('?')[0];
+  s = s.replace(/\/{2,}/g, '/');
+  if (s.charAt(0) !== '/') s = '/' + s;
+  s = s.replace(/[^A-Za-z0-9._\/~%\-]/g, '');
+  if (s.length > REF_PATH_MAX) s = s.slice(0, REF_PATH_MAX);
+  return s || '/';
+}
+
+/** RefLog: 오늘(KST) 날짜 × source × path 한 줄의 count를 1 늘린다. 호출자가 이미 Lock을 잡고 있어야 한다. */
+function refLog_(ref, path) {
+  if (!ref) return false;
+  path = normPath_(path);
+  var sh = ensureSheet_(REFLOG, REFLOG_HEAD);
+  var today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+  var v = sh.getDataRange().getValues();
+  var row = 0, count = 0;
+  for (var i = 1; i < v.length; i++) {
+    if (dateKey(v[i][0]) === today && String(v[i][1]).trim() === ref && String(v[i][2]).trim() === path) {
+      row = i + 1;
+      count = Number(v[i][3]) || 0;
+      break;
+    }
+  }
+  count++;
+  if (row > 0) {
+    sh.getRange(row, 4, 1, 2).setValues([[count, stamp()]]);
+  } else {
+    var next = sh.getLastRow() + 1;
+    sh.getRange(next, 1).setNumberFormat('@');
+    sh.getRange(next, 1, 1, 5).setValues([[today, ref, path, count, stamp()]]);
+  }
+  return true;
+}
+
+/** ?action=ref — RefLog만 올린다. site_visits·DailyLog는 건드리지 않는다. */
+function countRef_(ref, path) {
+  if (!ref) return { ok: true, action: 'ref', skipped: true };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    refLog_(ref, path);
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true, action: 'ref' };
+}
+
+/** ?action=refstats — 최근 N일(기본 30일) RefLog를 읽기 전용으로 합산 */
+function refStats_(daysRaw) {
+  var days = Number(daysRaw) || 30;
+  if (days < 1) days = 1;
+  if (days > 365) days = 365;
+  var since = Utilities.formatDate(new Date(Date.now() - (days - 1) * 86400000), TZ, 'yyyy-MM-dd');
+  var sh = ss_().getSheetByName(REFLOG);
+  var bySource = {}, byPath = {}, total = 0;
+  if (sh) {
+    var v = sh.getDataRange().getValues();
+    for (var i = 1; i < v.length; i++) {
+      var d = dateKey(v[i][0]);
+      if (!d || d < since) continue;
+      var source = String(v[i][1] || '').trim();
+      var path = String(v[i][2] || '').trim();
+      var n = Number(v[i][3]) || 0;
+      if (!source || !n) continue;
+      total += n;
+      bySource[source] = (bySource[source] || 0) + n;
+      var pk = source + ' ' + path;
+      if (!byPath[pk]) byPath[pk] = { source: source, path: path, count: 0 };
+      byPath[pk].count += n;
+    }
+  }
+  var paths = [];
+  for (var k in byPath) paths.push(byPath[k]);
+  paths.sort(function (a, b) { return b.count - a.count; });
+  return { ok: true, action: 'refstats', days: days, since: since, total: total,
+           sources: bySource, paths: paths.slice(0, 50), updated_at: stamp() };
 }
 
 /* ====================================================================
