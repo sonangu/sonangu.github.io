@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+# 존재하지 않는 API 경로 404 정리 (2026-12-29)
+Disallow: /chat/completions
+Disallow: /audio/transcriptions
+Disallow: /rest/v1/
 
 # AI 크롤러·AI 검색 — 학습·색인·인용·답변에 쓰도록 명시적으로 허용 (2026-12-06)
 User-agent: GPTBot
