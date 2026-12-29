@@ -67,6 +67,8 @@ GUIDES = [
     ("guides/multicultural-receptivity.html", "0.8"),  # 2026-12-11
     ("guides/who-is-refugee.html", "0.8"),           # 2026-12-17
     ("guides/north-korean-migrants.html", "0.8"),    # 2026-12-24
+    # 2026-12-29 연구노트 — 「언어 교육은 권리인가, 심사 문턱인가」
+    ("guides/note-2026-12-29-language-education-right-or-hurdle.html", "0.8"),
     # 2026-12-28 연구노트 — 「같은 작업복을 입고도 왜 불안은 남는가」
     ("guides/note-2026-12-28-minimum-coexistence-conditions.html", "0.8"),
     # 2026-12-25 연구노트 — 「통보의무 면제와 난민 의무노동」
@@ -95,6 +97,8 @@ GUIDES = [
     ("guides/multicultural-receptivity-en.html", "0.8"),
     ("guides/who-is-refugee-en.html", "0.8"),        # 2026-12-17 영문판
     ("guides/north-korean-migrants-en.html", "0.8"),  # 2026-12-24 영문판
+    # 2026-12-29 연구노트 영문판 — 한국어판과 hreflang 교차 링크
+    ("guides/note-2026-12-29-language-education-right-or-hurdle-en.html", "0.8"),
     # 2026-12-28 연구노트 영문판 — 한국어판과 hreflang 교차 링크
     ("guides/note-2026-12-28-minimum-coexistence-conditions-en.html", "0.8"),
     # 2026-12-25 연구노트 영문판 — 한국어판과 hreflang 교차 링크
@@ -123,7 +127,8 @@ GUIDE_SLUGS = ["fake-news", "poly-convivialism", "relational-citizenship",
                "note-2026-12-23-hard-line-already-citizens",  # 2026-12-23
                "north-korean-migrants",  # 2026-12-24
                "note-2026-12-25-notification-exemption",  # 2026-12-25
-               "note-2026-12-28-minimum-coexistence-conditions"]  # 2026-12-28
+               "note-2026-12-28-minimum-coexistence-conditions",  # 2026-12-28
+               "note-2026-12-29-language-education-right-or-hurdle"]  # 2026-12-29
 GUIDE_ALTERNATES = {}
 for _slug in GUIDE_SLUGS:
     GUIDE_ALTERNATES["guides/%s.html" % _slug] = "guides/%s-en.html" % _slug
@@ -1335,6 +1340,9 @@ LLMS_GUIDES_EN = [
 
 # 연구노트(정기 칼럼 아카이브) — 2026-12-18 첫 정비 때 llms에서 빠져 있던 12-16·12-18 두 편을 2026-12-21에 함께 보완.
 LLMS_NOTES = [
+    ("언어 교육은 권리인가, 심사 문턱인가 — 일본의 620시간 제안이 던지는 질문",
+     "/guides/note-2026-12-29-language-education-right-or-hurdle.html",
+     "일본 정부 전문가 실무그룹이 2026년 12월 25일 공개하고 마이니치신문이 28일 보도한 보고서가 수년 이상 체류할 18세 이상 외국인에게 최대 620시간의 일본어·생활 교육을 도입하고 2028회계연도 시범 시행을 목표로 하는 방안을 이용승(2022) 「언어장벽과 이주배경 주민의 문화권」(『한국이민학』 9권 2호, 79–97쪽)의 언어 접근권과 ‘듣기의 윤리’로 살핀 연구노트. 가족체류·정주자·일본인의 배우자·자녀 비자까지 포함하고 체류 연장과 영주권·국적 취득 신청에 이해도 평가를 붙이는 방안을 검토하는 일본, 사회통합교육 의무화 논의 속에 창원시의 TOPIK 응시료 지원과 경주시 계절노동자 모집 민간 일임 사태를 함께 보며, 언어 교육이 복지 시혜나 체류 심사의 문턱이 아니라 국가의 의무가 되어야 함을 제안한다"),
     ("같은 작업복을 입고도 왜 불안은 남는가 — 김제 공장과 경주의 계절근로자가 보여 준 최소공존조건의 문제",
      "/guides/note-2026-12-28-minimum-coexistence-conditions.html",
      "전북 김제 자동차부품 공장에서 이주노동자와 한국인 조합원이 93일 농성 끝에 평가제도 개선 합의를 이끌어 낸 사례와, 경주에서 외국인 계절근로자 48명 가운데 21명의 입국이 멈춘 사례를 이용승(2026) 「다공존주의(Poly-convivialism): 이주민 지역 정주를 위한 새로운 통합이념의 모색」의 최소공존조건(MCC)·당사자 협상력·비본질화 원칙으로 살핀 연구노트. 계절근로자 배정이 2017년 1,547명에서 2027년 11만 7,064명으로 늘고 법무부 점검에서 61곳 84건의 위반이 확인된 가운데, 최소공존조건과 당사자 협상력이 현장에서 실제로 보장되어야 함을 제안한다"),
@@ -1364,6 +1372,9 @@ LLMS_NOTES = [
 
 # 영문 연구노트 4편(2026-12-21 제작) — llms.txt·llms-full.txt의 English research notes 절에 싣는다.
 LLMS_NOTES_EN = [
+    ("Is Language Education a Right or a Screening Hurdle? Questions Raised by Japan’s 620-Hour Proposal",
+     "/guides/note-2026-12-29-language-education-right-or-hurdle-en.html",
+     "Research note reading, through the language access right and the ‘ethics of listening’ of Yongseung Lee (2022), ‘Language Barriers and the Cultural Rights of Migrants’ (Korean International Migration Studies 9(2), 79–97), a report released on 25 December 2026 by the Japanese government’s expert working group proposing up to 620 hours of Japanese language and daily life education for foreign nationals aged 18 and over staying several years or more, with a trial run targeted for fiscal 2028 — covering Dependent, Long-term resident and Spouse or child of Japanese national statuses and tying a comprehension assessment to permanent residency or citizenship applications, alongside Changwon’s TOPIK fee support and Gyeongju’s entrusting of seasonal worker recruitment to a private body; the note argues that language education must be the state’s duty, not a welfare favour or a threshold for stay screening"),
     ("Why Does Anxiety Remain Even When Wearing the Same Work Clothes? — The Problem of Minimum Conditions of Coexistence Shown by the Gimje Factory and Seasonal Workers in Gyeongju",
      "/guides/note-2026-12-28-minimum-coexistence-conditions-en.html",
      "Research note reading the case of an auto parts factory in Gimje, where migrant workers and Korean union members won an agreement to improve the evaluation system after a 93-day sit-in, and the case in Gyeongju, where the entry of 21 of 48 assigned foreign seasonal workers was halted, through the minimum conditions of coexistence (MCC), the parties’ bargaining power and the principle of non-essentialisation in Yongseung Lee (2026), ‘Poly-Convivialism: Toward a New Integration Ideology for the Local Settlement of Migrants’ — with Korea’s seasonal worker quota rising from 1,547 in 2017 to 117,064 for 2027 and 84 violations confirmed at 61 sites in a Ministry of Justice inspection, the minimum conditions of coexistence and the parties’ bargaining power must be actually guaranteed in the field"),

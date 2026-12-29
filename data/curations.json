@@ -1,7 +1,51 @@
 {
   "schema": 1,
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "items": [
+    {
+      "id": "2026-12-29-note-language-education-right",
+      "date": "2026-12-29",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 연구노트",
+        "en": "Yongseung Lee's site · research note",
+        "zh": "李容承教授主页 · 研究笔记"
+      },
+      "title": {
+        "ko": "[연구노트] 언어 교육은 권리인가, 심사 문턱인가 — 일본의 620시간 제안이 던지는 질문",
+        "en": "[Research Note] Is Language Education a Right or a Screening Hurdle? Questions Raised by Japan’s 620-Hour Proposal",
+        "zh": "[研究笔记] 语言教育是权利还是审查门槛——日本620小时提案提出的问题"
+      },
+      "url": "guides/note-2026-12-29-language-education-right-or-hurdle.html",
+      "urlEn": "guides/note-2026-12-29-language-education-right-or-hurdle-en.html",
+      "cta": {
+        "ko": "연구노트 읽기",
+        "en": "Read the research note",
+        "zh": "阅读研究笔记"
+      },
+      "note": {
+        "ko": "일본 정부 전문가 실무그룹이 2026년 12월 25일 공개한 보고서는 수년 이상 체류할 18세 이상 외국인에게 최대 620시간의 일본어·생활 교육을 도입해 2028회계연도 시범 시행을 목표로 하는 방안을 담았습니다. 가족체류·정주자·일본인의 배우자·자녀 비자까지 포함하고 체류 연장과 영주권·국적 취득 신청에 이해도 평가를 붙이는 방안을, 이용승(2022) 「언어장벽과 이주배경 주민의 문화권」의 언어 접근권과 ‘듣기의 윤리’로 살폈습니다. 언어 교육이 복지 시혜나 체류 심사의 문턱이 아니라 국가의 의무가 되어야 함을 제안합니다.",
+        "en": "A report released on 25 December 2026 by the expert working group of the Japanese government sets out a Japanese language and daily life education programme of up to 620 hours for foreign nationals aged 18 and over staying several years or more, with a trial run targeted for fiscal 2028. Reading it through the language access right and the ‘ethics of listening’ of Yongseung Lee (2022), ‘Language Barriers and the Cultural Rights of Migrants’, the note argues that language education must be the state’s duty, not a welfare favour or a threshold for stay screening.",
+        "zh": "日本政府专家工作组于2026年12月25日公布的报告提出，面向将逗留数年以上的18岁以上外国人引入最长620小时的日语与生活教育，并以2028财年试点实施为目标。本笔记以李容承（2022）《语言与移住背景住民的文化权》中的语言接近权与“倾听的伦理”为线索，主张语言教育不应是福利施予或居留审查的门槛，而应成为国家的义务。"
+      },
+      "tags": [
+        {
+          "ko": "언어 교육",
+          "en": "Language education",
+          "zh": "语言教育"
+        },
+        {
+          "ko": "언어 접근권",
+          "en": "Language access",
+          "zh": "语言接近权"
+        },
+        {
+          "ko": "일본",
+          "en": "Japan",
+          "zh": "日本"
+        }
+      ]
+    },
     {
       "id": "2026-12-28-note-minimum-coexistence-conditions",
       "date": "2026-12-28",
