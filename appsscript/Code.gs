@@ -294,6 +294,7 @@ function refLog_(ref, path) {
     sh.getRange(row, 4, 1, 2).setValues([[count, stamp()]]);
   } else {
     var next = sh.getLastRow() + 1;
+    if (next > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 500);   /* 행이 차면 500행씩 늘린다 */
     sh.getRange(next, 1).setNumberFormat('@');
     sh.getRange(next, 1, 1, 5).setValues([[today, ref, path, count, stamp()]]);
   }
