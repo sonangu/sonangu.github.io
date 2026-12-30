@@ -164,6 +164,8 @@ GUIDES = [
     ("guides/gakushuin-anti-multiculturalism.html", "0.8"),
     ("guides/migrant-social-capital.html", "0.8"),
     ("guides/citizenship-aporia.html", "0.8"),
+    # 2026-12-30 연구노트 — 「지자체 조례가 이주노동자를 대하는 관점의 문제점」
+    ("guides/note-2026-12-30-local-ordinance-migrant-workers.html", "0.8"),
     # 2026-12-29 연구노트 — 「언어 교육은 권리인가, 심사 문턱인가」
     ("guides/note-2026-12-29-language-education-right-or-hurdle.html", "0.8"),
     # 2026-12-28 연구노트 — 「같은 작업복을 입고도 왜 불안은 남는가」
@@ -199,6 +201,8 @@ GUIDES = [
     ("guides/gakushuin-anti-multiculturalism-en.html", "0.8"),
     ("guides/migrant-social-capital-en.html", "0.8"),
     ("guides/citizenship-aporia-en.html", "0.8"),
+    # 2026-12-30 연구노트 영문판 — 한국어판과 hreflang 교차 링크
+    ("guides/note-2026-12-30-local-ordinance-migrant-workers-en.html", "0.8"),
     # 2026-12-29 연구노트 영문판 — 한국어판과 hreflang 교차 링크
     ("guides/note-2026-12-29-language-education-right-or-hurdle-en.html", "0.8"),
     # 2026-12-28 연구노트 영문판 — 한국어판과 hreflang 교차 링크
@@ -231,6 +235,7 @@ GUIDE_SLUGS = ["fake-news", "poly-convivialism", "relational-citizenship",
                "note-2026-12-25-notification-exemption",  # 2026-12-25
                "note-2026-12-28-minimum-coexistence-conditions",  # 2026-12-28
                "note-2026-12-29-language-education-right-or-hurdle",  # 2026-12-29
+               "note-2026-12-30-local-ordinance-migrant-workers",  # 2026-12-30
                "local-integration-denizenship",  # 2026-12-29 해설
                "gakushuin-anti-multiculturalism",  # 2026-12-29 해설
                "migrant-social-capital",  # 2026-12-29 해설
@@ -1471,6 +1476,9 @@ LLMS_GUIDES_EN = [
 
 # 연구노트(정기 칼럼 아카이브) — 2026-12-18 첫 정비 때 llms에서 빠져 있던 12-16·12-18 두 편을 2026-12-21에 함께 보완.
 LLMS_NOTES = [
+    ("지자체 조례가 이주노동자를 대하는 관점의 문제점",
+     "/guides/note-2026-12-30-local-ordinance-migrant-workers.html",
+     "민주노총 부설 민주노동연구원이 2026년 12월 30일 공개한 보고서에 따르면 전국 지자체의 이주노동자 관련 조례 141건 가운데 명칭에 인권 보호·증진을 내건 조례는 6건(4.3%)에 불과하고 96건(68.1%)이 계절근로자 지원 조례, 26건(18.4%)이 관리 및 지원, 13건(9.2%)이 시설·쉼터 설치 및 운영이며, 최근 1년 사이 늘어난 22건 가운데 12건(54.5%)도 계절근로자 지원에 쏠려 있다. 경북의 계절근로자 유치 현황(2026년 1~10월 1만 4,581명 중 4,451명이 민간업체를 통한 결혼이민자 가족·친척 초청)과 경주시 공무원 인신매매 미수 기소 사태를 함께 보며, 이용승(2016) 「이주민 지역사회통합과 주민권의 기능」(『민족연구』 65호, 4–25쪽, KCI ART002132634)의 주민권 관점에서 단기 인력 확보에 치우친 조례와 임의규정에 머문 지자체장 책무를 비판하고, 선언적 단독 조례보다 기존 핵심 노동·주민 조례에 권익 보호와 감독 책무를 넣는 방식을 제안한다"),
     ("언어 교육은 권리인가, 심사 문턱인가 — 일본의 620시간 제안이 던지는 질문",
      "/guides/note-2026-12-29-language-education-right-or-hurdle.html",
      "일본 정부 전문가 실무그룹이 2026년 12월 25일 공개하고 마이니치신문이 28일 보도한 보고서가 수년 이상 체류할 18세 이상 외국인에게 최대 620시간의 일본어·생활 교육을 도입하고 2028회계연도 시범 시행을 목표로 하는 방안을 이용승(2022) 「언어장벽과 이주배경 주민의 문화권」(『한국이민학』 9권 2호, 79–97쪽)의 언어 접근권과 ‘듣기의 윤리’로 살핀 연구노트. 가족체류·정주자·일본인의 배우자·자녀 비자까지 포함하고 체류 연장과 영주권·국적 취득 신청에 이해도 평가를 붙이는 방안을 검토하는 일본, 사회통합교육 의무화 논의 속에 창원시의 TOPIK 응시료 지원과 경주시 계절노동자 모집 민간 일임 사태를 함께 보며, 언어 교육이 복지 시혜나 체류 심사의 문턱이 아니라 국가의 의무가 되어야 함을 제안한다"),
@@ -1503,6 +1511,9 @@ LLMS_NOTES = [
 
 # 영문 연구노트 4편(2026-12-21 제작) — llms.txt·llms-full.txt의 English research notes 절에 싣는다.
 LLMS_NOTES_EN = [
+    ("Problems in How Local Ordinances View Migrant Workers",
+     "/guides/note-2026-12-30-local-ordinance-migrant-workers-en.html",
+     "Research note on a report released on 30 December 2026 by the Democratic Labor Institute (affiliated with the Korean Confederation of Trade Unions): of 141 local ordinances on migrant workers in Korea, only six (4.3%) carry human rights protection or promotion in their names, while 96 (68.1%) support seasonal workers, 26 (18.4%) management and support and 13 (9.2%) facilities and shelters; of 22 ordinances added in the past year, 12 (54.5%) concern seasonal workers. Read with Gyeongbuk’s recruitment of 14,581 seasonal workers (January–October 2026), 4,451 of them through private agencies inviting marriage migrants’ family and relatives, and the indictment of a Gyeongju official for attempted human trafficking, and through the denizenship perspective of Yongseung Lee (2016), ‘Social Integration of Migrants in a Local Community and the Function of Denizenship’ (Minjok Yeonku 65, 4–25, KCI ART002132634), the note criticises ordinances tilted to short-term labour and discretionary duties of local government heads, and proposes writing rights protection and oversight duties into existing core labour and residents’ ordinances rather than declaratory stand-alone ordinances"),
     ("Is Language Education a Right or a Screening Hurdle? Questions Raised by Japan’s 620-Hour Proposal",
      "/guides/note-2026-12-29-language-education-right-or-hurdle-en.html",
      "Research note reading, through the language access right and the ‘ethics of listening’ of Yongseung Lee (2022), ‘Language Barriers and the Cultural Rights of Migrants’ (Korean International Migration Studies 9(2), 79–97), a report released on 25 December 2026 by the Japanese government’s expert working group proposing up to 620 hours of Japanese language and daily life education for foreign nationals aged 18 and over staying several years or more, with a trial run targeted for fiscal 2028 — covering Dependent, Long-term resident and Spouse or child of Japanese national statuses and tying a comprehension assessment to permanent residency or citizenship applications, alongside Changwon’s TOPIK fee support and Gyeongju’s entrusting of seasonal worker recruitment to a private body; the note argues that language education must be the state’s duty, not a welfare favour or a threshold for stay screening"),
