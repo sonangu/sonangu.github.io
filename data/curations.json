@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "items": [
     {
       "id": "2026-12-30-note-local-ordinance-migrant-workers",
@@ -1230,6 +1230,50 @@
           "ko": "주민권",
           "en": "Denizenship",
           "zh": "居民权"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-student-naming-guide",
+      "date": "2026-12-31",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "‘외국인 유학생’이라는 말, 써도 될까 — 학술 논문 제목 속 유학생 명칭 174종",
+        "en": "‘Foreign International Students’ or Just ‘International Students’? — 174 Ways Korean Academia Names International Students",
+        "zh": "“外国留学生”这个说法可以用吗——学术论文题目中的留学生称谓174种"
+      },
+      "url": "guides/student-naming.html",
+      "urlEn": "guides/student-naming-en.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "학술 논문 1,155편 제목에 등장한 유학생 관련 명칭 174종. ‘외국인 유학생’의 의미 잉여, [한국유학]을 뜻하는 여덟 가지 표현의 혼용, 차별의식과 얽힌 수식어라는 세 가지 문제를 분석하고 ‘국내 유학생’·‘국내 중국 학생’ 같은 기술적 명칭을 제안한 이화숙·이용승(2020) 논문을 5분으로 풀었습니다.",
+        "en": "The 174 appellations for international students that appear in 1,155 Korean paper titles — why ‘foreign international student’ is redundant, why eight forms of ‘study in Korea’ cause confusion, and which modifiers carry a discriminatory consciousness — a five-minute guide to Hwasook Lee and Yongseung Lee (2020).",
+        "zh": "1,155篇学术论文题目中出现的174种留学生称谓。五分钟解读李华淑、李容承(2020)对“外国留学生”语义赘余、“韩国留学”八种表达混用及歧视意识修饰语三大问题的分析与建议。"
+      },
+      "tags": [
+        {
+          "ko": "유학생 명칭",
+          "en": "Appellation",
+          "zh": "留学生称谓"
+        },
+        {
+          "ko": "외국인 유학생",
+          "en": "International students",
+          "zh": "外国留学生"
+        },
+        {
+          "ko": "차별적 언어 표현",
+          "en": "Discriminatory language",
+          "zh": "歧视性语言表达"
         }
       ]
     },

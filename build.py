@@ -164,6 +164,8 @@ GUIDES = [
     ("guides/gakushuin-anti-multiculturalism.html", "0.8"),
     ("guides/migrant-social-capital.html", "0.8"),
     ("guides/citizenship-aporia.html", "0.8"),
+    # 2026-12-31 해설 글 — 「유학생 관련 명칭의 현황과 명칭 사용의 문제: 학술 논문의 제목을 중심으로」
+    ("guides/student-naming.html", "0.8"),
     # 2026-12-30 연구노트 — 「지자체 조례가 이주노동자를 대하는 관점의 문제점」
     ("guides/note-2026-12-30-local-ordinance-migrant-workers.html", "0.8"),
     # 2026-12-29 연구노트 — 「언어 교육은 권리인가, 심사 문턱인가」
@@ -201,6 +203,8 @@ GUIDES = [
     ("guides/gakushuin-anti-multiculturalism-en.html", "0.8"),
     ("guides/migrant-social-capital-en.html", "0.8"),
     ("guides/citizenship-aporia-en.html", "0.8"),
+    # 2026-12-31 해설 글 영문판 — 한국어판과 hreflang 교차 링크
+    ("guides/student-naming-en.html", "0.8"),
     # 2026-12-30 연구노트 영문판 — 한국어판과 hreflang 교차 링크
     ("guides/note-2026-12-30-local-ordinance-migrant-workers-en.html", "0.8"),
     # 2026-12-29 연구노트 영문판 — 한국어판과 hreflang 교차 링크
@@ -239,7 +243,8 @@ GUIDE_SLUGS = ["fake-news", "poly-convivialism", "relational-citizenship",
                "local-integration-denizenship",  # 2026-12-29 해설
                "gakushuin-anti-multiculturalism",  # 2026-12-29 해설
                "migrant-social-capital",  # 2026-12-29 해설
-               "citizenship-aporia"]  # 2026-12-29 해설
+               "citizenship-aporia",  # 2026-12-29 해설
+               "student-naming"]  # 2026-12-31 해설
 GUIDE_ALTERNATES = {}
 for _slug in GUIDE_SLUGS:
     GUIDE_ALTERNATES["guides/%s.html" % _slug] = "guides/%s-en.html" % _slug
@@ -1417,6 +1422,9 @@ LLMS_GUIDES = [
     ("다문화시대의 시민권 아포리아 — 누가 시민이며, 누가 시민권을 누리는가",
      "/guides/citizenship-aporia.html",
      "이용승 「다문화시대의 시민권 아포리아: 누가 시민이며, 시민권 향유의 주체는 누구인가?」(『한국정치학회보』 48권 5호, 2014, 185–206쪽, KCI ART001953559)의 5분 해설. 시민권(보편성·국가 경계)과 다문화주의(특수성·문화집단의 차별적 권리)가 서로 배제하면서도 서로를 필요로 하는 아포리아를 정식화하고, 대안으로 정의로운 구성원권(membership)과 주민권(denizenship)을 제시한 논문"),
+    ("‘외국인 유학생’이라는 말, 써도 될까 — 학술 논문 제목 속 유학생 명칭 174종",
+     "/guides/student-naming.html",
+     "이화숙·이용승 「유학생 관련 명칭의 현황과 명칭 사용의 문제: 학술 논문의 제목을 중심으로」(『인문과학연구』 39집, 2020, 83–108쪽, KCI ART002574394)의 5분 해설. 2018년까지 KCI 등재(후보) 논문 1,155편 제목에서 174종의 유학생 관련 명칭을 분석 — 차별의식과 관계있는 단어(무슬림·조선족·다문화·국제결혼가정 등)를 수식어로 쓰는 문제, [한국유학]을 뜻하는 여덟 형태(국내·재한·재한국·주한·한국·한국거주·한국내·한국체류)의 혼용, ‘외국인 유학생’·‘외국인 학습자’·‘외국인 학생’의 의미 잉여 세 가지 문제와 ‘국내 유학생’·‘국내 중국 학생’·‘중국인 유학생’ 같은 기술적 명칭 제안"),
 ]
 
 # 영문 해설 글 — 영어권 검색 유입·AI 인용을 위한 같은 열두 편의 영문판(2026-12-11, 2026-12-17, 2026-12-21, 2026-12-22).
@@ -1472,6 +1480,9 @@ LLMS_GUIDES_EN = [
     ("Citizenship Aporia in the Age of Multiculturalism — Who Are Citizens, and Who Enjoys Citizenship?",
      "/guides/citizenship-aporia-en.html",
      "Five-minute English explainer on Yongseung Lee’s ‘Citizenship Aporia in the Age of Multiculturalism’ (Korean Political Science Review 48(5), 2014, pp. 185–206, KCI ART001953559): the aporia between the universality of citizenship and the particularity of multiculturalism, and the alternatives of just membership and denizenship with their justification"),
+    ("‘Foreign International Students’ or Just ‘International Students’? — 174 Ways Korean Academia Names International Students",
+     "/guides/student-naming-en.html",
+     "Five-minute English explainer on Hwasook Lee and Yongseung Lee’s ‘Current Status and Problems of Naming for International Students: Focusing on the Titles of Academic Papers’ (Humanities Studies 39, March 2020, pp. 83–108, KCI ART002574394): 174 appellations in the titles of 1,155 KCI-registered papers up to 2018 — three problems (words tied to a discriminatory consciousness such as ‘Muslim’, ‘Joseonjok’, ‘multicultural’; eight interchangeable forms of [study in Korea] — domestic, jaehan, jaehanguk, juhan, Korea, Korean residence, within Korea, Korean sojourn; semantic redundancy in ‘foreign international student’) and descriptive alternatives such as ‘domestic international student’, ‘domestic Chinese student’ and ‘Chinese international student’"),
 ]
 
 # 연구노트(정기 칼럼 아카이브) — 2026-12-18 첫 정비 때 llms에서 빠져 있던 12-16·12-18 두 편을 2026-12-21에 함께 보완.
