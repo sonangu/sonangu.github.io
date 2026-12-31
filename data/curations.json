@@ -1278,6 +1278,50 @@
       ]
     },
     {
+      "id": "2026-12-31-thaad-national-interest-guide",
+      "date": "2026-12-31",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 해설",
+        "en": "Yongseung Lee's site · guide",
+        "zh": "李容承教授主页 · 解说"
+      },
+      "title": {
+        "ko": "사드 배치는 한국의 국익에 유익한가 — THAAD 시험의 내력과 세 가지 대안",
+        "en": "Is THAAD Deployment in Korea’s National Interest? — Tests, Criticism and Three Alternatives",
+        "zh": "部署萨德符合韩国的国家利益吗——THAAD试验的来龙去脉与三种替代方案"
+      },
+      "url": "guides/thaad-national-interest.html",
+      "urlEn": "guides/thaad-national-interest-en.html",
+      "cta": {
+        "ko": "해설 읽기",
+        "en": "Read the guide",
+        "zh": "阅读解说"
+      },
+      "note": {
+        "ko": "정욱식·이용승(2016) 「사드와 한국의 국익」 해설. 사드 비행 시험 17차례의 내력, 성주 배치의 실효성 논란(수도권 제외·평택 170km·고각 발사), 한중관계와 미중 갈등, 그리고 억제·관계 개선·협상 세 가지 대안을 5분으로 풀었습니다.",
+        "en": "A five-minute guide to Wooksik Cheong and Yongseung Lee’s (2016) ‘THAAD and Korea’s National Interest’: 17 flight tests, the effectiveness controversy over Seongju, Korea–China relations and the US–China conflict, and three alternatives — deterrence, better relations and negotiation.",
+        "zh": "五分钟解读郑旭植、李容承(2016)《萨德与韩国的国家利益》：17次THAAD飞行试验的来龙去脉、星州部署的有效性争议、韩中关系与美中矛盾，以及遏制、改善关系、协商三种替代方案。"
+      },
+      "tags": [
+        {
+          "ko": "사드 배치",
+          "en": "THAAD deployment",
+          "zh": "萨德部署"
+        },
+        {
+          "ko": "한국의 국익",
+          "en": "National interest",
+          "zh": "国家利益"
+        },
+        {
+          "ko": "한중관계",
+          "en": "Korea–China relations",
+          "zh": "韩中关系"
+        }
+      ]
+    },
+    {
       "id": "2026-12-01-kyosu-education-budget",
       "date": "2026-12-01",
       "lang": "ko",

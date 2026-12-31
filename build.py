@@ -166,6 +166,8 @@ GUIDES = [
     ("guides/citizenship-aporia.html", "0.8"),
     # 2026-12-31 해설 글 — 「유학생 관련 명칭의 현황과 명칭 사용의 문제: 학술 논문의 제목을 중심으로」
     ("guides/student-naming.html", "0.8"),
+    # 2026-12-31 해설 글 — 「사드와 한국의 국익」(『민족연구』 67호, 2016)
+    ("guides/thaad-national-interest.html", "0.8"),
     # 2026-12-30 연구노트 — 「지자체 조례가 이주노동자를 대하는 관점의 문제점」
     ("guides/note-2026-12-30-local-ordinance-migrant-workers.html", "0.8"),
     # 2026-12-29 연구노트 — 「언어 교육은 권리인가, 심사 문턱인가」
@@ -205,6 +207,8 @@ GUIDES = [
     ("guides/citizenship-aporia-en.html", "0.8"),
     # 2026-12-31 해설 글 영문판 — 한국어판과 hreflang 교차 링크
     ("guides/student-naming-en.html", "0.8"),
+    # 2026-12-31 해설 글 영문판 — 「사드와 한국의 국익」
+    ("guides/thaad-national-interest-en.html", "0.8"),
     # 2026-12-30 연구노트 영문판 — 한국어판과 hreflang 교차 링크
     ("guides/note-2026-12-30-local-ordinance-migrant-workers-en.html", "0.8"),
     # 2026-12-29 연구노트 영문판 — 한국어판과 hreflang 교차 링크
@@ -244,7 +248,8 @@ GUIDE_SLUGS = ["fake-news", "poly-convivialism", "relational-citizenship",
                "gakushuin-anti-multiculturalism",  # 2026-12-29 해설
                "migrant-social-capital",  # 2026-12-29 해설
                "citizenship-aporia",  # 2026-12-29 해설
-               "student-naming"]  # 2026-12-31 해설
+               "student-naming",  # 2026-12-31 해설
+               "thaad-national-interest"]  # 2026-12-31 해설
 GUIDE_ALTERNATES = {}
 for _slug in GUIDE_SLUGS:
     GUIDE_ALTERNATES["guides/%s.html" % _slug] = "guides/%s-en.html" % _slug
@@ -1425,6 +1430,9 @@ LLMS_GUIDES = [
     ("‘외국인 유학생’이라는 말, 써도 될까 — 학술 논문 제목 속 유학생 명칭 174종",
      "/guides/student-naming.html",
      "이화숙·이용승 「유학생 관련 명칭의 현황과 명칭 사용의 문제: 학술 논문의 제목을 중심으로」(『인문과학연구』 39집, 2020, 83–108쪽, KCI ART002574394)의 5분 해설. 2018년까지 KCI 등재(후보) 논문 1,155편 제목에서 174종의 유학생 관련 명칭을 분석 — 차별의식과 관계있는 단어(무슬림·조선족·다문화·국제결혼가정 등)를 수식어로 쓰는 문제, [한국유학]을 뜻하는 여덟 형태(국내·재한·재한국·주한·한국·한국거주·한국내·한국체류)의 혼용, ‘외국인 유학생’·‘외국인 학습자’·‘외국인 학생’의 의미 잉여 세 가지 문제와 ‘국내 유학생’·‘국내 중국 학생’·‘중국인 유학생’ 같은 기술적 명칭 제안"),
+    ("사드 배치는 한국의 국익에 유익한가 — THAAD 시험의 내력과 세 가지 대안",
+     "/guides/thaad-national-interest.html",
+     "정욱식·이용승 「사드와 한국의 국익」(『민족연구』 67호, 2016년 9월, 특집: 사드와 국가이익, 4–26쪽, KCI ART002138718)의 5분 해설. 사드 구성·성능과 2005~2015년 비행 시험 17차례의 내력, 배치 정당화 논리(북한 핵·미사일 위협, 한미일 군사 통합), 실효성 비판(수도권 제외, 평택·계룡대·군산 방어 한계, 고각 발사 노동 미사일, 패트리엇 2–4km 지점 방어, 탄두 파괴 한계)과 국제관계 비판(한중관계, 미국 편승, 미중 갈등), 네털라인의 국익 구분, 억제·관계 개선·협상 세 가지 대안과 절충형 대안·정부의 책임"),
 ]
 
 # 영문 해설 글 — 영어권 검색 유입·AI 인용을 위한 같은 열두 편의 영문판(2026-12-11, 2026-12-17, 2026-12-21, 2026-12-22).
@@ -1483,6 +1491,9 @@ LLMS_GUIDES_EN = [
     ("‘Foreign International Students’ or Just ‘International Students’? — 174 Ways Korean Academia Names International Students",
      "/guides/student-naming-en.html",
      "Five-minute English explainer on Hwasook Lee and Yongseung Lee’s ‘Current Status and Problems of Naming for International Students: Focusing on the Titles of Academic Papers’ (Humanities Studies 39, March 2020, pp. 83–108, KCI ART002574394): 174 appellations in the titles of 1,155 KCI-registered papers up to 2018 — three problems (words tied to a discriminatory consciousness such as ‘Muslim’, ‘Joseonjok’, ‘multicultural’; eight interchangeable forms of [study in Korea] — domestic, jaehan, jaehanguk, juhan, Korea, Korean residence, within Korea, Korean sojourn; semantic redundancy in ‘foreign international student’) and descriptive alternatives such as ‘domestic international student’, ‘domestic Chinese student’ and ‘Chinese international student’"),
+    ("Is THAAD Deployment in Korea’s National Interest? — Tests, Criticism and Three Alternatives",
+     "/guides/thaad-national-interest-en.html",
+     "Five-minute English explainer on Wooksik Cheong and Yongseung Lee’s ‘THAAD and Korea’s National Interest’ (Minjok Yeonku 67, September 2016, pp. 4–26, KCI ART002138718): what THAAD is, 17 flight tests between 2005 and 2015, the logic justifying deployment, criticism of effectiveness (the capital region excluded, Pyeongtaek and high-angle launches, Patriot’s 2–4 km point defence) and of international relations (Korea–China relations, bandwagoning with the US), Nuechterlein’s four intensities of national interest, and three alternatives — deterrence, improvement of relations and negotiation"),
 ]
 
 # 연구노트(정기 칼럼 아카이브) — 2026-12-18 첫 정비 때 llms에서 빠져 있던 12-16·12-18 두 편을 2026-12-21에 함께 보완.
