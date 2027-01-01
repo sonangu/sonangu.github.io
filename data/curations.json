@@ -1,7 +1,51 @@
 {
   "schema": 1,
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "items": [
+    {
+      "id": "2027-01-01-note-regional-visa-2027",
+      "date": "2027-01-01",
+      "lang": "ko",
+      "source": {
+        "ko": "이용승 교수 홈페이지 · 연구노트",
+        "en": "Yongseung Lee's site · research note",
+        "zh": "李容承教授主页 · 研究笔记"
+      },
+      "title": {
+        "ko": "[연구노트] 비자만 주면 지역에 남는가 — 2027년 광역형 비자 정식 시행이 남긴 질문",
+        "en": "[Research Note] Will They Stay in the Regions If Given Only a Visa? — The Question Left by the 2027 Launch of the Metropolitan Regional Visa",
+        "zh": "[研究笔记] 只给签证，就会留在地方吗——2027年广域型签证正式施行留下的问题"
+      },
+      "url": "guides/regional-visa-2027.html",
+      "urlEn": "guides/regional-visa-2027-en.html",
+      "cta": {
+        "ko": "연구노트 읽기",
+        "en": "Read the research note",
+        "zh": "阅读研究笔记"
+      },
+      "note": {
+        "ko": "2027년 1월 1일 광역형 비자가 정식 시행됩니다. 국내 외국인 유학생은 353,099명(2026년 11월 말)으로 1년 전보다 15.5% 늘었지만 2년 쿼터는 6,790명에서 최대 3,000명으로 줄었고, 2019~2025년 학위과정을 마친 유학생 가운데 취업 체류자격으로 전환한 비율은 34.3%에 그쳤습니다. 이용승·이화숙(2024) 「유학 관련 자본의 경합과 경쟁」의 문화자본·장(field) 관점에서, 쿼터와 국적 상한만으로는 지역 정주가 어렵고 전공 역량 축적·지역 기업 채용·기본 생활 인프라를 함께 설계해야 한다고 제안합니다.",
+        "en": "The metropolitan regional visa enters full operation on 1 January 2027. Foreign students in Korea numbered 353,099 at the end of November 2026, up 15.5% from a year earlier, yet the two-year quota has been cut from 6,790 to at most 3,000, and only 34.3% of those who completed a degree between 2019 and 2025 switched to a work-related status of stay. Through the cultural capital and field perspective of Yongseung Lee and Hwasook Lee (2024), ‘Competition and Struggle over Study-Abroad-Related Capital’, the note argues that quotas and nationality ceilings alone cannot produce local settlement, and that building major competence, recruitment by local firms and basic living infrastructure must be designed together.",
+        "zh": "2027年1月1日广域型签证正式施行。截至2026年11月底，在韩外国留学生为353,099名，比一年前增加15.5%，但两年配额从6,790名缩减至最多3,000名；2019~2025年完成学位课程的留学生中，转换为就业居留资格的比例仅为34.3%。本笔记以李容承、李华淑(2024)《留学相关资本的竞合与竞争》中的文化资本与场域(field)视角指出，仅靠配额与国籍上限难以实现地方定居，须同时设计专业能力积累、地方企业实际录用与基本生活基础设施。"
+      },
+      "tags": [
+        {
+          "ko": "광역형 비자",
+          "en": "Metropolitan regional visa",
+          "zh": "广域型签证"
+        },
+        {
+          "ko": "유학생",
+          "en": "International students",
+          "zh": "留学生"
+        },
+        {
+          "ko": "문화자본",
+          "en": "Cultural capital",
+          "zh": "文化资本"
+        }
+      ]
+    },
     {
       "id": "2026-12-30-note-local-ordinance-migrant-workers",
       "date": "2026-12-30",

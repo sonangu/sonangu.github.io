@@ -168,6 +168,8 @@ GUIDES = [
     ("guides/student-naming.html", "0.8"),
     # 2026-12-31 해설 글 — 「사드와 한국의 국익」(『민족연구』 67호, 2016)
     ("guides/thaad-national-interest.html", "0.8"),
+    # 2027-01-01 연구노트 — 「비자만 주면 지역에 남는가 — 2027년 광역형 비자 정식 시행이 남긴 질문」
+    ("guides/regional-visa-2027.html", "0.8"),
     # 2026-12-30 연구노트 — 「지자체 조례가 이주노동자를 대하는 관점의 문제점」
     ("guides/note-2026-12-30-local-ordinance-migrant-workers.html", "0.8"),
     # 2026-12-29 연구노트 — 「언어 교육은 권리인가, 심사 문턱인가」
@@ -209,6 +211,8 @@ GUIDES = [
     ("guides/student-naming-en.html", "0.8"),
     # 2026-12-31 해설 글 영문판 — 「사드와 한국의 국익」
     ("guides/thaad-national-interest-en.html", "0.8"),
+    # 2027-01-01 연구노트 영문판 — 한국어판과 hreflang 교차 링크
+    ("guides/regional-visa-2027-en.html", "0.8"),
     # 2026-12-30 연구노트 영문판 — 한국어판과 hreflang 교차 링크
     ("guides/note-2026-12-30-local-ordinance-migrant-workers-en.html", "0.8"),
     # 2026-12-29 연구노트 영문판 — 한국어판과 hreflang 교차 링크
@@ -249,7 +253,8 @@ GUIDE_SLUGS = ["fake-news", "poly-convivialism", "relational-citizenship",
                "migrant-social-capital",  # 2026-12-29 해설
                "citizenship-aporia",  # 2026-12-29 해설
                "student-naming",  # 2026-12-31 해설
-               "thaad-national-interest"]  # 2026-12-31 해설
+               "thaad-national-interest",  # 2026-12-31 해설
+               "regional-visa-2027"]  # 2027-01-01 연구노트
 GUIDE_ALTERNATES = {}
 for _slug in GUIDE_SLUGS:
     GUIDE_ALTERNATES["guides/%s.html" % _slug] = "guides/%s-en.html" % _slug
@@ -1498,6 +1503,9 @@ LLMS_GUIDES_EN = [
 
 # 연구노트(정기 칼럼 아카이브) — 2026-12-18 첫 정비 때 llms에서 빠져 있던 12-16·12-18 두 편을 2026-12-21에 함께 보완.
 LLMS_NOTES = [
+    ("비자만 주면 지역에 남는가 — 2027년 광역형 비자 정식 시행이 남긴 질문",
+     "/guides/regional-visa-2027.html",
+     "2027년 1월 1일 시범사업을 마치고 정식 시행에 들어간 광역형 비자(광역지방자치단체가 지역 산업 수요에 맞는 학과·직종을 정해 유학생·취업 외국인을 추천하고 법무부가 심사·발급)를 다룬 연구노트. 2026년 11월 말 국내 외국인 유학생은 353,099명으로 1년 전보다 15.5% 늘었지만 정식사업의 전국 2년 쿼터는 6,790명에서 최대 3,000명으로 줄었고, 해외 거주자는 입국 전 광역형 유학(D-2) 비자를 신청할 수 없어 일반 D-2 비자로 1~2학기를 마친 뒤에야 선발 절차에 참여하며, 지자체가 발급하는 추천서 가운데 같은 국적은 30%를 넘길 수 없다. 2019~2025년 학위과정을 마친 유학생 가운데 취업 체류자격으로 전환한 비율은 졸업 직후 출국자를 제외해도 34.3%에 그친다는 사실을 이용승·이화숙(2024) 「유학 관련 자본의 경합과 경쟁」(『디아스포라연구』 18권 1호, 233–271쪽, KCI ART003087522)의 체화된·제도화된 문화자본과 장(field) 관점에서 살펴, 쿼터 축소와 국적 상한을 거는 관리 중심 접근만으로는 지역 정주가 이뤄지지 않으며 재학 중 전공 역량 축적·지역 기업의 실제 채용·병원·교통·주거 같은 기본 생활 인프라를 함께 설계해야 한다고 제안한다"),
     ("지자체 조례가 이주노동자를 대하는 관점의 문제점",
      "/guides/note-2026-12-30-local-ordinance-migrant-workers.html",
      "민주노총 부설 민주노동연구원이 2026년 12월 30일 공개한 보고서에 따르면 전국 지자체의 이주노동자 관련 조례 141건 가운데 명칭에 인권 보호·증진을 내건 조례는 6건(4.3%)에 불과하고 96건(68.1%)이 계절근로자 지원 조례, 26건(18.4%)이 관리 및 지원, 13건(9.2%)이 시설·쉼터 설치 및 운영이며, 최근 1년 사이 늘어난 22건 가운데 12건(54.5%)도 계절근로자 지원에 쏠려 있다. 경북의 계절근로자 유치 현황(2026년 1~10월 1만 4,581명 중 4,451명이 민간업체를 통한 결혼이민자 가족·친척 초청)과 경주시 공무원 인신매매 미수 기소 사태를 함께 보며, 이용승(2016) 「이주민 지역사회통합과 주민권의 기능」(『민족연구』 65호, 4–25쪽, KCI ART002132634)의 주민권 관점에서 단기 인력 확보에 치우친 조례와 임의규정에 머문 지자체장 책무를 비판하고, 선언적 단독 조례보다 기존 핵심 노동·주민 조례에 권익 보호와 감독 책무를 넣는 방식을 제안한다"),
@@ -1533,6 +1541,9 @@ LLMS_NOTES = [
 
 # 영문 연구노트 4편(2026-12-21 제작) — llms.txt·llms-full.txt의 English research notes 절에 싣는다.
 LLMS_NOTES_EN = [
+    ("Will They Stay in the Regions If Given Only a Visa? — The Question Left by the 2027 Launch of the Metropolitan Regional Visa",
+     "/guides/regional-visa-2027-en.html",
+     "Research note on the metropolitan regional visa, which entered full operation on 1 January 2027 after its pilot phase: metropolitan and provincial governments select the departments and occupations that match local industry needs and recommend international students or foreign workers, while the Ministry of Justice reviews and issues the visas. With 353,099 foreign students in Korea at the end of November 2026 (up 15.5% in a year), the national two-year quota has been cut from 6,790 to at most 3,000, applicants living abroad can no longer apply for the metropolitan regional study (D-2) visa before entry and must first complete one or two semesters on a general D-2 visa, and a nationality ceiling of 30% applies to each local government’s recommendation letters. Reading the 34.3% conversion rate to a work-related status of stay (2019–2025 degree graduates, even excluding those who left right after graduation) through the embodied and institutionalised cultural capital and field perspective of Yongseung Lee and Hwasook Lee (2024), ‘Competition and Struggle over Study-Abroad-Related Capital’ (Journal of Diaspora Studies 18(1), 233–271, KCI ART003087522), the note argues that a management-centred approach of quotas and nationality ceilings is not enough, and that major competence, actual recruitment by local firms and basic living infrastructure such as hospitals, transport and housing must be designed together"),
     ("Problems in How Local Ordinances View Migrant Workers",
      "/guides/note-2026-12-30-local-ordinance-migrant-workers-en.html",
      "Research note on a report released on 30 December 2026 by the Democratic Labor Institute (affiliated with the Korean Confederation of Trade Unions): of 141 local ordinances on migrant workers in Korea, only six (4.3%) carry human rights protection or promotion in their names, while 96 (68.1%) support seasonal workers, 26 (18.4%) management and support and 13 (9.2%) facilities and shelters; of 22 ordinances added in the past year, 12 (54.5%) concern seasonal workers. Read with Gyeongbuk’s recruitment of 14,581 seasonal workers (January–October 2026), 4,451 of them through private agencies inviting marriage migrants’ family and relatives, and the indictment of a Gyeongju official for attempted human trafficking, and through the denizenship perspective of Yongseung Lee (2016), ‘Social Integration of Migrants in a Local Community and the Function of Denizenship’ (Minjok Yeonku 65, 4–25, KCI ART002132634), the note criticises ordinances tilted to short-term labour and discretionary duties of local government heads, and proposes writing rights protection and oversight duties into existing core labour and residents’ ordinances rather than declaratory stand-alone ordinances"),
